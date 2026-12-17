@@ -45,3 +45,7 @@
 - `node living_world/studies/w8-trust.mjs` 重建实验。另逐步核对 100 个总体经验世界与 W7 原规则共 300000 步，四人的位置、饥饿、余粮、收送份数和每次分粮的对象与结果全部相符。
 - `node living_world/tests/browser-w8.cjs` 在独立 Chromium 中通过 11 组检查，含桌面、768 和 390 像素宽度、选择居民、两种改选、长期往来、回看存档与四种干预或受助对照。[浏览器记录](review/browser.json)。运行时可用 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH` 指向已有 Playwright 和 Chromium。
 - 对共用逻辑的改动另在独立副本中通过 W7 的 10 组浏览器检查，W7 逐种子实验文件与里程碑逐字节相同。玩家是否能看懂居民关系的来由，待试玩反馈。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #13](https://github.com/jjdak/VirtualPet/pull/13) 合入 [main 的 2b7f997](https://github.com/jjdak/VirtualPet/commit/2b7f997ab62dc0a760ba3179ff84611c3555d283)。[W8 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w8-trust-2026-12-18) 指向该合入点。合入前复验 24 项世界规则、11 组独立浏览器检查，100 个种子的数据逐字节一致，GitHub 未返回自动检查。已核对源提交 cffe7b3 的祖先关系及文件树，清理本地与远端开发分支。

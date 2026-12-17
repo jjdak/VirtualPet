@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W8-individual-trust",
-    "status": "verified_locally",
-    "nextAction": "Review W8 and try resident-specific decisions and two-window partner histories.",
+    "status": "merged_and_tagged",
+    "nextAction": "W9: test whether seeking familiar residents, waiting and foraging together affect persistent ties.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -857,6 +857,12 @@
       "w7ControlSteps": 300000,
       "seeds": 100
     },
-    "observation": "Sustained reciprocal pairs in 27 individual vs 25 pooled worlds. No qualifying trios. Only 152 of 15030 requests offered multiple candidates in individual worlds."
+    "observation": "Sustained reciprocal pairs in 27 individual vs 25 pooled worlds. No qualifying trios. Only 152 of 15030 requests offered multiple candidates in individual worlds.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/13",
+    "implementationCommit": "cffe7b3a7e46d98fb89cddfbaaced94698a375fa",
+    "mergeCommit": "2b7f997ab62dc0a760ba3179ff84611c3555d283",
+    "milestoneTag": "living-world-w8-trust-2026-12-18",
+    "featureBranchCleaned": true,
+    "status": "merged_and_tagged"
   }
 }
