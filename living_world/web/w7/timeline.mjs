@@ -1,8 +1,10 @@
 import { birth, advance, intervene } from './survival.mjs';
 import { NAMES, PLACES } from '../w6/world.mjs';
 
-export function start(seed) {
-  return { actual: birth(seed), other: null, before: null, action: null, helper: null, pending: false };
+export function start(seed, policy = null) {
+  const actual = birth(seed);
+  policy?.initialize(actual);
+  return { actual, policy, other: null, before: null, action: null, helper: null, pending: false };
 }
 
 export function fork(pair, kind, target) {
@@ -12,20 +14,23 @@ export function fork(pair, kind, target) {
   if (kind === 'skip' || kind === 'forget') {
     if (target !== 'B') return false;
     const test = structuredClone(before);
-    advance(test);
+    advance(test, null, pair.policy);
     if (!test.decisions.some(d => d.shared && d.to === target)) return false;
     pair.helper = test.residents[target].lastHelp.from;
     pair.pending = true;
+  } else if (kind === 'pooled') {
+    if (!pair.policy || target !== null) return false;
   } else if (!intervene(pair.actual, action)) return false;
   pair.action = action;
   pair.before = before;
   pair.other = structuredClone(before);
+  if (kind === 'pooled') pair.other.social.individual = false;
   return true;
 }
 
 export function rewind(pair) {
   const { before, action } = pair;
-  return { before, action, helper: pair.helper, actual: structuredClone(before), other: structuredClone(before), pending: true };
+  return { before, action, policy: pair.policy, helper: pair.helper, actual: structuredClone(before), other: structuredClone(before), pending: true };
 }
 
 export function next(pair) {
@@ -34,13 +39,15 @@ export function next(pair) {
   if (pending) {
     if (action.kind === 'skip' || action.kind === 'forget') {
       treatment = { to: action.target, mode: action.kind };
+    } else if (action.kind === 'pooled') {
+      other.social.individual = false;
     } else {
       intervene(actual, action);
     }
     pair.pending = false;
   }
-  advance(actual);
-  if (other) advance(other, treatment);
+  advance(actual, null, pair.policy);
+  if (other) advance(other, treatment, pair.policy);
 }
 
 // Look ahead on a disposable copy. The fork is made immediately before a
@@ -49,7 +56,7 @@ export function seekHelp(pair, kind, limit = 600) {
   if (pair.action || !['skip', 'forget'].includes(kind)) return false;
   const preview = structuredClone(pair.actual);
   for (let i = 0; i < limit; i++) {
-    advance(preview);
+    advance(preview, null, pair.policy);
     if (preview.decisions.some(d => d.shared && d.to === 'B')) {
       fork(pair, kind, 'B');
       next(pair);
@@ -61,19 +68,20 @@ export function seekHelp(pair, kind, limit = 600) {
 }
 
 export function recipe(pair) {
-  return { version: 1, seed: pair.actual.seed, tick: pair.actual.tick, action: pair.action };
+  return { version: pair.policy?.version ?? 1, seed: pair.actual.seed, tick: pair.actual.tick, action: pair.action };
 }
 
-export function* restore(data) {
+export function* restore(data, policy = null) {
   const { version, seed, tick, action } = data;
-  if (version !== 1 || !Number.isSafeInteger(tick) || tick < 0) throw Error('存档时刻无效');
-  const pair = start(seed);
+  if (version !== (policy?.version ?? 1) || !Number.isSafeInteger(tick) || tick < 0) throw Error('存档时刻无效');
+  const pair = start(seed, policy);
   if (action !== null) {
     const { kind, target, tick: at } = action;
     const valid = kind === 'food' ? Object.hasOwn(NAMES, target)
       : kind === 'hint' ? Object.hasOwn(PLACES, target)
       : ['skip', 'forget'].includes(kind) && target === 'B' && at < tick;
-    if (!valid || typeof target !== 'string' || !Number.isSafeInteger(at) || at < 0 || at > tick)
+    const pooled = policy && kind === 'pooled' && target === null;
+    if ((!pooled && (!valid || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
       throw Error('分支记录无效');
   }
   while (true) {
