@@ -1,0 +1,27 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "neutral opening and first divergent sharing decision",
+    "two completed windows and independent reciprocal histories",
+    "rewind, step, present and chunked restore",
+    "resident keyboard and layout at 768px",
+    "resident keyboard and layout at 390px",
+    "multiple candidates, changed request and independent refusal",
+    "map selection, play and pause",
+    "single fork and reload for food",
+    "single fork and reload for hint",
+    "single fork and reload for forget",
+    "single fork and reload for skip"
+  ],
+  "record": {
+    "version": 2,
+    "seed": 12,
+    "tick": 3000,
+    "action": {
+      "tick": 0,
+      "kind": "pooled",
+      "target": null
+    }
+  },
+  "errors": []
+}

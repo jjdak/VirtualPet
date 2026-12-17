@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## W8 · 谁会伸手
+
+运行 `./living_world/w8.command`，打开 [本机庭院](http://127.0.0.1:4202/w8/)。种子 12 从开场对照总体经验，再点「看长期往来」，比较小岚与阿禾、阿栗的两段互助。种子 5 可观察小苔改向谁求助。[玩法、逐种子对照与进展](docs/sim/living-world/w8/PROGRESS.md)
+
 ## W7 · 一份食物的后来
 
 运行 `./living_world/w7.command`，打开 [本机庭院](http://127.0.0.1:4201/w7/)。用种子 1，点「等到小岚受助」和「小岚下次抉择」，比较她是否愿意分出最后一份粮。也能亲自送粮或提醒一次，与旁观的世界对照。[玩法、实验与进展](docs/sim/living-world/w7/PROGRESS.md)

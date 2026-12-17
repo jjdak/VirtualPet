@@ -1,0 +1,3054 @@
+{
+  "results": {
+    "warmup": 600,
+    "period": 1200,
+    "horizon": 3000,
+    "individual": {
+      "worldsWithPairs": 27,
+      "pairs": 30,
+      "worldsWithGroups": 0,
+      "groups": 0,
+      "decisions": 15030,
+      "shares": 3811,
+      "multiple": 152,
+      "switched": 7,
+      "changedOffer": 856
+    },
+    "pooled": {
+      "worldsWithPairs": 25,
+      "pairs": 26,
+      "worldsWithGroups": 0,
+      "groups": 0,
+      "decisions": 15952,
+      "shares": 3635,
+      "multiple": 186,
+      "switched": 0,
+      "changedOffer": 0
+    },
+    "pairOverlap": {
+      "both": 14,
+      "sameMembers": 10,
+      "onlyIndividual": 13,
+      "onlyPooled": 11,
+      "neither": 62
+    },
+    "groupOverlap": {
+      "both": 0,
+      "sameMembers": 0,
+      "onlyIndividual": 0,
+      "onlyPooled": 0,
+      "neither": 100
+    }
+  },
+  "format": "AB=gifts/chances from A to B per completed period. Absent edge means no opportunity. Counts outside evidence cover all 3000 steps.",
+  "rows": [
+    {
+      "seed": 8001,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 108,
+        "shares": 18,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=2/4 AC=1/4 AD=1/2 BA=0/2 BC=0/2 BD=0/1 CD=0/2 DA=1/4 DB=0/2 DC=1/7",
+          "AB=0/4 AC=0/2 AD=3/4 BA=0/14 BC=0/5 BD=0/8 CA=0/1 CB=0/4 CD=0/3 DA=0/2 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 117,
+        "shares": 23,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=1/1 AD=1/2 BA=0/4 BC=0/3 BD=1/11 CA=2/3 CB=0/3 CD=0/2 DC=0/4",
+          "AB=2/5 AC=1/4 AD=1/4 BA=0/7 BC=0/2 BD=2/11 CA=0/7 CD=0/3 DB=0/1 DC=1/2"
+        ]
+      }
+    },
+    {
+      "seed": 8002,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 127,
+        "shares": 27,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 4,
+        "evidence": [
+          "BA=1/9 BC=0/2 BD=0/6 CA=3/6 CB=0/1 CD=0/3 DA=4/4 DB=0/4 DC=0/1",
+          "AC=0/1 BA=1/16 BC=1/7 BD=0/9 CA=4/9 CD=1/1 DA=0/4 DB=0/5 DC=3/9"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 159,
+        "shares": 25,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=1/17 BC=1/7 BD=0/12 CA=2/5 CB=0/5 CD=0/1 DA=0/2 DB=0/2 DC=0/5",
+          "AD=0/1 BA=5/34 BC=3/11 BD=1/4 CA=1/7 CB=0/1 CD=1/7 DA=1/3 DB=0/1 DC=0/4"
+        ]
+      }
+    },
+    {
+      "seed": 8003,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 141,
+        "shares": 30,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=1/4 AC=2/6 AD=4/8 BA=2/22 BC=2/11 BD=2/15 CB=0/2 CD=3/4 DA=0/1",
+          "AB=2/3 AC=2/8 AD=2/2 BA=0/1 BC=0/3 BD=0/2 CA=0/1 CB=0/3 CD=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 187,
+        "shares": 37,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/2 AC=4/9 AD=2/5 BA=4/21 BC=2/12 BD=2/24 CA=0/5 CD=1/4",
+          "AB=2/10 AC=3/5 AD=4/8 BA=0/11 BC=0/2 BD=2/13 CA=0/1 CB=1/5 CD=1/4 DC=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8004,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 134,
+        "shares": 33,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 9,
+        "evidence": [
+          "AC=0/1 BC=0/1 CA=2/4 CB=2/2 CD=0/3 DA=3/11 DB=3/14 DC=5/18",
+          "BC=0/1 CA=2/4 CB=4/8 CD=0/1 DA=1/13 DB=3/14 DC=0/11"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 143,
+        "shares": 35,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/3 BA=0/3 BC=0/1 CA=1/9 CB=3/6 CD=3/8 DA=5/13 DB=3/9 DC=1/14",
+          "AB=0/2 CA=1/3 CB=2/4 CD=2/10 DA=1/10 DB=1/10 DC=3/11"
+        ]
+      }
+    },
+    {
+      "seed": 8005,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 153,
+        "shares": 88,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=7/12 AC=8/10 AD=7/9 BA=4/10 BC=6/10 BD=2/6 DC=0/4",
+          "AB=2/5 AC=7/8 AD=9/13 BA=8/10 BC=2/4 BD=7/9 CD=0/2 DA=0/1 DB=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 140,
+        "shares": 83,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=6/11 AC=10/10 AD=7/8 BA=4/9 BC=6/9 BD=2/6 DC=0/4",
+          "AB=2/6 AC=2/2 AD=4/5 BA=5/11 BC=9/12 BD=7/8"
+        ]
+      }
+    },
+    {
+      "seed": 8006,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 222,
+        "shares": 56,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AC=0/5 AD=0/5 BA=8/38 BC=5/16 BD=5/30 CA=3/5 CD=4/7 DA=0/1",
+          "AB=0/2 BA=5/33 BC=1/4 BD=8/24 CA=1/4 CB=1/2 CD=2/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 184,
+        "shares": 39,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AD=0/1 BA=1/9 BC=0/9 BD=2/11 CA=4/5 CB=0/2 CD=5/13",
+          "BA=3/36 BC=3/14 BD=3/22 CA=2/10 CD=2/13"
+        ]
+      }
+    },
+    {
+      "seed": 8007,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 91,
+        "shares": 46,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=1/4 AC=5/10 AD=3/3 BA=0/1 CB=2/3 CD=0/1 DB=3/3 DC=3/4",
+          "AB=2/3 AC=0/2 AD=9/12 BC=1/2 BD=0/4 CA=0/1 CB=3/4 CD=1/2 DA=4/5 DB=0/2 DC=2/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 85,
+        "shares": 29,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=3/6 AC=1/5 AD=0/5 BA=0/2 BC=1/1 BD=0/1 CA=0/2 CB=0/1 CD=2/3 DA=2/4 DB=3/5 DC=3/6",
+          "AB=1/6 AD=2/4 BA=0/1 CA=0/1 CB=1/1 DA=1/3 DB=3/3 DC=1/6"
+        ]
+      }
+    },
+    {
+      "seed": 8008,
+      "individual": {
+        "pairs": [
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 143,
+        "shares": 50,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=0/2 BA=0/4 BC=0/1 BD=0/4 CA=3/13 CB=5/9 CD=4/10 DA=5/12 DB=4/5 DC=3/6",
+          "BA=0/1 BC=0/2 CA=5/5 CB=1/2 CD=1/3 DA=6/15 DB=0/10 DC=4/17"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 104,
+        "shares": 47,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AD=0/1 BA=0/1 BD=0/3 CA=6/10 CB=5/10 CD=2/7 DA=3/5 DB=3/5 DC=1/2",
+          "AB=1/1 AD=0/2 BC=0/1 CA=5/6 CB=5/7 CD=1/5 DA=2/4 DB=1/3 DC=2/10"
+        ]
+      }
+    },
+    {
+      "seed": 8009,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 145,
+        "shares": 17,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 1,
+        "evidence": [
+          "AB=0/2 AC=0/3 AD=1/4 BA=0/4 BC=0/1 BD=1/3 CA=0/8 CB=2/9 CD=0/7 DB=0/1 DC=0/1",
+          "AB=1/4 AC=2/16 AD=1/2 BA=4/18 BC=0/14 BD=3/20 CA=1/4 CD=0/7 DA=0/1 DB=0/4 DC=0/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 144,
+        "shares": 17,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=0/3 AD=1/4 BA=0/4 BC=0/1 BD=1/3 CA=0/8 CB=2/9 CD=0/7 DB=0/1 DC=0/1",
+          "AB=1/4 AC=2/15 AD=1/2 BA=4/18 BC=0/14 BD=3/20 CA=1/4 CD=0/7 DA=0/1 DB=0/4 DC=0/3"
+        ]
+      }
+    },
+    {
+      "seed": 8010,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 117,
+        "shares": 29,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AB=0/1 AC=0/1 BC=1/1 CA=4/8 CB=0/3 CD=2/8 DA=2/12 DB=2/5 DC=1/10",
+          "AC=0/2 AD=0/1 BA=1/2 BC=1/2 BD=0/1 CA=4/10 CB=5/5 CD=1/8 DA=0/6 DB=0/5 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 161,
+        "shares": 27,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "CA=5/14 CB=3/12 CD=0/5 DA=1/13 DB=1/11 DC=1/7",
+          "AD=0/1 CA=5/10 CB=2/4 CD=1/2 DA=1/22 DB=3/16 DC=1/21"
+        ]
+      }
+    },
+    {
+      "seed": 8011,
+      "individual": {
+        "pairs": [
+          "AB",
+          "AD"
+        ],
+        "groups": [],
+        "decisions": 182,
+        "shares": 45,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=2/9 AC=3/6 AD=1/1 BA=1/10 BC=2/5 BD=2/2 DA=1/3 DB=0/2 DC=0/6",
+          "AB=1/9 AC=7/10 AD=2/3 BA=3/11 BC=6/14 BD=1/14 DA=2/11 DB=1/10 DC=0/15"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 215,
+        "shares": 40,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/5 AC=3/5 AD=0/1 BA=2/19 BC=3/16 BD=1/11 DA=1/6 DB=0/2 DC=3/13",
+          "AB=3/10 AC=5/17 AD=2/5 BA=2/6 BC=1/17 BD=2/14 DA=0/2 DB=0/2 DC=0/5"
+        ]
+      }
+    },
+    {
+      "seed": 8012,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 120,
+        "shares": 16,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 3,
+        "evidence": [
+          "AB=0/8 AC=0/8 BA=2/12 BC=2/5 BD=1/10 CA=0/1 CB=1/3 CD=0/1 DA=0/2 DB=0/1 DC=0/3",
+          "AD=0/1 BA=2/6 BC=0/3 BD=1/8 CA=0/5 CB=1/8 CD=1/10 DA=0/2 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 137,
+        "shares": 18,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/1 AC=0/3 AD=1/3 BA=2/8 BC=0/4 BD=1/6 CA=1/5 CB=2/9 CD=0/10 DA=0/1 DB=0/1",
+          "AB=1/8 AC=1/18 AD=1/2 BA=0/1 BC=0/2 BD=2/6 CA=0/4 CB=0/3 CD=0/2 DA=0/4 DB=0/4 DC=0/2"
+        ]
+      }
+    },
+    {
+      "seed": 8013,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 146,
+        "shares": 48,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=8/27 AC=2/5 AD=6/13 BD=0/2 CB=0/1 CD=0/1 DB=0/7 DC=0/3",
+          "AB=3/16 AC=8/17 AD=7/13 BA=0/2 BC=0/1 BD=0/2 CA=0/1 CB=0/1 CD=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 173,
+        "shares": 44,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=9/28 AC=2/12 AD=2/12 BC=0/1 BD=0/1 CD=0/1 DB=1/3 DC=0/3",
+          "AB=7/31 AC=5/23 AD=5/21 BC=0/1 BD=0/1 DB=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8014,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 116,
+        "shares": 22,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=1/8 AC=1/2 BA=0/6 BC=0/1 BD=1/5 CA=1/2 CB=0/2 CD=1/3 DA=3/4 DB=2/9 DC=0/4",
+          "AB=0/1 AC=1/2 AD=1/1 BA=0/6 BC=0/1 BD=0/10 CB=0/2 CD=0/1 DA=0/2 DB=2/8 DC=2/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 167,
+        "shares": 27,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/1 AC=1/2 BA=1/15 BC=2/9 BD=1/16 CA=0/4 CB=1/1 CD=0/1 DA=2/2",
+          "AB=0/2 AC=0/1 AD=3/9 BA=2/18 BC=2/18 BD=3/14 CA=0/1 CB=0/1 CD=1/3 DB=0/1 DC=0/2"
+        ]
+      }
+    },
+    {
+      "seed": 8015,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 180,
+        "shares": 13,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 3,
+        "evidence": [
+          "AB=0/9 AC=0/28 AD=1/11 BA=0/1 BC=0/3 BD=0/11 CA=0/1 CD=0/2 DA=0/1 DB=0/3 DC=1/7",
+          "AB=2/13 AC=0/3 AD=0/14 BA=0/8 BC=0/3 BD=0/8 CB=0/1 CD=0/1 DC=2/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 264,
+        "shares": 20,
+        "multiple": 6,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=3/23 AC=2/44 AD=2/16 BA=0/2 BC=0/2 BD=0/13 CB=0/1 CD=0/1 DA=0/4 DB=1/6 DC=0/7",
+          "AB=0/11 AC=0/15 AD=0/7 BA=2/15 BC=1/8 BD=0/18 CD=0/2 DA=1/10 DB=0/4 DC=1/6"
+        ]
+      }
+    },
+    {
+      "seed": 8016,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 122,
+        "shares": 58,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 17,
+        "evidence": [
+          "AB=2/9 AC=6/13 AD=2/5 BA=3/3 BC=4/4 BD=2/3 CA=0/1 CB=1/1 CD=3/4 DC=1/1",
+          "AB=1/4 AC=1/9 AD=1/2 BA=5/11 BC=2/5 BD=4/7 CD=1/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 115,
+        "shares": 67,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/5 AC=3/7 AD=6/6 BA=7/11 BC=2/2 BD=4/4 CA=0/1 CB=0/1 CD=1/3 DA=1/1",
+          "AB=5/5 AC=2/2 AD=2/5 BA=6/15 BC=3/4 BD=8/8 CA=0/1 CD=0/2"
+        ]
+      }
+    },
+    {
+      "seed": 8017,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 134,
+        "shares": 24,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 9,
+        "evidence": [
+          "AB=0/7 AC=0/5 AD=1/8 BA=2/13 BC=5/10 BD=0/8 CA=0/2 CD=0/4 DA=0/2 DB=1/1 DC=0/3",
+          "AB=0/3 AC=0/2 AD=0/1 BA=0/1 BC=1/1 BD=1/2 CA=0/3 CD=0/1 DA=0/2 DB=1/5 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 139,
+        "shares": 23,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/16 AC=0/3 AD=1/13 BA=0/2 BC=0/1 BD=0/2 CA=1/4 CB=2/2 CD=2/7 DA=0/2 DB=1/2 DC=0/1",
+          "AB=0/5 AC=1/7 AD=0/1 BA=0/7 BC=1/5 BD=0/6 CA=0/1 CD=1/3 DA=0/1 DB=0/1 DC=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8018,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 121,
+        "shares": 28,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=4/12 AC=3/13 AD=0/4 BD=0/1 CB=1/1 CD=0/3 DB=2/3 DC=1/8",
+          "AB=1/5 AC=2/14 AD=1/5 CA=1/5 CD=1/3 DA=0/7 DB=1/4 DC=2/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 136,
+        "shares": 24,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/6 AC=0/10 AD=4/14 BA=0/1 CA=2/4 CB=1/4 CD=0/1 DA=0/5 DB=0/8 DC=2/9",
+          "AB=2/5 AC=0/3 AD=0/4 BA=0/2 CA=0/3 CB=1/2 CD=1/3 DA=0/3 DB=2/4 DC=2/7"
+        ]
+      }
+    },
+    {
+      "seed": 8019,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 249,
+        "shares": 34,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "BA=9/53 BC=3/17 BD=2/22 CA=0/3 CD=0/2 DA=2/13 DB=1/5 DC=1/8",
+          "AB=0/1 BA=4/23 BC=1/4 BD=0/11 CA=0/2 CD=0/3 DA=0/6 DB=1/15 DC=0/11"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 247,
+        "shares": 30,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=0/1 BA=5/34 BC=2/13 BD=1/10 CA=0/1 CB=0/2 CD=0/1 DA=3/16 DB=0/2 DC=0/20",
+          "AD=0/1 BA=7/26 BC=1/10 BD=0/7 CA=0/10 CB=0/1 CD=0/8 DA=0/9 DB=0/5 DC=0/11"
+        ]
+      }
+    },
+    {
+      "seed": 8020,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 202,
+        "shares": 39,
+        "multiple": 2,
+        "switched": 1,
+        "changedOffer": 4,
+        "evidence": [
+          "AB=2/34 AC=3/23 AD=2/9 BD=0/1 DA=0/2 DB=4/8 DC=5/6",
+          "AB=2/20 AC=5/27 AD=3/13 CB=1/1 DA=2/6 DB=3/7 DC=2/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 236,
+        "shares": 38,
+        "multiple": 7,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=4/28 AC=1/23 AD=0/5 BA=0/1 BC=0/1 BD=0/1 DA=0/6 DB=4/12 DC=7/10",
+          "AB=3/40 AC=2/25 AD=2/15 BA=0/5 BC=0/1 CD=0/1 DA=0/1 DB=1/4 DC=5/10"
+        ]
+      }
+    },
+    {
+      "seed": 8021,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 137,
+        "shares": 40,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=0/1 AD=0/1 BD=0/2 CA=4/19 CB=9/18 CD=2/15 DA=2/3 DB=4/6",
+          "BA=0/1 CA=0/7 CB=0/5 CD=1/8 DA=2/3 DB=1/4 DC=3/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 113,
+        "shares": 26,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "CA=0/3 CB=0/1 CD=0/3 DA=6/12 DB=1/7 DC=0/13",
+          "AB=0/1 BC=0/1 CA=0/4 CB=0/3 CD=0/5 DA=2/4 DB=5/8 DC=1/5"
+        ]
+      }
+    },
+    {
+      "seed": 8022,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 131,
+        "shares": 47,
+        "multiple": 1,
+        "switched": 1,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=4/11 AC=5/13 AD=0/2 BA=2/5 BC=4/4 BD=2/2 CA=0/3 CB=0/2 DA=2/10 DB=0/7 DC=1/11",
+          "AB=3/8 AC=1/2 AD=0/1 BA=2/3 BC=4/4 BD=1/2 CB=0/1 DA=1/6 DB=0/3 DC=1/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 116,
+        "shares": 48,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/5 AC=4/9 AD=1/2 BA=4/5 BC=3/3 BD=2/3 DA=0/4 DC=2/5",
+          "AB=3/12 AC=3/5 AD=1/7 BA=4/5 BC=2/4 BD=5/8 DA=0/1 DB=0/2 DC=0/4"
+        ]
+      }
+    },
+    {
+      "seed": 8023,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 111,
+        "shares": 41,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AB=1/7 AC=1/5 AD=6/8 BA=3/8 BC=2/5 BD=6/7 CA=1/1 CB=1/3 CD=0/9 DB=1/1",
+          "AB=3/4 AC=3/7 AD=1/7 BA=3/6 BC=2/5 BD=4/5 CA=0/1 CB=0/2 CD=1/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 113,
+        "shares": 31,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=3/7 AC=1/8 AD=3/6 BA=3/10 BC=3/6 BD=2/2 CD=0/2",
+          "AB=1/8 AC=2/9 BA=2/11 BC=3/9 BD=2/5 CA=0/1 CB=2/3 CD=2/7 DA=0/2 DB=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8024,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 98,
+        "shares": 28,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AC=0/1 BA=3/5 BD=0/2 CA=2/5 CB=1/5 CD=0/5 DA=1/2 DB=1/2 DC=1/3",
+          "AD=0/1 BA=1/2 BC=0/1 CA=1/5 CB=1/12 CD=0/3 DA=4/12 DB=2/6 DC=2/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 129,
+        "shares": 52,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BD=1/1 CA=4/13 CB=5/9 CD=2/10 DA=5/6 DB=2/7 DC=2/7",
+          "AB=1/1 AC=1/2 CA=1/3 CB=2/10 CD=0/5 DA=11/17 DB=7/16 DC=1/4"
+        ]
+      }
+    },
+    {
+      "seed": 8025,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 241,
+        "shares": 63,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 21,
+        "evidence": [
+          "AB=0/3 AC=0/1 AD=0/1 BA=10/37 BC=5/21 BD=3/20 DA=2/6 DB=0/2 DC=4/6",
+          "BA=6/44 BC=6/24 BD=2/7 DA=3/5 DC=6/9"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 250,
+        "shares": 57,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=8/30 BC=5/21 BD=0/8 DA=2/15 DB=0/2 DC=5/15",
+          "AC=0/3 BA=10/37 BC=7/28 BD=0/8 DA=2/14 DB=0/2 DC=4/14"
+        ]
+      }
+    },
+    {
+      "seed": 8026,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 158,
+        "shares": 13,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=0/3 BA=3/12 BC=0/6 BD=0/1 CA=1/5 CB=0/6 CD=0/3 DA=1/9 DB=0/6 DC=0/8",
+          "BA=2/30 BC=0/16 BD=3/20 CA=1/1 CD=0/2 DA=0/3 DB=0/2 DC=0/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 135,
+        "shares": 9,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=4/25 BC=1/10 BD=1/14 CA=0/3 CD=1/6 DA=0/9 DC=1/9",
+          "AB=0/1 BA=0/3 BC=0/2 BD=0/3 CA=0/1 CB=0/1 CD=0/1 DA=0/6 DB=0/11 DC=0/8"
+        ]
+      }
+    },
+    {
+      "seed": 8027,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 144,
+        "shares": 36,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=0/1 AC=1/7 AD=5/12 BA=1/5 BC=0/3 BD=7/18 CA=0/1 CB=1/1 CD=0/1 DA=0/1 DC=0/3",
+          "AB=1/3 AC=1/5 AD=3/7 BA=3/13 BC=1/9 BD=0/11 CA=1/5 CB=0/3 CD=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 161,
+        "shares": 39,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=6/12 AD=4/14 BA=2/9 BC=1/6 BD=0/11 CA=0/1 CB=2/6 CD=2/4",
+          "AB=0/3 AC=0/1 AD=0/3 BA=3/10 BC=0/4 BD=2/19 CA=2/9 CB=1/8 CD=3/8"
+        ]
+      }
+    },
+    {
+      "seed": 8028,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 147,
+        "shares": 50,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=3/5 AC=1/8 AD=0/8 BA=0/2 BC=4/7 BD=8/13 DA=1/2 DB=0/1 DC=1/3",
+          "AB=3/14 AC=1/7 AD=0/5 BA=2/3 BC=3/4 BD=2/2 CA=0/1 DA=3/12 DB=2/6 DC=5/8"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 112,
+        "shares": 43,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/3 AC=1/3 AD=0/1 BA=3/6 BC=3/5 BD=8/11 DA=0/1 DB=1/4 DC=2/5",
+          "AB=0/3 AC=0/5 AD=0/3 BA=0/3 BC=4/5 BD=2/6 CB=0/1 DB=2/5 DC=5/6"
+        ]
+      }
+    },
+    {
+      "seed": 8029,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 124,
+        "shares": 60,
+        "multiple": 5,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "BA=7/7 BC=2/3 BD=8/9 CA=4/9 CB=0/3 CD=4/8 DA=0/1",
+          "AD=0/2 BA=5/8 BC=1/4 BD=8/12 CA=3/12 CB=2/7 CD=5/10 DB=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 136,
+        "shares": 50,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AD=0/1 BA=5/10 BC=2/5 BD=6/14 CA=1/13 CB=1/4 CD=4/14",
+          "AB=0/1 AC=0/1 AD=1/1 BA=10/19 BC=2/3 BD=2/7 CA=1/6 CB=0/2 CD=4/7"
+        ]
+      }
+    },
+    {
+      "seed": 8030,
+      "individual": {
+        "pairs": [
+          "AC"
+        ],
+        "groups": [],
+        "decisions": 177,
+        "shares": 34,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 9,
+        "evidence": [
+          "AB=3/12 AC=4/20 AD=2/12 BA=0/1 CA=1/7 CB=1/2 CD=0/5 DA=0/1 DB=4/4 DC=0/7",
+          "AB=1/13 AC=5/17 AD=1/8 CA=2/14 CB=0/7 CD=1/13 DA=0/2 DB=2/5 DC=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 138,
+        "shares": 26,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=4/12 AC=0/8 AD=2/7 BA=0/1 BD=0/1 CA=1/5 CB=0/2 CD=1/2 DB=1/2 DC=1/2",
+          "AB=2/12 AC=1/6 AD=1/9 BD=0/1 CA=0/7 CB=1/4 CD=1/15 DA=0/1 DB=1/6 DC=2/10"
+        ]
+      }
+    },
+    {
+      "seed": 8031,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 147,
+        "shares": 21,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AC=0/1 BA=0/17 BC=0/4 BD=0/12 CB=0/1 CD=0/1 DA=2/6 DB=0/4 DC=2/4",
+          "AD=0/1 BA=2/12 BC=0/5 BD=0/5 CA=0/5 CB=0/2 CD=0/3 DA=2/5 DB=0/1 DC=1/8"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 175,
+        "shares": 23,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=0/1 BA=2/12 BC=0/3 BD=0/2 CA=0/4 CB=0/3 CD=0/2 DA=2/16 DB=1/10 DC=2/6",
+          "AB=0/2 AC=0/2 AD=0/4 BA=1/18 BC=1/9 BD=0/8 CA=1/3 CB=1/4 DA=0/5 DB=0/3 DC=0/8"
+        ]
+      }
+    },
+    {
+      "seed": 8032,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 192,
+        "shares": 40,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=4/14 AC=0/1 AD=5/11 BC=0/1 CA=1/14 CB=1/12 CD=2/13",
+          "AB=4/18 AC=1/16 AD=9/26 BA=0/2 BD=0/1 CA=0/1 CB=0/5 CD=1/3 DA=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 170,
+        "shares": 31,
+        "multiple": 5,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=4/13 AC=0/4 AD=4/15 BA=0/1 BC=0/1 BD=0/1 CB=1/5 CD=1/7 DC=0/1",
+          "AB=0/12 AC=1/7 AD=7/21 BC=0/1 BD=0/1 CA=0/7 CB=0/5 CD=1/15"
+        ]
+      }
+    },
+    {
+      "seed": 8033,
+      "individual": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 91,
+        "shares": 36,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "BA=1/8 BC=4/5 BD=4/7 CA=2/4 CB=1/3 CD=3/8 DA=1/1",
+          "AC=0/1 BA=2/7 BC=1/3 BD=6/9 CA=0/2 CB=2/2 CD=1/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 152,
+        "shares": 42,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/4 AC=0/4 AD=0/3 BA=5/15 BC=1/5 BD=5/12 CA=1/5 CB=0/1 CD=2/9",
+          "AC=0/1 BA=9/28 BC=0/3 BD=5/15 CA=1/7 CB=0/1 CD=1/6"
+        ]
+      }
+    },
+    {
+      "seed": 8034,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 170,
+        "shares": 22,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=3/14 AC=1/12 AD=0/10 BC=0/1 CA=1/4 CB=0/2 CD=0/6 DA=0/4 DB=2/5 DC=1/2",
+          "AB=3/13 AC=0/8 AD=1/14 BD=1/1 CA=0/11 CB=1/9 CD=0/4 DA=1/6 DB=0/5 DC=0/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 176,
+        "shares": 11,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/12 AC=0/13 AD=0/18 CA=0/4 CB=0/3 CD=0/1 DA=0/4 DB=2/8 DC=0/10",
+          "AB=1/20 AC=0/6 AD=0/9 CA=0/4 CB=0/2 CD=0/3 DA=2/3 DB=1/17 DC=0/7"
+        ]
+      }
+    },
+    {
+      "seed": 8035,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 104,
+        "shares": 39,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 14,
+        "evidence": [
+          "AB=0/1 AD=0/1 BA=9/15 BC=3/3 BD=4/6 CA=0/3 CB=1/2 CD=0/7 DA=1/6 DB=0/2 DC=0/1",
+          "AC=0/2 AD=0/1 BA=4/9 BC=3/8 BD=2/2 CA=0/1 CB=0/1 CD=0/2 DA=0/1 DC=1/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "BD",
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 80,
+        "shares": 41,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=4/5 BC=3/3 BD=3/6 CB=1/1 CD=3/5 DA=3/5 DB=1/3 DC=2/3",
+          "BA=2/5 BC=1/2 BD=1/2 CA=2/4 CB=0/2 CD=2/2 DA=3/4 DB=1/3 DC=2/3"
+        ]
+      }
+    },
+    {
+      "seed": 8036,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 127,
+        "shares": 46,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AB=6/13 AC=6/7 AD=2/6 BD=0/1 DA=0/7 DB=3/5 DC=1/8",
+          "AB=5/11 AC=6/16 AD=3/15 BA=1/3 BC=2/3 BD=0/1 CD=0/1 DA=0/2 DB=1/4 DC=2/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 125,
+        "shares": 48,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=7/14 AC=2/6 AD=3/8 CB=1/1 DA=0/1 DB=2/9 DC=4/12",
+          "AB=5/17 AC=3/5 AD=0/1 BC=1/1 DA=0/3 DB=6/12 DC=7/13"
+        ]
+      }
+    },
+    {
+      "seed": 8037,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 137,
+        "shares": 31,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AB=0/7 AC=1/11 AD=3/11 BA=1/8 BC=2/9 BD=5/14 CA=0/4",
+          "AB=0/3 AC=1/13 AD=1/2 BA=0/3 BC=0/3 BD=3/9 CA=1/4 CB=1/4 CD=3/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 164,
+        "shares": 38,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/5 AC=2/11 AD=1/9 BA=2/14 BC=3/14 BD=6/17 CA=0/4 CD=2/2",
+          "AB=1/7 AC=1/5 AD=2/15 BA=1/7 BC=2/4 BD=3/17 CB=1/2 CD=1/3"
+        ]
+      }
+    },
+    {
+      "seed": 8038,
+      "individual": {
+        "pairs": [
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 107,
+        "shares": 52,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 12,
+        "evidence": [
+          "BA=3/7 BC=4/7 BD=3/4 CA=1/4 CB=0/1 CD=0/2 DB=3/3 DC=0/4",
+          "AD=0/1 BA=5/9 BC=4/5 BD=6/8 CA=0/1 CB=3/5 CD=0/6 DA=4/6 DB=2/4 DC=2/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 86,
+        "shares": 41,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AD=0/1 BA=3/6 BC=5/7 BD=3/5 CA=2/4 CB=0/4 CD=0/2 DC=1/2",
+          "BA=2/8 BC=0/1 BD=6/10 CA=2/3 CB=1/2 CD=0/2 DB=1/1 DC=3/4"
+        ]
+      }
+    },
+    {
+      "seed": 8039,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 146,
+        "shares": 34,
+        "multiple": 4,
+        "switched": 1,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=6/18 AC=1/3 AD=2/12 BA=0/1 BC=0/2 BD=0/1 CA=0/5 CB=0/5 CD=0/3 DA=0/4 DB=1/2 DC=0/4",
+          "AB=3/8 AC=0/2 AD=2/5 CA=0/7 CB=0/10 CD=1/7 DA=1/2 DB=2/3 DC=1/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 168,
+        "shares": 33,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/13 AC=0/5 AD=2/13 BC=1/2 BD=0/1 CA=0/4 CB=1/3 CD=0/6 DA=0/9 DB=1/3 DC=0/1",
+          "AB=3/23 AC=5/7 AD=1/10 CA=1/6 CB=1/7 CD=1/5 DA=0/5 DB=0/6 DC=1/3"
+        ]
+      }
+    },
+    {
+      "seed": 8040,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 108,
+        "shares": 24,
+        "multiple": 2,
+        "switched": 1,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=1/2 AC=1/5 AD=1/3 BA=2/3 BC=0/7 BD=0/7 CA=0/2 CD=0/1 DC=0/1",
+          "AB=2/5 AC=0/8 AD=3/7 BA=2/5 BC=2/9 BD=0/8 CA=0/4 CD=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 88,
+        "shares": 39,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/2 AC=1/3 AD=2/3 BA=6/8 BC=0/3 BD=2/3 CA=1/3 CB=0/3 CD=1/1",
+          "AB=2/4 AC=2/3 AD=3/4 BA=1/4 BC=1/4 BD=1/5 CA=0/1 CB=1/1 CD=1/3"
+        ]
+      }
+    },
+    {
+      "seed": 8041,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 132,
+        "shares": 21,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=0/2 AC=1/7 AD=2/6 BA=0/9 BC=2/11 BD=2/8 DC=0/2",
+          "AB=0/1 AC=0/2 AD=0/1 BA=1/10 BC=1/8 BD=2/10 CA=0/2 DA=0/2 DB=1/2 DC=1/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 180,
+        "shares": 20,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/7 AC=0/10 AD=1/6 BA=2/14 BC=1/19 BD=3/8 CA=0/1 CB=0/3 CD=0/1 DA=0/4 DB=0/2 DC=0/4",
+          "AB=1/6 AC=0/1 AD=0/1 BA=2/10 BC=0/5 BD=0/6 CA=0/1 CB=0/3 CD=0/7 DA=1/5 DB=0/5 DC=1/8"
+        ]
+      }
+    },
+    {
+      "seed": 8042,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 226,
+        "shares": 45,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 13,
+        "evidence": [
+          "AB=0/2 AC=2/12 AD=4/17 BA=1/14 BC=4/15 BD=4/24",
+          "AB=0/1 AC=7/13 AD=4/15 BA=2/16 BC=2/19 BD=5/17 DA=0/1 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 269,
+        "shares": 52,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/7 AC=4/15 AD=6/22 BA=4/18 BC=7/30 BD=6/28 CD=0/1",
+          "AB=1/2 AC=5/15 AD=2/10 BA=1/16 BC=1/15 BD=5/33"
+        ]
+      }
+    },
+    {
+      "seed": 8043,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 166,
+        "shares": 48,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AB=2/12 AC=4/16 AD=1/18 BA=2/7 BC=2/6 BD=7/15",
+          "AB=0/3 AC=0/9 AD=1/10 BA=2/11 BC=8/10 BD=5/10 CD=0/1 DB=0/1 DC=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 188,
+        "shares": 54,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/8 AC=5/26 AD=2/11 BA=0/1 BC=4/10 BD=7/22",
+          "AB=1/7 AC=3/15 AD=4/14 BA=1/9 BC=5/12 BD=7/17"
+        ]
+      }
+    },
+    {
+      "seed": 8044,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 209,
+        "shares": 45,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=0/3 AC=0/3 AD=1/2 BA=4/25 BC=1/6 BD=6/28",
+          "AC=0/1 BA=7/38 BC=4/12 BD=5/28 CA=0/2 CD=0/4 DC=1/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 250,
+        "shares": 66,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=9/37 BC=0/6 BD=9/31 DC=1/1",
+          "AC=0/5 AD=2/3 BA=10/27 BC=5/31 BD=13/48 DA=1/3 DC=1/1"
+        ]
+      }
+    },
+    {
+      "seed": 8045,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 153,
+        "shares": 19,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "BC=0/1 CA=2/8 CB=1/20 CD=0/11 DA=4/18 DB=2/15 DC=0/1",
+          "AB=0/2 AC=0/1 BA=0/1 CA=0/7 CB=1/11 CD=1/11 DA=2/5 DB=1/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 178,
+        "shares": 19,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BC=0/1 CA=0/13 CB=3/24 CD=0/14 DA=4/18 DB=2/15 DC=0/1",
+          "AB=0/1 AC=0/1 CA=1/12 CB=0/7 CD=0/6 DA=3/12 DB=0/12 DC=1/5"
+        ]
+      }
+    },
+    {
+      "seed": 8046,
+      "individual": {
+        "pairs": [
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 93,
+        "shares": 22,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=0/2 AC=3/5 AD=1/3 BA=2/4 BC=1/1 BD=1/3 CA=0/2 DA=0/2 DB=2/7 DC=0/4",
+          "AB=1/4 AD=1/2 BA=1/3 BC=3/4 BD=1/3 CA=0/3 CB=1/3 CD=0/2 DB=1/3 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 125,
+        "shares": 27,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/4 AC=0/4 AD=6/12 BA=0/5 BC=1/2 BD=5/7 CA=0/2 CB=0/2 CD=0/7 DA=1/2 DB=0/2 DC=0/1",
+          "AB=2/5 AC=0/2 AD=1/7 BA=2/6 BC=1/8 BD=3/5 CD=0/6 DB=1/2 DC=0/2"
+        ]
+      }
+    },
+    {
+      "seed": 8047,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 187,
+        "shares": 60,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 21,
+        "evidence": [
+          "AB=3/21 AC=1/13 AD=4/17 BC=1/1 CA=2/2 CB=5/7 CD=4/4",
+          "AB=1/20 AC=2/7 AD=3/21 BD=1/2 CA=0/1 CB=4/7 CD=8/9"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 194,
+        "shares": 55,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=5/19 AC=0/5 AD=5/19 BA=1/1 CA=2/5 CB=5/8 CD=5/14",
+          "AB=5/18 AC=6/23 AD=4/22 BD=1/1 CA=0/1 CB=0/3 CD=4/7"
+        ]
+      }
+    },
+    {
+      "seed": 8048,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 119,
+        "shares": 43,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 3,
+        "evidence": [
+          "AB=0/4 BA=1/1 BC=2/2 CB=0/1 DA=2/5 DB=8/18 DC=2/15",
+          "AB=1/2 AC=0/2 BA=1/1 BC=1/5 DA=8/16 DB=2/8 DC=4/11"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 143,
+        "shares": 49,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/5 AC=0/5 BA=0/4 BC=2/2 BD=0/2 CA=0/1 CB=0/1 DA=7/14 DB=6/11 DC=1/8",
+          "AB=0/4 AC=0/3 BA=2/2 BC=3/3 DA=4/16 DB=5/12 DC=8/22"
+        ]
+      }
+    },
+    {
+      "seed": 8049,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 147,
+        "shares": 29,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "BA=3/15 BC=2/16 BD=2/10 CA=2/2 CB=0/2 DA=1/2 DB=0/4 DC=1/11",
+          "BA=4/20 BC=1/6 BD=3/19 CA=2/4 CB=0/4 DA=2/5 DB=1/6 DC=0/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 150,
+        "shares": 38,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=3/19 BC=2/6 BD=1/7 CA=2/2 CD=0/1 DA=2/6 DB=3/14 DC=2/20",
+          "BA=9/22 BC=2/8 BD=3/17 CB=0/1 CD=1/3 DA=0/1 DC=3/5"
+        ]
+      }
+    },
+    {
+      "seed": 8050,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 117,
+        "shares": 30,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=1/10 AC=0/8 AD=1/6 BA=0/4 BC=1/3 BD=0/1 CB=1/2 CD=0/1 DA=3/8 DC=0/9",
+          "AB=0/5 AC=1/5 AD=1/8 BA=2/5 BC=6/7 BD=3/5 CA=0/1 DB=1/1 DC=1/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 107,
+        "shares": 21,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/4 AC=1/12 AD=0/1 BA=0/8 BC=2/7 BD=4/7 CB=0/1 DA=0/5 DC=0/5",
+          "AB=1/8 AC=0/2 AD=1/4 BA=2/3 BD=2/3 CA=0/2 CD=0/8 DB=0/2 DC=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8051,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 142,
+        "shares": 42,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=2/9 AC=0/6 AD=2/4 BA=1/8 BC=3/14 BD=4/10 CA=1/4 CB=0/3 CD=0/3 DB=1/1",
+          "AB=2/7 AC=5/10 AD=4/7 BA=0/7 BC=4/7 BD=1/7 CA=0/3 CB=0/1 CD=2/2 DC=1/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 170,
+        "shares": 46,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/3 AC=1/3 AD=9/14 BA=4/23 BC=5/12 BD=3/12 CA=1/2 CB=1/2 CD=0/6",
+          "AB=2/4 AC=0/3 AD=1/2 BA=4/19 BC=2/14 BD=3/11 CA=0/3 CB=0/2 CD=1/7"
+        ]
+      }
+    },
+    {
+      "seed": 8052,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 82,
+        "shares": 22,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=1/5 AC=1/4 AD=1/4 BA=2/6 BC=1/5 BD=1/1 CD=0/3 DA=1/1 DB=1/1 DC=0/2",
+          "AB=0/3 AC=0/1 AD=3/11 BA=1/8 BC=1/3 BD=2/2 CA=1/1 DA=0/1 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 104,
+        "shares": 29,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=1/5 AD=2/6 BA=2/7 BC=3/6 BD=5/12 CD=3/4 DA=0/1 DB=1/2 DC=0/2",
+          "AB=0/2 AC=0/1 AD=0/1 BA=0/3 BD=0/2 CA=0/2 CB=0/1 CD=0/1 DA=0/1 DB=2/8 DC=2/3"
+        ]
+      }
+    },
+    {
+      "seed": 8053,
+      "individual": {
+        "pairs": [
+          "AB",
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 140,
+        "shares": 41,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 9,
+        "evidence": [
+          "AB=1/7 AC=2/7 AD=3/7 BA=2/14 BC=3/6 BD=1/4 CA=0/3 CB=0/1 DA=2/3 DB=1/2 DC=1/1",
+          "AB=1/5 AC=1/2 AD=5/5 BA=3/20 BC=0/5 BD=1/12 CA=0/1 DA=0/1 DB=1/2 DC=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 134,
+        "shares": 52,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/2 AC=4/5 AD=2/3 BA=4/10 BC=6/11 BD=2/9 CA=0/2 CB=1/2 DA=1/1 DC=1/2",
+          "AB=0/6 AC=2/3 AD=3/5 BA=3/19 BC=2/4 BD=3/12 CD=1/1 DA=0/3"
+        ]
+      }
+    },
+    {
+      "seed": 8054,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 108,
+        "shares": 56,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 13,
+        "evidence": [
+          "BA=0/3 BC=0/2 BD=0/1 CA=7/13 CB=5/9 CD=6/12 DA=0/1",
+          "BA=0/2 BD=2/2 CA=9/14 CB=3/8 CD=11/18"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 91,
+        "shares": 58,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AD=0/1 BD=2/2 CA=8/16 CB=7/10 CD=11/12 DB=2/2",
+          "AD=0/1 BA=1/1 BD=1/1 CA=6/6 CB=2/3 CD=5/9"
+        ]
+      }
+    },
+    {
+      "seed": 8055,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 122,
+        "shares": 20,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 3,
+        "evidence": [
+          "AC=0/1 BA=2/19 BC=1/4 BD=3/9 CA=1/3 CB=0/2 CD=0/2 DA=2/4 DB=0/2 DC=1/8",
+          "BA=1/12 BC=1/3 BD=2/9 CA=1/7 CB=0/3 CD=1/5 DA=1/1 DB=0/1 DC=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 129,
+        "shares": 20,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=0/1 BA=2/19 BC=1/4 BD=3/9 CA=1/3 CB=0/2 CD=0/2 DA=2/4 DB=0/2 DC=1/8",
+          "BA=1/12 BC=1/3 BD=0/4 CA=1/4 CB=0/2 CD=1/1 DA=2/9 DB=0/4 DC=1/11"
+        ]
+      }
+    },
+    {
+      "seed": 8056,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 80,
+        "shares": 17,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 3,
+        "evidence": [
+          "AB=0/2 AC=0/1 AD=0/1 BA=1/4 BC=0/1 BD=1/1 CB=0/2 CD=0/4 DB=0/2 DC=0/1",
+          "AB=0/2 AD=0/2 BA=3/11 BC=3/5 BD=1/4 CA=0/3 CB=0/2 CD=0/6 DA=0/1 DB=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 92,
+        "shares": 13,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=1/3 AD=1/2 BA=0/2 BC=2/2 BD=0/2 CB=0/1 CD=0/1 DA=0/2 DC=0/1",
+          "AB=0/4 AC=2/6 AD=0/1 BA=0/6 BC=0/1 BD=0/5 CB=0/3 CD=0/1 DA=0/9 DB=0/7 DC=0/6"
+        ]
+      }
+    },
+    {
+      "seed": 8057,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 148,
+        "shares": 47,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=0/5 AC=3/4 AD=3/5 BA=2/11 BC=3/9 BD=2/12 DA=1/2 DB=0/2 DC=0/1",
+          "AB=1/1 AC=6/10 AD=3/5 BA=1/11 BC=6/16 BD=1/21 DA=0/1 DC=1/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AD"
+        ],
+        "groups": [],
+        "decisions": 106,
+        "shares": 36,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/1 AC=2/2 AD=1/3 BA=2/5 BC=0/1 BD=0/2 DA=2/3 DC=0/1",
+          "AB=0/4 AC=2/2 AD=2/4 BA=3/10 BC=3/13 BD=2/9 DA=1/8 DB=1/2 DC=1/5"
+        ]
+      }
+    },
+    {
+      "seed": 8058,
+      "individual": {
+        "pairs": [
+          "AC"
+        ],
+        "groups": [],
+        "decisions": 132,
+        "shares": 58,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 18,
+        "evidence": [
+          "AB=0/3 AC=1/3 AD=0/1 BA=1/3 BC=1/1 BD=0/3 CA=4/4 CB=6/6 DA=4/15 DB=3/11 DC=5/13",
+          "AB=0/1 AC=1/2 AD=0/2 BA=0/1 BD=0/1 CA=6/9 CB=4/7 CD=1/1 DA=2/11 DB=3/5 DC=3/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 97,
+        "shares": 46,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=0/4 BA=1/2 BC=1/2 BD=1/1 CA=3/3 CB=1/1 CD=0/1 DA=3/6 DB=3/10 DC=1/9",
+          "AB=1/3 AC=0/1 AD=1/3 CA=1/2 CB=2/3 CD=1/1 DA=6/8 DB=3/5 DC=2/6"
+        ]
+      }
+    },
+    {
+      "seed": 8059,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 111,
+        "shares": 44,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AB=3/7 AC=0/7 AD=1/7 BA=1/3 BC=2/6 BD=5/5 CA=1/1 CD=2/3 DA=0/1",
+          "AB=0/2 AC=1/7 AD=0/3 BA=1/6 BC=6/9 BD=7/8 CA=2/4 CB=0/1 CD=1/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 140,
+        "shares": 51,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=0/4 AD=2/5 BA=2/11 BC=2/6 BD=3/7 CA=1/3 CB=1/3 CD=2/4 DB=0/1",
+          "AB=0/7 AC=3/9 AD=5/12 BA=2/8 BC=7/14 BD=4/7 CA=2/5 CB=2/2 CD=2/2"
+        ]
+      }
+    },
+    {
+      "seed": 8060,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 134,
+        "shares": 35,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=0/1 AD=0/1 BA=3/11 BC=2/3 BD=0/3 CA=1/2 CB=1/1 CD=1/2 DA=0/8 DB=1/6 DC=5/10",
+          "AB=0/2 AC=0/1 AD=0/3 BA=5/14 BC=2/5 BD=1/13 CA=2/4 CD=0/2 DA=0/4 DB=0/1 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 153,
+        "shares": 32,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=5/24 BC=2/8 BD=3/6 CA=1/2 CD=3/6 DA=1/5 DB=0/5 DC=0/6",
+          "BA=1/17 BC=0/2 BD=1/2 CA=1/6 CB=0/2 CD=0/1 DA=3/10 DB=0/5 DC=1/9"
+        ]
+      }
+    },
+    {
+      "seed": 8061,
+      "individual": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 128,
+        "shares": 29,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=1/4 AC=0/6 AD=0/4 BA=1/4 BC=3/3 BD=2/5 CA=0/1 CB=2/4 CD=0/1 DB=1/3 DC=0/2",
+          "AB=0/9 AC=1/4 AD=0/7 BA=1/3 BC=2/4 BD=2/3 CA=1/3 CB=1/2 CD=0/2 DA=0/6 DB=0/7 DC=0/9"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 133,
+        "shares": 41,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/4 AC=3/12 AD=0/4 BA=3/9 BC=3/7 BD=3/6 CA=1/1 CB=1/1 CD=0/3 DA=1/3 DB=2/6 DC=2/11",
+          "AB=1/2 AC=0/1 AD=0/1 BA=1/4 BC=2/3 BD=1/3 CA=0/1 DA=1/6 DB=0/2 DC=3/11"
+        ]
+      }
+    },
+    {
+      "seed": 8062,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 141,
+        "shares": 43,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=8/20 AC=3/9 AD=3/19 BD=0/2 DB=3/3 DC=1/1",
+          "AB=3/22 AC=2/9 AD=5/14 BA=0/1 DA=1/4 DB=3/3 DC=3/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 185,
+        "shares": 43,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/16 AC=4/10 AD=0/10 DA=0/2 DB=2/5 DC=3/6",
+          "AB=6/34 AC=4/22 AD=3/18 DA=3/5 DB=4/10 DC=5/12"
+        ]
+      }
+    },
+    {
+      "seed": 8063,
+      "individual": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 126,
+        "shares": 50,
+        "multiple": 1,
+        "switched": 1,
+        "changedOffer": 11,
+        "evidence": [
+          "BA=8/16 BC=3/5 BD=5/9 CA=3/10 CB=1/3 CD=1/6",
+          "BA=3/11 BC=1/3 BD=4/8 CA=5/13 CB=1/4 CD=2/11"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 174,
+        "shares": 43,
+        "multiple": 5,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/1 AD=0/1 BA=4/15 BC=1/7 BD=2/8 CA=2/15 CB=1/9 CD=2/10 DB=0/2",
+          "AB=0/2 BA=4/19 BC=2/5 BD=5/11 CA=4/18 CB=2/3 CD=1/21"
+        ]
+      }
+    },
+    {
+      "seed": 8064,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 163,
+        "shares": 29,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 12,
+        "evidence": [
+          "AB=1/18 AC=3/25 AD=0/18 BA=1/8 BC=5/12 BD=4/10 CA=1/1 CB=1/3 CD=2/3 DB=0/1",
+          "AB=0/4 AC=1/4 AD=0/2 BA=2/18 BC=0/1 BD=4/10 CA=0/1 CD=1/2 DA=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 161,
+        "shares": 27,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/8 AC=0/8 AD=1/9 BA=1/8 BC=2/2 BD=3/9 CA=0/1 CD=3/4 DC=0/1",
+          "AB=3/15 AC=2/21 AD=1/15 BA=1/11 BC=2/3 BD=0/5 CA=1/4 CD=3/3"
+        ]
+      }
+    },
+    {
+      "seed": 8065,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 251,
+        "shares": 41,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AC=0/1 AD=0/1 BA=8/45 BC=2/15 BD=6/30 CA=3/7 CB=0/1 CD=0/8",
+          "AD=1/2 BA=5/37 BC=2/8 BD=7/38 CA=0/4 CB=0/3 CD=2/10"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 263,
+        "shares": 29,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AD=1/5 BA=4/38 BC=0/8 BD=1/27 CA=0/13 CB=0/1 CD=1/14",
+          "BA=4/47 BC=4/19 BD=8/33 CA=0/6 CD=1/9"
+        ]
+      }
+    },
+    {
+      "seed": 8066,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 191,
+        "shares": 51,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AC=0/1 AD=0/1 BA=10/35 BC=3/16 BD=2/7 DA=3/9 DB=0/1 DC=4/12",
+          "BA=6/25 BC=6/18 BD=1/14 DA=3/9 DB=0/2 DC=5/13"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 187,
+        "shares": 54,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=0/1 AD=0/1 BA=10/35 BC=3/16 BD=2/7 DA=2/11 DB=0/1 DC=5/14",
+          "BA=5/23 BC=5/18 BD=3/6 CD=0/1 DA=3/7 DB=2/4 DC=6/14"
+        ]
+      }
+    },
+    {
+      "seed": 8067,
+      "individual": {
+        "pairs": [
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 145,
+        "shares": 85,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 29,
+        "evidence": [
+          "AB=0/1 AC=0/1 BA=5/16 BC=4/12 BD=13/14 DA=5/8 DB=3/3 DC=3/5",
+          "AC=1/1 AD=0/1 BA=11/23 BC=6/11 BD=4/7 CD=1/1 DA=5/6 DB=4/4 DC=3/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 108,
+        "shares": 64,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/1 BA=8/17 BC=5/10 BD=2/7 DA=6/6 DC=4/5",
+          "AC=0/2 AD=0/1 BA=7/10 BC=2/4 BD=0/2 CA=0/1 CD=0/1 DA=2/5 DB=1/2 DC=8/9"
+        ]
+      }
+    },
+    {
+      "seed": 8068,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 190,
+        "shares": 78,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 14,
+        "evidence": [
+          "AB=2/11 AC=8/18 AD=6/11 BA=2/8 BC=3/4 BD=5/10 DA=0/1",
+          "AB=1/7 AC=8/14 AD=7/13 BA=5/15 BC=12/17 BD=2/10"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 190,
+        "shares": 69,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/13 AC=5/13 AD=5/13 BA=4/15 BC=6/11 BD=6/15",
+          "AB=1/8 AC=5/11 AD=4/11 BA=3/11 BC=8/13 BD=5/9 DB=0/1 DC=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8069,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 202,
+        "shares": 39,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 16,
+        "evidence": [
+          "AB=1/4 AC=3/13 AD=4/18 BA=0/7 BC=6/23 BD=4/12",
+          "AB=1/12 AC=2/13 AD=6/24 BA=1/8 BC=3/17 BD=2/18 DB=0/2 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 237,
+        "shares": 38,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/1 AC=2/21 AD=1/19 BA=2/20 BC=2/18 BD=8/41",
+          "AB=0/3 AC=2/19 AD=5/15 BA=3/14 BC=5/21 BD=2/14 CD=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8070,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 166,
+        "shares": 42,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AB=1/3 AC=1/7 AD=3/8 BA=0/2 BC=0/1 BD=1/2 CA=0/7 CB=2/10 CD=3/12",
+          "AB=2/6 AC=0/3 AD=2/8 BA=1/10 BC=1/9 BD=3/11 CA=0/4 CD=4/11"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 178,
+        "shares": 39,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/3 AC=1/7 AD=0/3 BA=1/12 BC=3/10 BD=6/13 CA=0/8 CB=1/1 CD=0/5",
+          "AB=0/6 AC=1/7 AD=2/9 BA=1/7 BC=2/11 BD=3/13 CA=0/2 CB=1/3 CD=0/4"
+        ]
+      }
+    },
+    {
+      "seed": 8071,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 174,
+        "shares": 24,
+        "multiple": 2,
+        "switched": 1,
+        "changedOffer": 8,
+        "evidence": [
+          "BA=2/21 BC=0/13 BD=1/13 CA=3/4 CB=0/1 CD=0/3 DA=0/8 DB=0/3 DC=2/7",
+          "AB=0/1 BA=2/17 BC=1/10 BD=0/6 CA=0/2 CB=0/2 CD=1/3 DA=1/12 DB=3/7 DC=0/9"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 136,
+        "shares": 19,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=1/1 BA=1/13 BC=0/4 BD=0/12 CA=0/2 CD=0/4 DA=0/2 DB=0/2 DC=1/5",
+          "BA=4/14 BC=1/8 BD=0/7 CA=1/7 CB=1/2 CD=1/11 DA=0/1 DB=0/4 DC=0/5"
+        ]
+      }
+    },
+    {
+      "seed": 8072,
+      "individual": {
+        "pairs": [
+          "AB",
+          "AD"
+        ],
+        "groups": [],
+        "decisions": 135,
+        "shares": 45,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AB=2/9 AC=4/5 AD=1/1 BA=3/7 BD=3/20 DA=2/9 DB=2/10 DC=0/12",
+          "AB=3/3 AC=3/4 AD=4/6 BA=4/4 BC=0/1 BD=0/2 DA=2/5 DB=1/9 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 116,
+        "shares": 46,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=6/9 AC=2/5 AD=2/4 BA=2/3 BC=6/9 BD=3/10 DA=0/1 DB=1/10 DC=1/4",
+          "AB=0/3 AC=2/3 AD=0/2 BA=2/12 BC=5/7 BD=4/5 DA=0/1 DC=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8073,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 70,
+        "shares": 16,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 5,
+        "evidence": [
+          "AB=0/3 AC=0/1 AD=0/3 BA=0/4 BC=2/2 BD=2/3 CA=0/1 CB=0/2 CD=0/4 DA=0/3 DB=1/2 DC=2/4",
+          "AB=2/3 AC=0/4 BA=0/4 BC=1/1 CA=0/1 CB=0/1 CD=0/2 DB=0/1 DC=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 73,
+        "shares": 23,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/3 AC=2/3 BA=2/4 BC=1/3 BD=1/4 CA=0/1 CB=0/2 CD=0/1 DA=1/5 DB=2/4 DC=2/3",
+          "AB=2/5 AD=0/2 BA=1/1 BC=2/2 CA=0/2 CB=0/3 CD=0/2 DA=0/3 DB=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8074,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 91,
+        "shares": 15,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 2,
+        "evidence": [
+          "AB=0/7 AC=1/4 AD=0/2 BA=0/10 BC=0/4 BD=0/2 CA=1/2 CB=0/1 CD=1/2 DA=1/5 DB=0/2 DC=0/2",
+          "AB=1/9 AC=0/3 AD=0/1 BA=0/1 BC=0/1 CA=1/1 CB=1/1 DB=0/1 DC=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 156,
+        "shares": 19,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/4 AC=0/6 AD=0/2 BA=1/17 BC=0/16 BD=2/16 CA=0/3 CD=1/2 DA=0/2 DC=2/3",
+          "AB=0/2 AC=0/6 AD=0/5 BA=2/6 BC=1/10 BD=1/5 CA=0/1 CB=0/1 CD=0/3 DA=0/2 DB=0/4 DC=0/3"
+        ]
+      }
+    },
+    {
+      "seed": 8075,
+      "individual": {
+        "pairs": [
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 106,
+        "shares": 36,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=0/1 AD=0/1 BA=1/3 BC=2/4 BD=1/8 CD=1/1 DA=1/1 DB=1/3 DC=4/5",
+          "BA=1/12 BC=2/8 BD=3/14 CA=1/3 CB=1/1 CD=3/4 DA=1/4 DB=0/1 DC=3/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 124,
+        "shares": 26,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 BA=1/16 BC=2/11 BD=2/11 CA=0/2 DA=0/2 DB=0/2 DC=1/3",
+          "BA=1/19 BC=0/6 BD=2/10 CA=2/3 DA=2/5 DB=1/1 DC=2/3"
+        ]
+      }
+    },
+    {
+      "seed": 8076,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 175,
+        "shares": 13,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=0/5 AD=1/3 BA=0/8 BC=0/4 BD=0/10 CA=0/8 CB=1/5 CD=0/3 DA=0/1 DB=0/1 DC=0/3",
+          "AB=3/15 AC=1/8 AD=1/13 BA=1/11 BC=0/7 BD=0/6 CB=1/2 CD=0/4 DA=0/5 DB=1/7 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 175,
+        "shares": 13,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=0/5 AD=1/3 BA=0/8 BC=0/4 BD=0/10 CA=0/8 CB=1/5 CD=0/3 DA=0/1 DB=0/1 DC=0/3",
+          "AB=3/15 AC=1/8 AD=1/13 BA=1/11 BC=0/7 BD=0/6 CB=1/2 CD=0/4 DA=0/5 DB=1/7 DC=0/4"
+        ]
+      }
+    },
+    {
+      "seed": 8077,
+      "individual": {
+        "pairs": [
+          "CD"
+        ],
+        "groups": [],
+        "decisions": 101,
+        "shares": 37,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AB=0/3 AD=1/5 BA=1/14 BC=5/8 BD=1/2 CA=2/4 CB=1/1 CD=1/1 DC=1/1",
+          "AB=1/8 AC=3/11 AD=0/4 BA=1/2 BC=4/5 CD=2/2 DB=1/1 DC=2/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 102,
+        "shares": 29,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/8 AC=1/1 BA=2/6 BC=1/3 BD=1/2 DA=0/10 DB=2/5 DC=1/8",
+          "AB=0/4 AC=0/4 AD=0/3 BA=3/9 BC=1/1 BD=2/4 CA=2/2 CD=0/1 DA=0/1 DC=1/1"
+        ]
+      }
+    },
+    {
+      "seed": 8078,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 121,
+        "shares": 29,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AB=0/1 AC=0/1 AD=2/3 BA=0/13 BC=0/1 BD=2/4 CA=1/3 CB=1/2 CD=0/1 DA=0/2 DC=0/4",
+          "AB=2/5 AC=2/2 AD=2/2 BA=0/2 BC=3/3 BD=0/2 CA=0/2 CB=3/7 CD=0/2 DA=1/4 DB=1/10 DC=0/8"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 117,
+        "shares": 23,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/4 AD=3/5 BA=0/8 BC=0/3 BD=1/7 CA=1/1 CB=1/3 CD=0/1",
+          "AB=1/1 AC=1/2 AD=4/7 BA=0/13 BC=2/5 BD=0/10 CA=0/2 CB=0/3 CD=2/5 DB=0/1 DC=0/2"
+        ]
+      }
+    },
+    {
+      "seed": 8079,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 196,
+        "shares": 32,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 13,
+        "evidence": [
+          "AB=1/34 AC=2/14 AD=5/21 CA=0/5 CB=3/7 CD=6/18 DA=0/2",
+          "AB=3/16 AC=0/10 AD=0/9 BD=0/2 CA=0/3 CB=0/7 CD=1/5 DA=0/1 DB=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 235,
+        "shares": 29,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=4/24 AC=0/20 AD=4/19 BA=0/1 BC=0/1 CA=1/11 CB=2/19 CD=1/14",
+          "AB=6/33 AC=0/8 AD=1/12 BA=0/2 CA=0/4 CB=2/11 CD=3/11"
+        ]
+      }
+    },
+    {
+      "seed": 8080,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 128,
+        "shares": 31,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=3/17 AC=1/6 AD=4/16 BC=0/1 CA=0/1 CB=0/2 CD=0/3 DC=0/2",
+          "AB=9/20 AC=2/8 AD=5/11 BA=1/3 BC=1/3 BD=0/1 CB=0/3 CD=0/8"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 186,
+        "shares": 29,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=5/18 AC=0/1 AD=4/11 CA=1/6 CB=3/16 CD=1/20 DA=0/1",
+          "AB=1/5 AC=0/1 AD=1/4 BA=0/2 CA=1/28 CB=4/15 CD=1/27 DA=0/1 DB=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8081,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 136,
+        "shares": 29,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AB=0/7 AC=4/5 AD=2/6 BA=2/9 BC=1/3 BD=0/13 DA=1/12 DB=0/2 DC=1/4",
+          "AB=0/1 AC=1/2 AD=2/3 BA=3/17 BC=4/13 BD=2/6 DA=0/1 DB=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 143,
+        "shares": 24,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=4/10 AD=1/4 BA=0/9 BC=0/6 BD=1/7 DA=0/6 DB=0/1 DC=0/5",
+          "AB=0/3 AC=4/12 AD=3/5 BA=1/9 BC=1/4 BD=2/14 CB=0/1 DA=0/2 DB=0/3 DC=1/8"
+        ]
+      }
+    },
+    {
+      "seed": 8082,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 249,
+        "shares": 50,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 12,
+        "evidence": [
+          "AC=1/2 BA=7/25 BC=8/34 BD=3/22 DA=0/5 DB=0/4 DC=3/16",
+          "AB=0/1 AD=0/1 BA=4/22 BC=12/36 BD=3/23 DA=1/2 DC=1/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 282,
+        "shares": 44,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=4/29 BC=3/22 BD=2/8 DA=3/20 DB=2/10 DC=2/25",
+          "AB=0/1 BA=6/32 BC=3/18 BD=0/1 CB=0/1 DA=5/27 DB=1/2 DC=8/29"
+        ]
+      }
+    },
+    {
+      "seed": 8083,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 153,
+        "shares": 28,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 9,
+        "evidence": [
+          "BA=3/12 BC=0/6 BD=0/7 CA=0/2 CD=0/2 DA=1/5 DB=0/1 DC=3/8",
+          "AB=0/1 BA=3/23 BC=0/5 BD=3/17 CA=4/13 CB=1/4 CD=2/9 DA=2/4 DB=0/1 DC=1/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 179,
+        "shares": 20,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "BA=2/14 BC=0/6 BD=0/7 CA=0/2 CD=0/2 DA=1/5 DB=0/1 DC=3/8",
+          "AB=0/1 AC=0/3 BA=6/37 BC=1/17 BD=0/18 CA=0/3 CB=0/4 CD=0/12 DA=0/2 DB=0/5 DC=2/6"
+        ]
+      }
+    },
+    {
+      "seed": 8084,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 212,
+        "shares": 34,
+        "multiple": 4,
+        "switched": 1,
+        "changedOffer": 9,
+        "evidence": [
+          "AB=0/3 AC=0/2 AD=0/2 BA=5/28 BC=2/11 BD=6/18 DA=2/9 DB=0/1 DC=1/7",
+          "AB=0/5 AC=0/13 AD=0/3 BA=1/16 BC=3/13 BD=1/10 CB=0/1 DA=2/8 DB=1/5 DC=3/22"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 179,
+        "shares": 31,
+        "multiple": 6,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/7 AC=2/16 AD=2/11 BA=6/18 BC=3/12 BD=4/13 DA=0/2 DB=2/5 DC=3/9",
+          "AB=0/3 AC=0/2 AD=0/4 BA=0/8 BC=0/6 BD=1/9 DA=0/5 DB=0/1 DC=2/5"
+        ]
+      }
+    },
+    {
+      "seed": 8085,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 167,
+        "shares": 32,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 3,
+        "evidence": [
+          "AB=0/4 AC=1/4 AD=1/3 BA=0/5 BC=4/9 BD=2/10 CB=0/2 DA=2/13 DB=0/4 DC=2/9",
+          "AB=0/2 AC=1/2 AD=1/5 BA=4/27 BC=5/12 BD=3/16 CA=0/3 CD=0/1 DA=0/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AD"
+        ],
+        "groups": [],
+        "decisions": 163,
+        "shares": 30,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/4 AC=0/4 AD=1/3 BA=0/5 BC=5/11 BD=2/11 CB=0/2 DA=2/16 DB=0/4 DC=1/9",
+          "AB=0/6 AC=2/3 AD=1/7 BA=3/16 BC=4/13 BD=1/6 CD=0/1 DA=1/3 DC=0/5"
+        ]
+      }
+    },
+    {
+      "seed": 8086,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 133,
+        "shares": 44,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 16,
+        "evidence": [
+          "AB=1/2 AC=1/5 AD=5/7 BA=4/15 BC=7/23 BD=4/11 CA=1/6 CB=0/1 CD=0/2 DA=0/1",
+          "AB=2/3 AC=5/7 AD=1/3 BA=4/9 BC=0/8 BD=3/12 CA=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 141,
+        "shares": 33,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/2 AD=2/4 BA=1/12 BC=1/7 BD=0/6 CA=0/2 CB=0/3 CD=0/1",
+          "AB=2/9 AC=6/9 AD=7/13 BA=0/11 BC=0/3 BD=4/10 CA=0/9 CB=0/5 CD=2/10"
+        ]
+      }
+    },
+    {
+      "seed": 8087,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 180,
+        "shares": 36,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=1/3 AC=2/3 AD=0/2 BA=1/13 BC=3/10 BD=2/17 DA=1/4 DB=1/3 DC=3/5",
+          "AB=0/13 AC=1/2 AD=4/12 BA=0/15 BC=1/7 BD=2/16 DB=0/1 DC=3/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 210,
+        "shares": 28,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/2 AC=3/8 AD=1/14 BA=0/9 BC=2/11 BD=0/21 CD=0/1 DA=1/1 DB=0/4 DC=0/2",
+          "AB=2/15 AC=2/12 AD=0/10 BA=2/16 BC=0/7 BD=0/3 DA=1/8 DB=0/5 DC=3/9"
+        ]
+      }
+    },
+    {
+      "seed": 8088,
+      "individual": {
+        "pairs": [
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 157,
+        "shares": 68,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 10,
+        "evidence": [
+          "AC=0/2 AD=0/1 BA=6/15 BC=3/8 BD=1/8 CB=0/1 DA=7/14 DB=2/11 DC=7/11",
+          "AC=0/1 BA=9/18 BC=7/12 BD=3/9 DA=3/7 DB=1/4 DC=6/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "BD"
+        ],
+        "groups": [],
+        "decisions": 166,
+        "shares": 71,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AC=0/2 AD=0/2 BA=12/27 BC=6/13 BD=1/5 CA=1/2 CB=0/1 DA=2/10 DB=1/4 DC=11/18",
+          "AB=0/1 AC=0/3 BA=7/16 BC=10/13 BD=1/5 CA=0/1 DA=0/6 DB=2/3 DC=4/6"
+        ]
+      }
+    },
+    {
+      "seed": 8089,
+      "individual": {
+        "pairs": [
+          "AC"
+        ],
+        "groups": [],
+        "decisions": 199,
+        "shares": 36,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 12,
+        "evidence": [
+          "AB=4/17 AC=5/17 AD=0/3 CA=1/5 CB=1/9 CD=2/10 DA=0/2 DB=0/3 DC=1/6",
+          "AB=6/28 AC=5/15 AD=2/17 CA=1/5 CB=4/9 CD=0/3 DA=0/1 DB=0/9 DC=0/4"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 157,
+        "shares": 20,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/12 AC=1/16 AD=3/11 BD=0/2 CA=1/3 CB=0/2 CD=1/11 DB=0/1 DC=0/3",
+          "AB=6/18 AC=1/15 AD=1/5 BC=0/1 CA=0/1 CB=0/5 CD=0/2 DA=0/3 DB=0/6 DC=0/6"
+        ]
+      }
+    },
+    {
+      "seed": 8090,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 226,
+        "shares": 46,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 17,
+        "evidence": [
+          "AB=0/2 AC=3/11 AD=0/7 BA=3/29 BC=6/18 BD=7/31 CD=1/1 DA=0/1 DB=0/2 DC=1/1",
+          "AB=1/3 AC=3/10 AD=2/13 BA=3/16 BC=4/16 BD=2/29 DC=1/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 224,
+        "shares": 37,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/4 AC=3/28 AD=5/19 BA=3/14 BC=1/19 BD=3/22 DC=1/1",
+          "AB=0/5 AC=5/17 AD=3/12 BA=2/17 BC=1/18 BD=2/12 DC=0/2"
+        ]
+      }
+    },
+    {
+      "seed": 8091,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 164,
+        "shares": 36,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 8,
+        "evidence": [
+          "AD=0/2 BA=1/2 CA=1/3 CB=2/7 CD=0/3 DA=2/12 DB=2/20 DC=0/4",
+          "AB=1/3 BA=1/1 BC=2/5 CA=4/18 CB=2/17 CD=2/10 DA=3/9 DB=5/10 DC=0/3"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 131,
+        "shares": 30,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/4 AD=0/2 BA=2/3 BD=0/2 CA=3/9 CB=0/4 CD=2/6 DA=1/9 DB=2/10 DC=4/9",
+          "AB=0/2 AD=1/1 BA=1/1 BC=0/1 BD=0/1 CA=2/4 CB=0/2 CD=0/1 DA=0/6 DB=2/8 DC=0/14"
+        ]
+      }
+    },
+    {
+      "seed": 8092,
+      "individual": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 152,
+        "shares": 58,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 14,
+        "evidence": [
+          "AB=2/3 AC=0/3 AD=0/1 BA=3/6 BC=8/9 BD=2/2 DB=2/4 DC=1/2",
+          "AB=3/15 AC=4/16 AD=2/13 BA=1/4 BC=6/10 BD=4/5 DB=0/1 DC=0/5"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AD"
+        ],
+        "groups": [],
+        "decisions": 150,
+        "shares": 50,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/4 AC=1/6 AD=1/3 BA=0/2 BC=3/3 BD=2/3 DA=1/4 DB=3/7 DC=4/10",
+          "AB=1/7 AC=1/16 AD=1/9 BA=2/9 BC=4/5 BD=0/3 DA=2/3 DB=0/3 DC=3/6"
+        ]
+      }
+    },
+    {
+      "seed": 8093,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 195,
+        "shares": 28,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=0/8 AC=0/10 AD=2/15 BA=1/11 BC=0/13 BD=1/16 CA=0/1 CB=0/2 CD=3/3",
+          "AB=0/17 AC=0/11 AD=5/18 BA=1/5 BC=0/1 BD=2/8 CA=1/4 CB=0/1 CD=5/8"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 230,
+        "shares": 32,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/9 AC=0/7 AD=2/16 BA=3/11 BC=1/10 BD=1/12 CA=0/1 CB=1/4 CD=1/2",
+          "AB=0/2 AC=4/25 AD=4/28 BA=0/12 BC=1/10 BD=3/28 CA=2/5 CB=0/1 CD=2/4"
+        ]
+      }
+    },
+    {
+      "seed": 8094,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 144,
+        "shares": 37,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 4,
+        "evidence": [
+          "AB=1/4 AC=0/1 AD=0/5 BA=2/16 BC=1/9 BD=1/5 CA=1/3 CB=1/2 CD=3/4 DC=0/1",
+          "AC=2/7 AD=0/8 BA=2/15 BC=5/19 BD=2/11 CA=2/2 CB=0/1 CD=4/6"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 184,
+        "shares": 38,
+        "multiple": 8,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/3 AC=1/11 AD=0/4 BA=5/23 BC=0/10 BD=1/7 CB=1/1 CD=0/3",
+          "AB=0/11 AC=1/6 AD=3/14 BA=6/19 BC=4/15 BD=3/20 CA=1/6 CB=0/2 CD=2/3 DA=0/1"
+        ]
+      }
+    },
+    {
+      "seed": 8095,
+      "individual": {
+        "pairs": [
+          "BC"
+        ],
+        "groups": [],
+        "decisions": 198,
+        "shares": 47,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=1/20 AC=1/15 AD=6/22 BA=0/2 BC=1/3 BD=1/9 CA=0/3 CB=1/3 CD=3/5 DB=1/3",
+          "AB=2/8 AC=3/12 AD=0/14 BA=0/10 BC=5/7 BD=3/8 CA=1/5 CB=3/6 CD=2/2"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 196,
+        "shares": 50,
+        "multiple": 2,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/12 AC=0/4 AD=4/10 BA=3/17 BC=7/11 BD=4/16 CA=0/4 CB=0/2 CD=2/3",
+          "AB=1/13 AC=2/11 AD=3/17 BA=2/8 BC=2/5 BD=2/11 CA=1/3 CB=0/4 CD=3/3"
+        ]
+      }
+    },
+    {
+      "seed": 8096,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 250,
+        "shares": 53,
+        "multiple": 3,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AB=1/2 AC=0/2 BA=8/43 BC=1/5 BD=5/26 CA=0/8 CD=1/12 DA=1/1",
+          "AD=1/1 BA=8/37 BC=2/7 BD=9/27 CA=1/11 CB=0/1 CD=2/13 DA=1/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 248,
+        "shares": 34,
+        "multiple": 4,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/5 AD=0/1 BA=3/22 BC=2/13 BD=3/16 CA=0/6 CB=1/6 CD=0/13 DC=0/1",
+          "AB=0/2 AC=0/2 AD=0/3 BA=6/35 BC=4/16 BD=3/25 CA=0/10 CB=0/1 CD=1/14"
+        ]
+      }
+    },
+    {
+      "seed": 8097,
+      "individual": {
+        "pairs": [
+          "AD"
+        ],
+        "groups": [],
+        "decisions": 114,
+        "shares": 36,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 7,
+        "evidence": [
+          "AB=6/14 AC=3/7 AD=1/1 BA=0/1 BC=0/1 CB=0/2 CD=0/5 DA=2/4 DB=2/6 DC=1/5",
+          "AB=1/3 AC=1/5 AD=1/5 BA=0/1 BD=0/2 CB=1/2 CD=0/1 DA=2/3 DB=3/3 DC=3/7"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 177,
+        "shares": 32,
+        "multiple": 1,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=6/21 AC=3/13 AD=3/10 BA=0/1 CA=0/2 CB=0/10 CD=1/6 DA=1/4 DB=1/8 DC=4/15",
+          "AB=0/7 AC=0/7 AD=0/7 BA=0/1 BC=0/1 CA=0/3 CB=1/5 CD=0/11 DA=0/3 DB=1/1 DC=2/5"
+        ]
+      }
+    },
+    {
+      "seed": 8098,
+      "individual": {
+        "pairs": [
+          "AC"
+        ],
+        "groups": [],
+        "decisions": 234,
+        "shares": 33,
+        "multiple": 5,
+        "switched": 0,
+        "changedOffer": 9,
+        "evidence": [
+          "AB=0/6 AC=2/6 AD=2/10 BA=2/21 BC=1/19 BD=3/24 CA=1/3 CB=0/1 CD=3/3 DA=0/1 DB=0/4 DC=1/4",
+          "AB=0/2 AC=1/4 AD=0/4 BA=0/17 BC=4/9 BD=1/10 CA=1/3 CB=3/5 CD=2/7 DA=0/1 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 231,
+        "shares": 23,
+        "multiple": 5,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=0/3 AC=0/9 AD=0/3 BA=0/6 BC=2/10 BD=2/18 CA=1/2 CB=0/2 DA=0/4 DB=1/7 DC=2/14",
+          "AB=1/9 AC=0/7 AD=1/18 BA=0/15 BC=1/7 BD=3/15 CB=1/1 CD=2/3 DA=0/2 DB=0/2 DC=1/5"
+        ]
+      }
+    },
+    {
+      "seed": 8099,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 121,
+        "shares": 57,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 6,
+        "evidence": [
+          "AB=0/7 AC=4/7 AD=4/7 BA=4/9 BC=2/4 BD=5/7 CB=0/1",
+          "AB=2/6 AC=4/4 AD=7/15 BA=0/4 BC=3/4 BD=7/14 CA=0/1 CD=0/1 DB=0/1 DC=0/1"
+        ]
+      },
+      "pooled": {
+        "pairs": [
+          "AB"
+        ],
+        "groups": [],
+        "decisions": 103,
+        "shares": 62,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=2/4 AC=4/4 AD=2/3 BA=5/11 BC=4/4 BD=4/6 CA=0/1 CB=0/1 CD=1/1",
+          "AB=3/6 AC=3/3 AD=3/4 BA=5/10 BC=6/8 BD=3/4 CD=1/1"
+        ]
+      }
+    },
+    {
+      "seed": 8100,
+      "individual": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 148,
+        "shares": 36,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 11,
+        "evidence": [
+          "AB=0/4 AC=0/2 AD=0/3 BA=0/1 DA=9/21 DB=4/17 DC=6/27",
+          "BA=1/7 DA=1/18 DB=5/16 DC=5/15"
+        ]
+      },
+      "pooled": {
+        "pairs": [],
+        "groups": [],
+        "decisions": 182,
+        "shares": 38,
+        "multiple": 0,
+        "switched": 0,
+        "changedOffer": 0,
+        "evidence": [
+          "AB=1/3 AC=0/2 BA=0/3 BC=1/7 BD=0/2 DA=9/22 DB=3/13 DC=10/37",
+          "AB=0/3 AC=0/1 BA=0/1 BC=1/2 BD=0/2 CB=0/1 DA=2/17 DB=5/23 DC=2/22"
+        ]
+      }
+    }
+  ]
+}

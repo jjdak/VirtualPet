@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "先做生存与互助，看看小岚受到帮助后会不会主动帮助别人。不要预设剧情，保留玩家干预和平行世界对照。",
-    "interpretation": "Observe optional sharing under scarcity. Compare a missed transfer with omitting just the recipient learning update."
+    "quote": "让居民根据相处经历学会区分谁值得信任，看看能不能自然形成长期伙伴和小团体。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Keep resident-specific trust directional. Compare with pooled experience and observe persistent reciprocal sharing without assigning partners."
   },
-  "activeTrack": "living-world-w7",
+  "activeTrack": "living-world-w8",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W7-survival-and-sharing",
-    "status": "merged_and_tagged",
-    "nextAction": "W8: observe trust towards individual residents and test persistence of mutual aid.",
+    "id": "W8-individual-trust",
+    "status": "verified_locally",
+    "nextAction": "Review W8 and try resident-specific decisions and two-window partner histories.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -843,5 +843,20 @@
     "milestoneTag": "living-world-w7-sharing-2026-12-18",
     "featureBranchCleaned": true,
     "status": "merged_and_tagged"
+  },
+  "livingWorldW8": {
+    "plan": "docs/sim/living-world/w8/PLAN.md",
+    "progress": "docs/sim/living-world/w8/PROGRESS.md",
+    "launch": "./living_world/w8.command",
+    "url": "http://127.0.0.1:4202/w8/",
+    "ownerAccepted": false,
+    "validation": {
+      "worldTests": 24,
+      "browserChecks": 11,
+      "w7BrowserChecks": 10,
+      "w7ControlSteps": 300000,
+      "seeds": 100
+    },
+    "observation": "Sustained reciprocal pairs in 27 individual vs 25 pooled worlds. No qualifying trios. Only 152 of 15030 requests offered multiple candidates in individual worlds."
   }
 }
