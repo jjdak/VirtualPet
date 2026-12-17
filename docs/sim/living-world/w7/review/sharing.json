@@ -1,0 +1,1415 @@
+{
+  "search": 600,
+  "follow": 300,
+  "matched": 61,
+  "summary": {
+    "natural": {
+      "noChance": 18,
+      "anySharing": 25,
+      "chances": 197,
+      "original": 11,
+      "others": 43,
+      "naturalGaveMore": 0,
+      "equal": 61,
+      "naturalGaveLess": 0
+    },
+    "skip": {
+      "noChance": 26,
+      "anySharing": 21,
+      "chances": 179,
+      "original": 13,
+      "others": 38,
+      "naturalGaveMore": 12,
+      "equal": 41,
+      "naturalGaveLess": 8
+    },
+    "forget": {
+      "noChance": 18,
+      "anySharing": 22,
+      "chances": 251,
+      "original": 11,
+      "others": 38,
+      "naturalGaveMore": 6,
+      "equal": 53,
+      "naturalGaveLess": 2
+    }
+  },
+  "records": [
+    {
+      "seed": 7001,
+      "tick": 85,
+      "helper": "C",
+      "natural": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7002,
+      "tick": null
+    },
+    {
+      "seed": 7003,
+      "tick": 35,
+      "helper": "C",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7004,
+      "tick": null
+    },
+    {
+      "seed": 7005,
+      "tick": null
+    },
+    {
+      "seed": 7006,
+      "tick": 348,
+      "helper": "D",
+      "natural": {
+        "chances": 7,
+        "helpedOriginal": 0,
+        "helpedOthers": 5
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 6,
+        "helpedOriginal": 1,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7007,
+      "tick": 170,
+      "helper": "A",
+      "natural": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7008,
+      "tick": 114,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7009,
+      "tick": 83,
+      "helper": "C",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7010,
+      "tick": 179,
+      "helper": "C",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7011,
+      "tick": null
+    },
+    {
+      "seed": 7012,
+      "tick": 138,
+      "helper": "A",
+      "natural": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7013,
+      "tick": 11,
+      "helper": "A",
+      "natural": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 19,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "forget": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7014,
+      "tick": null
+    },
+    {
+      "seed": 7015,
+      "tick": null
+    },
+    {
+      "seed": 7016,
+      "tick": 120,
+      "helper": "D",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7017,
+      "tick": 96,
+      "helper": "D",
+      "natural": {
+        "chances": 5,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 5,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 6,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7018,
+      "tick": 60,
+      "helper": "C",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7019,
+      "tick": null
+    },
+    {
+      "seed": 7020,
+      "tick": null
+    },
+    {
+      "seed": 7021,
+      "tick": null
+    },
+    {
+      "seed": 7022,
+      "tick": 168,
+      "helper": "A",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7023,
+      "tick": 309,
+      "helper": "A",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7024,
+      "tick": null
+    },
+    {
+      "seed": 7025,
+      "tick": 121,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7026,
+      "tick": 519,
+      "helper": "D",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7027,
+      "tick": 57,
+      "helper": "C",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7028,
+      "tick": null
+    },
+    {
+      "seed": 7029,
+      "tick": 420,
+      "helper": "C",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7030,
+      "tick": 401,
+      "helper": "D",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7031,
+      "tick": null
+    },
+    {
+      "seed": 7032,
+      "tick": null
+    },
+    {
+      "seed": 7033,
+      "tick": null
+    },
+    {
+      "seed": 7034,
+      "tick": null
+    },
+    {
+      "seed": 7035,
+      "tick": 455,
+      "helper": "A",
+      "natural": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "forget": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7036,
+      "tick": 74,
+      "helper": "C",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7037,
+      "tick": 216,
+      "helper": "C",
+      "natural": {
+        "chances": 8,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 8,
+        "helpedOriginal": 1,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 8,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7038,
+      "tick": null
+    },
+    {
+      "seed": 7039,
+      "tick": 157,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7040,
+      "tick": 521,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7041,
+      "tick": 100,
+      "helper": "A",
+      "natural": {
+        "chances": 14,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 14,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "forget": {
+        "chances": 26,
+        "helpedOriginal": 0,
+        "helpedOthers": 3
+      }
+    },
+    {
+      "seed": 7042,
+      "tick": 70,
+      "helper": "D",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7043,
+      "tick": 325,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7044,
+      "tick": 135,
+      "helper": "D",
+      "natural": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7045,
+      "tick": 140,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 1,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7046,
+      "tick": null
+    },
+    {
+      "seed": 7047,
+      "tick": 12,
+      "helper": "D",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7048,
+      "tick": 12,
+      "helper": "C",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7049,
+      "tick": 349,
+      "helper": "D",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7050,
+      "tick": 79,
+      "helper": "A",
+      "natural": {
+        "chances": 10,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 7,
+        "helpedOriginal": 2,
+        "helpedOthers": 2
+      },
+      "forget": {
+        "chances": 10,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7051,
+      "tick": 66,
+      "helper": "C",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7052,
+      "tick": 302,
+      "helper": "C",
+      "natural": {
+        "chances": 6,
+        "helpedOriginal": 1,
+        "helpedOthers": 4
+      },
+      "skip": {
+        "chances": 11,
+        "helpedOriginal": 2,
+        "helpedOthers": 7
+      },
+      "forget": {
+        "chances": 9,
+        "helpedOriginal": 1,
+        "helpedOthers": 5
+      }
+    },
+    {
+      "seed": 7053,
+      "tick": 222,
+      "helper": "D",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7054,
+      "tick": 237,
+      "helper": "C",
+      "natural": {
+        "chances": 6,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 6,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7055,
+      "tick": 547,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7056,
+      "tick": null
+    },
+    {
+      "seed": 7057,
+      "tick": 163,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 1,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 4,
+        "helpedOriginal": 1,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 4,
+        "helpedOriginal": 1,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7058,
+      "tick": 189,
+      "helper": "D",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 1,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 5,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 5,
+        "helpedOriginal": 1,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7059,
+      "tick": null
+    },
+    {
+      "seed": 7060,
+      "tick": 14,
+      "helper": "A",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7061,
+      "tick": 396,
+      "helper": "C",
+      "natural": {
+        "chances": 5,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 5,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "forget": {
+        "chances": 5,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7062,
+      "tick": null
+    },
+    {
+      "seed": 7063,
+      "tick": null
+    },
+    {
+      "seed": 7064,
+      "tick": null
+    },
+    {
+      "seed": 7065,
+      "tick": 436,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 7,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7066,
+      "tick": null
+    },
+    {
+      "seed": 7067,
+      "tick": 131,
+      "helper": "A",
+      "natural": {
+        "chances": 10,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 10,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7068,
+      "tick": null
+    },
+    {
+      "seed": 7069,
+      "tick": 474,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 3
+      },
+      "skip": {
+        "chances": 9,
+        "helpedOriginal": 1,
+        "helpedOthers": 3
+      },
+      "forget": {
+        "chances": 16,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7070,
+      "tick": 87,
+      "helper": "A",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7071,
+      "tick": null
+    },
+    {
+      "seed": 7072,
+      "tick": null
+    },
+    {
+      "seed": 7073,
+      "tick": 260,
+      "helper": "A",
+      "natural": {
+        "chances": 8,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 14,
+        "helpedOriginal": 1,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7074,
+      "tick": 524,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7075,
+      "tick": 276,
+      "helper": "C",
+      "natural": {
+        "chances": 7,
+        "helpedOriginal": 1,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 13,
+        "helpedOriginal": 0,
+        "helpedOthers": 3
+      },
+      "forget": {
+        "chances": 9,
+        "helpedOriginal": 1,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7076,
+      "tick": 453,
+      "helper": "D",
+      "natural": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7077,
+      "tick": null
+    },
+    {
+      "seed": 7078,
+      "tick": 143,
+      "helper": "A",
+      "natural": {
+        "chances": 6,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 6,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 6,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7079,
+      "tick": null
+    },
+    {
+      "seed": 7080,
+      "tick": 60,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7081,
+      "tick": 386,
+      "helper": "C",
+      "natural": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7082,
+      "tick": null
+    },
+    {
+      "seed": 7083,
+      "tick": 427,
+      "helper": "C",
+      "natural": {
+        "chances": 12,
+        "helpedOriginal": 2,
+        "helpedOthers": 3
+      },
+      "skip": {
+        "chances": 12,
+        "helpedOriginal": 2,
+        "helpedOthers": 2
+      },
+      "forget": {
+        "chances": 12,
+        "helpedOriginal": 2,
+        "helpedOthers": 3
+      }
+    },
+    {
+      "seed": 7084,
+      "tick": 291,
+      "helper": "C",
+      "natural": {
+        "chances": 16,
+        "helpedOriginal": 1,
+        "helpedOthers": 4
+      },
+      "skip": {
+        "chances": 12,
+        "helpedOriginal": 3,
+        "helpedOthers": 3
+      },
+      "forget": {
+        "chances": 13,
+        "helpedOriginal": 1,
+        "helpedOthers": 4
+      }
+    },
+    {
+      "seed": 7085,
+      "tick": 473,
+      "helper": "D",
+      "natural": {
+        "chances": 9,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 27,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      }
+    },
+    {
+      "seed": 7086,
+      "tick": 77,
+      "helper": "A",
+      "natural": {
+        "chances": 4,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      },
+      "skip": {
+        "chances": 7,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 6,
+        "helpedOriginal": 0,
+        "helpedOthers": 2
+      }
+    },
+    {
+      "seed": 7087,
+      "tick": null
+    },
+    {
+      "seed": 7088,
+      "tick": null
+    },
+    {
+      "seed": 7089,
+      "tick": null
+    },
+    {
+      "seed": 7090,
+      "tick": 100,
+      "helper": "D",
+      "natural": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "skip": {
+        "chances": 2,
+        "helpedOriginal": 0,
+        "helpedOthers": 1
+      },
+      "forget": {
+        "chances": 3,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7091,
+      "tick": 89,
+      "helper": "A",
+      "natural": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 1,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7092,
+      "tick": null
+    },
+    {
+      "seed": 7093,
+      "tick": 36,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7094,
+      "tick": null
+    },
+    {
+      "seed": 7095,
+      "tick": null
+    },
+    {
+      "seed": 7096,
+      "tick": 81,
+      "helper": "A",
+      "natural": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "skip": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      },
+      "forget": {
+        "chances": 0,
+        "helpedOriginal": 0,
+        "helpedOthers": 0
+      }
+    },
+    {
+      "seed": 7097,
+      "tick": null
+    },
+    {
+      "seed": 7098,
+      "tick": null
+    },
+    {
+      "seed": 7099,
+      "tick": null
+    },
+    {
+      "seed": 7100,
+      "tick": null
+    }
+  ]
+}

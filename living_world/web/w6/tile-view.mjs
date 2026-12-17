@@ -123,6 +123,7 @@ function sprite(ctx, resident, x, y, walker) {
 export const cueNames = {
   rest: "歇息", listen: "留意符号", hint: "留意你的建议",
   explore: "去探索", forage: "去找食物", return: "回营地",
+  share: "分出一份", receive: "收到食物", keep: "留粮", hungry: "饿了",
 };
 
 function drawCue(ctx, cue, x, y) {
@@ -131,7 +132,22 @@ function drawCue(ctx, cue, x, y) {
   ctx.strokeStyle = "#44533e";
   ctx.lineWidth = 1.25;
   ctx.beginPath();
-  if (cue === "rest") {
+  if (cue === "share" || cue === "receive") {
+    ctx.fillStyle = cue === "share" ? "#be553c" : "#497962";
+    ctx.moveTo(x, y + 4);
+    ctx.bezierCurveTo(x - 11, y - 3, x - 3, y - 8, x, y - 4);
+    ctx.bezierCurveTo(x + 3, y - 8, x + 11, y - 3, x, y + 4);
+    ctx.fill();
+    return;
+  } else if (cue === "hungry" || cue === "keep") {
+    ctx.strokeStyle = cue === "hungry" ? "#b4542b" : "#645739";
+    ctx.arc(x, y - 1, 4, 0, Math.PI);
+    ctx.lineTo(x + 4, y - 1);
+    if (cue === "keep") {
+      ctx.moveTo(x - 3, y - 3);
+      ctx.lineTo(x + 3, y - 3);
+    }
+  } else if (cue === "rest") {
     ctx.moveTo(x - 4, y - 3); ctx.lineTo(x + 4, y - 3);
     ctx.moveTo(x - 4, y + 1); ctx.lineTo(x + 1, y + 1);
   } else if (cue === "listen") {

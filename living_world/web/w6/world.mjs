@@ -20,7 +20,7 @@ const MAP = {
   walls:[[4,2],[4,3],[5,3],[7,3],[8,3],[3,6],[3,7],[7,6],[7,7],[10,5]],
 };
 
-function draw(seed, ...address) {
+export function draw(seed, ...address) {
   let hash = seed ^ 0x811c9dc5;
   for (const character of address.join('/')) {
     hash = Math.imul(hash ^ character.charCodeAt(0), 0x01000193);
@@ -242,9 +242,10 @@ function rewardAt(world,person,place,tick) {
   return Math.round((0.76*site.effect+0.36*(taste-0.5)+0.12*(bite-0.5))*100)/100;
 }
 
-function experience(world,person,trip) {
+function experience(world,person,trip,rules) {
   const {tick} = world;
   const reward = rewardAt(world,person,trip.place,tick);
+  if (reward !== 0) rules?.harvest(world,person,trip.place);
   trip.arrived = tick;
   trip.reward = reward;
   remember(person.preferences,trip.place,reward,tick,0.39);
@@ -300,7 +301,7 @@ function exchangeFeedback(world) {
   }
 }
 
-function act(world,person) {
+function act(world,person,rules) {
   if (person.phase==='rest') {
     if (world.tick>=person.readyAt) depart(world,person);
     return;
@@ -314,7 +315,7 @@ function act(world,person) {
   person.y = Math.floor(next/MAP.width);
   person.nextMove = world.tick+person.traits.speed;
   if (distance(destination,person)!==0) return;
-  if (outward) experience(world,person,trip);
+  if (outward) experience(world,person,trip,rules);
   else returnHome(world,person,trip);
 }
 
@@ -397,10 +398,11 @@ export function mindView(world,id) {
   return {cue,summary,details,decision:structuredClone(lastDecision),growth:growthView(person.achievements)};
 }
 
-export function step(world) {
+export function step(world,rules) {
   if (world.tick>=MAX_TICK) return false;
   world.tick++;
   updatePlaces(world);
+  rules?.prepare(world);
   if (world.hint?.status==='pending' && world.tick-world.hint.tick>HINT_TTL) {
     world.hint.status = 'expired';
     emit(world,'hintExpired','小岚还没再次出发，这条地点建议已经过时。',{actor:'B',place:world.hint.place});
@@ -409,7 +411,7 @@ export function step(world) {
   for (const person of people) observe(person,world);
   exchangeFeedback(world);
   for (const person of people) localContact(world,person);
-  for (const person of people) act(world,person);
+  for (const person of rules ? rules.order(world,people) : people) act(world,person,rules);
   return true;
 }
 

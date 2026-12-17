@@ -1,0 +1,26 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "default follow, pause and resume",
+    "natural help and later matched chance, share versus reserve",
+    "rewind, replay, latest saved and restored in sync",
+    "paired memories and layout at 768px",
+    "paired memories and layout at 390px",
+    "touch-sized map hit and correct timeline",
+    "skip a single transfer",
+    "one player gift, replay and reload",
+    "one player hint with waiting branch",
+    "no forced help, no browser exceptions"
+  ],
+  "record": {
+    "version": 1,
+    "seed": 1,
+    "tick": 209,
+    "action": {
+      "tick": 196,
+      "kind": "forget",
+      "target": "B"
+    }
+  },
+  "errors": []
+}
