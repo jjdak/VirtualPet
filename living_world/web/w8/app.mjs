@@ -1,0 +1,351 @@
+import { NAMES, PLACES, mindView } from '../w6/world.mjs';
+import { createTileView, cueNames } from '../w6/tile-view.mjs';
+import { outlook } from '../w7/survival.mjs';
+import { start, next, fork, recipe, rewind, restore, seekHelp } from '../w7/timeline.mjs';
+import { policy, ids, trust, ties, horizon, period } from './relations.mjs';
+
+const $ = id => document.getElementById(id);
+const text = (id, value) => { $(id).textContent = value; };
+const pct = value => Math.round(value * 100) + '%';
+const element = (tag, content = '') => {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  return node;
+};
+const names = members => [...members].map(id => NAMES[id]).join('、');
+const key = 'virtualpet-w8';
+const beat = 330;
+let latest, view, timer, loading;
+let selected = 'B', following = true, saveError = '';
+const maps = {};
+
+function choose(id) {
+  selected = id;
+  $('context').open = true;
+  draw();
+}
+for (const side of ['actual', 'other']) {
+  maps[side] = createTileView($(side), $(side + '-description'), beat, id => {
+    $('branch').value = side;
+    choose(id);
+    if (innerWidth <= 820) $('inspect').scrollIntoView({ block: 'nearest' });
+  });
+}
+for (const id of ids) {
+  const button = element('button', NAMES[id]);
+  button.dataset.id = id;
+  button.onclick = () => choose(id);
+  $('people').append(button);
+  $('recipient').add(new Option(NAMES[id], id));
+}
+$('recipient').value = 'B';
+for (const site of Object.values(PLACES)) $('place').add(new Option(site.name, site.id));
+
+function describe(d) {
+  if (d.blocked) return NAMES[d.from] + '没能把这份粮交给' + NAMES[d.to];
+  return d.shared ? NAMES[d.from] + '给了' + NAMES[d.to] + '一份粮'
+    : NAMES[d.to] + '向' + NAMES[d.from] + '求助，对方留了粮';
+}
+
+function changed(d) {
+  return !d.blocked && (d.from !== d.approach.fallback || d.offered !== d.pooledOffer);
+}
+
+function explain(d) {
+  const lines = ['第 ' + d.tick + ' 步，' + describe(d) + '。'];
+  if (d.from !== d.approach.fallback) {
+    const candidates = d.approach.candidates.map(c => NAMES[c.id] + '（' + pct(c.trust) + '）');
+    lines.push(NAMES[d.to] + '估计能得到帮助的机会分别是' + candidates.join('、') + '。' +
+      '用同一次抽样，若求助时不区分人，' + NAMES[d.to] + '会找' + NAMES[d.approach.fallback] + '。');
+  }
+  if (d.offered !== d.pooledOffer) {
+    lines.push(NAMES[d.from] + '估计自己向' + NAMES[d.to] + '求助时有 ' + pct(d.support) +
+      ' 的机会收到食物。若这次只按总体经验（' + pct(d.pooled) + '）判断，就会' +
+      (d.pooledOffer ? '分出一份。' : '留住这份粮。'));
+  }
+  return lines.join('');
+}
+
+function focus(w, id) {
+  const p = w.residents[id];
+  const recent = w.encounters.findLast(d => !d.blocked && w.tick - d.tick < 4 &&
+    (d.from === id || (d.shared && d.to === id)));
+  if (recent) {
+    const cue = recent.to === id ? 'receive' : recent.shared ? 'share' : 'keep';
+    return { cue, summary: describe(recent) + '。' };
+  }
+  const mind = mindView(w, id);
+  return { cue: p.hunger >= 60 ? 'hungry' : mind.cue, summary: mind.summary };
+}
+
+function drawMap(side, animate) {
+  const w = view[side];
+  const cues = Object.fromEntries(ids.map(id => [id, focus(w, id).cue]));
+  maps[side].render(w, following ? selected : null, selected, cues, animate);
+  const p = w.residents[selected];
+  const caption = $(side === 'actual' ? 'left-caption' : 'right-caption');
+  caption.textContent = p.name + ' · ' + cueNames[cues[selected]] + '　饥饿 ' + p.hunger + '　余粮 ' + p.pack;
+  if (view.other) {
+    const d = w.decisions.find(d => d.from === selected || d.to === selected);
+    caption.append(element('small', d ? describe(d) : '本步没有参与分粮'));
+  }
+}
+
+function inspect(w) {
+  const p = w.residents[selected];
+  for (const b of $('people').children) b.setAttribute('aria-pressed', b.dataset.id === selected);
+  text('name', p.name + '眼中的同伴');
+  text('intent', focus(w, selected).summary);
+  text('basis', w.social.individual
+    ? '如果自己需要口粮，' + p.name + '觉得谁愿意分一份？'
+    : '这里只按总体经验做决定，对三人的预期都是 ' + pct(outlook(p)) + '。');
+  const rows = ids.filter(id => id !== selected).map(id => {
+    const peer = w.residents[id];
+    const record = p.support[id];
+    // An omitted learning update still belongs in the visible encounter history.
+    const received = peer.to[selected] ?? 0;
+    const sent = p.to[id] ?? 0;
+    const requests = received + (record ? record.chances - record.meals : 0);
+    const reverse = peer.support[selected];
+    const requestsBack = sent + (reverse ? reverse.chances - reverse.meals : 0);
+    const score = w.social.individual ? trust(p, id) : outlook(p);
+    const row = element('article');
+    row.dataset.peer = id;
+    const title = element('header');
+    const value = element('strong', pct(score));
+    if (!record && w.social.individual) {
+      value.textContent += ' · 初始预期';
+      value.className = 'unknown';
+    }
+    title.append(element('b', peer.name), value);
+    const bar = element('meter');
+    bar.setAttribute('aria-label', '向' + peer.name + '求助的预计成功率');
+    bar.value = score;
+    const count = requests ? '向对方求助 ' + requests + ' 次，收到 ' + received + ' 份' : '还没向对方求助';
+    const back = requestsBack ? '对方求助 ' + requestsBack + ' 次，给出 ' + sent + ' 份' : '对方还没来求助';
+    row.append(title, bar, element('small', count + '。' + back + '。'));
+    return row;
+  });
+  $('relations').replaceChildren(...rows);
+  const notes = [];
+  if (p.lastRequest) {
+    const d = p.lastRequest;
+    const eligible = d.approach.candidates.map(c => w.social.individual ? NAMES[c.id] + ' ' + pct(c.trust) : NAMES[c.id]);
+    notes.push('第 ' + d.tick + ' 步可求助的人有' + eligible.join('、') + '。' + describe(d) + '。');
+  }
+  if (p.lastChoice) notes.push(explain(p.lastChoice));
+  notes.push(...mindView(w, selected).details);
+  if (!notes.length) notes.push('还没有亲历。');
+  $('notes').replaceChildren(...notes.map(note => element('p', note)));
+  const items = w.encounters.slice(-5).reverse().map(d => {
+    const li = element('li', describe(d));
+    li.prepend(element('small', '第 ' + d.tick + ' 步'));
+    return li;
+  });
+  $('log').replaceChildren(...(items.length ? items : [element('li', '还没有人开口求助。')]));
+}
+
+function renderPeriod(w, label) {
+  const box = element('article');
+  const { windows, pairs, groups } = ties(w);
+  box.append(element('h3', label));
+  if (windows.length < 2) {
+    box.append(element('small', '已记下 ' + windows.length + ' 个完整时段，还需继续观察。'));
+  } else {
+    box.append(element('strong', pairs.length ? '持续互助　' + pairs.map(names).join(' / ') : '没有持续互助的搭档'));
+    box.append(element('small', groups.length ? '三人候选　' + groups.map(names).join(' / ') : '没有达到条件的三人组合'));
+  }
+  for (const win of windows) {
+    const mutual = [];
+    for (const [edge, value] of Object.entries(win.edges)) {
+      const [a, b] = edge;
+      const back = win.edges[b+a];
+      if (a < b && value.gifts && back?.gifts) mutual.push(NAMES[a] + '与' + NAMES[b] +
+        '（各给 ' + value.gifts + '、' + back.gifts + ' 份）');
+    }
+    box.append(element('small', win.start + '–' + win.end + ' 步 · ' + (mutual.join('，') || '没有双向给粮')));
+  }
+  return box;
+}
+
+function compare() {
+  const { action, other, pending, helper, actual } = view;
+  const paired = Boolean(other);
+  for (const id of ['parallel', 'left-label', 'branch', 'fork-note']) $(id).hidden = !paired;
+  $('options').hidden = paired;
+  $('rewind').hidden = !paired || pending;
+  $('present').hidden = view === latest;
+  const pooled = action?.kind === 'pooled';
+  const left = !paired || pooled ? '按人记忆' : helper ? '自然发生' : '你的干预';
+  const right = pooled ? '总体经验' : helper ? (action.kind === 'skip' ? '跳过转交' : '略过学习') : '一直旁观';
+  text('left-label', left);
+  text('right-label', right);
+  $('branch').options[0].text = left;
+  $('branch').options[1].text = right;
+  text('fork-title', paired ? '从第 ' + action.tick + ' 步分开' : '同一个起点');
+  if (paired) {
+    let note;
+    if (pending) note = '已回到分岔前，继续会重现这次分岔。';
+    else if (pooled) note = '左边记得每个人怎样回应。右边仍记下往来，求助和分享时只用总体经验。';
+    else if (helper) note = NAMES[helper] + '给了小岚一份粮。右边' +
+      (action.kind === 'skip' ? '跳过这次转交。' : '吃到粮，略过这次经验更新。');
+    else if (action.kind === 'food') note = '你给' + NAMES[action.target] + '一份粮。另一边全程旁观。';
+    else note = '你提醒小岚去' + PLACES[action.target].name + '。另一边全程旁观。';
+    text('fork-note', note);
+  }
+  const blocks = [renderPeriod(actual, left)];
+  if (paired) blocks.push(renderPeriod(other, right));
+  $('periods').replaceChildren(...blocks);
+  const tick = actual.tick;
+  text('span', tick < horizon ? '第 ' + horizon + ' 步首次判断' : '最近两段完整往来');
+  text('progress', tick < horizon ? '在两个连续时段，看看谁每段都互相给过粮。' :
+    '下方按时段列出双向给过粮的组合。');
+  const d = actual.decisions.find(changed);
+  $('reason').hidden = !d;
+  if (d) text('reason', (paired ? '左边 · ' : '') + explain(d));
+}
+
+function draw(animate = false) {
+  text('clock', '第 ' + view.actual.tick + ' 步');
+  text('save', saveError || (view === latest ? '种子 ' + latest.actual.seed + ' · 本机自动保存' : '正在回看 · 已保留最新进度'));
+  text('play', timer ? '暂停' : '继续观察');
+  text('camera', following ? '看全景' : '跟随' + NAMES[selected]);
+  text('season', view.actual.tick < horizon ? '看长期往来' : '再看一段');
+  compare();
+  drawMap('actual', animate);
+  if (view.other) drawMap('other', animate);
+  const w = view[$('branch').value];
+  inspect(w);
+  text('stock', (view.other ? $('branch').selectedOptions[0].text + ' · ' : '') + Object.values(w.places)
+    .map(s => s.name.slice(0, 2) + ' ' + s.stock).join('　') + ' 份');
+}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(recipe(latest)));
+    saveError = '';
+  } catch {
+    saveError = '本机暂时无法保存';
+  }
+}
+
+function pause(message = '') {
+  clearInterval(timer);
+  timer = null;
+  save();
+  draw();
+  text('status', message);
+}
+
+function move() {
+  next(view);
+  if (view.actual.tick >= latest.actual.tick) latest = view;
+}
+
+$('play').onclick = () => {
+  if (timer) return pause();
+  text('status', '');
+  timer = setInterval(() => { move(); save(); draw(true); }, beat);
+  text('play', '暂停');
+};
+$('step').onclick = () => {
+  move();
+  pause();
+};
+$('choice').onclick = () => {
+  for (let i = 0; i < period; i++) {
+    move();
+    const d = view.actual.decisions.find(changed);
+    if (d) {
+      selected = d.from !== d.approach.fallback ? d.to : d.from;
+      $('branch').value = 'actual';
+      following = true;
+      return pause();
+    }
+  }
+  pause('接下来的 ' + period + ' 步，没有出现因区分同伴而改变的选择。');
+};
+$('season').onclick = () => {
+  const tick = view.actual.tick;
+  const until = tick < horizon ? horizon : tick + period - (tick - horizon) % period;
+  while (view.actual.tick < until) move();
+  pause();
+};
+$('seek').onclick = () => {
+  const found = seekHelp(view, $('treatment').value);
+  pause(found ? '已停在小岚受助的时刻。' : '又过了 600 步，小岚没有收到同伴的口粮。');
+};
+$('pooled').onclick = () => {
+  fork(view, 'pooled', null);
+  pause();
+};
+$('food').onclick = () => {
+  const ok = fork(view, 'food', $('recipient').value);
+  pause(ok ? '' : '背包已满，可以换人或再等一会儿。');
+};
+$('hint').onclick = () => {
+  fork(view, 'hint', $('place').value);
+  pause();
+};
+$('rewind').onclick = () => {
+  view = rewind(view);
+  pause();
+};
+$('present').onclick = () => {
+  view = latest;
+  pause();
+};
+$('branch').onchange = () => draw();
+$('camera').onclick = () => { following = !following; draw(); };
+
+function busy(disabled) {
+  for (const b of document.querySelectorAll('.layout button, .layout select')) b.disabled = disabled;
+}
+
+function reset(seed) {
+  loading = null;
+  selected = 'B';
+  following = true;
+  $('branch').value = 'actual';
+  $('context').open = false;
+  view = latest = start(seed, policy);
+  $('seed').value = seed;
+  busy(false);
+  pause();
+}
+
+$('new-world').onsubmit = event => {
+  event.preventDefault();
+  if ((loading || latest?.actual.tick || latest?.action) && !confirm('重新开始会替换当前庭院，继续吗？')) return;
+  reset($('seed').valueAsNumber);
+};
+
+async function load() {
+  busy(true);
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return reset(12);
+    const data = JSON.parse(raw);
+    $('seed').value = data.seed;
+    loading = restore(data, policy);
+    while (loading) {
+      const frame = loading.next();
+      if (frame.done) {
+        view = latest = frame.value;
+        loading = null;
+        busy(false);
+        draw();
+        return;
+      }
+      text('save', '正在恢复 ' + frame.value + ' / ' + data.tick);
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+  } catch {
+    reset(12);
+    text('status', '无法读取上次进度，已打开新庭院。');
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && timer) pause();
+});
+load();

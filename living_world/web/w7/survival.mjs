@@ -100,8 +100,7 @@ function rememberContact(p, id, shared) {
 
 // Compare the visible need with the cost of losing a reserve. The same
 // estimate applies to all potential recipients, including strangers.
-function consider(w, donor, guest) {
-  const support = outlook(donor);
+function consider(w, donor, guest, support) {
   const urgency = (guest.hunger - HUNGRY) / (100 - HUNGRY);
   const risk = (donor.pack === 1 ? 0.85 : 0.36) + donor.hunger / 120 - 0.65 * support;
   const value = donor.care + 0.48 * urgency;
@@ -113,7 +112,7 @@ function consider(w, donor, guest) {
   };
 }
 
-function meet(w, intervention) {
+function meet(w, intervention, policy) {
   const people = Object.values(w.residents);
   const visitors = people.filter(p => p.pack === 0 && p.hunger >= HUNGRY);
   const available = people.filter(p => p.pack > 0 && p.hunger < HUNGRY && w.tick - p.lastAttempt >= 4);
@@ -122,9 +121,19 @@ function meet(w, intervention) {
   for (const guest of visitors) {
     const neighbors = available.filter(p => near(p, guest));
     if (!neighbors.length) continue;
-    const donor = neighbors[Math.floor(draw(w.seed, 'neighbor', guest.id, w.tick) * neighbors.length)];
+    const roll = draw(w.seed, 'neighbor', guest.id, w.tick);
+    const fallback = neighbors[Math.floor(roll * neighbors.length)];
+    const approach = policy?.approach(w, guest, neighbors, fallback, roll);
+    const donor = approach ? w.residents[approach.selected] : fallback;
     available.splice(available.indexOf(donor), 1);
-    const choice = consider(w, donor, guest);
+    const pooled = outlook(donor);
+    const support = policy ? policy.estimate(w, donor, guest, pooled) : pooled;
+    const choice = consider(w, donor, guest, support);
+    if (policy) {
+      choice.approach = approach;
+      choice.pooled = pooled;
+      choice.pooledOffer = consider(w, donor, guest, pooled).offered;
+    }
     const treatment = intervention?.to === guest.id ? intervention.mode : null;
     choice.blocked = choice.offered && treatment === 'skip';
     choice.shared = choice.offered && !choice.blocked;
@@ -146,10 +155,11 @@ function meet(w, intervention) {
   }
 }
 
-export function advance(w, intervention) {
+export function advance(w, intervention, policy) {
   w.decisions = [];
   if (!step(w, rules)) return false;
-  meet(w, intervention);
+  meet(w, intervention, policy);
+  policy?.record(w);
   return true;
 }
 

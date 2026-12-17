@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>谁会伸手 · 庭院小记</title>
+  <link rel="stylesheet" href="../w7/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><i aria-hidden="true"></i> 庭院小记</div>
+    <form id="new-world">
+      <label for="seed">世界种子</label>
+      <input id="seed" type="number" required min="0" max="4294967295" value="12">
+      <button>重新开始</button>
+    </form>
+  </header>
+  <div class="title">
+    <h1>谁会伸手</h1>
+    <span id="save"></span>
+  </div>
+  <div class="layout">
+    <article>
+      <div class="toolbar">
+        <strong id="clock"></strong>
+        <div class="buttons">
+          <button id="play" class="primary">继续观察</button>
+          <button id="step">走一步</button>
+          <button id="choice">下次因人改选</button>
+          <button id="season">看长期往来</button>
+        </div>
+      </div>
+      <div class="maps">
+        <figure>
+          <figcaption id="left-label"></figcaption>
+          <canvas id="actual" width="576" height="432" role="img" aria-label="跟随的庭院" aria-describedby="actual-description"></canvas>
+          <span id="actual-description" class="sr"></span>
+          <div class="caption" id="left-caption"></div>
+        </figure>
+        <figure id="parallel" hidden>
+          <figcaption id="right-label"></figcaption>
+          <canvas id="other" width="576" height="432" role="img" aria-label="对照庭院" aria-describedby="other-description"></canvas>
+          <span id="other-description" class="sr"></span>
+          <div class="caption" id="right-caption"></div>
+        </figure>
+      </div>
+      <div class="under">
+        <button id="camera">看全景</button>
+        <span id="stock"></span>
+        <button id="rewind" hidden>回到分岔前</button>
+        <button id="present" hidden>回到现在</button>
+      </div>
+      <p id="status" role="status"></p>
+      <p id="reason" hidden></p>
+      <section id="lasting">
+        <div class="section-title">
+          <h2>谁还在彼此照应</h2>
+          <span id="span"></span>
+        </div>
+        <p id="progress"></p>
+        <div id="periods"></div>
+        <details>
+          <summary>怎样认定长期伙伴和小团体</summary>
+          <p>先生活 600 步，之后每 1200 步为一段。最近两个完整时段里，双方每段都至少各给对方一份粮，才算持续互助。三人中每两人都达标，而且两个时段内各自统计的团内给粮率都高于向外给粮率，才列为小团体候选。缺少对外机会时暂不认定。</p>
+        </details>
+      </section>
+    </article>
+    <aside>
+      <section class="actions">
+        <h2 id="fork-title">同一个起点</h2>
+        <div id="options">
+          <p>如果小岚记得谁曾经帮过她，下一次会有区别吗？</p>
+          <button id="pooled" class="primary wide">对照只记总体经验的世界</button>
+          <details>
+            <summary>亲自干预或回看一次受助</summary>
+            <p>每局可分岔一次。送粮或提醒时，另一边全程旁观。</p>
+            <div class="row"><select id="recipient" aria-label="送粮给谁"></select><button id="food">送一份粮</button></div>
+            <div class="row"><select id="place" aria-label="提醒地点"></select><button id="hint">提醒小岚</button></div>
+            <div class="row"><select id="treatment" aria-label="受助对照"><option value="forget">略过学习</option><option value="skip">跳过转交</option></select><button id="seek">等小岚受助</button></div>
+          </details>
+        </div>
+        <p id="fork-note" hidden></p>
+      </section>
+      <section id="inspect">
+        <div class="section-title">
+          <h2>往来手记</h2>
+          <select id="branch" aria-label="查看时间线" hidden><option value="actual"></option><option value="other"></option></select>
+        </div>
+        <div id="people"></div>
+        <h3 id="name"></h3>
+        <p id="intent"></p>
+        <p id="basis"></p>
+        <div id="relations"></div>
+        <details id="context">
+          <summary>最近的求助与分享</summary>
+          <div id="notes"></div>
+        </details>
+      </section>
+      <section>
+        <h2>沿途相遇</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
