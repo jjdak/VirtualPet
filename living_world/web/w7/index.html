@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一份食物的后来 · 庭院小记</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><i aria-hidden="true"></i> 庭院小记</div>
+    <form id="new-world">
+      <label for="seed">世界种子</label>
+      <input id="seed" type="number" required min="0" max="4294967295" value="1">
+      <button>重新开始</button>
+    </form>
+  </header>
+  <div class="title">
+    <h1>一份食物的后来</h1>
+    <span id="save"></span>
+  </div>
+  <div class="layout">
+    <article>
+      <div class="toolbar">
+        <strong id="clock">第 0 步</strong>
+        <div class="buttons">
+          <button id="play" class="primary">继续观察</button>
+          <button id="step">走一步</button>
+          <button id="jump">小岚下次抉择</button>
+        </div>
+      </div>
+      <div class="maps">
+        <figure>
+          <figcaption id="left-label">庭院</figcaption>
+          <canvas id="actual" width="576" height="432" role="img" aria-label="正在观察的庭院" aria-describedby="actual-description"></canvas>
+          <span class="sr" id="actual-description"></span>
+          <div class="caption" id="left-caption"></div>
+        </figure>
+        <figure id="parallel" hidden>
+          <figcaption id="right-label">一直旁观</figcaption>
+          <canvas id="other" width="576" height="432" role="img" aria-label="对照庭院" aria-describedby="other-description"></canvas>
+          <span class="sr" id="other-description"></span>
+          <div class="caption" id="right-caption"></div>
+        </figure>
+      </div>
+      <div class="under">
+        <button id="camera">看全景</button>
+        <span id="stock"></span>
+      </div>
+      <p role="status" id="status"></p>
+      <section id="compare" hidden>
+        <div class="section-title">
+          <h2>小岚的两条路</h2>
+          <button id="rewind">回到分岔前</button>
+          <button id="present" hidden>回到现在</button>
+        </div>
+        <p id="difference"></p>
+        <p id="reason" hidden></p>
+        <div id="timeline"></div>
+      </section>
+    </article>
+    <aside>
+      <section class="actions">
+        <h2 id="action-title">等一场相遇</h2>
+        <div id="options">
+          <p>小岚饿着肚子时，谁会分她一份口粮？</p>
+          <label for="mode">另一边</label>
+          <select id="mode">
+            <option value="forget">吃到粮，但不更新预期</option>
+            <option value="skip">这一次没收到食物</option>
+          </select>
+          <button class="primary wide" id="seek">等到小岚受助</button>
+          <details>
+            <summary>亲自干预一次</summary>
+            <p>任选一人送粮，或提醒小岚去一处觅食。另一边全程旁观。</p>
+            <div class="row"><select id="recipient" aria-label="送粮给谁"></select><button id="food">送一份粮</button></div>
+            <div class="row"><select id="place" aria-label="提醒地点"></select><button id="hint">提醒小岚</button></div>
+          </details>
+        </div>
+        <div id="fork" hidden>
+          <p id="origin"></p>
+          <p id="explanation"></p>
+        </div>
+      </section>
+      <section id="inspect">
+        <div class="section-title">
+          <h2>住在这里的人</h2>
+          <select id="branch" aria-label="查看哪边" hidden><option value="actual">这边</option><option value="other">另一边</option></select>
+        </div>
+        <div id="people"></div>
+        <div class="section-title">
+          <h3 id="name"></h3>
+          <span id="bag"></span>
+        </div>
+        <p id="intent"></p>
+        <label for="hunger" id="need"></label>
+        <meter id="hunger" min="0" max="100" low="40" high="60" optimum="0"></meter>
+        <p id="support"></p>
+        <p id="growth"></p>
+        <details id="context"><summary>亲历与决定</summary><div id="notes"></div></details>
+      </section>
+      <section id="journal">
+        <h2>相遇手记</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
