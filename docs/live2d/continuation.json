@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W7-survival-and-sharing",
-    "status": "verified_locally",
-    "nextAction": "Review the W7 pull request and try the two branches of a sharing decision.",
+    "status": "merged_and_tagged",
+    "nextAction": "W8: observe trust towards individual residents and test persistence of mutual aid.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -836,6 +836,12 @@
       "seeds": 100,
       "matched": 61
     },
-    "observation": "After the first meal from a resident, 25 of 61 shared within 300 steps. Comparing with omission of that learning update, 6 gave more, 53 the same, 2 less."
+    "observation": "After the first meal from a resident, 25 of 61 shared within 300 steps. Comparing with omission of that learning update, 6 gave more, 53 the same, 2 less.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/11",
+    "implementationCommit": "57a363d945ac16f7e9eed8098a0ed0058a7eecdc",
+    "mergeCommit": "685739416530161e181012f3da1478f3318e9d5b",
+    "milestoneTag": "living-world-w7-sharing-2026-12-18",
+    "featureBranchCleaned": true,
+    "status": "merged_and_tagged"
   }
 }

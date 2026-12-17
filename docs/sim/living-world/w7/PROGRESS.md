@@ -42,3 +42,7 @@
 - `node living_world/studies/w7-sharing.mjs` 生成逐种子数据。另用试玩入口的分岔与回放函数核对 100 个种子各两种对照，200 组与批量结果一致。
 - `node living_world/tests/browser-w7.cjs` 在隔离 Chromium 检查 1440、768、390 像素宽度，10 组检查通过。[浏览器记录](review/browser.json)。可用 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH` 指向已有的 Playwright 和 Chromium。
 - `python3 -m unittest discover -s living_world/tests` 通过 69 项。独立副本重跑 W6 浏览器 17 项全部通过，W6 符号实验结果逐字节相同。主动观察或快进哪一种更有趣，仍待试玩反馈。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #11](https://github.com/jjdak/VirtualPet/pull/11) 已合入 [main 的 6857394](https://github.com/jjdak/VirtualPet/commit/685739416530161e181012f3da1478f3318e9d5b)，[W7 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w7-sharing-2026-12-18) 指向该提交。合入前重新通过 18 项世界规则、69 项旧版回归和独立副本中的 10 组浏览器检查，100 个种子的结果逐字节一致。GitHub 未返回自动检查。已核对源提交 57a363d 的祖先关系、文件树和远端分支头，清理本地与远端开发分支。
