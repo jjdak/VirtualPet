@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
-    "date": "2026-11-22",
-    "quote": "先默认跟随小岚，把移动格子细分，让她走起来更连贯。按几个大的成长成就划分阶段，保留提醒一次和回看对照的玩法。",
-    "interpretation": "Follow individual residents and explain their current focus from their own observations and decisions. Player chooses when to intervene once and can compare the wait branch."
+    "date": "2026-12-18",
+    "quote": "先做生存与互助，看看小岚受到帮助后会不会主动帮助别人。不要预设剧情，保留玩家干预和平行世界对照。",
+    "interpretation": "Observe optional sharing under scarcity. Compare a missed transfer with omitting just the recipient learning update."
   },
-  "activeTrack": "living-world-w6",
+  "activeTrack": "living-world-w7",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W6-resident-tile-world",
-    "status": "merged_and_tagged",
-    "nextAction": "Play the close-follow scene and compare later choices and achievements in both worlds.",
+    "id": "W7-survival-and-sharing",
+    "status": "verified_locally",
+    "nextAction": "Review the W7 pull request and try the two branches of a sharing decision.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -821,5 +821,21 @@
     "mergeCommit": "f768a1a806081e5d5597beeca5698ac2e14f7ffa",
     "milestoneTag": "living-world-w6-tile-world-2026-11-22",
     "featureBranchCleaned": true
+  },
+  "livingWorldW7": {
+    "plan": "docs/sim/living-world/w7/PLAN.md",
+    "progress": "docs/sim/living-world/w7/PROGRESS.md",
+    "launch": "./living_world/w7.command",
+    "url": "http://127.0.0.1:4201/w7/",
+    "ownerAccepted": false,
+    "validation": {
+      "worldTests": 18,
+      "pythonTests": 69,
+      "browserChecks": 10,
+      "w6BrowserChecks": 17,
+      "seeds": 100,
+      "matched": 61
+    },
+    "observation": "After the first meal from a resident, 25 of 61 shared within 300 steps. Comparing with omission of that learning update, 6 gave more, 53 the same, 2 less."
   }
 }
