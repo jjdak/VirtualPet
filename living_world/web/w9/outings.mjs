@@ -3,7 +3,7 @@ import { outlook } from '../w7/survival.mjs';
 import { ids, policy as trustPolicy, trust, ties, warmup } from '../w8/relations.mjs';
 
 const samePlace = (a, b) => a.x === b.x && a.y === b.y;
-const ready = (w, p) => p.phase === 'rest' && !p.visit && p.readyAt <= w.tick;
+const ready = (w, p) => p.phase === 'rest' && !p.visit && !p.rally && p.readyAt <= w.tick;
 const urgent = p => p.pack === 0 && p.hunger >= 68;
 const expectation = (w, p, id) => w.social.individual ? trust(p, id) : outlook(p);
 
@@ -104,9 +104,14 @@ function setOut(w, host, guests) {
     depart(w, host, plan);
     return;
   }
+  travelTogether(w, host, entries);
+}
+
+export function travelTogether(w, host, entries, rally) {
   const members = entries.map(e => e.person.id).sort().join('');
   const pace = Math.max(...entries.map(e => e.person.traits.speed));
-  const party = { members, pace, place: plan.place, departure: w.tick, host: host.id };
+  const party = { members, pace, place: entries[0].decision.place, departure: w.tick, host: host.id };
+  if (rally) party.rally = rally;
   for (const { person, decision } of entries) {
     person.visit = null;
     depart(w, person, decision);
@@ -118,7 +123,7 @@ function setOut(w, host, guests) {
   log(w, 'depart', party);
 }
 
-export function prepareTrips(w, chooseHost) {
+export function prepareTrips(w, chooseHost, gather) {
   const people = Object.values(w.residents);
   // Resolve prior commitments before making new ones. Everyone at a door
   // on the same tick has a chance to join the same departure.
@@ -158,6 +163,7 @@ export function prepareTrips(w, chooseHost) {
     }
   }
   for (const [host, guests] of doors) setOut(w, host, guests);
+  gather?.(w);
   if (w.outings.mode !== 'solo') {
     for (const p of people) if (ready(w, p)) startVisit(w, p, chooseHost);
   }

@@ -167,7 +167,9 @@ export function advance(w, intervention, policy) {
 
 export function intervene(w, action) {
   if (w.input || !action || w.tick !== action.tick) return false;
-  if (action.kind === 'hint' && Object.hasOwn(PLACES, action.target)) {
+  if (action.kind === 'extend' && w.rally && Object.hasOwn(w.rally.active, action.target)) {
+    w.rally.active[action.target].end += 3;
+  } else if (action.kind === 'hint' && Object.hasOwn(PLACES, action.target)) {
     if (!suggest(w, action.target)) return false;
   } else if (action.kind === 'food' && Object.hasOwn(NAMES, action.target)) {
     const p = w.residents[action.target];

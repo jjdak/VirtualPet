@@ -1,0 +1,36 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "one extension, two late guests and a solo control",
+    "replaying an old round preserves the furthest save",
+    "more waiting can break up a pair",
+    "harvest and matched reply without intervention",
+    "three-period comparison and restore",
+    "keyboard selection and layout at 768px",
+    "keyboard selection and layout at 390px",
+    "map hit after switching to overview",
+    "single fork and reload for off (off)",
+    "single fork and reload for miss (miss)",
+    "single fork and reload for direct (direct)",
+    "single fork and reload for meal (forget)",
+    "single fork and reload for giving (giving)",
+    "single fork and reload for baseline (baseline)",
+    "single fork and reload for solo (solo)",
+    "single fork and reload for food (food)",
+    "single fork and reload for hint (hint)",
+    "single fork and reload for pooled (pooled)",
+    "single fork and reload for seek (forget)",
+    "single fork and reload for seek (skip)"
+  ],
+  "record": {
+    "version": 8,
+    "seed": 176,
+    "tick": 49,
+    "action": {
+      "tick": 30,
+      "kind": "extend",
+      "target": "B"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,15 @@
+#gathering { margin: 14px 0 20px }
+#round { background: #f6e7c7; border-left: 3px solid #ac7434; padding: 10px 14px; margin: 10px 0 }
+#meetings { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px }
+#meetings > div { padding: 14px; background: #e4ebd7; border-radius: 10px; line-height: 1.65; font-size: 14px }
+#meetings > div + div { background: #ece6d6 }
+#meetings > div > div { display: grid; grid-template-columns: 5em auto; margin-top: 5px }
+#meetings [data-kind=arrive], #meetings [data-kind=depart] { color: #235337; font-weight: bold }
+#meetings [data-kind=hungry], #meetings [data-kind=alone] { color: #8f4e26 }
+#meetings > div > small { display: block; border-top: 1px solid #c2c7ae; margin: 10px 0 6px; padding-top: 6px }
+#result, #call { background: #f4dfb4; border-color: #c2a46e }
+#extend:disabled { background: #dcdac6; color: #52614a; opacity: 1; border-color: transparent }
+@media (max-width: 680px) {
+  #meetings { grid-auto-flow: row }
+  #gathering button { padding-inline: 7px }
+}

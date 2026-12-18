@@ -310,7 +310,7 @@ export function moveToward(person, destination) {
 }
 
 function act(world,person,rules) {
-  if (person.visit) return;
+  if (person.visit || person.rally) return;
   if (person.phase==='rest') {
     if (world.tick>=person.readyAt) depart(world,person);
     return;

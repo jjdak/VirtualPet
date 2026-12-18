@@ -83,6 +83,7 @@ export function previewTrip(pair, limit) {
     const w = preview.actual;
     const trip = w.outings.events.findLast(e => e.type === 'depart' && e.tick === w.tick);
     if (!trip) continue;
+    if (trip.rally) return { begin:Math.max(start,trip.rally), actor:trip.host, departure:trip.tick };
     const visits = [...trip.members].filter(id => id !== trip.host)
       .map(id => ({ id, tick: w.residents[id].lastVisit.start })).sort((a, b) => a.tick - b.tick);
     return { begin: Math.max(start, visits[0].tick), actor: visits[0].id, departure: trip.tick };
