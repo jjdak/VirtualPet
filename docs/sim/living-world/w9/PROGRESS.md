@@ -50,3 +50,7 @@ node living_world/tests/browser-w9.cjs
 ```
 
 浏览器检查复用 Playwright 和 Chromium，模块在外部时设 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH`。30 项规则测试、[W9 浏览器 13 组](review/browser.json)通过，涵盖自动停步、独行对照、一次干预、回看、刷新、地图选人和 1440 / 768 / 390 像素布局。隔离副本中 W6、W7、W8 浏览器分别通过 17、10、11 组，W8 研究重跑与归档逐字节相同。W9 三组复跑文件摘要一致。另对所有评估种子逐步比对 W9 从出生独行与 W8，30 万步内四人的位置、饥饿、余粮和累计送粮均一致，末尾各时段的分粮与机会也一致。以上为本机验证。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #15](https://github.com/jjdak/VirtualPet/pull/15) 合入 [main 的 3fcada4](https://github.com/jjdak/VirtualPet/commit/3fcada496e34a6655ee736fe3f935be2cef20a33)。[W9 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w9-foraging-2026-12-18) 指向这个合入点。合入前复验 30 项规则、13 组 Chromium 检查，100 个起点三组实验逐字节复现。GitHub 未返回自动检查。已确认 ac3fa09 为合入点祖先且文件树一致，核对远端头后清理本地和远端开发分支。主观体验待反馈。
