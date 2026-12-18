@@ -39,7 +39,7 @@ function notice(w) {
   }
 }
 
-function startVisit(w, p) {
+function startVisit(w, p, chooseHost) {
   if (urgent(p) || draw(w.seed, 'visit', p.id, w.tick) >= 0.32 + p.care * 0.45) return;
   const candidates = ids.filter(id => p.familiar[id] >= 3);
   if (!candidates.length) return;
@@ -57,6 +57,7 @@ function startVisit(w, p) {
       }
     }
   }
+  if (chooseHost) host = chooseHost(w, p, candidates, roll, host);
   const visit = {
     host, start: w.tick, met: false, waited: 0, patience: 3 + Math.round(5 * p.care),
     nearby: p.familiar[host], trust: expectation(w, p, host), fallback,
@@ -117,7 +118,7 @@ function setOut(w, host, guests) {
   log(w, 'depart', party);
 }
 
-function prepareTrips(w) {
+export function prepareTrips(w, chooseHost) {
   const people = Object.values(w.residents);
   // Resolve prior commitments before making new ones. Everyone at a door
   // on the same tick has a chance to join the same departure.
@@ -158,7 +159,7 @@ function prepareTrips(w) {
   }
   for (const [host, guests] of doors) setOut(w, host, guests);
   if (w.outings.mode !== 'solo') {
-    for (const p of people) if (ready(w, p)) startVisit(w, p);
+    for (const p of people) if (ready(w, p)) startVisit(w, p, chooseHost);
   }
 }
 

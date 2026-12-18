@@ -5,7 +5,9 @@ import { start, next, fork, recipe, rewind, restore, seekHelp } from '../w7/time
 import { policy as trustPolicy, ids, trust, ties, horizon, period } from './relations.mjs';
 
 const outings = document.body.hasAttribute('data-outings') ? await import('../w9/view.mjs') : null;
-const policy = outings?.policy ?? trustPolicy;
+const learning = document.body.hasAttribute('data-learning') ? await import('../w10/view.mjs') : null;
+const policy = learning?.policy ?? outings?.policy ?? trustPolicy;
+const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
 
 const $ = id => document.getElementById(id);
@@ -17,7 +19,7 @@ const element = (tag, content = '') => {
   return node;
 };
 const names = members => [...members].map(id => NAMES[id]).join('、');
-const key = outings ? 'virtualpet-w9' : 'virtualpet-w8';
+const key = learning ? 'virtualpet-w10' : outings ? 'virtualpet-w9' : 'virtualpet-w8';
 const beat = 330;
 let latest, view, timer, loading;
 let selected = 'B', following = true, saveError = '';
@@ -157,6 +159,7 @@ function renderPeriod(w, label) {
   const box = element('article');
   const { windows, pairs, groups } = ties(w);
   box.append(element('h3', label));
+  learning?.periodNotes(box, w);
   outings?.periodNotes(box, w);
   if (windows.length < 2) {
     box.append(element('small', '已记下 ' + windows.length + ' 个完整时段，还需继续观察。'));
@@ -186,8 +189,9 @@ function compare() {
   $('present').hidden = view === latest;
   const pooled = action?.kind === 'pooled';
   const solo = action?.kind === 'solo';
-  const left = solo || (!paired && outings) ? '主动寻伴' : !paired || pooled ? '按人记忆' : helper ? '自然发生' : '你的干预';
-  const right = solo ? '各自出发' : pooled ? '总体经验' : helper ? (action.kind === 'skip' ? '跳过转交' : '略过学习') : '一直旁观';
+  const baseline = action?.kind === 'baseline';
+  const left = baseline ? '记得同行经历' : solo || (!paired && outings) ? '主动寻伴' : !paired || pooled ? '按人记忆' : helper ? '自然发生' : '你的干预';
+  const right = baseline ? '只看相处和分粮' : solo ? '各自出发' : pooled ? '总体经验' : helper ? (action.kind === 'skip' ? '跳过转交' : '略过学习') : '一直旁观';
   text('left-label', left);
   text('right-label', right);
   $('branch').options[0].text = left;
@@ -196,6 +200,7 @@ function compare() {
   if (paired) {
     let note;
     if (pending) note = '已回到分岔前，继续会重现这次分岔。';
+    else if (baseline) note = '两边都记得谁分过粮。右边从现在起选人时不考虑等了多久、一起出门有没有采到。';
     else if (solo) note = '左边可以主动找人。右边从这一步起不再发起新邀约，已经在路上的人会走完这一趟。';
     else if (pooled) note = '左边记得每个人怎样回应。右边仍记下往来，求助和分享时只用总体经验。';
     else if (helper) note = NAMES[helper] + '给了小岚一份粮。右边' +
@@ -212,6 +217,10 @@ function compare() {
   text('progress', tick < horizon ? '在两个连续时段，看看谁每段都互相给过粮。' :
     '下方按时段列出双向给过粮的组合。');
   if (outings) text('progress', '只计结伴抵达的旅程。持续同行和彼此分粮分别统计。');
+  if (learning) {
+    text('span', tick < firstCheck ? '第 ' + firstCheck + ' 步首次判断' : '最近三段完整往来');
+    text('progress', '每段都至少同行两趟、互相给过粮，连续三段才记为稳定搭档。');
+  }
   const d = actual.decisions.find(changed);
   $('reason').hidden = !d;
   if (d) text('reason', (paired ? '左边 · ' : '') + explain(d));
@@ -222,11 +231,12 @@ function draw(animate = false) {
   text('save', saveError || (view === latest ? '种子 ' + latest.actual.seed + ' · 本机自动保存' : '正在回看 · 已保留最新进度'));
   text('play', timer ? '暂停' : '继续观察');
   text('camera', following ? '看全景' : '跟随' + NAMES[selected]);
-  text('season', view.actual.tick < horizon ? (outings ? '看长期搭档' : '看长期往来') : '再看一段');
+  text('season', view.actual.tick < firstCheck ? (outings ? '看长期搭档' : '看长期往来') : '再看一段');
   compare();
   drawMap('actual', animate);
   if (view.other) drawMap('other', animate);
   const w = view[$('branch').value];
+  learning?.showChoice(w, selected, view.other ? $('branch').selectedOptions[0].text : '');
   outings?.trail(w, view.other ? $('branch').selectedOptions[0].text + ' · ' : '');
   inspect(w);
   text('stock', (view.other ? $('branch').selectedOptions[0].text + ' · ' : '') + Object.values(w.places)
@@ -275,6 +285,24 @@ $('step').onclick = () => {
   move();
   pause();
 };
+if (learning) {
+  $('baseline').onclick = () => {
+    fork(view, 'baseline', null);
+    pause();
+  };
+  $('switch').onclick = () => {
+    following = true;
+    $('branch').value = 'actual';
+    for (let i = 0; i < period; i++) {
+      move();
+      const choice = view.actual.residents[selected].visitChoice;
+      if (choice?.tick === view.actual.tick && choice.host !== choice.original) {
+        return pause();
+      }
+    }
+    pause('又过了 ' + period + ' 步，' + NAMES[selected] + '没有因等待或收获改选拜访对象。');
+  };
+}
 if (outings) {
   $('solo').onclick = () => {
     fork(view, 'solo', null);
@@ -308,7 +336,7 @@ if (outings) {
 };
 $('season').onclick = () => {
   const tick = view.actual.tick;
-  const until = tick < horizon ? horizon : tick + period - (tick - horizon) % period;
+  const until = tick < firstCheck ? firstCheck : tick + period - (tick - firstCheck) % period;
   while (view.actual.tick < until) move();
   pause();
 };
