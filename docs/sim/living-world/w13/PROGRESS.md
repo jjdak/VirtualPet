@@ -74,3 +74,7 @@ node living_world/tests/browser-w13.cjs
 ```
 
 本机 65 项规则测试通过，其中 W13 有 12 项。[Chromium 19 组检查](review/browser.json)含干预、存档、回放、键盘、桌面、768 与 [390 像素布局](review/mobile.png)。W6–W12 在隔离副本中另通过 101 组。复用已有 Playwright，可指定 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH`。W12 与 W13 的研究数据均在隔离副本逐字节复现。主样本只凭亲历的一侧还与 W12 逐步比对了 420000 步，位置、饥饿、背包、收送粮、拜访对象和求助决定一致。主观体验待玩家反馈。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #23](https://github.com/jjdak/VirtualPet/pull/23) 已合入 [main 的 970275d](https://github.com/jjdak/VirtualPet/commit/970275dd250d6a839c9efa6f3f565e5b1c44bb98)。[W13 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w13-reputation-2026-12-18) 已核对远端指向。合入前再次通过 65 项规则测试、19 组 Chromium 检查，隔离副本逐字节复现研究数据。GitHub 未返回自动检查。源提交 3196f15 已确认包含在 main 中，文件树一致。清理前核对了本地和远端分支头，已删除两端的开发分支。体验待反馈。
