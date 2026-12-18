@@ -87,3 +87,7 @@ node living_world/tests/browser-w14.cjs
 本机 76 项规则测试通过，其中 11 项为 W14。覆盖迟到、反向结果、饥饿退出、独立选址、途中切换、旧版兼容、三段抵达、逐步移动、重复承诺和粮食守恒。每个关闭集合的终点都剔除新增记录并与 W13 的完整状态核对。隔离副本逐字节复现 W13 和 W14 研究文件。
 
 [Chromium 20 组检查](review/browser.json)含等待与放弃、改选、三段对照、存档恢复、旧干预、键盘与 768 和 [390 像素布局](review/mobile.png)。长存档分段恢复时，首次检查读取过早，已改为等到目标步数再核对存档和页面。W6–W13 隔离回归另通过 120 组。沿用已有 Playwright 与 Chromium，可配置 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH`。主观体验待反馈。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #25](https://github.com/jjdak/VirtualPet/pull/25) 已合入 [main 的 01046c7](https://github.com/jjdak/VirtualPet/commit/01046c788e0ea7cf565c61098993bfcab68ce62e)。[W14 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w14-gathering-2026-12-18) 已核对远端指向。合入前再次通过 76 项规则测试、20 组 Chromium 检查，隔离副本逐字节复现研究数据。GitHub 未返回自动检查。已确认源提交 92812b6 是 main 的祖先，文件树一致。核对分支头后已清理本地和远端开发分支。体验待反馈。
