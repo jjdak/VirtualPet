@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "让居民根据相处经历学会区分谁值得信任，看看能不能自然形成长期伙伴和小团体。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Keep resident-specific trust directional. Compare with pooled experience and observe persistent reciprocal sharing without assigning partners."
+    "quote": "让居民能主动寻找熟悉的同伴、等待和结伴觅食，看看能不能自然形成长期伙伴和小团体。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Observe voluntary visits, bounded waiting and joint arrivals. Keep repeated journeys and reciprocal aid separate."
   },
-  "activeTrack": "living-world-w8",
+  "activeTrack": "living-world-w9",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W8-individual-trust",
-    "status": "merged_and_tagged",
-    "nextAction": "W9: test whether seeking familiar residents, waiting and foraging together affect persistent ties.",
+    "id": "W9-joint-foraging",
+    "status": "verified_locally",
+    "nextAction": "Review W9 and play seeds 5, 14 and 9019. Consider comparing learned visit costs with the current rules.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -864,5 +864,24 @@
     "milestoneTag": "living-world-w8-trust-2026-12-18",
     "featureBranchCleaned": true,
     "status": "merged_and_tagged"
+  },
+  "livingWorldW9": {
+    "plan": "docs/sim/living-world/w9/PLAN.md",
+    "progress": "docs/sim/living-world/w9/PROGRESS.md",
+    "launch": "./living_world/w9.command",
+    "url": "http://127.0.0.1:4203/w9/",
+    "ownerAccepted": false,
+    "validation": {
+      "worldTests": 30,
+      "browserChecks": 13,
+      "w6BrowserChecks": 17,
+      "w7BrowserChecks": 10,
+      "w8BrowserChecks": 11,
+      "w8ControlSteps": 300000,
+      "seeds": 100,
+      "conditions": 3
+    },
+    "observation": "Sustained journeys in 31 familiar vs 33 uniform worlds. Sustained reciprocal sharing in 22 familiar vs 35 solo worlds. In 10 familiar worlds at least one pair met both criteria. No sustained trios.",
+    "status": "verified_locally"
   }
 }

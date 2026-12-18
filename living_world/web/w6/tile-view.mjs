@@ -124,6 +124,7 @@ export const cueNames = {
   rest: "歇息", listen: "留意符号", hint: "留意你的建议",
   explore: "去探索", forage: "去找食物", return: "回营地",
   share: "分出一份", receive: "收到食物", keep: "留粮", hungry: "饿了",
+  seek: "去找同伴", wait: "等同伴", together: "结伴觅食",
 };
 
 function drawCue(ctx, cue, x, y) {
@@ -132,7 +133,19 @@ function drawCue(ctx, cue, x, y) {
   ctx.strokeStyle = "#44533e";
   ctx.lineWidth = 1.25;
   ctx.beginPath();
-  if (cue === "share" || cue === "receive") {
+  if (cue === "together") {
+    for (const dx of [-3, 3]) {
+      rect(ctx, "#3b6652", x + dx - 1.5, y - 5, 3, 3);
+      rect(ctx, "#3b6652", x + dx - 2, y - 1, 4, 4);
+    }
+    return;
+  } else if (cue === "wait") {
+    ctx.arc(x, y - 1, 4.5, 0, Math.PI * 2);
+    ctx.moveTo(x, y - 4); ctx.lineTo(x, y - 1); ctx.lineTo(x + 2.5, y);
+  } else if (cue === "seek") {
+    ctx.arc(x - 1, y - 2, 3.5, 0, Math.PI * 2);
+    ctx.moveTo(x + 1.5, y + .5); ctx.lineTo(x + 5, y + 4);
+  } else if (cue === "share" || cue === "receive") {
     ctx.fillStyle = cue === "share" ? "#be553c" : "#497962";
     ctx.moveTo(x, y + 4);
     ctx.bezierCurveTo(x - 11, y - 3, x - 3, y - 8, x, y - 4);
@@ -172,8 +185,9 @@ function drawCue(ctx, cue, x, y) {
 
 function pose(person, group) {
   const slot = group.indexOf(person);
-  const offsetX = group.length > 1 ? (slot % 2 ? 9 : -9) : 0;
-  const offsetY = group.length > 2 ? (slot > 1 ? 7 : -6) : 0;
+  const row = person.familiar && group.length > 2;
+  const offsetX = row ? (slot - (group.length - 1) / 2) * 17 : group.length > 1 ? (slot % 2 ? 9 : -9) : 0;
+  const offsetY = !row && group.length > 2 ? (slot > 1 ? 7 : -6) : 0;
   const centerX = person.x * stride + 24, centerY = person.y * stride + 24;
   return {x: centerX + offsetX, y: centerY + offsetY, centerX, centerY};
 }
@@ -270,14 +284,15 @@ export function createTileView(canvas, summary, beat, select) {
       const group = residents.filter((peer) => peer.x === person.x && peer.y === person.y);
       const to = pose(person, group);
       const old = tracks.get(person.id);
-      if (tween && old && old.to.x === to.x && old.to.y === to.y) return [person.id, old];
+      const pace = person.party?.pace ?? person.traits.speed;
+      if (tween && old && old.to.x === to.x && old.to.y === to.y) return [person.id, {...old, pace}];
       const from = tween && old ? between(old, now) : to;
       const adjacent = old && Math.abs(old.tileX - person.x) + Math.abs(old.tileY - person.y) === 1;
       const sameTile = old && old.tileX === person.x && old.tileY === person.y;
       let duration = 0;
-      if (tween && adjacent) duration = beat * person.traits.speed;
+      if (tween && adjacent) duration = beat * (person.party?.pace ?? old.pace);
       if (tween && sameTile) duration = beat / 3;
-      return [person.id, {to, from, start: now, duration, walking: adjacent, tileX: person.x, tileY: person.y}];
+      return [person.id, {to, from, start: now, duration, pace, walking: adjacent, tileX: person.x, tileY: person.y}];
     }));
     paint(now);
   }

@@ -157,7 +157,7 @@ function meet(w, intervention, policy) {
 
 export function advance(w, intervention, policy) {
   w.decisions = [];
-  if (!step(w, rules)) return false;
+  if (!step(w, rules, policy)) return false;
   meet(w, intervention, policy);
   policy?.record(w);
   return true;
