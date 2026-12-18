@@ -63,6 +63,7 @@ export function next(pair) {
   }
   advance(actual, null, pair.policy);
   if (other) advance(other, treatment, pair.policy);
+  pair.policy?.afterStep?.(pair);
 }
 
 // Look ahead on a disposable copy. The fork is made immediately before a

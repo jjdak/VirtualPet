@@ -1,0 +1,31 @@
+#trace { margin: 16px 0 20px }
+#trace-age { font-size: 14px; color: var(--muted) }
+#moment { margin: 10px 0; padding: 10px 14px; border-left: 3px solid #b27b3b; background: #f5e6c4 }
+#returns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#returns > div { background: #e3ebd4; padding: 14px 16px; border-radius: 10px }
+#returns > div + div { background: #ebe6d6 }
+#returns small { display: block; margin-top: 5px }
+#returns p { margin-top: 4px }
+#events { margin: 12px 0 20px }
+#events > div { display: flex; align-items: center; gap: 12px; padding: 4px 0 }
+#trace button { min-height: 32px; padding: 4px 7px; width: 68px; flex-shrink: 0; font-variant-numeric: tabular-nums }
+#trace h3 { margin-bottom: 5px }
+#scores { margin: 10px 0 }
+#scores > div { display: grid; grid-template-columns: 72px repeat(3,minmax(0,1fr)); align-items: center; gap: 10px; padding: 3px 0 }
+#scores span { background: linear-gradient(to right,#bfd3aa var(--score),#ecebdc var(--score)); line-height: 27px; padding-left: 8px; font-size: 14px; font-variant-numeric: tabular-nums; border-radius: 4px }
+#scores span + span { background-image: linear-gradient(to right,#d5c7a5 var(--score),#ecebdc var(--score)) }
+#scores span:last-child { background-image: linear-gradient(to right,#cbdad6 var(--score),#ecebdc var(--score)) }
+#duration { color: var(--muted) }
+#check-wrap { background: #e4ebe3; padding: 12px; margin: 10px 0; border-radius: 8px }
+#trace #check-return { width: auto; background: var(--green); color: white; padding: 6px 12px }
+#return-result { margin-top: 6px }
+.toolbar [data-stop="gift"] { background: #f2deb3; border-color: #c3a369 }
+.more-controls { justify-content: start; margin-top: 18px }
+@media (max-width: 600px) {
+  #returns > div { padding: 10px }
+  #returns p, #returns small { font-size: 12px; line-height: 1.6 }
+  #scores > div { gap: 4px }
+  #events > div { gap: 7px }
+  #trace button { width: 62px; min-height: 36px }
+  .toolbar [data-stop="end"] { grid-column: 1 / -1 }
+}
