@@ -66,3 +66,7 @@ node living_world/tests/browser-w10.cjs
 - 38 项规则通过，其中 8 项 W10。覆盖等待结算、三人同行的个人收获、各因素独立影响、改选前证据、跨段身份、分粮机会、分岔与回放。
 - [W10 Chromium 14 组](review/browser.json)通过，含 1440、768、390 像素布局、改选、长期记录、自动同行和干预恢复。复用 Playwright，可设 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH`。W6–W9 在隔离副本中分别通过 17、10、11、13 组。
 - 逐步比对本轮 100 个基线世界与 W9 的 42 万步，四人坐标、饥饿、背包、累计给粮、拜访对象、同行成员一致，终点往来和出行记录一致。旧 W9 实验逐字节复现。W10 两次运行的原有逐世界字段、汇总与配对计数一致。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #17](https://github.com/jjdak/VirtualPet/pull/17) 合入 [main 的 570927e](https://github.com/jjdak/VirtualPet/commit/570927ecd08f1f28ce8b671e07cc11841197ddea)。[W10 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w10-partner-learning-2026-12-18) 指向该合入点。合入前复验 38 项规则、14 组 Chromium 检查，100 个起点五组实验逐字节复现。GitHub 未返回自动检查。确认 a800990 为合入点祖先且文件树一致，核对远端分支头后清理本地和远端开发分支。主观体验待反馈。
