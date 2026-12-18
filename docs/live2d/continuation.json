@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W11-help-preference",
-    "status": "verified_locally",
-    "nextAction": "Review W11 and play seed 1. Consider tracking how long a single remembered transfer affects later decisions.",
+    "status": "merged_and_tagged",
+    "nextAction": "W12: trace a single learned meal, later reciprocity and changes affecting other residents.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -930,6 +930,11 @@
       "conditions": 3
     },
     "observation": "115 of 400 donors favored the same person at three fixed checks. 26 of those had no request history with that person. In 64 of 89 first-meal comparisons remembering the meal increased willingness toward the donor alone.",
-    "status": "verified_locally"
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/19",
+    "implementationCommit": "a311aa28a7f262aa3443099382df23e55cd9309f",
+    "mergeCommit": "f04c4c540509f20391cb9193cd884748a318cff8",
+    "milestoneTag": "living-world-w11-help-preference-2026-12-18",
+    "featureBranchCleaned": true
   }
 }

@@ -53,3 +53,7 @@ node living_world/tests/browser-w11.cjs
 ```
 
 45 项规则测试通过，其中 W11 新增 7 项，含身份对称、交换记忆、共同随机数、分岔重放和旧版一致性。[W11 浏览器 17 组检查](review/browser.json)通过，覆盖 1440、768、390 像素、两种新入口、真实选择和恢复。复用 Playwright，可设 `PLAYWRIGHT_MODULE_PATH` 与 `PLAYWRIGHT_BROWSERS_PATH`。隔离副本中 W6–W10 分别通过 17、10、11、13、14 组。逐步比对默认 W11 与 W10 的 42 万步，位置、饥饿、背包、送粮、拜访、同行、每次分粮判断及去除观察记录后的终局状态均一致。W10、W11 实验各自逐字节复现。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #19](https://github.com/jjdak/VirtualPet/pull/19) 合入 [main 的 f04c4c5](https://github.com/jjdak/VirtualPet/commit/f04c4c540509f20391cb9193cd884748a318cff8)。[W11 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w11-help-preference-2026-12-18) 指向此合入点。合入前复验 45 项规则和 17 组 Chromium 检查，主实验与单次受助实验逐字节复现。GitHub 未返回自动检查。核对源提交 a311aa2 的祖先关系、文件树及远端头后，已清理本地和远端开发分支。主观体验待反馈。
