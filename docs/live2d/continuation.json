@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W9-joint-foraging",
-    "status": "verified_locally",
-    "nextAction": "Review W9 and play seeds 5, 14 and 9019. Consider comparing learned visit costs with the current rules.",
+    "status": "merged_and_tagged",
+    "nextAction": "W10: test whether learning from waiting, empty harvests and received food changes partner stability.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -882,6 +882,11 @@
       "conditions": 3
     },
     "observation": "Sustained journeys in 31 familiar vs 33 uniform worlds. Sustained reciprocal sharing in 22 familiar vs 35 solo worlds. In 10 familiar worlds at least one pair met both criteria. No sustained trios.",
-    "status": "verified_locally"
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/15",
+    "implementationCommit": "ac3fa092c4717bfccaf887b64f8a53c9aa2c2bcc",
+    "mergeCommit": "3fcada496e34a6655ee736fe3f935be2cef20a33",
+    "milestoneTag": "living-world-w9-foraging-2026-12-18",
+    "featureBranchCleaned": true
   }
 }
