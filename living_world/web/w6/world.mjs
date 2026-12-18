@@ -171,7 +171,7 @@ function eligibleSites(world,person) {
   return eligible.length ? eligible : SITES;
 }
 
-export function decide(world,person,invitation) {
+export function decide(world,person,invitation,suggestions) {
   const {seed,tick} = world;
   const sites = eligibleSites(world,person);
   const incoming = person.incoming ? {...person.incoming} : null;
@@ -201,7 +201,7 @@ export function decide(world,person,invitation) {
     const bonus = hint?.place===place ? 0.52 : 0;
     const company = invitation?.place === place ? invitation.weight : 0;
     const tie = 0.10*draw(seed,'choice-tie',tick,person.id,place);
-    const adjustment = tie + company;
+    const adjustment = tie + company + (suggestions?.[place] ?? 0);
     known[place].score = combined+bonus+adjustment;
     return [place,{actual:known[place].score, muted:own+bonus+adjustment, noHint:combined+adjustment}];
   }));

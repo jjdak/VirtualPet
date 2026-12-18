@@ -41,7 +41,7 @@ function candidates(w, host, asked) {
 
 // Choose locally among familiar residents. Never read the reputation board.
 // A round keeps its original rules even if the player changes future rounds.
-function invite(w,m) {
+function invite(w,m,talk) {
   const host = w.residents[m.host];
   const pool = candidates(w,host,m.asked);
   while (pool.length && m.guests.length < 2) {
@@ -53,8 +53,10 @@ function invite(w,m) {
     const support = score(w,p,host.id,m.mode);
     const mean = score(w,p,host.id,'neutral');
     const sample = draw(w.seed,'reply',w.tick,host.id,p.id);
-    const accept = belief => sample < 0.36 + p.care*0.5 + belief*0.85 - p.hunger/300;
+    const reply = talk?.reply(w,m,p);
+    const accept = belief => sample < 0.36 + p.care*0.5 + belief*0.85 - p.hunger/300 + (reply?.adjustment ?? 0);
     const yes = accept(support);
+    if (reply) reply.yes = yes;
     const changed = yes !== accept(mean);
     if (changed) w.rally.totals[yes ? 'gained' : 'lost']++;
     log(w,m,'invite',{id:p.id, support, mean, sample, yes, changed});
@@ -66,7 +68,7 @@ function invite(w,m) {
   }
 }
 
-function open(w,host) {
+function open(w,host,talk) {
   if (!free(host) || host.readyAt > w.tick || !candidates(w,host,[]).length) return;
   if (draw(w.seed,'gather',w.tick,host.id) >= 0.33 + host.care*0.55) return;
   const m = {host:host.id, start:w.tick, end:w.tick+4+Math.round(6*host.care),
@@ -74,7 +76,8 @@ function open(w,host) {
   host.rally = host.id;
   w.rally.active[host.id] = m;
   log(w,m,'open',{end:m.end});
-  invite(w,m);
+  talk?.open(w,m,host);
+  invite(w,m,talk);
 }
 
 // Release an individual exactly once, from their physical tile.
@@ -84,11 +87,11 @@ function leave(w,m,p,reason,decision) {
   depart(w,p,decision);
 }
 
-function finish(w,m,reason) {
+function finish(w,m,reason,talk) {
   const host = w.residents[m.host];
   host.rally = null;
   delete w.rally.active[host.id];
-  const plan = decide(w,host);
+  const plan = talk?.choose(w,m,host,reason) ?? decide(w,host);
   const entries = [{person:host, decision:plan}];
   if (reason) log(w,m,reason,{id:host.id});
   for (const g of m.guests) {
@@ -106,14 +109,15 @@ function finish(w,m,reason) {
     p.rally = null;
     entries.push({person:p,decision});
   }
+  talk?.depart(w,m,entries);
   if (entries.length === 1) return leave(w,m,host,'alone',plan);
   travelTogether(w,host,entries,m.start);
   log(w,m,'depart',{members:host.party.members,place:plan.place});
 }
 
-function progress(w,m) {
+function progress(w,m,talk) {
   const host = w.residents[m.host];
-  if (hungry(host)) return finish(w,m,'hungry');
+  if (hungry(host)) return finish(w,m,'hungry',talk);
   m.guests = m.guests.filter(g => {
     const p = w.residents[g.id];
     if (hungry(p) || (g.arrived !== null && w.tick-g.arrived >= g.patience)) {
@@ -132,20 +136,20 @@ function progress(w,m) {
   });
   if (m.guests.length === 2 && m.guests.every(g => g.arrived !== null)) {
     log(w,m,'full');
-    return finish(w,m);
+    return finish(w,m,null,talk);
   }
-  if (w.tick >= m.end) return finish(w,m,'timeout');
-  invite(w,m);
+  if (w.tick >= m.end) return finish(w,m,'timeout',talk);
+  invite(w,m,talk);
   if (w.tick === m.start+1) log(w,m,'wait');
 }
 
-function gather(w) {
+function gather(w,talk) {
   if (w.rally.mode === 'off' && !Object.keys(w.rally.active).length) return;
   const priority = id => draw(w.seed,'gather-order',w.tick,id);
   const order = [...ids].sort((a,b)=>priority(a)-priority(b));
-  for (const id of order) if (w.rally.active[id]) progress(w,w.rally.active[id]);
+  for (const id of order) if (w.rally.active[id]) progress(w,w.rally.active[id],talk);
   if (w.rally.mode === 'off' || w.outings.mode === 'solo') return;
-  for (const id of order) open(w,w.residents[id]);
+  for (const id of order) open(w,w.residents[id],talk);
 }
 
 function record(w,treatment) {
@@ -168,5 +172,9 @@ function record(w,treatment) {
   }
 }
 
+export function prepareGatherings(w,talk) {
+  prepareTrips(w,chooseHost,world => gather(world,talk));
+}
+
 export const policy = { ...witness, version:8, initialize,
-  prepareTrips:w => prepareTrips(w,chooseHost,gather), record };
+  prepareTrips:w => prepareGatherings(w), record };
