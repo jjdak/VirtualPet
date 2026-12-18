@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "让居民通过旁观和亲身经历判断谁值得信任，看看能不能自然形成声誉和群体关系。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Compare private local observations with direct experience. Keep rankings read-only, check actual joint activity and allow one missed event."
+    "quote": "让居民能主动发起集合、邀请同伴、等待或放弃，看看信任能不能自然转化成稳定的群体行动。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Test voluntary local gatherings, independent decisions and real joint arrivals across three periods."
   },
-  "activeTrack": "living-world-w13",
+  "activeTrack": "living-world-w14",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W13-reputation",
-    "status": "merged_and_tagged",
-    "nextAction": "W14: test voluntary gatherings, invitations, waiting and abandoning plans against W13 and a trust-neutral gathering rule.",
+    "id": "W14-gathering",
+    "status": "verified_locally",
+    "nextAction": "Review W14 and try seeds 176 and 1. Discuss whether to let hosts propose destinations before guests decide.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -983,5 +983,25 @@
     "mergeCommit": "970275dd250d6a839c9efa6f3f565e5b1c44bb98",
     "milestoneTag": "living-world-w13-reputation-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW14": {
+    "plan": "docs/sim/living-world/w14/PLAN.md",
+    "progress": "docs/sim/living-world/w14/PROGRESS.md",
+    "launch": "./living_world/w14.command",
+    "url": "http://127.0.0.1:4208/w14/",
+    "ownerAccepted": false,
+    "status": "verified_locally",
+    "implementationCommit": "014c629a03968a211323e84b066f0d24412ccdd7",
+    "validation": {
+      "worldTests": 76,
+      "browserChecks": 20,
+      "priorBrowserChecks": 120,
+      "seeds": 100,
+      "conditions": 3,
+      "horizon": 4200,
+      "priorCircles": 4,
+      "followUp": 3600
+    },
+    "observation": "In personal, mean and no-call worlds, 46/47/11 had any trio arrivals after warmup and 0/1/0 had sustained trips by the same trio. None of the original four W13 trust circles traveled as a trio in the follow-up."
   }
 }
