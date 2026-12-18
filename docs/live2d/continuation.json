@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W15-shared-goals",
-    "status": "verified_locally",
-    "nextAction": "Review W15 and try seeds 15021 and 80. Discuss learning the reliability of route suggestions separately from food sharing.",
+    "status": "merged_and_tagged",
+    "nextAction": "W16: distinguish willingness to share from reliability of foraging advice and compare later social and route choices.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1014,7 +1014,7 @@
     "launch": "./living_world/w15.command",
     "url": "http://127.0.0.1:4209/w15/",
     "ownerAccepted": false,
-    "status": "verified_locally",
+    "status": "merged_and_tagged",
     "implementationCommit": "0619fdfb7b37160c511c1b4494d2c86425b3fca0",
     "validation": {
       "worldTests": 88,
@@ -1026,6 +1026,10 @@
       "firstReplySeeds": 100,
       "harvestReplays": 5
     },
-    "observation": "In 53 worlds the host adopted a counterproposal and arrived with its speaker, 94 trips in total. Five trips in three worlds also depended on personal trust under matched comparisons. Ignoring that suggestion restored a host harvest in three of those five cases."
+    "observation": "In 53 worlds the host adopted a counterproposal and arrived with its speaker, 94 trips in total. Five trips in three worlds also depended on personal trust under matched comparisons. Ignoring that suggestion restored a host harvest in three of those five cases.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/27",
+    "mergeCommit": "eb663b4a90da93fe01c945d28de853d3bc4ab56c",
+    "milestoneTag": "living-world-w15-shared-goals-2026-12-18",
+    "featureBranchCleaned": true
   }
 }
