@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W14-gathering",
-    "status": "verified_locally",
-    "nextAction": "Review W14 and try seeds 176 and 1. Discuss whether to let hosts propose destinations before guests decide.",
+    "status": "merged_and_tagged",
+    "nextAction": "W15: test destination proposals, individual replies and voluntary changes of plan.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -990,7 +990,7 @@
     "launch": "./living_world/w14.command",
     "url": "http://127.0.0.1:4208/w14/",
     "ownerAccepted": false,
-    "status": "verified_locally",
+    "status": "merged_and_tagged",
     "implementationCommit": "014c629a03968a211323e84b066f0d24412ccdd7",
     "validation": {
       "worldTests": 76,
@@ -1002,6 +1002,10 @@
       "priorCircles": 4,
       "followUp": 3600
     },
-    "observation": "In personal, mean and no-call worlds, 46/47/11 had any trio arrivals after warmup and 0/1/0 had sustained trips by the same trio. None of the original four W13 trust circles traveled as a trio in the follow-up."
+    "observation": "In personal, mean and no-call worlds, 46/47/11 had any trio arrivals after warmup and 0/1/0 had sustained trips by the same trio. None of the original four W13 trust circles traveled as a trio in the follow-up.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/25",
+    "mergeCommit": "01046c788e0ea7cf565c61098993bfcab68ce62e",
+    "milestoneTag": "living-world-w14-gathering-2026-12-18",
+    "featureBranchCleaned": true
   }
 }
