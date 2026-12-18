@@ -1,0 +1,33 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "one shared meal, independent learning and restored matched result",
+    "equal opening and first matched difference in a parallel world",
+    "sensitivity controls leave time and save unchanged",
+    "observed offer with same-draw pooled alternative",
+    "rewind, latest and refresh",
+    "three checkpoints, restore and rolling window",
+    "automatic outing and pause at arrival",
+    "keyboard selection and layout at 768px",
+    "keyboard selection and layout at 390px",
+    "map hit after switching to overview",
+    "single fork and reload for baseline",
+    "single fork and reload for solo",
+    "single fork and reload for food",
+    "single fork and reload for hint",
+    "single fork and reload for pooled",
+    "single fork and reload for forget",
+    "single fork and reload for skip"
+  ],
+  "record": {
+    "version": 5,
+    "seed": 1,
+    "tick": 4200,
+    "action": {
+      "tick": 0,
+      "kind": "giving",
+      "target": null
+    }
+  },
+  "errors": []
+}

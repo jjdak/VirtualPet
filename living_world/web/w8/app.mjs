@@ -6,7 +6,8 @@ import { policy as trustPolicy, ids, trust, ties, horizon, period } from './rela
 
 const outings = document.body.hasAttribute('data-outings') ? await import('../w9/view.mjs') : null;
 const learning = document.body.hasAttribute('data-learning') ? await import('../w10/view.mjs') : null;
-const policy = learning?.policy ?? outings?.policy ?? trustPolicy;
+const help = document.body.hasAttribute('data-help') ? await import('../w11/view.mjs') : null;
+const policy = help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
 const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
 
@@ -19,7 +20,7 @@ const element = (tag, content = '') => {
   return node;
 };
 const names = members => [...members].map(id => NAMES[id]).join('、');
-const key = learning ? 'virtualpet-w10' : outings ? 'virtualpet-w9' : 'virtualpet-w8';
+const key = help ? 'virtualpet-w11' : learning ? 'virtualpet-w10' : outings ? 'virtualpet-w9' : 'virtualpet-w8';
 const beat = 330;
 let latest, view, timer, loading;
 let selected = 'B', following = true, saveError = '';
@@ -27,6 +28,7 @@ const maps = {};
 
 function choose(id) {
   selected = id;
+  if (help) text('status', '');
   $('context').open = true;
   draw();
 }
@@ -190,8 +192,14 @@ function compare() {
   const pooled = action?.kind === 'pooled';
   const solo = action?.kind === 'solo';
   const baseline = action?.kind === 'baseline';
-  const left = baseline ? '记得同行经历' : solo || (!paired && outings) ? '主动寻伴' : !paired || pooled ? '按人记忆' : helper ? '自然发生' : '你的干预';
-  const right = baseline ? '只看相处和分粮' : solo ? '各自出发' : pooled ? '总体经验' : helper ? (action.kind === 'skip' ? '跳过转交' : '略过学习') : '一直旁观';
+  const giving = action?.kind === 'giving';
+  let left = '你的干预', right = '一直旁观';
+  if (giving) [left, right] = ['按人分粮', '分粮不区分人'];
+  else if (baseline) [left, right] = ['记得同行经历', '只看相处和分粮'];
+  else if (solo) [left, right] = ['主动寻伴', '各自出发'];
+  else if (pooled) [left, right] = ['按人记忆', '总体经验'];
+  else if (helper) [left, right] = ['自然发生', action.kind === 'skip' ? '跳过转交' : '略过学习'];
+  else if (!paired) left = outings ? '主动寻伴' : '按人记忆';
   text('left-label', left);
   text('right-label', right);
   $('branch').options[0].text = left;
@@ -200,6 +208,7 @@ function compare() {
   if (paired) {
     let note;
     if (pending) note = '已回到分岔前，继续会重现这次分岔。';
+    else if (giving) note = '右边从现在起只在决定给不给粮时使用总体经验。双方仍记得每个人的回应，照常求助和找同伴。';
     else if (baseline) note = '两边都记得谁分过粮。右边从现在起选人时不考虑等了多久、一起出门有没有采到。';
     else if (solo) note = '左边可以主动找人。右边从这一步起不再发起新邀约，已经在路上的人会走完这一趟。';
     else if (pooled) note = '左边记得每个人怎样回应。右边仍记下往来，求助和分享时只用总体经验。';
@@ -211,6 +220,7 @@ function compare() {
   }
   const blocks = [renderPeriod(actual, left)];
   if (paired) blocks.push(renderPeriod(other, right));
+  help?.render(view, selected, paired ? [left, right] : ['当前世界']);
   $('periods').replaceChildren(...blocks);
   const tick = actual.tick;
   text('span', tick < horizon ? '第 ' + horizon + ' 步首次判断' : '最近两段完整往来');
@@ -231,7 +241,7 @@ function draw(animate = false) {
   text('save', saveError || (view === latest ? '种子 ' + latest.actual.seed + ' · 本机自动保存' : '正在回看 · 已保留最新进度'));
   text('play', timer ? '暂停' : '继续观察');
   text('camera', following ? '看全景' : '跟随' + NAMES[selected]);
-  text('season', view.actual.tick < firstCheck ? (outings ? '看长期搭档' : '看长期往来') : '再看一段');
+  text('season', view.actual.tick < firstCheck ? (help ? '看三次记录' : outings ? '看长期搭档' : '看长期往来') : '再看一段');
   compare();
   drawMap('actual', animate);
   if (view.other) drawMap('other', animate);
@@ -285,6 +295,32 @@ $('step').onclick = () => {
   move();
   pause();
 };
+if (help) {
+  $('meal').onclick = () => {
+    selected = 'B';
+    following = true;
+    $('condition').value = 'last';
+    const found = seekHelp(view, 'forget');
+    pause(found ? '两边都吃到了同一份粮。看看小岚愿意回赠的次数有没有变化。' :
+      '又过了 600 步，小岚还没有收到同伴的口粮。');
+  };
+  $('giving').onclick = () => {
+    fork(view, 'giving', null);
+    pause();
+  };
+  $('condition').onchange = () => {
+    text('status', '');
+    draw();
+  };
+  for (const id of ['preference', 'actual-gift']) {
+    $(id).onclick = () => {
+      following = true;
+      $('branch').value = 'actual';
+      const message = help.seek(view, selected, move, id === 'preference');
+      pause(message);
+    };
+  }
+}
 if (learning) {
   $('baseline').onclick = () => {
     fork(view, 'baseline', null);

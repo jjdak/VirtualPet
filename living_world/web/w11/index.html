@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最后一份粮会给谁 · 庭院小记</title>
+  <link rel="stylesheet" href="../w7/style.css">
+  <link rel="stylesheet" href="../w8/style.css">
+  <link rel="stylesheet" href="../w9/style.css">
+  <link rel="stylesheet" href="../w10/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="../w8/app.mjs"></script>
+</head>
+<body data-outings data-learning data-help>
+<main>
+  <header>
+    <div class="brand"><i aria-hidden="true"></i> 庭院小记</div>
+    <form id="new-world">
+      <label for="seed">世界种子</label>
+      <input id="seed" type="number" required min="0" max="4294967295" value="1">
+      <button>重新开始</button>
+    </form>
+  </header>
+  <div class="title">
+    <h1>最后一份粮会给谁</h1>
+    <span id="save"></span>
+  </div>
+  <div class="layout">
+    <article>
+      <div class="toolbar">
+        <strong id="clock"></strong>
+        <div class="buttons">
+          <button id="play" class="primary">继续观察</button>
+          <button id="step">走一步</button>
+          <button id="preference">看偏好变化</button>
+          <button id="actual-gift">看实际抉择</button>
+          <button id="outing">看下一趟同行</button>
+          <button id="season">看三次记录</button>
+        </div>
+      </div>
+      <div class="maps">
+        <figure>
+          <figcaption id="left-label"></figcaption>
+          <canvas id="actual" width="576" height="432" role="img" aria-label="跟随的庭院" aria-describedby="actual-description"></canvas>
+          <span id="actual-description" class="sr"></span>
+          <div class="caption" id="left-caption"></div>
+        </figure>
+        <figure id="parallel" hidden>
+          <figcaption id="right-label"></figcaption>
+          <canvas id="other" width="576" height="432" role="img" aria-label="对照庭院" aria-describedby="other-description"></canvas>
+          <span id="other-description" class="sr"></span>
+          <div class="caption" id="right-caption"></div>
+        </figure>
+      </div>
+      <div class="under">
+        <button id="camera">看全景</button>
+        <span id="stock"></span>
+        <button id="rewind" hidden>回到分岔前</button>
+        <button id="present" hidden>回到现在</button>
+      </div>
+      <p id="status" role="status"></p>
+      <section id="matched" aria-label="同等条件下的分享意愿">
+        <div class="section-title">
+          <h2 id="help-title"></h2>
+          <select id="condition" aria-label="假设条件">
+            <option value="last">余粮 1 份 · 对方饥饿 90</option>
+            <option value="spare">余粮 2 份 · 对方饥饿 90</option>
+            <option value="lessUrgent">余粮 1 份 · 对方饥饿 70</option>
+          </select>
+        </div>
+        <p id="help-rule"></p>
+        <div id="help-panels"></div>
+        <details>
+          <summary>怎样看这些数字</summary>
+          <p>每位同伴都单独在身旁求助，背包为空。每次从同一状态出发，用相同的 100 个取值覆盖决定时的随机波动。横条显示愿意给粮的次数。只读记忆，不会实际给粮。只用总体经验时，三人都用同一份求助成功预期。</p>
+          <p>三次记录固定用余粮 1 份、对方饥饿 90。先观察 600 步，再每隔 1200 步记录。某人比第二名多至少 10 次才标出，三次都领先才计持续偏好。真实分粮机会另列。</p>
+        </details>
+      </section>
+      <section id="recall" aria-label="拜访选择">
+        <div class="section-title"><h2 id="choice-title"></h2><button id="switch">看下次改选</button><small id="choice-time"></small></div>
+        <p id="choice-summary"></p>
+        <div id="candidates"></div>
+        <small id="choice-note"></small>
+      </section>
+      <section id="trail" aria-label="同行见闻">
+        <div class="section-title"><h2>路上见闻</h2><span id="trip-count"></span></div>
+        <ol id="footsteps"></ol>
+      </section>
+      <p id="reason" hidden></p>
+      <section id="lasting">
+        <div class="section-title">
+          <h2>谁还在一起走</h2>
+          <span id="span"></span>
+        </div>
+        <p id="progress"></p>
+        <div id="periods"></div>
+        <details>
+          <summary>怎样认定长期伙伴和小团体</summary>
+          <p>先生活 600 步，之后每 1200 步为一段。连续三段每段都达成同行和双向给粮，算三段稳定搭档。下方也单列最近两段的记录。每段一起抵达食源至少两次，算持续同行；同三人每段一起抵达至少一次，另记持续三人同行。最近两个完整时段里，双方每段都至少各给对方一份粮，才算持续互助。三人中每两人都达标，而且两个时段内各自统计的团内给粮率都高于向外给粮率，才列为小团体候选。缺少对外机会时暂不认定。</p>
+        </details>
+      </section>
+    </article>
+    <aside>
+      <section class="actions">
+        <h2 id="fork-title">同一个起点</h2>
+        <div id="options">
+          <p>同样一份粮，换个人来求助，还会给吗？</p>
+          <button id="meal" class="primary wide">对照小岚是否记住这次受助</button>
+          <button id="giving" class="wide">对照分粮时不区分人的世界</button>
+          <details>
+            <summary>送粮、提醒或其他对照</summary>
+            <button id="baseline" class="wide">对照不计等待和收获的世界</button>
+            <button id="solo" class="wide">对照各自出发的世界</button>
+            <p>每局可分岔一次。送粮或提醒时，另一边全程旁观。</p>
+            <div class="row"><select id="recipient" aria-label="送粮给谁"></select><button id="food">送一份粮</button></div>
+            <div class="row"><select id="place" aria-label="提醒地点"></select><button id="hint">提醒小岚</button></div>
+            <button id="pooled" class="wide">对照只记总体经验的世界</button>
+            <div class="row"><select id="treatment" aria-label="受助对照"><option value="forget">略过学习</option><option value="skip">跳过转交</option></select><button id="seek">等小岚受助</button></div>
+          </details>
+        </div>
+        <p id="fork-note" hidden></p>
+      </section>
+      <section id="inspect">
+        <div class="section-title">
+          <h2>往来手记</h2>
+          <select id="branch" aria-label="查看时间线" hidden><option value="actual"></option><option value="other"></option></select>
+        </div>
+        <div id="people"></div>
+        <h3 id="name"></h3>
+        <p id="intent"></p>
+        <p id="basis"></p>
+        <div id="relations"></div>
+        <details id="context">
+          <summary>最近的寻伴、求助与分享</summary>
+          <div id="notes"></div>
+        </details>
+      </section>
+      <section>
+        <h2>沿途相遇</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

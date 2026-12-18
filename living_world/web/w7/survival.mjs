@@ -98,13 +98,13 @@ function rememberContact(p, id, shared) {
   if (shared) record.meals++;
 }
 
-// Compare the visible need with the cost of losing a reserve. The same
-// estimate applies to all potential recipients, including strangers.
-function consider(w, donor, guest, support) {
+// Real encounters draw by identity. Matched requests pass the same draw
+// for each guest after holding eligibility and physical conditions fixed.
+export function consider(w, donor, guest, support, roll = draw(w.seed, 'choice', donor.id, guest.id, w.tick)) {
   const urgency = (guest.hunger - HUNGRY) / (100 - HUNGRY);
   const risk = (donor.pack === 1 ? 0.85 : 0.36) + donor.hunger / 120 - 0.65 * support;
   const value = donor.care + 0.48 * urgency;
-  const uncertainty = (draw(w.seed, 'choice', donor.id, guest.id, w.tick) - 0.5) * 0.36;
+  const uncertainty = (roll - 0.5) * 0.36;
   return {
     tick: w.tick, from: donor.id, to: guest.id, pack: donor.pack,
     hunger: donor.hunger, need: guest.hunger, support, risk, value, uncertainty,

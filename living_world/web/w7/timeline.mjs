@@ -18,6 +18,8 @@ export function fork(pair, kind, target) {
     if (!test.decisions.some(d => d.shared && d.to === target)) return false;
     pair.helper = test.residents[target].lastHelp.from;
     pair.pending = true;
+  } else if (kind === 'giving') {
+    if (!before.help || target !== null) return false;
   } else if (kind === 'baseline') {
     if (!before.learning || target !== null) return false;
   } else if (kind === 'solo') {
@@ -31,6 +33,7 @@ export function fork(pair, kind, target) {
   if (kind === 'pooled') pair.other.social.individual = false;
   if (kind === 'solo') pair.other.outings.mode = 'solo';
   if (kind === 'baseline') pair.other.learning.mode = 'baseline';
+  if (kind === 'giving') pair.other.help.pooled = true;
   return true;
 }
 
@@ -45,6 +48,8 @@ export function next(pair) {
   if (pending) {
     if (action.kind === 'skip' || action.kind === 'forget') {
       treatment = { to: action.target, mode: action.kind };
+    } else if (action.kind === 'giving') {
+      other.help.pooled = true;
     } else if (action.kind === 'baseline') {
       other.learning.mode = 'baseline';
     } else if (action.kind === 'solo') {
@@ -93,7 +98,8 @@ export function* restore(data, policy = null) {
     const pooled = policy && kind === 'pooled' && target === null;
     const solo = pair.actual.outings && kind === 'solo' && target === null;
     const baseline = pair.actual.learning && kind === 'baseline' && target === null;
-    if ((!pooled && !solo && !baseline && (!valid || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
+    const giving = pair.actual.help && kind === 'giving' && target === null;
+    if ((!pooled && !solo && !baseline && !giving && (!valid || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
       throw Error('分支记录无效');
   }
   while (true) {
