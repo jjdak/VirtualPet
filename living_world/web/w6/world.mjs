@@ -171,7 +171,7 @@ function eligibleSites(world,person) {
   return eligible.length ? eligible : SITES;
 }
 
-function decide(world,person) {
+export function decide(world,person,invitation) {
   const {seed,tick} = world;
   const sites = eligibleSites(world,person);
   const incoming = person.incoming ? {...person.incoming} : null;
@@ -199,19 +199,21 @@ function decide(world,person) {
     const own = firsthand.mean*Math.max(0.24,1-(tick-firsthand.lastTick)/135);
     const combined = own*(1-weight)+(symbol?.mean ?? 0)*weight;
     const bonus = hint?.place===place ? 0.52 : 0;
+    const company = invitation?.place === place ? invitation.weight : 0;
     const tie = 0.10*draw(seed,'choice-tie',tick,person.id,place);
-    known[place].score = combined+bonus+tie;
-    return [place,{actual:known[place].score, muted:own+bonus+tie, noHint:combined+tie}];
+    const adjustment = tie + company;
+    known[place].score = combined+bonus+adjustment;
+    return [place,{actual:known[place].score, muted:own+bonus+adjustment, noHint:combined+adjustment}];
   }));
   const choose = mode=>sites.reduce((best,place)=>scores[place][mode]>scores[best][mode]?place:best);
   return {
     tick,place:choose('actual'),method:'score',incoming,hint,known,
+    ...(invitation ? {invitation} : {}),
     mutedPlace:choose('muted'),noHintPlace:choose('noHint'),
   };
 }
 
-function depart(world,person) {
-  const decision = decide(world,person);
+export function depart(world,person,decision = decide(world,person)) {
   const {place:target,mutedPlace:muted} = decision;
   person.lastDecision = decision;
   if (person.incoming) world.stats.glyphChoices++;
@@ -301,7 +303,14 @@ function exchangeFeedback(world) {
   }
 }
 
+export function moveToward(person, destination) {
+  const next = routes[destination][index(person.x,person.y)];
+  person.x = next % MAP.width;
+  person.y = Math.floor(next/MAP.width);
+}
+
 function act(world,person,rules) {
+  if (person.visit) return;
   if (person.phase==='rest') {
     if (world.tick>=person.readyAt) depart(world,person);
     return;
@@ -310,11 +319,10 @@ function act(world,person,rules) {
   const trip = person.trips.at(-1);
   const outward = person.phase==='outbound';
   const destination = outward ? PLACES[trip.place] : MAP.homes[person.id];
-  const next = routes[outward?trip.place:person.id][index(person.x,person.y)];
-  person.x = next % MAP.width;
-  person.y = Math.floor(next/MAP.width);
-  person.nextMove = world.tick+person.traits.speed;
+  moveToward(person, outward ? trip.place : person.id);
+  person.nextMove = world.tick + (person.party?.pace ?? person.traits.speed);
   if (distance(destination,person)!==0) return;
+  person.nextMove = world.tick + person.traits.speed;
   if (outward) experience(world,person,trip,rules);
   else returnHome(world,person,trip);
 }
@@ -343,6 +351,7 @@ function decisionNotes(decision,phase) {
   const notes = [method==='explore'
     ? `${prefix}在第 ${tick} 步触发了探索，从${possible.join('、')}中抽到${site}。`
     : `${prefix}在第 ${tick} 步比较了可选地点的估分，${site}得分最高。`];
+  if (decision.invitation) notes.push(`当时还考虑了${NAMES[decision.invitation.host]}去${PLACES[decision.invitation.place].name}的提议。`);
   if (method==='score') {
     notes.push(...SITES.map(id=>{
       const {firsthand,symbol,supply,eligible,score} = known[id];
@@ -398,7 +407,7 @@ export function mindView(world,id) {
   return {cue,summary,details,decision:structuredClone(lastDecision),growth:growthView(person.achievements)};
 }
 
-export function step(world,rules) {
+export function step(world,rules,policy) {
   if (world.tick>=MAX_TICK) return false;
   world.tick++;
   updatePlaces(world);
@@ -411,6 +420,7 @@ export function step(world,rules) {
   for (const person of people) observe(person,world);
   exchangeFeedback(world);
   for (const person of people) localContact(world,person);
+  policy?.prepareTrips?.(world);
   for (const person of rules ? rules.order(world,people) : people) act(world,person,rules);
   return true;
 }

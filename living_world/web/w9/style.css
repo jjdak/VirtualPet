@@ -1,0 +1,18 @@
+#trail { margin: 14px 0 20px }
+#trip-count { font-size: 13px; color: var(--muted) }
+#footsteps { padding: 0; margin-top: 10px; list-style: none; display: grid; gap: 4px }
+#footsteps li { padding: 3px 8px; border-left: 2px solid #c4c5a2 }
+#footsteps small { display: inline-block; min-width: 86px; font-variant-numeric: tabular-nums }
+#footsteps li:is([data-kind="depart"], [data-kind="arrive"]) {
+  color: #31563e;
+  background: #e3e8cc;
+  font-weight: 600;
+  border-color: #658448;
+}
+#footsteps li[data-kind="wait"] { border-color: #c98c49 }
+#outing { background: #e5e9cf }
+#periods strong { margin: 8px 0 5px }
+@media (max-width: 550px) {
+  #footsteps small { min-width: 70px }
+  #footsteps li { font-size: 13px }
+}
