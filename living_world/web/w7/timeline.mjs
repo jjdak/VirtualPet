@@ -40,7 +40,7 @@ export function fork(pair, kind, target) {
     if (!before.outings || target !== null) return false;
   } else if (kind === 'pooled') {
     if (!pair.policy || target !== null) return false;
-  } else if (!intervene(pair.actual, action)) return false;
+  } else if (!pair.policy?.compare?.(before,action) && !intervene(pair.actual, action)) return false;
   pair.action = action;
   pair.before = before;
   pair.other = structuredClone(before);
@@ -50,6 +50,7 @@ export function fork(pair, kind, target) {
   if (kind === 'giving') pair.other.help.pooled = true;
   if (kind === 'direct') useDirectExperience(pair.other);
   if (kind === 'neutral' || kind === 'off') pair.other.rally.mode = kind;
+  pair.policy?.compare?.(pair.other,action,true);
   return true;
 }
 
@@ -78,7 +79,7 @@ export function next(pair) {
       other.outings.mode = 'solo';
     } else if (action.kind === 'pooled') {
       other.social.individual = false;
-    } else {
+    } else if (!pair.policy?.compare?.(other,action,true)) {
       intervene(actual, action);
     }
     pair.pending = false;
@@ -124,7 +125,8 @@ export function* restore(data, policy = null) {
       (pair.actual.outings && kind === 'solo') || (pair.actual.learning && kind === 'baseline') ||
       (pair.actual.help && kind === 'giving') || (pair.actual.reputation && kind === 'direct') ||
       (pair.actual.rally && (kind === 'off' || kind === 'neutral')));
-    if ((!comparison && (!(valid || miss) || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
+    const custom = policy?.validComparison?.(action);
+    if ((!custom && !comparison && (!(valid || miss) || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
       throw Error('分支记录无效');
   }
   while (true) {

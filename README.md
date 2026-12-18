@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## W15 · 这趟去哪儿
+
+运行 `./living_world/w15.command`，打开[本机庭院](http://127.0.0.1:4209/w15/)。种子 15021 点「看谁让人改道」→「对照略过小苔的建议」→「看两边结果」，比较小岚两条路线的收获。种子 80 可从「听不同提议」开始看同伴怎么商量。[玩法、四组比较与进展](docs/sim/living-world/w15/PROGRESS.md)
+
 ## W14 · 等大家一起走
 
 运行 `./living_world/w14.command`，打开[本机庭院](http://127.0.0.1:4208/w14/)。种子 176 点「看下次集合」→「让小岚多等三步」→「看这次结果」，再试种子 1 看谁会先走。种子 14044 从开局对照集合时不区分人的世界，再看三段同行。[玩法、三组比较与进展](docs/sim/living-world/w14/PROGRESS.md)

@@ -1,0 +1,41 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "personal trust matters with the same draw and goal",
+    "retrospective comparison rebuilds the actual suggestion",
+    "rewind, replay, present and reload preserve latest progress",
+    "extend a live gathering with proposals",
+    "a plan changes independently of a counterproposal",
+    "counterproposal changes both destination and travelling party",
+    "keyboard selection and layout at 768px",
+    "keyboard selection and layout at 390px",
+    "map hit after switching to overview",
+    "single fork and reload for mean (mean)",
+    "single fork and reload for announce (announce)",
+    "single fork and reload for legacy (legacy)",
+    "single fork and reload for neutral (neutral)",
+    "single fork and reload for off (off)",
+    "single fork and reload for miss (miss)",
+    "single fork and reload for direct (direct)",
+    "single fork and reload for meal (forget)",
+    "single fork and reload for giving (giving)",
+    "single fork and reload for baseline (baseline)",
+    "single fork and reload for solo (solo)",
+    "single fork and reload for food (food)",
+    "single fork and reload for hint (hint)",
+    "single fork and reload for pooled (pooled)",
+    "single fork and reload for seek (forget)",
+    "single fork and reload for seek (skip)"
+  ],
+  "record": {
+    "version": 9,
+    "seed": 15021,
+    "tick": 1375,
+    "action": {
+      "tick": 1363,
+      "kind": "quiet",
+      "target": "C"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,21 @@
+#goals { margin: 14px 0 20px }
+#plans { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 10px; margin-top: 10px }
+#plans > div { padding: 15px; border-radius: 10px; background: #e2ead6; line-height: 1.65; font-size: 14px }
+#plans > div + div { background: #ebe6d6 }
+#plans p, #plans strong, #plans > div > small { display: block; margin-top: 5px }
+#plans [data-site] { white-space: nowrap; padding: 2px 6px; border-radius: 4px; font-weight: 600; margin: 0 3px }
+#plans [data-site=p] { color: #254e30; background: #c2dab5 }
+#plans [data-site=q] { color: #543d76; background: #e4dbef }
+#plans [data-site=r] { color: #813f31; background: #f6d6c2 }
+#plans .route { display: grid; grid-template-columns: repeat(3,1fr); margin: 11px 0; padding: 9px 0; background: #faf7ec; border-radius: 7px; text-align: center }
+.route > div { position: relative }
+.route > div + div::before { content: '→'; position: absolute; left: -7px; top: 13px; color: var(--muted) }
+.route small { display: block; margin-bottom: 4px }
+#plans .decisive { padding: 7px 10px; background: #fff2cb; border-left: 3px solid #b47530 }
+#quiet:disabled { background: #dcdac6; color: #52614a; opacity: 1; border-color: transparent }
+#personal, #outcome { background: #f4dfb4; border-color: #c2a46e }
+@media (max-width: 680px), (min-width: 821px) and (max-width: 991px) {
+  #plans { grid-auto-flow: row }
+  #plans > div { padding: 10px }
+  .route small { font-size: 12px }
+}
