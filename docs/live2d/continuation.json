@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "让居民能主动发起集合、邀请同伴、等待或放弃，看看信任能不能自然转化成稳定的群体行动。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Test voluntary local gatherings, independent decisions and real joint arrivals across three periods."
+    "quote": "让居民在邀请时表达想去的地方，考虑同伴的意愿，看看能不能自然形成共同目标和协商，甚至为了某个人改变自己的计划。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Test local destination proposals, counterproposals and changes of plan with evidence specific to the speaker."
   },
-  "activeTrack": "living-world-w14",
+  "activeTrack": "living-world-w15",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W14-gathering",
-    "status": "merged_and_tagged",
-    "nextAction": "W15: test destination proposals, individual replies and voluntary changes of plan.",
+    "id": "W15-shared-goals",
+    "status": "verified_locally",
+    "nextAction": "Review W15 and try seeds 15021 and 80. Discuss learning the reliability of route suggestions separately from food sharing.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1007,5 +1007,25 @@
     "mergeCommit": "01046c788e0ea7cf565c61098993bfcab68ce62e",
     "milestoneTag": "living-world-w14-gathering-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW15": {
+    "plan": "docs/sim/living-world/w15/PLAN.md",
+    "progress": "docs/sim/living-world/w15/PROGRESS.md",
+    "launch": "./living_world/w15.command",
+    "url": "http://127.0.0.1:4209/w15/",
+    "ownerAccepted": false,
+    "status": "verified_locally",
+    "implementationCommit": "0619fdfb7b37160c511c1b4494d2c86425b3fca0",
+    "validation": {
+      "worldTests": 88,
+      "browserChecks": 25,
+      "priorBrowserChecks": 140,
+      "seeds": 100,
+      "conditions": 4,
+      "horizon": 4200,
+      "firstReplySeeds": 100,
+      "harvestReplays": 5
+    },
+    "observation": "In 53 worlds the host adopted a counterproposal and arrived with its speaker, 94 trips in total. Five trips in three worlds also depended on personal trust under matched comparisons. Ignoring that suggestion restored a host harvest in three of those five cases."
   }
 }
