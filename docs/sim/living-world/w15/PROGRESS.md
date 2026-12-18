@@ -72,3 +72,7 @@ node living_world/tests/browser-w15.cjs
 本地 88 项规则测试通过，含 W15 的 12 项。覆盖选择时序、拒绝与退出、同场多条建议、探索和缺粮、时间线、计数与粮食守恒。W14 对照组 100 个终点去掉新增观察字段后与旧版完整状态一致。补充追踪前后的主样本行和汇总相同。隔离副本中 W14、W15 研究数据均逐字节复现。
 
 [Chromium 25 组检查](review/browser.json)含单条建议、反向比较、存档回看、键盘与 768 和 [390 像素布局](review/mobile.png)。W6–W14 在隔离副本另通过 140 组。复用已有 Playwright，可设置 `PLAYWRIGHT_MODULE_PATH` 与 `PLAYWRIGHT_BROWSERS_PATH`。主观体验待反馈。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #27](https://github.com/jjdak/VirtualPet/pull/27) 已合入 [main 的 eb663b4](https://github.com/jjdak/VirtualPet/commit/eb663b4a90da93fe01c945d28de853d3bc4ab56c)。[W15 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w15-shared-goals-2026-12-18) 已核对远端指向。合入前复验 88 项规则、25 组 Chromium 操作，隔离副本逐字节复现研究数据。GitHub 未返回自动检查。已确认源提交 cc7bfcb 是 main 的祖先，文件树一致。核对分支头后清理了本地与远端开发分支，主观体验待反馈。
