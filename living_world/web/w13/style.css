@@ -1,0 +1,15 @@
+#witness, #reputation { margin: 14px 0 20px }
+#evidence { margin: 10px 0; padding: 10px 14px; border-left: 3px solid #ac7434; background: #f6e7c7 }
+#beliefs, #reputation-boards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px }
+:is(#beliefs, #reputation-boards) > div { padding: 14px; background: #e4ebd7; border-radius: 10px }
+:is(#beliefs, #reputation-boards) > div + div { background: #ece6d6 }
+:is(#beliefs, #reputation-boards) p { margin-top: 5px }
+:is(#beliefs, #reputation-boards) > div > div { display: grid; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-size: 14px; margin-top: 7px }
+#beliefs > div > div { grid-template-columns: 2.3em minmax(54px, 1fr) 1fr 1fr }
+#beliefs span { background: linear-gradient(90deg,#b5cea6 var(--score),#f8f5e9 var(--score)); padding: 4px 6px; border-radius: 4px }
+#reputation-boards > div > div { grid-template-columns: 5em repeat(4, 1fr); text-align: center }
+#reputation-boards > div > div:first-of-type { padding-bottom: 6px; border-bottom: 1px solid #b9bea7; font-weight: bold }
+#reputation-boards > div > div:last-of-type { margin-bottom: 14px }
+@media (max-width: 1050px) and (min-width: 821px), (max-width: 680px) {
+  #beliefs, #reputation-boards { grid-auto-flow: row }
+}

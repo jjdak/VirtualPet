@@ -57,7 +57,7 @@ function link(t) {
 }
 
 export function checkReturn(pair) {
-  const { first, ids, gave, kept } = testReturn({ seed: pair.actual.seed, trace: pair.trace, before: pair.before });
+  const { first, ids, gave, kept } = testReturn({ seed: pair.actual.seed, trace: pair.trace, before: pair.before, rules: pair.policy });
   const receipt = id => id ? '收到' + NAMES[id] + '的一份粮' : '没收到粮';
   const what = first ? '在 +' + first.t + '，' + NAMES[first.id] + '首次出现差别。回赠时' +
     receipt(first.gave) + '，留粮时' + receipt(first.kept) + '。' : '截至此刻，两名旁人收粮还没有差异。';

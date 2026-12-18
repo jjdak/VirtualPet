@@ -34,7 +34,7 @@ function panel(w, id, condition, label) {
     track.append(fill);
     row.append(el('b', NAMES[r.id]), track, el('strong', r.yes + ' 次'));
     const memory = r.asked ? '记得求助 ' + r.asked + ' 次，获粮 ' + r.received + ' 份' :
-      w.help.pooled || !w.social.individual ? '没有向对方求助的记忆' : '没有求助记忆，沿用初始预期';
+      w.help.pooled || !w.social.individual || w.reputation ? '没有向对方求助的记忆' : '没有求助记忆，沿用初始预期';
     const actual = r.chances ? '实际给了 ' + r.gifts + ' 份 / ' + r.chances + ' 次机会' : '实际没有给粮机会';
     row.append(el('small', memory + ' · ' + actual));
     box.append(row);

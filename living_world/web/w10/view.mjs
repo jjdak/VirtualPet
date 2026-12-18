@@ -39,6 +39,7 @@ export function showChoice(w, id, label) {
     $('candidates').append(box);
   }
   $('choice-note').textContent = '拜访概率从「只看相处和分粮」到「实际采用」。近期等待和收获影响更大。' +
+    (w.reputation && w.social.individual && !p.directOnly ? '分粮经历也包括亲眼看到的回应。' : '') +
     (label ? '箭头只比较这一步，两个世界各自演化。' : '');
 }
 

@@ -38,10 +38,11 @@ function sample(pair, trace) {
   const a = actual.residents.B, b = other.residents.B;
   const signature = [a, b].map(p => {
     const s = p.support[helper];
+    const seen = p.witnessed?.[helper];
+    if (seen) return [s?.chances ?? 0, s?.meals ?? 0, seen.chances, seen.meals].join('/');
     return [s?.chances ?? 0, s?.meals ?? 0].join('/');
   }).join('|');
-  // In this fork the standardized offer depends only on these two
-  // records and B's immutable care. Re-evaluate only when they change.
+  // W13 can change the prediction through a witnessed event too.
   if (trace.signature !== signature) {
     const adjusted = { ...actual, residents: { ...actual.residents, B: withoutMeal(a, helper) } };
     trace.current = { remembered: score(actual, helper), omitted: score(other, helper),

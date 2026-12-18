@@ -127,8 +127,10 @@ function meet(w, intervention, policy) {
     const donor = approach ? w.residents[approach.selected] : fallback;
     available.splice(available.indexOf(donor), 1);
     const pooled = outlook(donor);
+    const forecast = policy?.forecast?.(w, donor, guest);
     const support = policy ? policy.estimate(w, donor, guest, pooled) : pooled;
     const choice = consider(w, donor, guest, support);
+    if (forecast) choice.forecast = forecast;
     if (policy) {
       choice.approach = approach;
       choice.pooled = pooled;
@@ -159,7 +161,7 @@ export function advance(w, intervention, policy) {
   w.decisions = [];
   if (!step(w, rules, policy)) return false;
   meet(w, intervention, policy);
-  policy?.record(w);
+  policy?.record(w, intervention);
   return true;
 }
 
