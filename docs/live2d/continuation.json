@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W10-partner-learning",
-    "status": "verified_locally",
-    "nextAction": "Review W10 and play seeds 1, 10005 and 10056. Consider separating willingness to help from opportunities to give.",
+    "status": "merged_and_tagged",
+    "nextAction": "W11: compare willingness to share with different residents under matched hunger, reserves and request opportunities.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -907,6 +907,11 @@
       "conditions": 5
     },
     "observation": "3324 of 21019 visits changed host relative to W9 using the same state and draw. Three-period joint travel and reciprocal aid co-occurred in 1 full vs 3 baseline worlds. Two of the three early full pairs continued traveling but lacked a giving opportunity in one direction.",
-    "status": "verified_locally"
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/17",
+    "implementationCommit": "a80099019b736f0f0ad21737da641f00c6cd68a1",
+    "mergeCommit": "570927ecd08f1f28ce8b671e07cc11841197ddea",
+    "milestoneTag": "living-world-w10-partner-learning-2026-12-18",
+    "featureBranchCleaned": true
   }
 }
