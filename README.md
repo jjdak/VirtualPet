@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## W9 · 等你一起走
+
+运行 `./living_world/w9.command`，打开 [本机庭院](http://127.0.0.1:4203/w9/)。种子 5 先点「对照各自出发的世界」，再点「看下一趟同行」，跟小岚去等阿栗。种子 14 可点「看长期搭档」，对照一起走和彼此分粮的关系。[玩法、三组对照与进展](docs/sim/living-world/w9/PROGRESS.md)
+
 ## W8 · 谁会伸手
 
 运行 `./living_world/w8.command`，打开 [本机庭院](http://127.0.0.1:4202/w8/)。种子 12 从开场对照总体经验，再点「看长期往来」，比较小岚与阿禾、阿栗的两段互助。种子 5 可观察小苔改向谁求助。[玩法、逐种子对照与进展](docs/sim/living-world/w8/PROGRESS.md)
