@@ -9,7 +9,8 @@ const learning = document.body.hasAttribute('data-learning') ? await import('../
 const help = document.body.hasAttribute('data-help') ? await import('../w11/view.mjs') : null;
 const trace = document.body.hasAttribute('data-trace') ? await import('../w12/view.mjs') : null;
 const reputation = document.body.hasAttribute('data-reputation') ? await import('../w13/view.mjs') : null;
-const policy = reputation?.policy ?? trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
+const rally = document.body.hasAttribute('data-rally') ? await import('../w14/view.mjs') : null;
+const policy = rally?.policy ?? reputation?.policy ?? trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
 const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
 
@@ -22,7 +23,7 @@ const element = (tag, content = '') => {
   return node;
 };
 const names = members => [...members].map(id => NAMES[id]).join('、');
-const key = 'virtualpet-' + (reputation ? 'w13' : trace ? 'w12' : help ? 'w11' : learning ? 'w10' : outings ? 'w9' : 'w8');
+const key = 'virtualpet-' + (rally ? 'w14' : reputation ? 'w13' : trace ? 'w12' : help ? 'w11' : learning ? 'w10' : outings ? 'w9' : 'w8');
 const beat = 330;
 let latest, view, timer, loading;
 let selected = 'B', following = true, saveError = '';
@@ -78,7 +79,7 @@ function explain(d) {
 
 function focus(w, id) {
   const p = w.residents[id];
-  const trip = outings?.focus(p);
+  const trip = rally?.focus(w,p) ?? outings?.focus(p);
   if (trip) return trip;
   const recent = w.encounters.findLast(d => !d.blocked && w.tick - d.tick < 4 &&
     (d.from === id || (d.shared && d.to === id)));
@@ -205,6 +206,9 @@ function compare() {
   if (trace && action?.kind === 'forget') [left, right] = ['记住这一次', '略过这一次'];
   if (action?.kind === 'direct') [left, right] = ['亲历和旁观', '只凭亲历'];
   if (action?.kind === 'miss') [left, right] = ['看见这一次', '漏看这一次'];
+  if (action?.kind === 'neutral') [left, right] = ['按人判断', '集合时取平均'];
+  if (action?.kind === 'off') [left, right] = ['可以召集', '只保留拜访'];
+  if (action?.kind === 'extend') [left, right] = ['多等三步', '按原计划'];
   text('left-label', left);
   text('right-label', right);
   $('branch').options[0].text = left;
@@ -213,6 +217,9 @@ function compare() {
   if (paired) {
     let note;
     if (pending) note = '已回到分岔前，继续会重现这次分岔。';
+    else if (action.kind === 'neutral') note = '右边从下一场起，集合时用本人对三位同伴的平均预期。其他往来照常区分人。';
+    else if (action.kind === 'off') note = '右边不再发起新集合，保留已有约定和日常拜访。';
+    else if (action.kind === 'extend') note = '左边的' + NAMES[action.target] + '把这次集合期限延后三步。饥饿和客人的耐心照旧。';
     else if (action.kind === 'direct') note = '右边仍记录旁观，但从此只用自己的求助经历判断谁会分粮。';
     else if (action.kind === 'miss') note = '右边的' + NAMES[action.target] + '只漏看这一次求助。两边以后都照常旁观。';
     else if (giving) note = '右边从现在起只在决定给不给粮时使用总体经验。双方仍记得每个人的回应，照常求助和找同伴。';
@@ -229,6 +236,7 @@ function compare() {
   if (paired) blocks.push(renderPeriod(other, right));
   help?.render(view, selected, paired ? [left, right] : ['当前世界']);
   reputation?.render(view, selected, paired ? [left, right] : ['当前世界']);
+  rally?.render(view, selected, paired ? [left, right] : ['当前世界']);
   $('periods').replaceChildren(...blocks);
   const tick = actual.tick;
   text('span', tick < horizon ? '第 ' + horizon + ' 步首次判断' : '最近两段完整往来');
@@ -249,7 +257,7 @@ function draw(animate = false) {
   text('save', saveError || (view === latest ? '种子 ' + latest.actual.seed + ' · 本机自动保存' : '正在回看 · 已保留最新进度'));
   text('play', timer ? '暂停' : '继续观察');
   text('camera', following ? '看全景' : '跟随' + NAMES[selected]);
-  text('season', view.actual.tick < firstCheck ? (reputation ? '看长期声誉' : help ? '看三次记录' : outings ? '看长期搭档' : '看长期往来') : '再看一段');
+  text('season', view.actual.tick < firstCheck ? (rally ? '看三段同行' : reputation ? '看长期声誉' : help ? '看三次记录' : outings ? '看长期搭档' : '看长期往来') : '再看一段');
   compare();
   trace?.render(view);
   drawMap('actual', animate);
@@ -304,6 +312,24 @@ $('step').onclick = () => {
   move();
   pause();
 };
+if (rally) {
+  for (const id of ['neutral','off','extend']) {
+    $(id).onclick = () => {
+      const target = id === 'extend' ? rally.active(view.actual,selected)?.host : null;
+      if (fork(view,id,target)) pause();
+    };
+  }
+  for (const id of ['call','result','reply','trio']) {
+    $(id).onclick = () => {
+      following = true;
+      $('branch').value = 'actual';
+      if (id === 'result' && view.action?.kind === 'extend') view = rewind(view);
+      const found = rally.seek(view,selected,move,id);
+      selected = found.id ?? selected;
+      pause(found.message);
+    };
+  }
+}
 if (reputation) {
   $('direct').onclick = () => {
     fork(view, 'direct', null);

@@ -28,6 +28,8 @@ export function fork(pair, kind, target) {
     if (!test.decisions.some(d => d.shared && d.to === target)) return false;
     pair.helper = test.residents[target].lastHelp.from;
     pair.pending = true;
+  } else if (kind === 'neutral' || kind === 'off') {
+    if (!before.rally || target !== null) return false;
   } else if (kind === 'direct') {
     if (!before.reputation || target !== null) return false;
   } else if (kind === 'giving') {
@@ -47,6 +49,7 @@ export function fork(pair, kind, target) {
   if (kind === 'baseline') pair.other.learning.mode = 'baseline';
   if (kind === 'giving') pair.other.help.pooled = true;
   if (kind === 'direct') useDirectExperience(pair.other);
+  if (kind === 'neutral' || kind === 'off') pair.other.rally.mode = kind;
   return true;
 }
 
@@ -63,6 +66,8 @@ export function next(pair) {
       treatment = { miss: action.target };
     } else if (action.kind === 'skip' || action.kind === 'forget') {
       treatment = { to: action.target, mode: action.kind };
+    } else if (action.kind === 'neutral' || action.kind === 'off') {
+      other.rally.mode = action.kind;
     } else if (action.kind === 'direct') {
       useDirectExperience(other);
     } else if (action.kind === 'giving') {
@@ -110,13 +115,15 @@ export function* restore(data, policy = null) {
   const pair = start(seed, policy);
   if (action !== null) {
     const { kind, target, tick: at } = action;
-    const valid = kind === 'food' ? Object.hasOwn(NAMES, target)
+    const valid = kind === 'extend' ? pair.actual.rally && Object.hasOwn(NAMES,target)
+      : kind === 'food' ? Object.hasOwn(NAMES, target)
       : kind === 'hint' ? Object.hasOwn(PLACES, target)
       : ['skip', 'forget'].includes(kind) && target === 'B' && at < tick;
     const miss = pair.actual.reputation && kind === 'miss' && at < tick && Object.hasOwn(NAMES, target);
     const comparison = target === null && ((policy && kind === 'pooled') ||
       (pair.actual.outings && kind === 'solo') || (pair.actual.learning && kind === 'baseline') ||
-      (pair.actual.help && kind === 'giving') || (pair.actual.reputation && kind === 'direct'));
+      (pair.actual.help && kind === 'giving') || (pair.actual.reputation && kind === 'direct') ||
+      (pair.actual.rally && (kind === 'off' || kind === 'neutral')));
     if ((!comparison && (!(valid || miss) || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
       throw Error('分支记录无效');
   }
