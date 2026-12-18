@@ -7,17 +7,29 @@ export function start(seed, policy = null) {
   return { actual, policy, other: null, before: null, action: null, helper: null, pending: false };
 }
 
+function useDirectExperience(w) {
+  for (const p of Object.values(w.residents)) p.directOnly = true;
+}
+
 export function fork(pair, kind, target) {
   if (pair.action) return false;
   const action = { tick: pair.actual.tick, kind, target };
   const before = structuredClone(pair.actual);
-  if (kind === 'skip' || kind === 'forget') {
+  if (kind === 'miss') {
+    if (!before.reputation || !Object.hasOwn(NAMES, target)) return false;
+    const test = structuredClone(before);
+    advance(test, null, pair.policy);
+    if (test.residents[target].lastSeen?.tick !== test.tick) return false;
+    pair.pending = true;
+  } else if (kind === 'skip' || kind === 'forget') {
     if (target !== 'B') return false;
     const test = structuredClone(before);
     advance(test, null, pair.policy);
     if (!test.decisions.some(d => d.shared && d.to === target)) return false;
     pair.helper = test.residents[target].lastHelp.from;
     pair.pending = true;
+  } else if (kind === 'direct') {
+    if (!before.reputation || target !== null) return false;
   } else if (kind === 'giving') {
     if (!before.help || target !== null) return false;
   } else if (kind === 'baseline') {
@@ -34,6 +46,7 @@ export function fork(pair, kind, target) {
   if (kind === 'solo') pair.other.outings.mode = 'solo';
   if (kind === 'baseline') pair.other.learning.mode = 'baseline';
   if (kind === 'giving') pair.other.help.pooled = true;
+  if (kind === 'direct') useDirectExperience(pair.other);
   return true;
 }
 
@@ -46,8 +59,12 @@ export function next(pair) {
   const { actual, other, action, pending } = pair;
   let treatment;
   if (pending) {
-    if (action.kind === 'skip' || action.kind === 'forget') {
+    if (action.kind === 'miss') {
+      treatment = { miss: action.target };
+    } else if (action.kind === 'skip' || action.kind === 'forget') {
       treatment = { to: action.target, mode: action.kind };
+    } else if (action.kind === 'direct') {
+      useDirectExperience(other);
     } else if (action.kind === 'giving') {
       other.help.pooled = true;
     } else if (action.kind === 'baseline') {
@@ -96,11 +113,11 @@ export function* restore(data, policy = null) {
     const valid = kind === 'food' ? Object.hasOwn(NAMES, target)
       : kind === 'hint' ? Object.hasOwn(PLACES, target)
       : ['skip', 'forget'].includes(kind) && target === 'B' && at < tick;
-    const pooled = policy && kind === 'pooled' && target === null;
-    const solo = pair.actual.outings && kind === 'solo' && target === null;
-    const baseline = pair.actual.learning && kind === 'baseline' && target === null;
-    const giving = pair.actual.help && kind === 'giving' && target === null;
-    if ((!pooled && !solo && !baseline && !giving && (!valid || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
+    const miss = pair.actual.reputation && kind === 'miss' && at < tick && Object.hasOwn(NAMES, target);
+    const comparison = target === null && ((policy && kind === 'pooled') ||
+      (pair.actual.outings && kind === 'solo') || (pair.actual.learning && kind === 'baseline') ||
+      (pair.actual.help && kind === 'giving') || (pair.actual.reputation && kind === 'direct'));
+    if ((!comparison && (!(valid || miss) || typeof target !== 'string')) || !Number.isSafeInteger(at) || at < 0 || at > tick)
       throw Error('分支记录无效');
   }
   while (true) {

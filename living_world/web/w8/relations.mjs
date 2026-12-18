@@ -6,9 +6,11 @@ export const period = 1200;
 export const horizon = warmup + 2 * period;
 
 // One success and two misses as the same prior for every ordered pair.
-export function trust(person, otherId) {
+export function trust(person, otherId, directOnly = person.directOnly) {
   const record = person.support[otherId];
-  return (1 + (record?.meals ?? 0)) / (3 + (record?.chances ?? 0));
+  const seen = directOnly ? null : person.witnessed?.[otherId];
+  return (1 + (record?.meals ?? 0) + 0.5 * (seen?.meals ?? 0)) /
+    (3 + (record?.chances ?? 0) + 0.5 * (seen?.chances ?? 0));
 }
 
 function initialize(w) {

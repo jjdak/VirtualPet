@@ -3,22 +3,22 @@ import { policy } from './trace.mjs';
 
 // Exploratory replay. Change only B's estimate at the first return that
 // required the remembered meal. Both worlds retain the original memory.
-export function testReturn({seed, trace, before}) {
+export function testReturn({seed, trace, before, rules = policy}) {
   const {helper, origin, firstFlip, others} = trace;
   const tick = origin + firstFlip.t;
-  const original = start(seed, policy);
+  const original = start(seed, rules);
   if (before) original.actual = structuredClone(before);
   while (original.actual.tick < tick - 1) next(original);
   const modified = { ...original, actual: structuredClone(original.actual), policy: {
-    ...policy,
+    ...rules,
     estimate(w, donor, guest, pooled) {
       return donor.id === 'B' && guest.id === helper ? firstFlip.without :
-        policy.estimate(w, donor, guest, pooled);
+        rules.estimate(w, donor, guest, pooled);
     },
   } };
   next(original);
   next(modified);
-  modified.policy = policy;
+  modified.policy = rules;
   const offer = p => p.actual.decisions.find(d => d.from === 'B' && d.to === helper);
   if (!offer(original)?.shared || offer(modified)?.shared !== false) throw Error('回赠未能重现');
   for (const key of ['hunger','need','pack','uncertainty']) {

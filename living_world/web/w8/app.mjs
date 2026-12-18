@@ -8,7 +8,8 @@ const outings = document.body.hasAttribute('data-outings') ? await import('../w9
 const learning = document.body.hasAttribute('data-learning') ? await import('../w10/view.mjs') : null;
 const help = document.body.hasAttribute('data-help') ? await import('../w11/view.mjs') : null;
 const trace = document.body.hasAttribute('data-trace') ? await import('../w12/view.mjs') : null;
-const policy = trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
+const reputation = document.body.hasAttribute('data-reputation') ? await import('../w13/view.mjs') : null;
+const policy = reputation?.policy ?? trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
 const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
 
@@ -21,7 +22,7 @@ const element = (tag, content = '') => {
   return node;
 };
 const names = members => [...members].map(id => NAMES[id]).join('、');
-const key = trace ? 'virtualpet-w12' : help ? 'virtualpet-w11' : learning ? 'virtualpet-w10' : outings ? 'virtualpet-w9' : 'virtualpet-w8';
+const key = 'virtualpet-' + (reputation ? 'w13' : trace ? 'w12' : help ? 'w11' : learning ? 'w10' : outings ? 'w9' : 'w8');
 const beat = 330;
 let latest, view, timer, loading;
 let selected = 'B', following = true, saveError = '';
@@ -124,7 +125,7 @@ function inspect(w) {
     row.dataset.peer = id;
     const title = element('header');
     const value = element('strong', pct(score));
-    if (!record && w.social.individual) {
+    if (!record && w.social.individual && (p.directOnly || !p.witnessed?.[id])) {
       value.textContent += ' · 初始预期';
       value.className = 'unknown';
     }
@@ -202,6 +203,8 @@ function compare() {
   else if (helper) [left, right] = ['自然发生', action.kind === 'skip' ? '跳过转交' : '略过学习'];
   else if (!paired) left = outings ? '主动寻伴' : '按人记忆';
   if (trace && action?.kind === 'forget') [left, right] = ['记住这一次', '略过这一次'];
+  if (action?.kind === 'direct') [left, right] = ['亲历和旁观', '只凭亲历'];
+  if (action?.kind === 'miss') [left, right] = ['看见这一次', '漏看这一次'];
   text('left-label', left);
   text('right-label', right);
   $('branch').options[0].text = left;
@@ -210,6 +213,8 @@ function compare() {
   if (paired) {
     let note;
     if (pending) note = '已回到分岔前，继续会重现这次分岔。';
+    else if (action.kind === 'direct') note = '右边仍记录旁观，但从此只用自己的求助经历判断谁会分粮。';
+    else if (action.kind === 'miss') note = '右边的' + NAMES[action.target] + '只漏看这一次求助。两边以后都照常旁观。';
     else if (giving) note = '右边从现在起只在决定给不给粮时使用总体经验。双方仍记得每个人的回应，照常求助和找同伴。';
     else if (baseline) note = '两边都记得谁分过粮。右边从现在起选人时不考虑等了多久、一起出门有没有采到。';
     else if (solo) note = '左边可以主动找人。右边从这一步起不再发起新邀约，已经在路上的人会走完这一趟。';
@@ -223,6 +228,7 @@ function compare() {
   const blocks = [renderPeriod(actual, left)];
   if (paired) blocks.push(renderPeriod(other, right));
   help?.render(view, selected, paired ? [left, right] : ['当前世界']);
+  reputation?.render(view, selected, paired ? [left, right] : ['当前世界']);
   $('periods').replaceChildren(...blocks);
   const tick = actual.tick;
   text('span', tick < horizon ? '第 ' + horizon + ' 步首次判断' : '最近两段完整往来');
@@ -243,7 +249,7 @@ function draw(animate = false) {
   text('save', saveError || (view === latest ? '种子 ' + latest.actual.seed + ' · 本机自动保存' : '正在回看 · 已保留最新进度'));
   text('play', timer ? '暂停' : '继续观察');
   text('camera', following ? '看全景' : '跟随' + NAMES[selected]);
-  text('season', view.actual.tick < firstCheck ? (help ? '看三次记录' : outings ? '看长期搭档' : '看长期往来') : '再看一段');
+  text('season', view.actual.tick < firstCheck ? (reputation ? '看长期声誉' : help ? '看三次记录' : outings ? '看长期搭档' : '看长期往来') : '再看一段');
   compare();
   trace?.render(view);
   drawMap('actual', animate);
@@ -298,6 +304,34 @@ $('step').onclick = () => {
   move();
   pause();
 };
+if (reputation) {
+  $('direct').onclick = () => {
+    fork(view, 'direct', null);
+    pause();
+  };
+  $('miss').onclick = () => {
+    following = true;
+    const found = reputation.seekWitness(view, selected);
+    pause(found ? '已停在旁观当时。点「看旁观的影响」追踪这一次。' :
+      '又过了 1200 步，没有看到可对照的求助。');
+  };
+  for (const id of ['watch','influence']) {
+    $(id).onclick = () => {
+      following = true;
+      $('branch').value = 'actual';
+      if (id === 'influence' && view.action?.kind === 'miss') {
+        selected = view.action.target;
+        if (view.effect) {
+          const end = view.effect.tick;
+          view = rewind(view);
+          while (view.actual.tick < end) move();
+          return pause();
+        }
+      }
+      pause(reputation.seek(view, selected, move, id === 'watch'));
+    };
+  }
+}
 if (trace) {
   $('check-return').onclick = () => {
     pause();

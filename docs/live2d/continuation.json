@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "追踪一次受助经历能影响多久，看看小岚后来会不会真正回报帮助她的人，甚至影响第三个人。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Track a single real meal, later transfers back to the helper and changes affecting other recipients over equal follow-up windows."
+    "quote": "让居民通过旁观和亲身经历判断谁值得信任，看看能不能自然形成声誉和群体关系。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Compare private local observations with direct experience. Keep rankings read-only, check actual joint activity and allow one missed event."
   },
-  "activeTrack": "living-world-w12",
+  "activeTrack": "living-world-w13",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W12-one-meal",
-    "status": "merged_and_tagged",
-    "nextAction": "W13: compare personal experience and nearby observations for trust, reputation and group formation.",
+    "id": "W13-reputation",
+    "status": "verified_locally",
+    "nextAction": "Review the W13 draft and try seeds 22, 18, 13020 and 13096. Discuss voluntary group departures and unmet opportunities before the next round.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -960,5 +960,24 @@
     "mergeCommit": "ef6100bba4e4c3806c8e2148a32018fff1ebd593",
     "milestoneTag": "living-world-w12-one-meal-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW13": {
+    "plan": "docs/sim/living-world/w13/PLAN.md",
+    "progress": "docs/sim/living-world/w13/PROGRESS.md",
+    "launch": "./living_world/w13.command",
+    "url": "http://127.0.0.1:4207/w13/",
+    "ownerAccepted": false,
+    "status": "verified_locally",
+    "implementationCommit": "13a6161c9e5dbbf496606c4fe81f4abbab7e480c",
+    "validation": {
+      "worldTests": 65,
+      "browserChecks": 19,
+      "priorBrowserChecks": 101,
+      "seeds": 100,
+      "horizon": 4200,
+      "missedEventSeeds": 100,
+      "followUp": 1200
+    },
+    "observation": "Sustained shared top choices in 31 mixed and 24 direct worlds. Four versus two consistent trust circles, no sustained trio journeys or mutual aid groups. In six of 100 additional worlds, one observation changed a later offer under matched conditions."
   }
 }
