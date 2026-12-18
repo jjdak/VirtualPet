@@ -60,7 +60,7 @@ function record(w) {
 
 export const policy = { version: 2, initialize, approach, estimate, record };
 
-function strongerInside(edges, group) {
+export function strongerInside(edges, group) {
   let inner = 0, outer = 0, insideGifts = 0, outsideGifts = 0;
   for (const [edge, counts] of Object.entries(edges)) {
     if (!group.includes(edge[0])) continue;

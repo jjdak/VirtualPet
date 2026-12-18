@@ -1,0 +1,21 @@
+#recall { margin-top: 14px }
+#choice-summary { margin: 6px 0 10px }
+#candidates { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 7px }
+.candidate { background: #fdf9ed; border: 1px solid var(--line); padding: 10px 13px; border-radius: 8px }
+.candidate[data-chosen="true"] { border-color: #769063; background: #e3ead2 }
+.candidate b { font-size: 14px }
+.candidate strong { display: block; color: var(--green); font-size: 19px; margin: 4px 0 6px }
+.candidate small, #choice-note { display: block; line-height: 1.65 }
+#choice-note:not(:empty) { margin: 8px 0 }
+#switch { background: #f2deb3; border-color: #c3a369 }
+#switch:hover { background: #ebd09b }
+#periods b { display: block; margin: 10px 0 6px; font-size: 13px; border-top: 1px solid #c9cfb3; padding-top: 8px }
+@media (max-width: 550px) {
+  #candidates { grid-template-columns: 1fr }
+  .candidate { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 7px 10px }
+  .candidate strong { font-size: 16px; margin: 0 }
+  .candidate small { grid-column: 1 / -1 }
+  #periods { grid-auto-flow: row }
+  .buttons { flex-basis: 100% }
+  #season { grid-column: 1 / -1 }
+}
