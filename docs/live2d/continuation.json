@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "让居民根据等待、扑空和分享食物的经历，学会判断下次愿意去找谁，看看能不能自然形成更稳定的伙伴关系。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Learn visit preferences only from personal experience. Compare sustained trips and reciprocal giving over three periods."
+    "quote": "在相同的饥饿程度、余粮和求助机会下，看看居民会不会因为过去的经历更愿意帮助某个特定的人。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Measure willingness using matched requests and common draws. Distinguish preference from real opportunities and compare giving policies in parallel worlds."
   },
-  "activeTrack": "living-world-w10",
+  "activeTrack": "living-world-w11",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W10-partner-learning",
-    "status": "merged_and_tagged",
-    "nextAction": "W11: compare willingness to share with different residents under matched hunger, reserves and request opportunities.",
+    "id": "W11-help-preference",
+    "status": "verified_locally",
+    "nextAction": "Review W11 and play seed 1. Consider tracking how long a single remembered transfer affects later decisions.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -913,5 +913,23 @@
     "mergeCommit": "570927ecd08f1f28ce8b671e07cc11841197ddea",
     "milestoneTag": "living-world-w10-partner-learning-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW11": {
+    "plan": "docs/sim/living-world/w11/PLAN.md",
+    "progress": "docs/sim/living-world/w11/PROGRESS.md",
+    "launch": "./living_world/w11.command",
+    "url": "http://127.0.0.1:4205/w11/",
+    "ownerAccepted": false,
+    "validation": {
+      "worldTests": 45,
+      "browserChecks": 17,
+      "priorBrowserChecks": 65,
+      "w10ControlSteps": 420000,
+      "seeds": 100,
+      "followUpSeeds": 100,
+      "conditions": 3
+    },
+    "observation": "115 of 400 donors favored the same person at three fixed checks. 26 of those had no request history with that person. In 64 of 89 first-meal comparisons remembering the meal increased willingness toward the donor alone.",
+    "status": "verified_locally"
   }
 }

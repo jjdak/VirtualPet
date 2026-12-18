@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## W11 · 最后一份粮会给谁
+
+运行 `./living_world/w11.command`，打开[本机庭院](http://127.0.0.1:4205/w11/)。种子 1 点「对照小岚是否记住这次受助」，比较她对阿栗的分享意愿。也可以对照分粮时不区分人的世界，追到一次真实求助，再看三次记录。[玩法、同条件测算与进展](docs/sim/living-world/w11/PROGRESS.md)
+
 ## W10 · 下次去找谁
 
 运行 `./living_world/w10.command`，打开[本机庭院](http://127.0.0.1:4204/w10/)。种子 1 开场点「对照不计等待和收获的世界」，再点「看下次改选」，观察小岚为何去找小苔。种子 10005 和 10056 可用「看长期搭档」追踪三段同行、分粮机会与结果。[玩法、五组对照和进展](docs/sim/living-world/w10/PROGRESS.md)
