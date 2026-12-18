@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "让居民能主动寻找熟悉的同伴、等待和结伴觅食，看看能不能自然形成长期伙伴和小团体。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Observe voluntary visits, bounded waiting and joint arrivals. Keep repeated journeys and reciprocal aid separate."
+    "quote": "让居民根据等待、扑空和分享食物的经历，学会判断下次愿意去找谁，看看能不能自然形成更稳定的伙伴关系。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Learn visit preferences only from personal experience. Compare sustained trips and reciprocal giving over three periods."
   },
-  "activeTrack": "living-world-w9",
+  "activeTrack": "living-world-w10",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W9-joint-foraging",
-    "status": "merged_and_tagged",
-    "nextAction": "W10: test whether learning from waiting, empty harvests and received food changes partner stability.",
+    "id": "W10-partner-learning",
+    "status": "verified_locally",
+    "nextAction": "Review W10 and play seeds 1, 10005 and 10056. Consider separating willingness to help from opportunities to give.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -888,5 +888,25 @@
     "mergeCommit": "3fcada496e34a6655ee736fe3f935be2cef20a33",
     "milestoneTag": "living-world-w9-foraging-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW10": {
+    "plan": "docs/sim/living-world/w10/PLAN.md",
+    "progress": "docs/sim/living-world/w10/PROGRESS.md",
+    "launch": "./living_world/w10.command",
+    "url": "http://127.0.0.1:4204/w10/",
+    "ownerAccepted": false,
+    "validation": {
+      "worldTests": 38,
+      "browserChecks": 14,
+      "w6BrowserChecks": 17,
+      "w7BrowserChecks": 10,
+      "w8BrowserChecks": 11,
+      "w9BrowserChecks": 13,
+      "w9ControlSteps": 420000,
+      "seeds": 100,
+      "conditions": 5
+    },
+    "observation": "3324 of 21019 visits changed host relative to W9 using the same state and draw. Three-period joint travel and reciprocal aid co-occurred in 1 full vs 3 baseline worlds. Two of the three early full pairs continued traveling but lacked a giving opportunity in one direction.",
+    "status": "verified_locally"
   }
 }
