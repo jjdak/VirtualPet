@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W12-one-meal",
-    "status": "verified_locally",
-    "nextAction": "Review W12 and play seeds 5, 3 and 9. Consider tracing early changes to other recipients before a return takes place.",
+    "status": "merged_and_tagged",
+    "nextAction": "W13: compare personal experience and nearby observations for trust, reputation and group formation.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -954,6 +954,11 @@
       "horizon": 4200
     },
     "observation": "Of 89 fresh pairs, Lan returned food in 57 remembered and 51 omitted worlds, 49 in both. Scores differed in 42 at the endpoint. Third-party receipts differed in 79, including 51 before either return. Changing one selected return affected receipts in 27 of 31 exploratory replays.",
-    "status": "verified_locally"
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/21",
+    "implementationCommit": "f4a00d39ee3a737eb7df55162e22fa00a20fa256",
+    "mergeCommit": "ef6100bba4e4c3806c8e2148a32018fff1ebd593",
+    "milestoneTag": "living-world-w12-one-meal-2026-12-18",
+    "featureBranchCleaned": true
   }
 }

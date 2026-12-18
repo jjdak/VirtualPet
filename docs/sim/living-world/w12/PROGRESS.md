@@ -70,3 +70,7 @@ node living_world/tests/browser-w12.cjs
 ```
 
 本机 53 项规则测试通过，含 W12 的 8 项。核对同规则双世界、两边与 W11 的状态、机会与转交、单笔检查、消失和重现、跨期运行、无事件与存档回看。[W12 浏览器 19 组检查](review/browser.json)含桌面、768 和 390 像素布局、单笔检查和各类分岔。W6–W11 在隔离副本中分别通过 17、10、11、13、14、17 组。W11 与 W12 研究文件各自逐字节复现。复用已有 Playwright 和 Chromium，可设置 `PLAYWRIGHT_MODULE_PATH` 与 `PLAYWRIGHT_BROWSERS_PATH`。
+
+## GitHub 里程碑
+
+2026-12-18，[PR #21](https://github.com/jjdak/VirtualPet/pull/21) 合入 [main 的 ef6100b](https://github.com/jjdak/VirtualPet/commit/ef6100bba4e4c3806c8e2148a32018fff1ebd593)。[W12 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w12-one-meal-2026-12-18) 指向该合入点。合入前复验 53 项规则、19 组 Chromium 检查，两批追踪与单笔对照结果逐字节复现。GitHub 未返回自动检查。已确认源提交 f4a00d3 的祖先关系、文件树和远端分支头，清理本地与远端开发分支。主观体验待反馈。
