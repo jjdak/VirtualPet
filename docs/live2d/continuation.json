@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W13-reputation",
-    "status": "verified_locally",
-    "nextAction": "Review the W13 draft and try seeds 22, 18, 13020 and 13096. Discuss voluntary group departures and unmet opportunities before the next round.",
+    "status": "merged_and_tagged",
+    "nextAction": "W14: test voluntary gatherings, invitations, waiting and abandoning plans against W13 and a trust-neutral gathering rule.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -967,7 +967,7 @@
     "launch": "./living_world/w13.command",
     "url": "http://127.0.0.1:4207/w13/",
     "ownerAccepted": false,
-    "status": "verified_locally",
+    "status": "merged_and_tagged",
     "implementationCommit": "13a6161c9e5dbbf496606c4fe81f4abbab7e480c",
     "validation": {
       "worldTests": 65,
@@ -978,6 +978,10 @@
       "missedEventSeeds": 100,
       "followUp": 1200
     },
-    "observation": "Sustained shared top choices in 31 mixed and 24 direct worlds. Four versus two consistent trust circles, no sustained trio journeys or mutual aid groups. In six of 100 additional worlds, one observation changed a later offer under matched conditions."
+    "observation": "Sustained shared top choices in 31 mixed and 24 direct worlds. Four versus two consistent trust circles, no sustained trio journeys or mutual aid groups. In six of 100 additional worlds, one observation changed a later offer under matched conditions.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/23",
+    "mergeCommit": "970275dd250d6a839c9efa6f3f565e5b1c44bb98",
+    "milestoneTag": "living-world-w13-reputation-2026-12-18",
+    "featureBranchCleaned": true
   }
 }
