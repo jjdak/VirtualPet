@@ -7,7 +7,8 @@ import { policy as trustPolicy, ids, trust, ties, horizon, period } from './rela
 const outings = document.body.hasAttribute('data-outings') ? await import('../w9/view.mjs') : null;
 const learning = document.body.hasAttribute('data-learning') ? await import('../w10/view.mjs') : null;
 const help = document.body.hasAttribute('data-help') ? await import('../w11/view.mjs') : null;
-const policy = help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
+const trace = document.body.hasAttribute('data-trace') ? await import('../w12/view.mjs') : null;
+const policy = trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
 const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
 
@@ -20,7 +21,7 @@ const element = (tag, content = '') => {
   return node;
 };
 const names = members => [...members].map(id => NAMES[id]).join('、');
-const key = help ? 'virtualpet-w11' : learning ? 'virtualpet-w10' : outings ? 'virtualpet-w9' : 'virtualpet-w8';
+const key = trace ? 'virtualpet-w12' : help ? 'virtualpet-w11' : learning ? 'virtualpet-w10' : outings ? 'virtualpet-w9' : 'virtualpet-w8';
 const beat = 330;
 let latest, view, timer, loading;
 let selected = 'B', following = true, saveError = '';
@@ -200,6 +201,7 @@ function compare() {
   else if (pooled) [left, right] = ['按人记忆', '总体经验'];
   else if (helper) [left, right] = ['自然发生', action.kind === 'skip' ? '跳过转交' : '略过学习'];
   else if (!paired) left = outings ? '主动寻伴' : '按人记忆';
+  if (trace && action?.kind === 'forget') [left, right] = ['记住这一次', '略过这一次'];
   text('left-label', left);
   text('right-label', right);
   $('branch').options[0].text = left;
@@ -243,6 +245,7 @@ function draw(animate = false) {
   text('camera', following ? '看全景' : '跟随' + NAMES[selected]);
   text('season', view.actual.tick < firstCheck ? (help ? '看三次记录' : outings ? '看长期搭档' : '看长期往来') : '再看一段');
   compare();
+  trace?.render(view);
   drawMap('actual', animate);
   if (view.other) drawMap('other', animate);
   const w = view[$('branch').value];
@@ -295,14 +298,33 @@ $('step').onclick = () => {
   move();
   pause();
 };
+if (trace) {
+  $('check-return').onclick = () => {
+    pause();
+    trace.checkReturn(view);
+  };
+  document.querySelector('.layout').addEventListener('click', event => {
+    const button = event.target.closest('button[data-stop]');
+    if (!button || !latest.trace) return;
+    const stop = button.dataset.stop;
+    const result = trace.jump(latest, stop);
+    view = result.view;
+    selected = result.selected;
+    following = true;
+    $('branch').value = 'actual';
+    pause(result.missing ? '4200 步内' + (stop === 'gift' ? '两边都没有回赠。' : '旁人收粮没有差异。') : '');
+  });
+}
 if (help) {
   $('meal').onclick = () => {
     selected = 'B';
     following = true;
     $('condition').value = 'last';
-    const found = seekHelp(view, 'forget');
-    pause(found ? '两边都吃到了同一份粮。看看小岚愿意回赠的次数有没有变化。' :
-      '又过了 600 步，小岚还没有收到同伴的口粮。');
+    const limit = trace?.horizon ?? 600;
+    const found = seekHelp(view, 'forget', limit);
+    if (!found) return pause('又过了 ' + limit + ' 步，小岚还没有收到同伴的口粮。');
+    pause(trace ? '两边都吃到粮了。可以去看首次回赠或第三人收粮的变化。' :
+      '两边都吃到了同一份粮。看看小岚愿意回赠的次数有没有变化。');
   };
   $('giving').onclick = () => {
     fork(view, 'giving', null);

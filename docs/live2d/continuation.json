@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-18",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "在相同的饥饿程度、余粮和求助机会下，看看居民会不会因为过去的经历更愿意帮助某个特定的人。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Measure willingness using matched requests and common draws. Distinguish preference from real opportunities and compare giving policies in parallel worlds."
+    "quote": "追踪一次受助经历能影响多久，看看小岚后来会不会真正回报帮助她的人，甚至影响第三个人。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Track a single real meal, later transfers back to the helper and changes affecting other recipients over equal follow-up windows."
   },
-  "activeTrack": "living-world-w11",
+  "activeTrack": "living-world-w12",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W11-help-preference",
-    "status": "merged_and_tagged",
-    "nextAction": "W12: trace a single learned meal, later reciprocity and changes affecting other residents.",
+    "id": "W12-one-meal",
+    "status": "verified_locally",
+    "nextAction": "Review W12 and play seeds 5, 3 and 9. Consider tracing early changes to other recipients before a return takes place.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -936,5 +936,24 @@
     "mergeCommit": "f04c4c540509f20391cb9193cd884748a318cff8",
     "milestoneTag": "living-world-w11-help-preference-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW12": {
+    "plan": "docs/sim/living-world/w12/PLAN.md",
+    "progress": "docs/sim/living-world/w12/PROGRESS.md",
+    "launch": "./living_world/w12.command",
+    "url": "http://127.0.0.1:4206/w12/",
+    "ownerAccepted": false,
+    "validation": {
+      "worldTests": 53,
+      "browserChecks": 19,
+      "priorBrowserChecks": 82,
+      "seeds": 100,
+      "eligible": 89,
+      "extensionSeeds": 100,
+      "extensionEligible": 89,
+      "horizon": 4200
+    },
+    "observation": "Of 89 fresh pairs, Lan returned food in 57 remembered and 51 omitted worlds, 49 in both. Scores differed in 42 at the endpoint. Third-party receipts differed in 79, including 51 before either return. Changing one selected return affected receipts in 27 of 31 exploratory replays.",
+    "status": "verified_locally"
   }
 }
