@@ -81,3 +81,7 @@ node living_world/tests/browser-w17.cjs
 109 项本地规则测试通过，含 W17 的 11 项。验证视野时序、同一痕迹分档隐藏准确时间、重新生长、先后抵达、单笔改判与重载。100 个全扣世界去除观察记录后，旧世界状态与 W16 一致，另核对每对居民的行程和建议计数。隔离副本逐字节复现 W16、W17 研究文件。[Chromium 34 组检查](review/browser.json)通过，覆盖五种线索、反向结果、干预、回看、键盘和 390 / 768 像素布局。W6–W16 另通过 194 组浏览器回归。复用已有 Playwright，可设置 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH`。主观体验待反馈。
 
 下一步可让居民分别学「那里通常有没有粮」和「我到时还能不能分到」。先看路程、同行人数和本人以往在同一地点的经历能解释多少，再检验建议者身份是否提供额外信息。
+
+## GitHub 里程碑
+
+2026-12-19，[PR #31](https://github.com/jjdak/VirtualPet/pull/31) 已合入 [main 的 a8e10ec](https://github.com/jjdak/VirtualPet/commit/a8e10ec39fa90d36d9646bb9dde276c5ced2bd09)。远端 [W17 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w17-local-evidence-2026-12-19) 已核对指向同一提交。合并前从 abac848 隔离复验 109 项规则、34 组 Chromium 操作，研究文件逐字节复现，GitHub 未返回自动检查。已确认源提交为 main 祖先、文件树一致且分支头未移动，清理本地与远端开发分支。主观体验待反馈。
