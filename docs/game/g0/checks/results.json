@@ -1,0 +1,97 @@
+{
+  "versions": {
+    "simplex-noise": "4.0.3",
+    "pathfinding": "0.4.18",
+    "rot-js": "2.2.1",
+    "heap": "0.2.5"
+  },
+  "terrain": {
+    "value": {
+      "accepted": 100,
+      "distinct": 100,
+      "landCells": [
+        1734,
+        2385
+      ],
+      "minCentralShareBps": 9942
+    },
+    "simplex": {
+      "accepted": 99,
+      "distinct": 100,
+      "landCells": [
+        1932,
+        2138
+      ],
+      "minCentralShareBps": 9684
+    }
+  },
+  "paths": {
+    "grids": 100,
+    "requests": 800,
+    "unreachable": 400,
+    "totalReachableSteps": 18852,
+    "mismatches": 0
+  },
+  "pooledFood": [
+    {
+      "percent": 80,
+      "ends": [
+        16,
+        25,
+        53,
+        -24
+      ]
+    },
+    {
+      "percent": 85,
+      "ends": [
+        22,
+        38,
+        74,
+        -2
+      ]
+    },
+    {
+      "percent": 90,
+      "ends": [
+        28,
+        50,
+        94,
+        19
+      ]
+    },
+    {
+      "percent": 100,
+      "ends": [
+        40,
+        76,
+        136,
+        64
+      ]
+    }
+  ],
+  "harvest": {
+    "empty": {
+      "picked": 318,
+      "lost": 114,
+      "remaining": 0,
+      "balances": [
+        10,
+        10,
+        34,
+        -50
+      ]
+    },
+    "reserve": {
+      "picked": 426,
+      "lost": 0,
+      "remaining": 6,
+      "balances": [
+        34,
+        70,
+        130,
+        58
+      ]
+    }
+  }
+}
