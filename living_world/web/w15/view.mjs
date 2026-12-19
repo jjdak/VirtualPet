@@ -42,7 +42,7 @@ export function compareReply(pair,id) {
   if (!r) return fork(pair,'quiet',id) ? pair : null;
   const reply = evidence(r).personal.find(e=>e.id===id);
   if (!reply || pair.action) return null;
-  const copy = start(pair.actual.seed,policy);
+  const copy = start(pair.actual.seed,pair.policy);
   while (copy.actual.tick<reply.tick) next(copy);
   if (!fork(copy,'quiet',id)) return null;
   while (copy.actual.tick<pair.actual.tick) next(copy);
@@ -96,6 +96,7 @@ function panel(w,label,source) {
   }
   box.append(route);
   const proof = evidence(r);
+  const basis = w.advice && w.advice.mode!=='kindness' ? '路线预期' : '分粮预期';
   for (const e of r.replies.filter(e=>e.present)) {
     box.append(el('small',NAMES[e.id]+'独自选会去'+site(e.solo)+'，最终去'+site(e.final)+'。'));
   }
@@ -108,8 +109,8 @@ function panel(w,label,source) {
   if (r.arrived && proof.together.length) {
     for (const e of proof.together) {
       const detail = el('p',NAMES[e.id]+'的建议 · 单独去掉会去'+site(e.without)+'。'+
-        (e.weight===r.mean ? '对这人的分粮预期刚好等于平均值 '+pct(r.mean)+'。' :
-          '把对这人的分粮预期从 '+pct(e.weight)+' 换为平均值 '+pct(r.mean)+'，会去'+site(e.average)+'。'));
+        (e.weight===r.mean ? '对这人的'+basis+'刚好等于平均值 '+pct(r.mean)+'。' :
+          '把对这人的'+basis+'从 '+pct(e.weight)+' 换为平均值 '+pct(r.mean)+'，会去'+site(e.average)+'。'));
       if (proof.personal.includes(e)) detail.className='decisive';
       box.append(detail);
     }

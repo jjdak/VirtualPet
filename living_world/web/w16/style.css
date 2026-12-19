@@ -1,0 +1,18 @@
+#advice { margin: 15px 0 20px }
+#split, #compare-choice { background: #f4dfb4; border-color: #c2a46e }
+#omit:disabled { color: #52614a; background: #e3e3d3; border-color: transparent; cursor: default }
+#chain { list-style: none; margin: 12px 0; padding: 0; font-size: 14px; line-height: 1.7 }
+#chain li { display: flex; align-items: baseline; padding: 4px 10px; border-left: 3px solid #b9c8ab }
+#chain small { min-width: 6em; font-variant-numeric: tabular-nums }
+#chain li:last-child { background: #fff2cb; border-color: #b47530 }
+#estimates { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 10px; font-size: 14px }
+#estimates > div { background: #e2ead6; padding: 10px; border-radius: 10px }
+#estimates > div + div { background: #ebe6d6 }
+#estimates > div > b { display: block; padding: 2px 8px 7px }
+#estimates > div > div { display: grid; grid-template-columns: 3.5em 1fr 1fr; padding: 7px 8px; row-gap: 3px; font-variant-numeric: tabular-nums }
+#estimates small { grid-column: 2 / -1 }
+#estimates .highlight { border-radius: 6px; background: var(--paper) }
+@media (max-width: 680px), (min-width: 821px) and (max-width: 1000px) {
+  #estimates { grid-auto-flow: row }
+  #chain small { min-width: 5em }
+}

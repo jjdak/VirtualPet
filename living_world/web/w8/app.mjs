@@ -11,7 +11,8 @@ const trace = document.body.hasAttribute('data-trace') ? await import('../w12/vi
 const reputation = document.body.hasAttribute('data-reputation') ? await import('../w13/view.mjs') : null;
 const rally = document.body.hasAttribute('data-rally') ? await import('../w14/view.mjs') : null;
 const goals = document.body.hasAttribute('data-goals') ? await import('../w15/view.mjs') : null;
-const policy = goals?.policy ?? rally?.policy ?? reputation?.policy ?? trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
+const advice = document.body.hasAttribute('data-advice') ? await import('../w16/view.mjs') : null;
+const policy = advice?.policy ?? goals?.policy ?? rally?.policy ?? reputation?.policy ?? trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
 const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
 
@@ -210,7 +211,7 @@ function compare() {
   if (action?.kind === 'neutral') [left, right] = ['按人判断', '集合时取平均'];
   if (action?.kind === 'off') [left, right] = ['可以召集', '只保留拜访'];
   if (action?.kind === 'extend') [left, right] = ['多等三步', '按原计划'];
-  const comparison = goals?.controls[action?.kind];
+  const comparison = advice?.controls[action?.kind] ?? goals?.controls[action?.kind];
   if (comparison) [left,right] = comparison;
   text('left-label', left);
   text('right-label', right);
@@ -242,6 +243,7 @@ function compare() {
   reputation?.render(view, selected, paired ? [left, right] : ['当前世界']);
   rally?.render(view, selected, paired ? [left, right] : ['当前世界']);
   goals?.render(view, paired ? [left, right] : ['当前世界']);
+  advice?.render(view, selected, paired ? [left, right] : ['当前世界']);
   $('periods').replaceChildren(...blocks);
   const tick = actual.tick;
   text('span', tick < horizon ? '第 ' + horizon + ' 步首次判断' : '最近两段完整往来');
@@ -317,6 +319,34 @@ $('step').onclick = () => {
   move();
   pause();
 };
+if (advice) {
+  for (const id of ['failed','split','revisit','compare-choice']) {
+    $(id).onclick = () => {
+      if (id==='revisit' || id==='compare-choice') view = rewind(view);
+      const found = advice.seek(view,move,id);
+      selected = found.id ?? selected;
+      following = true;
+      $('branch').value = 'actual';
+      pause(found.message);
+    };
+  }
+  for (const id of ['kindness','combined']) {
+    $(id).onclick = () => {
+      if (fork(view,id,null)) pause();
+    };
+  }
+  $('omit').onclick = () => {
+    const pair = advice.compareMiss(view,selected);
+    if (!pair) return pause('这一步没有可以略过的扑空经历。');
+    view = latest = pair;
+    pause('已从扑空时分开。可以回看再次找人，或看后来的分歧。');
+  };
+  $('route-outcome').onclick = () => {
+    selected = view.action.target[0];
+    following = true;
+    pause(advice.harvest(view,move) ? '两边都到了。收获只看这趟本人有没有采到。' : '还未看到两边的完整收获。');
+  };
+}
 if (goals) {
   for (const id of ['offer','personal']) {
     $(id).onclick = () => {
@@ -554,6 +584,7 @@ async function load() {
       const frame = loading.next();
       if (frame.done) {
         view = latest = frame.value;
+        if (advice && view.action?.kind==='omit') selected = view.action.target[0];
         loading = null;
         busy(false);
         draw();

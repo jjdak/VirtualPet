@@ -84,11 +84,11 @@ function resolve(w,host,voices) {
   return decide(w,host,null,weights);
 }
 
-function choose(w,m,host,reason) {
+function choose(w,m,host,reason,routes) {
   const r = m.talk;
   if (!r) return;
   const others = ids.filter(id=>id!==host.id);
-  const belief = id=>w.social.individual ? trust(host,id) : outlook(host);
+  const belief = id=>routes ? routes.estimate(w,host,id) : w.social.individual ? trust(host,id) : outlook(host);
   const mean = others.reduce((sum,id)=>sum+belief(id),0)/others.length;
   const present = reason === 'hungry' ? [] : m.guests.filter(g=>g.arrived!==null).map(g=>g.id);
   const solo = decide(w,host);
@@ -108,6 +108,8 @@ function choose(w,m,host,reason) {
     const substitute = weight => resolve(w,host,voices.map(e=>e===v ? {...e,weight} : e)).place;
     v.without = resolve(w,host,voices.filter(e=>e!==v)).place;
     v.average = substitute(mean);
+    routes?.assess(w,host,v.id,v.place,plan.place,v.without,v.weight,substitute,
+      'counter',voices.filter(e=>e.place===v.place).length===1,r.mode==='personal' && m.mode!=='neutral');
     v.alternatives = {};
     if (w.social.individual && r.mode==='personal' && m.mode!=='neutral') {
       for (const id of others) {
@@ -183,5 +185,9 @@ function record(w,treatment) {
 }
 
 const talk = {open,reply,choose,depart};
+export function prepareGoals(w,routes) {
+  prepareGatherings(w,{...talk,guest:routes.guest,
+    choose:(world,m,host,reason)=>choose(world,m,host,reason,routes)});
+}
 export const policy = { ...gathering, version:9, initialize, validComparison, compare,
   prepareTrips:w=>prepareGatherings(w,talk), record };

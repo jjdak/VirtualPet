@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "latestOwnerFeedback": {
     "date": "2026-12-18",
-    "quote": "让居民在邀请时表达想去的地方，考虑同伴的意愿，看看能不能自然形成共同目标和协商，甚至为了某个人改变自己的计划。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Test local destination proposals, counterproposals and changes of plan with evidence specific to the speaker."
+    "quote": "让居民学会区分善意和能力，分别判断谁愿意帮助自己、谁的觅食建议更可靠，看看会不会依然喜欢某个同伴，却越来越少听从他的建议。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Keep social choices grounded in help and encounters while learning whose destination advice leads to food. Compare individual decisions, continued contact and longer-term listening rates."
   },
-  "activeTrack": "living-world-w15",
+  "activeTrack": "living-world-w16",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W15-shared-goals",
-    "status": "merged_and_tagged",
-    "nextAction": "W16: distinguish willingness to share from reliability of foraging advice and compare later social and route choices.",
+    "id": "W16-advice",
+    "status": "verified_locally",
+    "nextAction": "Review W16 and gather player feedback. Consider how observed depletion and arrival order affect attribution of a failed trip.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1031,5 +1031,25 @@
     "mergeCommit": "eb663b4a90da93fe01c945d28de853d3bc4ab56c",
     "milestoneTag": "living-world-w15-shared-goals-2026-12-18",
     "featureBranchCleaned": true
+  },
+  "livingWorldW16": {
+    "plan": "docs/sim/living-world/w16/PLAN.md",
+    "progress": "docs/sim/living-world/w16/PROGRESS.md",
+    "launch": "./living_world/w16.command",
+    "url": "http://127.0.0.1:4210/w16/",
+    "ownerAccepted": false,
+    "status": "verified_locally",
+    "implementationCommit": "eec4d51297953ed1e28893d97434d0bf265bdd79",
+    "validation": {
+      "worldTests": 98,
+      "browserChecks": 29,
+      "priorBrowserChecks": 165,
+      "seeds": 100,
+      "conditions": 3,
+      "horizon": 8400,
+      "firstMissSeeds": 100,
+      "followupSteps": 4200
+    },
+    "observation": "In 24 worlds residents renewed contact with a previous helper yet rejected advice they would have followed at the prior route rating. In 12 the helper still ranked first for expected food sharing. Of 370 comparable continuing relationships, 154 followed less often and 156 more often. No general downward trend."
   }
 }
