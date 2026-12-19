@@ -1,6 +1,8 @@
 # G0 · 微光纪元（暂名）
 
-2026-12-19 · 设计与隔离验证完成，等待玩法评审。W19 暂停。G1 尚未开始。
+2026-12-19 · 设计已归档，W19 暂停。下一阶段 G1 制作地图。
+
+[PR #35](https://github.com/jjdak/VirtualPet/pull/35) 合入 [08c4510](https://github.com/jjdak/VirtualPet/commit/08c451097bede6800003eebc23b0bdbac4c1d1cf)，注释标签 [game-g0-island-design-2026-12-19](https://github.com/jjdak/VirtualPet/tree/game-g0-island-design-2026-12-19)。合并前独立副本重跑探针，输出逐字节一致，两种宽度的 Chromium 交互复验通过。GitHub 未返回自动检查。核对合并树、祖先关系及分支头后清理原分支。记录范围为设计和示例，未验收正式游戏体验。
 
 [计划 3a7942f](https://github.com/jjdak/VirtualPet/commit/3a7942fa788aa6c2be0a70c2cb1c438093f59ec1) · [计划内容](PLAN.md) · [设计与探针 753a123](https://github.com/jjdak/VirtualPet/commit/753a123f19823658ee5bc005cf1384ddec4fd42c) · [W18 里程碑](../../sim/living-world/w18/PROGRESS.md)
 

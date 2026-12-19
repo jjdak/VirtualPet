@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "G0-island-design",
-    "status": "design_ready_for_review",
-    "nextAction": "Review the illustrative first-winter choices and G0 design. G1 is a separate map generation and validation milestone. Keep W19 paused.",
+    "status": "merged_and_tagged",
+    "nextAction": "Plan G1 map generation and validation. Keep W19 paused.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,8 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/g0/PROGRESS.md and review docs/game/g0/preview.html. Keep W18 playable independently.",
-    "After G0 review, plan G1 with a short-lived branch, seed checks and visible island preview."
+    "Start G1 from main with a plan, deterministic islands, changing crossings and a visible map. Test seeds 1–1000."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1122,6 +1121,11 @@
       ]
     },
     "ownerAccepted": false,
-    "w19": "paused"
+    "w19": "paused",
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/35",
+    "mergeCommit": "08c451097bede6800003eebc23b0bdbac4c1d1cf",
+    "milestoneTag": "game-g0-island-design-2026-12-19",
+    "featureBranchCleaned": true
   }
 }
