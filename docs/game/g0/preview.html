@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微光纪元 · 雪线之前 | G0 设计草图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeede3;color:#203e36;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1110px;margin:auto;padding:0 22px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:80px}strong,h1,h2{font-family:"Songti SC",serif}strong{font-size:23px;letter-spacing:4px}small,footer,.dim{color:#536b61;font-size:13px}
+em{font-style:normal;color:#8d5320}section{display:grid;grid-template-columns:1.62fr 1fr;background:#faf9f2;box-shadow:0 15px 45px #253e3310}
+figure{position:relative;margin:0;background:#306763;display:grid;align-items:center}canvas{display:block;width:100%;height:auto}
+aside{padding:clamp(18px,2.4vw,34px);align-self:center}h1{font-size:clamp(24px,2.3vw,32px);font-weight:600;line-height:1.35;letter-spacing:2px;margin:10px 0 14px}
+h2{margin:6px 0;font-size:18px}p{margin:0 0 16px}nav{margin:0 0 24px;padding-bottom:15px;border-bottom:1px solid #dddcd1}
+button{cursor:pointer;border:1px solid #ced5c9;color:inherit;background:transparent;font:inherit;border-radius:6px;padding:9px 4px;flex:1}
+button:hover{background:#eaece2}button:focus-visible{outline:3px solid #c98729;outline-offset:2px}
+button[aria-pressed=true]{background:#235446;color:white;border-color:#235446}
+nav button{border:0;padding:5px 0}article{padding:14px 16px;background:#efeee4;margin:18px 0 12px;border-left:3px solid #c38e49}
+article p{margin:0;font-size:14px}#compare{width:100%}#compare:disabled{cursor:default;color:#697a71;background:#efeee5}
+footer{padding:14px 0 20px;flex-wrap:wrap}#stamp{position:absolute;top:3%;left:3%;color:#fff9df;letter-spacing:2px;padding:5px 12px;background:#153e3bdb;border:1px solid #b1d0af55;border-radius:4px;font-size:13px}
+@media(max-width:800px){section{display:block}main{max-width:610px;padding:0 12px}header{height:60px}strong{font-size:19px}aside{padding:17px 20px}nav{margin-bottom:12px;padding-bottom:10px}p{margin-bottom:12px}article{margin-top:12px}}
+</style>
+<main>
+<header><strong>✦ 微光纪元</strong><small>G0　设计草图 · 手工推演</small></header>
+<section>
+<figure><canvas width="1280" height="1280" aria-label="岛屿草图，虚线表示小岚在示例中的路线"></canvas><span id="stamp"></span></figure>
+<aside>
+<nav aria-label="切换季节"></nav>
+<small id="date"></small>
+<h1 id="question"></h1>
+<p id="setup"></p>
+<div class="row" role="group" aria-label="试选一种回应" id="actions"></div>
+<article aria-live="polite"><small><em id="marker"></em></small><h2 id="result"></h2><p id="evidence"></p></article>
+<button id="compare"></button>
+</aside>
+</section>
+<footer><span>试着切换季节，或只撤掉刚才那一束光。</span><span>四个独立情境 · 路径与结果均为举例，未运行居民模拟</span></footer>
+</main>
+<script>
+const scenes = [
+ ['春 · 第 2 日','要让她走远一点吗？','小岚只去过西边的果林。东岸的树刚刚挂果，还有一整天可以慢慢走。','她跟着微光过了桥','小岚多走了一段路，第一次记住东岸。夜里她带回两份果子。','雨落在空林里','多长了四份果子。今天没人来，小岚依旧沿着熟路走。','她又去了西林','两份果子，和昨天一样。她还不知道东岸也有吃的。'],
+ ['夏 · 第 3 日','桥那边还有人吗？','浅滩淹了。小岚答应在火塘等阿禾，东岸的果子却快被采完了。','看到了，也没有动身','她打算把剩下的六步等完。两边都和阿禾一起过了石桥。','迟到也有收获','东岸添了四份。两人绕到石桥时，枝头还剩一份。','她留在火塘边','等到阿禾以后，两人走了石桥。到达时只剩空枝。'],
+ ['秋 · 第 5 日','谁会空着手回来？','离初雪还有两天。小岚想去西林，阿禾已经在去东岸的路上。东岸只剩最后一份果子。','小岚先到了东岸','她带回最后一份。阿禾晚到两步，空着手走了回来。西林那份还在树上。','阿禾独自带回了四份','雨又添了四份。小岚去了西林，阿禾背包装满了，树上还留了一份。','两个人都带回了一份','小岚去了西林，阿禾走向东岸。没有人改道，两片果林都被采空了。'],
+ ['冬 · 第 6 日','要赶最后一趟吗？','离晚饭只剩十步。小岚在火塘边，身上还剩一份粮。阿禾正从东岸回来。','她没有追着光走','晚饭比路途更紧迫。小岚留在原地，提示没有改变这顿饭。','果子赶不上这顿饭','东岸添了四份，阿禾已在归途。今晚的分配没变，明天仍能去采。','最后一份留给了自己','小岚没有出发。阿禾抵达时，火塘的筐已经见底。']
+]
+const $=id=>document.getElementById(id)
+let season=2, action=0, other=false
+function buttons(parent, labels, choose) {
+ labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{other=false;choose(i);render()};parent.append(b)})
+}
+const seasons=document.querySelector('nav')
+buttons(seasons,['春生','夏汛','秋收','冬藏'],i=>season=i)
+buttons($('actions'),['✦ 引光','落雨','等等看'],i=>action=i)
+$('compare').onclick=()=>{other=!other;render()}
+function render(){
+ const sc=scenes[season], a=other?2:action
+ for(const [p,n] of [[seasons,season],[$('actions'),action]])Array.from(p.children).forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
+ $('date').textContent='第一年　/　'+sc[0]+'　·　八人'
+ $('question').textContent=sc[1]
+ $('setup').textContent=sc[2]
+ $('stamp').textContent=other?'另一条路 · 不干预':['引光 · 东岸','落雨 · 东岸','旁观 · 留下微光'][action]
+ $('marker').textContent=(other?'对照世界':'这条路')+'　/　入夜前'
+ $('result').textContent=sc[3+a*2]
+ $('evidence').textContent=sc[4+a*2]
+ $('compare').textContent=other?'回到我的选择　↩':action===2?'本次保留微光':'对照　·　如果我一直等　→'
+ $('compare').disabled=action===2
+ draw(a)
+}
+function draw(a){
+ const c=document.querySelector('canvas').getContext('2d')
+ c.setTransform(2,0,0,2,0,0)
+ const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ let seed=143
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const snow=season===3, fall=season===2
+ const [grass,bright,shade,leaves,light]=[
+ ['#aabd6b','#c5cf81','#8fa55c','#39745b','#7eac5a'],
+ ['#87ac63','#a3bd6a','#719655','#245e4c','#639348'],
+ ['#cfaa63','#dfbb74','#b29553','#ae5334','#e7893e'],
+ ['#dae3d6','#edf0df','#bfd1ca','#386456','#abc8bd']][season]
+ const river=y=>Math.round(38+2.1*Math.sin(y/4)+1.3*Math.sin(y/2.7))
+ function shore(x,y){
+  const u=(x-31)/27,v=(y-32)/25
+  return 1-u*u-v*v+.11*Math.sin(y*.61+x*.17)+.08*Math.sin(x*.85-y*.31)+.10*Math.cos(y*.34+x*.29)
+ }
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+   const d=shore(x,y),r=rnd(),f=d<-.28?'#295957':d<-.12?'#397671':d<-.04?'#56a097':d<0?'#b1d0b2':d<.09?'#e8ce91':r<.14?bright:r<.21?shade:grass
+   rect(x*10,y*10,10,10,f)
+   if(d<-.04&&r<.09)rect(x*10,y*10+5,8+rnd()*12,1,'#d1e1c146')
+   if(d>.12&&r>.75)rect(x*10+2,y*10+4,3,2,bright)
+ }
+ for(let y=4;y<61;y++){
+   const x=river(y)*10
+   if(shore(x/10,y)<-.09)continue
+   rect(x-14,y*10,38,10,'#a9b37e')
+   rect(x-10,y*10,30,10,'#61a9a1')
+   rect(x-4,y*10,17,10,'#438783')
+   if(y%2)rect(x+3,y*10,6,2,'#b3d3b6')
+ }
+ const camp=[267,328],west=[141,251],east=[479,281],bridge=river(31)*10+5
+ const left=[camp,[232,328],[209,294],[176,294],west]
+ const right=[camp,[319,328],[341,311],[bridge+31,311],[455,311],east]
+ function trail(points,color,w,dash=[]){
+  c.beginPath();c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.lineJoin='round'
+  for(const p of points)c.lineTo(...p)
+  c.stroke();c.setLineDash([])
+ }
+ for(const path of [left,right,[camp,[254,387],[174,418]],[camp,[288,252],[267,193]],[[459,312],[486,379],[471,424]]])trail(path,'#efd8a3',9)
+ for(const y of [31,42]){
+   const x=river(y)*10+5
+   if(y===42){if(season!==1)for(let i=-2;i<=2;i++)rect(x+i*9,y*10+2,7,6,'#d3c6a0');continue}
+   rect(x-25,302,50,20,'#643e2e')
+   for(let i=-3;i<=3;i++)rect(x+i*7-3,304,6,15,'#d79654')
+ }
+ function tree(x,y,pine){
+   const t=pine?'#285b49':leaves, top=pine?(snow?'#c1dbd3':'#517b53'):light
+   rect(x-8,y-3,19,5,'#25392c40');rect(x-2,y-11,4,11,'#643f2b')
+   for(let i=0;i<3;i++){const r=10-i*3;rect(x-r,y-12-i*6,2*r,7,t);rect(x-r,y-12-i*6,r+1,4,top)}
+ }
+ for(let y=10;y<59;y++)for(let x=4;x<59;x++){
+  const p=rnd()
+  if(shore(x,y)<.15||Math.abs(x-river(y))<3||p>.28||Math.sin(x*.46)+Math.sin(y*.53)<-.46)continue
+  if(y>21&&y<37&&x>10&&x<53||Math.hypot(x-26,y-32)<8)continue
+  tree(x*10+p*20,y*10,rnd()<.56)
+ }
+ function hut(x,y){
+  rect(x-19,y-2,43,7,'#25392c44');rect(x-14,y-18,28,18,'#f1cb8c')
+  rect(x-5,y-12,9,12,'#744532');rect(x+7,y-11,5,6,'#fff4b0')
+  for(let i=0;i<5;i++)rect(x-19+i*3,y-18-i*4,38-i*6,5,i===0?'#713a28':snow?'#fffcee':'#a44330')
+ }
+ hut(229,367);hut(300,371);hut(262,389)
+ for(const [x,y] of [west,east,[217,207],[160,409],[462,409],[482,211]]){
+  const empty=fall&&((x===479&&a!==1)||(x===141&&a!==0))
+  for(let i=-1;i<=1;i++){const l=x+i*14;rect(l-7,y-6,16,11,'#536e41');rect(l-4,y-11,10,8,'#769453');if(!empty&&(!fall||i===0))rect(l,y-7,5,5,'#ff7540')}
+ }
+ const route=season===3?[camp]:season===1?right.slice(0,4):a===0?right:left
+ if(route.length>1)trail(route,'#fffbd4',4,[5,5])
+ function person(x,y,col){
+   rect(x-7,y+4,16,5,'#192e3444');rect(x-5,y,4,7,'#473529');rect(x+2,y,4,7,'#473529')
+   rect(x-6,y-9,13,11,col);rect(x-5,y-18,11,10,'#ffcf97');rect(x-6,y-21,13,6,'#392d29');rect(x-6,y-17,4,7,'#392d29')
+ }
+ for(const p of [[208,314],[280,270],[310,355],[172,392],[458,390],[328,244]])person(...p,'#7a5040')
+ const [xx,yy]=route.at(-1)
+ person(season===3?322:season===1?bridge-2:454,season===3?329:season===1?310:293,'#305f84')
+ person(xx,yy+14,'#f9f1cd')
+ function label(x,y,t,active=false){
+   c.font='bold 15px sans-serif';c.textAlign='center'
+   const w=c.measureText(t).width+20
+   rect(x-w/2,y-19,w,28,active?'#fff1be':'#193934ec');c.fillStyle=active?'#193934':'#fff4d6';c.fillText(t,x,y+1)
+ }
+ label(xx,yy-26,'小岚',true);label(262,416,'火塘')
+ if(fall)label(454,344,'阿禾')
+ if(xx!==141)label(141,219,'西林')
+ if(xx!==479)label(479,249,'东岸')
+ if(a!==2)label(479,207,a===0?'✦ 引光':'☂ 落雨',true)
+}
+render()
+</script>
+</html>
