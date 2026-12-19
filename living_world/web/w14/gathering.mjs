@@ -140,6 +140,15 @@ function progress(w,m,talk) {
     return finish(w,m,null,talk);
   }
   if (w.tick >= m.end) return finish(w,m,'timeout',talk);
+  const guest = m.guests.length===1 && m.guests[0];
+  if (guest && guest.arrived===w.tick && m.talk && talk?.atDoor) {
+    const p = w.residents[guest.id];
+    const decision = talk.atDoor(w,p,host,m.talk.proposal);
+    if (decision) {
+      m.guests.pop();
+      leave(w,m,p,'separate',decision);
+    }
+  }
   invite(w,m,talk);
   if (w.tick === m.start+1) log(w,m,'wait');
 }

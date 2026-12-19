@@ -38,7 +38,7 @@ export function compareMiss(pair,id,kind) {
   if (pair.action) return null;
   const miss = current(pair,id);
   if (!miss) return null;
-  const copy = start(pair.actual.seed,policy);
+  const copy = start(pair.actual.seed,pair.policy);
   while (copy.actual.tick<miss.tick) next(copy);
   if (!fork(copy,kind,miss.key)) return null;
   while (copy.actual.tick<pair.actual.tick) next(copy);

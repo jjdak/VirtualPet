@@ -64,12 +64,12 @@ function assess(w,p,id,place,actual,without,weight,substitute,role,unique,indivi
 }
 
 const routes = {estimate,guest,assess};
-function prepareTrips(w) {
+function prepareTrips(w,atDoor) {
   const a = w.advice;
   a.choices = [];
   a.contacts = [];
   a.results = [];
-  prepareGoals(w,routes);
+  prepareGoals(w,routes,atDoor);
   const contact = (from,to,kind)=>{
     const e = a.edges[from+to];
     e.contact = {tick:w.tick,key:from+to,kind};

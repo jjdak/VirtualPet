@@ -1,0 +1,24 @@
+#forecast { margin: 14px 0 22px }
+#forecast-reason { margin: 10px 0; line-height: 1.75 }
+#verdict { margin: 12px 0; padding-left: 10px; border-left: 3px solid #769265; font-size: 14px; line-height: 1.7 }
+#judgment { justify-content: flex-start; margin-bottom: 12px }
+#pattern { background: #e2ead6 }
+#follow-trip, #find-door, #sizeOnce { background: #f4dfb4; border-color: #c2a46e }
+#harvests { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 12px }
+#harvests article { background: #e1ebd8; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.8 }
+#harvests article + article { background: #eee7d6 }
+#harvests small, #paths small { display: block }
+#harvests article > div { display: grid; grid-template-columns: 3em 1fr auto; align-items: baseline; padding-top: 5px }
+#harvests .empty { color: #984727 }
+#harvests .food { color: #226338 }
+#paths table { width: 100%; margin: 12px 0; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums }
+#paths th, #paths td { padding: 8px; border-bottom: 1px solid var(--line); text-align: right }
+#paths th:first-child { text-align: left }
+#paths small { font-weight: normal }
+#paths .chosen { background: #fff0c7; box-shadow: inset 3px 0 #b37837 }
+@media (max-width: 690px), (min-width: 821px) and (max-width: 1030px) {
+  #harvests { grid-auto-flow: row }
+  #paths table, #paths small { font-size: 13px }
+  #paths th, #paths td { padding: 6px 3px }
+  #paths th:first-child { padding-left: 7px }
+}

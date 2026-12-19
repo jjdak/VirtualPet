@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-19",
   "latestOwnerFeedback": {
     "date": "2026-12-19",
-    "quote": "让居民根据自己能观察到的线索，学会区分建议错误、环境变化和自己来晚了，看看会不会更合理地判断同伴的可靠性。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Use local sightings and coarse traces to update separate route ratings. Check what they predict at departure and on arrival. Retain uncertainty and paired interventions."
+    "quote": "让居民根据路程、同行人数和过去的经历，学会预判自己到达时还能不能采到食物，看看会不会自然出现抢先出发、避开人群或主动让路的行为。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Forecast individual harvests before departure. Compare going ahead, avoiding a crowd and diverting for another resident at the same decision point."
   },
-  "activeTrack": "living-world-w17",
+  "activeTrack": "living-world-w18",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W17-local-evidence",
-    "status": "merged_and_tagged",
-    "nextAction": "W18: use travel time, group size and experience to anticipate a harvest. Test earlier departures, avoidance and yielding with matched controls.",
+    "id": "W18-harvest-forecast",
+    "status": "verified_locally",
+    "nextAction": "Review W18 and gather player feedback. Consider whether companions can infer the effect of a detour using only local observations.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1079,5 +1079,25 @@
     "mergeCommit": "a8e10ec39fa90d36d9646bb9dde276c5ced2bd09",
     "milestoneTag": "living-world-w17-local-evidence-2026-12-19",
     "featureBranchCleaned": true
+  },
+  "livingWorldW18": {
+    "plan": "docs/sim/living-world/w18/PLAN.md",
+    "progress": "docs/sim/living-world/w18/PROGRESS.md",
+    "launch": "./living_world/w18.command",
+    "url": "http://127.0.0.1:4212/w18/",
+    "ownerAccepted": false,
+    "status": "verified_locally",
+    "implementationCommit": "312957c8f71f88ce9d5a19bc4fb04d214a9f949c",
+    "validation": {
+      "worldTests": 121,
+      "browserChecks": 34,
+      "priorBrowserChecks": 228,
+      "seeds": 100,
+      "conditions": 4,
+      "horizon": 4200,
+      "pairedSeeds": 100,
+      "followupSteps": 64
+    },
+    "observation": "78 earlier arrivals at the same destination, 78 size-dependent diversions and four costly care-sensitive choices. Another 100 seeds yielded six paired care comparisons, two with opposite harvests. Forecast error exceeded using personal overall harvest rates. Care and choice rules are designed, harvest estimates are learned."
   }
 }

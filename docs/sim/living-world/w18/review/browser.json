@@ -1,0 +1,50 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "the guest faces the same options before changing only care",
+    "first trips of both people tracked through opposite harvests",
+    "rewind, replay, present and reload preserve the latest comparison",
+    "keyboard and layout at 768px",
+    "keyboard and layout at 390px",
+    "a companion gains food while the guest harvests in both branches",
+    "remove the group-size input once and retain later negotiation",
+    "verified earlier arrival at the same destination",
+    "W17 one-miss comparison reloads under W18",
+    "W15 suggestion intervention on W18 timeline",
+    "map hit after switching to overview",
+    "single fork and reload for noSize (noSize)",
+    "single fork and reload for self (self)",
+    "single fork and reload for stay (stay)",
+    "single fork and reload for half (half)",
+    "single fork and reload for full (full)",
+    "single fork and reload for kindness (kindness)",
+    "single fork and reload for combined (combined)",
+    "single fork and reload for mean (mean)",
+    "single fork and reload for announce (announce)",
+    "single fork and reload for legacy (legacy)",
+    "single fork and reload for neutral (neutral)",
+    "single fork and reload for off (off)",
+    "single fork and reload for miss (miss)",
+    "single fork and reload for direct (direct)",
+    "single fork and reload for meal (forget)",
+    "single fork and reload for giving (giving)",
+    "single fork and reload for baseline (baseline)",
+    "single fork and reload for solo (solo)",
+    "single fork and reload for food (food)",
+    "single fork and reload for hint (hint)",
+    "single fork and reload for pooled (pooled)",
+    "single fork and reload for seek (forget)",
+    "single fork and reload for seek (skip)"
+  ],
+  "record": {
+    "version": 12,
+    "seed": 18144,
+    "tick": 3665,
+    "action": {
+      "tick": 3664,
+      "kind": "selfOnce",
+      "target": "C"
+    }
+  },
+  "errors": []
+}
