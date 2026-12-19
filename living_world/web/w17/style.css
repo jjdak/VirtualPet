@@ -1,0 +1,12 @@
+#decision { margin: 0 0 14px; justify-content: flex-start }
+#decision button { flex: 1 1 auto }
+#omit { background: #faf6e9; color: var(--green) }
+#clue { background: #e2ead6; border-color: #b2bda5 }
+#failed, #route-outcome { background: #f4dfb4; border-color: #c2a46e }
+#chain small { display: inline-block }
+#chain li:last-child { padding-block: 9px }
+#estimates > div > div { grid-template-columns: 3em 1fr 1.12fr }
+@media (max-width: 420px) {
+  #estimates > div { padding: 7px }
+  #estimates > div > div { font-size: 13px }
+}

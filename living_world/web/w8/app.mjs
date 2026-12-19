@@ -11,7 +11,8 @@ const trace = document.body.hasAttribute('data-trace') ? await import('../w12/vi
 const reputation = document.body.hasAttribute('data-reputation') ? await import('../w13/view.mjs') : null;
 const rally = document.body.hasAttribute('data-rally') ? await import('../w14/view.mjs') : null;
 const goals = document.body.hasAttribute('data-goals') ? await import('../w15/view.mjs') : null;
-const advice = document.body.hasAttribute('data-advice') ? await import('../w16/view.mjs') : null;
+const evidence = document.body.hasAttribute('data-evidence') ? await import('../w17/view.mjs') : null;
+const advice = evidence ?? (document.body.hasAttribute('data-advice') ? await import('../w16/view.mjs') : null);
 const policy = advice?.policy ?? goals?.policy ?? rally?.policy ?? reputation?.policy ?? trace?.policy ?? help?.policy ?? learning?.policy ?? outings?.policy ?? trustPolicy;
 const firstCheck = learning ? horizon + period : horizon;
 const initialSeed = Number(document.getElementById('seed').defaultValue);
@@ -330,13 +331,13 @@ if (advice) {
       pause(found.message);
     };
   }
-  for (const id of ['kindness','combined']) {
+  for (const id of evidence ? ['kindness','combined','full','half'] : ['kindness','combined']) {
     $(id).onclick = () => {
       if (fork(view,id,null)) pause();
     };
   }
-  $('omit').onclick = () => {
-    const pair = advice.compareMiss(view,selected);
+  for (const id of evidence ? ['omit','charge'] : ['omit']) $(id).onclick = () => {
+    const pair = advice.compareMiss(view,selected,id);
     if (!pair) return pause('这一步没有可以略过的扑空经历。');
     view = latest = pair;
     pause('已从扑空时分开。可以回看再次找人，或看后来的分歧。');
@@ -584,7 +585,7 @@ async function load() {
       const frame = loading.next();
       if (frame.done) {
         view = latest = frame.value;
-        if (advice && view.action?.kind==='omit') selected = view.action.target[0];
+        if (advice && ['omit','charge'].includes(view.action?.kind)) selected = view.action.target[0];
         loading = null;
         busy(false);
         draw();
