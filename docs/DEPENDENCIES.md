@@ -1,5 +1,9 @@
 # 依赖与制作工具清单
 
+## G0 设计验证（2026-12-19）
+
+离线草图仅用浏览器原生 Canvas、HTML、CSS 与 JS。复用本机 Node、Playwright 和 Chromium。只在仓库外的临时目录试用 simplex-noise 4.0.3、pathfinding 0.4.18（间接使用 heap 0.2.5）、rot-js 2.2.1，关闭安装脚本。未添加运行时包、外部图集或服务。详见[授权边界、来源与复验](game/g0/REUSE.md)。
+
 ## W1 实时小世界（2026-11-05）
 
 `living_world/` 使用本机已有 Python 3.14.4 标准库（HTTP 服务、线程、JSON、文件存档）与浏览器原生 Canvas/HTML/CSS/JS。复用冻结的本仓库 `experiments/adaptive_agents/src/core.py`，不复制外部实现、不增加 pip/npm 包、模型、云 API 或素材。浏览器验收复用 Node 和 Playwright 1.62.1，通过官方安装器取得 Chromium Headless Shell 151.0.7922.34（build 1234）和 FFmpeg 1011，放在忽略的 `PrivateAssets/Tools/playwright-browsers/`。这些工具仅供开发验证。服务只监听 `127.0.0.1:4193`，个人存档在忽略的 `.runtime/living-world/`。UI 图形为抽象地图/标记，不是新人物模型。完整检查见 [W1 记录](sim/living-world/PROGRESS.md)。

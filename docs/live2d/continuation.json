@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-19",
   "latestOwnerFeedback": {
     "date": "2026-12-19",
-    "quote": "让居民根据路程、同行人数和过去的经历，学会预判自己到达时还能不能采到食物，看看会不会自然出现抢先出发、避开人群或主动让路的行为。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Forecast individual harvests before departure. Compare going ahead, avoiding a crowd and diverting for another resident at the same decision point."
+    "quote": "暂停 W19，按这个方向开启游戏化阶段，先做 G0，充分调研相关开源项目和可复用的方案，设计好游戏玩法、大世界规则和技术架构。",
+    "interpretation": "G0 design and reuse review only. Keep W18 archived and pause W19."
   },
-  "activeTrack": "living-world-w18",
+  "activeTrack": "game-g0",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W18-harvest-forecast",
-    "status": "merged_and_tagged",
-    "nextAction": "Pause W19. Start G0 with a plan, reuse research, game design, world rules and architecture.",
+    "id": "G0-island-design",
+    "status": "design_ready_for_review",
+    "nextAction": "Review the illustrative first-winter choices and G0 design. G1 is a separate map generation and validation milestone. Keep W19 paused.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,8 @@
     ]
   },
   "nextActions": [
-    "Discuss a small persistent tile world with replayable interventions, individual traits and later independent decisions. Consider emergent communication as a separate testable mechanic."
+    "Read docs/game/g0/PROGRESS.md and review docs/game/g0/preview.html. Keep W18 playable independently.",
+    "After G0 review, plan G1 with a short-lived branch, seed checks and visible island preview."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1103,5 +1104,24 @@
     "mergeCommit": "96e85a3fd1a4ce6178ca766a1c029edf361367f1",
     "milestoneTag": "living-world-w18-harvest-forecast-2026-12-19",
     "featureBranchCleaned": true
+  },
+  "gameG0": {
+    "plan": "docs/game/g0/PLAN.md",
+    "planCommit": "3a7942fa788aa6c2be0a70c2cb1c438093f59ec1",
+    "progress": "docs/game/g0/PROGRESS.md",
+    "designCommit": "753a123f19823658ee5bc005cf1384ddec4fd42c",
+    "preview": "docs/game/g0/preview.html",
+    "scope": "Design review and isolated probes only. Four hand-authored illustrations, no eight-person simulation yet.",
+    "validation": {
+      "terrainSeeds": 100,
+      "pathQueries": 800,
+      "pathDisagreements": 0,
+      "chromiumWidths": [
+        1280,
+        390
+      ]
+    },
+    "ownerAccepted": false,
+    "w19": "paused"
   }
 }
