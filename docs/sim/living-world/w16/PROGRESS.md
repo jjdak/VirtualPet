@@ -66,3 +66,7 @@ node living_world/tests/browser-w16.cjs
 本地 98 项规则测试通过，含 W16 的 10 项。100 个使用分粮预期的世界去掉新增记录后与 W15 完整终点一致。隔离副本逐字节复现 W15 和 W16 研究文件，追加前后原有统计相同。复用本机 Playwright，可设置 `PLAYWRIGHT_MODULE_PATH` 与 `PLAYWRIGHT_BROWSERS_PATH`。
 
 [Chromium 29 组检查](review/browser.json)覆盖单次略过、回看、两边先后抵达、重载跟随、旧干预、键盘与 768 和 390 像素布局。W6–W15 在隔离副本另通过 165 组检查。W11 一次重载时过早读取了分岔说明，检查改为等到恢复目标步数后同时核对存档与原说明。主观体验待反馈。
+
+## GitHub 里程碑
+
+2026-12-19，[PR #29](https://github.com/jjdak/VirtualPet/pull/29) 已合入 [main 的 ccc6e37](https://github.com/jjdak/VirtualPet/commit/ccc6e3787d12592cf4846b1154f3d30bc222d18d)。已核对远端 [W16 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w16-advice-2026-12-19) 指向该合并提交。合入前从 a54515b 的隔离副本复验 98 项规则与 29 组 Chromium 操作，研究数据逐字节复现。GitHub 未返回自动检查。确认 a54515b 是 main 的祖先、文件树一致且远端分支头未变后，已清理本地和远端开发分支。主观体验待反馈。
