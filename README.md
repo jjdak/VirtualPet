@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## W18 · 先走，还是等你
+
+运行 `./living_world/w18.command`，打开[本机庭院](http://127.0.0.1:4212/w18/)。种子 18144 点「看门口的选择」→「这次只顾自己」→「跟到抵达」。换成 18190，看看小岚改道后谁采到了粮。[试玩、预测误差与收获对照](docs/sim/living-world/w18/PROGRESS.md)
+
 ## W17 · 谁来晚了
 
 运行 `./living_world/w17.command`，打开[本机庭院](http://127.0.0.1:4211/w17/)。种子 36 点「找下一次」→「这一次全算建议失误」→「看后来的分歧」→「看两边收获」。换种子 53，可看到结果反过来。[线索、判断与平行世界追踪](docs/sim/living-world/w17/PROGRESS.md)
