@@ -1,0 +1,45 @@
+{
+  "version": "151.0.7922.34",
+  "checks": [
+    "stop on arrival and skip just that update",
+    "miss, renewed contact, gift, route rejection",
+    "retrospective comparison on the same offer",
+    "find first contact and matched divergence without future leakage",
+    "rewind, replay, present and reload preserve latest progress",
+    "two distinct routes can both lead to food",
+    "keyboard selection and layout at 768px",
+    "keyboard selection and layout at 390px",
+    "recover a different listener and contrasting harvests from a compact save",
+    "W15 suggestion intervention on W16 timeline",
+    "map hit after switching to overview",
+    "single fork and reload for kindness (kindness)",
+    "single fork and reload for combined (combined)",
+    "single fork and reload for mean (mean)",
+    "single fork and reload for announce (announce)",
+    "single fork and reload for legacy (legacy)",
+    "single fork and reload for neutral (neutral)",
+    "single fork and reload for off (off)",
+    "single fork and reload for miss (miss)",
+    "single fork and reload for direct (direct)",
+    "single fork and reload for meal (forget)",
+    "single fork and reload for giving (giving)",
+    "single fork and reload for baseline (baseline)",
+    "single fork and reload for solo (solo)",
+    "single fork and reload for food (food)",
+    "single fork and reload for hint (hint)",
+    "single fork and reload for pooled (pooled)",
+    "single fork and reload for seek (forget)",
+    "single fork and reload for seek (skip)"
+  ],
+  "record": {
+    "version": 10,
+    "seed": 4,
+    "tick": 7378,
+    "action": {
+      "tick": 4461,
+      "kind": "omit",
+      "target": "BA"
+    }
+  },
+  "errors": []
+}
