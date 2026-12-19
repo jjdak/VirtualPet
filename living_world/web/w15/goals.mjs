@@ -185,8 +185,8 @@ function record(w,treatment) {
 }
 
 const talk = {open,reply,choose,depart};
-export function prepareGoals(w,routes) {
-  prepareGatherings(w,{...talk,guest:routes.guest,
+export function prepareGoals(w,routes,atDoor) {
+  prepareGatherings(w,{...talk,guest:routes.guest,atDoor,
     choose:(world,m,host,reason)=>choose(world,m,host,reason,routes)});
 }
 export const policy = { ...gathering, version:9, initialize, validComparison, compare,

@@ -21,13 +21,13 @@ function initialize(w) {
   w.evidence = {mode:'local',bareSince:{},recent:{}};
 }
 
-function prepareTrips(w) {
+function prepareTrips(w,atDoor) {
   // Growth precedes observation. A new harvest this tick leaves a new trace
   // even if the site was bare at the end of the preceding tick.
   for (const site of Object.values(w.places)) {
     if (site.available) delete w.evidence.bareSince[site.id];
   }
-  advice.prepareTrips(w);
+  advice.prepareTrips(w,atDoor);
   for (const [id,trip] of Object.entries(w.advice.pending)) {
     const sight = w.residents[id].seen[trip.place];
     if (sight?.tick===w.tick && sight.available) trip.saw = w.tick;
