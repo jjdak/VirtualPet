@@ -1,0 +1,31 @@
+{
+  "browser": "151.0.7922.34",
+  "widths": [
+    320,
+    390,
+    768,
+    820,
+    1280
+  ],
+  "checks": [
+    "worker",
+    "8 residents",
+    "cancel",
+    "hint",
+    "same step comparison",
+    "first difference",
+    "save/load",
+    "rewind",
+    "help",
+    "follow",
+    "no known fruit",
+    "speed",
+    "single step",
+    "no behavioural effect",
+    "seed validation",
+    "random",
+    "fallback"
+  ],
+  "seed20": "第 161 步首次分歧 · 小岚，引光时去绯果，等待时去蜜果。引光这边，第 256 步，小岚分给南星一份食物。",
+  "errors": []
+}
