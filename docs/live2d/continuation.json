@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W16-advice",
-    "status": "verified_locally",
-    "nextAction": "Review W16 and gather player feedback. Consider how observed depletion and arrival order affect attribution of a failed trip.",
+    "status": "merged_and_tagged",
+    "nextAction": "W17: distinguish weak advice, a changing site and late arrival from observable evidence. Keep uncertain cases and paired comparisons.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1038,7 +1038,7 @@
     "launch": "./living_world/w16.command",
     "url": "http://127.0.0.1:4210/w16/",
     "ownerAccepted": false,
-    "status": "verified_locally",
+    "status": "merged_and_tagged",
     "implementationCommit": "eec4d51297953ed1e28893d97434d0bf265bdd79",
     "validation": {
       "worldTests": 98,
@@ -1050,6 +1050,10 @@
       "firstMissSeeds": 100,
       "followupSteps": 4200
     },
-    "observation": "In 24 worlds residents renewed contact with a previous helper yet rejected advice they would have followed at the prior route rating. In 12 the helper still ranked first for expected food sharing. Of 370 comparable continuing relationships, 154 followed less often and 156 more often. No general downward trend."
+    "observation": "In 24 worlds residents renewed contact with a previous helper yet rejected advice they would have followed at the prior route rating. In 12 the helper still ranked first for expected food sharing. Of 370 comparable continuing relationships, 154 followed less often and 156 more often. No general downward trend.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/29",
+    "mergeCommit": "ccc6e3787d12592cf4846b1154f3d30bc222d18d",
+    "milestoneTag": "living-world-w16-advice-2026-12-19",
+    "featureBranchCleaned": true
   }
 }
