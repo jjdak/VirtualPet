@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-19",
   "latestOwnerFeedback": {
     "date": "2026-12-19",
-    "quote": "暂停 W19，按这个方向开启游戏化阶段，先做 G0，充分调研相关开源项目和可复用的方案，设计好游戏玩法、大世界规则和技术架构。",
-    "interpretation": "G0 design and reuse review only. Keep W18 archived and pause W19."
+    "quote": "再按设计推进 G1，做出可以随机生成的方格岛屿、河流、森林和季节地形，验证地图的可达性和资源分布。",
+    "interpretation": "Deliver an interactive, independently audited seasonal map. Reserve resident simulation for G2."
   },
-  "activeTrack": "game-g0",
+  "activeTrack": "game-g1",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G0-island-design",
-    "status": "merged_and_tagged",
-    "nextAction": "Plan G1 map generation and validation. Keep W19 paused.",
+    "id": "G1-seasonal-island",
+    "status": "local_checks_passed_pending_review",
+    "nextAction": "Review the G1 island and crossings. Keep W19 paused. G2 is a separate stage.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Start G1 from main with a plan, deterministic islands, changing crossings and a visible map. Test seeds 1–1000."
+    "Launch ./game/run.command and compare seed 87 during normal water and summer flood. Review G1 before planning G2."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1127,5 +1127,24 @@
     "mergeCommit": "08c451097bede6800003eebc23b0bdbac4c1d1cf",
     "milestoneTag": "game-g0-island-design-2026-12-19",
     "featureBranchCleaned": true
+  },
+  "gameG1": {
+    "plan": "docs/game/g1/PLAN.md",
+    "planCommit": "8e0110d23ea3fdf1d49ca86fa2baaa37e8586743",
+    "implementationCommit": "365dff4013f6bce4eb56512e83dc19c36de061f8",
+    "progress": "docs/game/g1/PROGRESS.md",
+    "launch": "./game/run.command",
+    "url": "http://127.0.0.1:4214/?seed=87",
+    "validation": {
+      "nodeTests": 7,
+      "seedCount": 1000,
+      "firstPass": 992,
+      "retries": 8,
+      "fallbacks": 0,
+      "violations": 0,
+      "matchedChromiumMaps": 1000
+    },
+    "scope": "v1 geography, seasonal crossings, resource sites and route marker. No resident AI or survival simulation.",
+    "ownerAccepted": false
   }
 }
