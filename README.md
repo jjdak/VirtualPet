@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## W17 · 谁来晚了
+
+运行 `./living_world/w17.command`，打开[本机庭院](http://127.0.0.1:4211/w17/)。种子 36 点「找下一次」→「这一次全算建议失误」→「看后来的分歧」→「看两边收获」。换种子 53，可看到结果反过来。[线索、判断与平行世界追踪](docs/sim/living-world/w17/PROGRESS.md)
+
 ## W16 · 这次我自己走
 
 运行 `./living_world/w16.command`，打开[本机庭院](http://127.0.0.1:4210/w16/)。种子 4 点「看仍来往却没听劝」→「略过一次扑空的学习」→「看两边收获」。小岚仍主动找阿禾，却改了去处。再试种子 5，看看阿栗的两趟收获。[玩法、三组比较与平行世界追踪](docs/sim/living-world/w16/PROGRESS.md)

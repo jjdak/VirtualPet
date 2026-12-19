@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-19",
   "latestOwnerFeedback": {
-    "date": "2026-12-18",
-    "quote": "让居民学会区分善意和能力，分别判断谁愿意帮助自己、谁的觅食建议更可靠，看看会不会依然喜欢某个同伴，却越来越少听从他的建议。不要预设关系，保留玩家干预和平行世界对照。",
-    "interpretation": "Keep social choices grounded in help and encounters while learning whose destination advice leads to food. Compare individual decisions, continued contact and longer-term listening rates."
+    "date": "2026-12-19",
+    "quote": "让居民根据自己能观察到的线索，学会区分建议错误、环境变化和自己来晚了，看看会不会更合理地判断同伴的可靠性。不要预设关系，保留玩家干预和平行世界对照。",
+    "interpretation": "Use local sightings and coarse traces to update separate route ratings. Check what they predict at departure and on arrival. Retain uncertainty and paired interventions."
   },
-  "activeTrack": "living-world-w16",
+  "activeTrack": "living-world-w17",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "W16-advice",
-    "status": "merged_and_tagged",
-    "nextAction": "W17: distinguish weak advice, a changing site and late arrival from observable evidence. Keep uncertain cases and paired comparisons.",
+    "id": "W17-local-evidence",
+    "status": "verified_locally",
+    "nextAction": "Review W17 and gather player feedback. Consider separating site availability from the listener’s chance of harvesting, using route length and party size before testing speaker identity.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1055,5 +1055,25 @@
     "mergeCommit": "ccc6e3787d12592cf4846b1154f3d30bc222d18d",
     "milestoneTag": "living-world-w16-advice-2026-12-19",
     "featureBranchCleaned": true
+  },
+  "livingWorldW17": {
+    "plan": "docs/sim/living-world/w17/PLAN.md",
+    "progress": "docs/sim/living-world/w17/PROGRESS.md",
+    "launch": "./living_world/w17.command",
+    "url": "http://127.0.0.1:4211/w17/",
+    "ownerAccepted": false,
+    "status": "verified_locally",
+    "implementationCommit": "9f604d6b23ecb9f1d2676b2d775cb8b4ee9f271f",
+    "validation": {
+      "worldTests": 109,
+      "browserChecks": 34,
+      "priorBrowserChecks": 194,
+      "seeds": 100,
+      "conditions": 3,
+      "horizon": 8400,
+      "firstWaivedSeeds": 100,
+      "followupSteps": 4200
+    },
+    "observation": "Local cues improved the departure stock score over full penalties in 98 worlds, but pooling across speakers did better in 95. Neither forecast beat a constant 50 percent in aggregate. Among 96 one-time reclassifications, four matched later choices diverged and two harvests favored each side. Cue interpretation is rule-based, ratings are learned."
   }
 }
