@@ -142,7 +142,10 @@ async function run() {
       assert(await control('options').isHidden());
       await click('step');
       const before = await label('fork-note');
+      const progress = await saved();
       await page.reload();
+      await at(progress.tick);
+      assert.deepEqual(await saved(),progress);
       assert.equal(await label('fork-note'), before);
       checks.push('single fork and reload for ' + kind);
     }
