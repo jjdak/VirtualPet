@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微光纪元 · 四季岛屿</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1L22 14L35 18L22 22L18 35L14 22L1 18L14 14Z" fill="#efc470"/><path d="M18 9L20 16L27 18L20 20L18 27L16 20L9 18L16 16Z" fill="#163d3b"/></svg>微光纪元</div>
+  <form id="seeds">
+    <label>种子 <input id="seed" aria-label="地图种子" required inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" size="10"></label>
+    <button class="load" type="submit">生成</button>
+    <button id="random" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5H5C9 5 11 15 15 15H18M2 15H5Q7 15 8 13M12 7Q13 5 15 5H18M15 2L18 5L15 8M15 12L18 15L15 18"/></svg>换一座岛</button>
+  </form>
+</header>
+<main>
+  <section id="chart" aria-label="交互地图">
+    <canvas aria-label="岛屿全图，点击资源查看从火塘出发的路线。也可用右侧列表选点。"></canvas>
+    <div class="north" aria-hidden="true">N<svg viewBox="0 0 32 44"><path d="M16 1L27 39L16 29L5 39Z" fill="#f6eac5"/><path d="M16 1L27 39L16 29Z" fill="#9db8a5"/></svg></div>
+    <div id="weather"></div>
+    <div class="tools">
+      <button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button>
+      <button id="reset">全岛</button><button id="grid" aria-pressed="false">网格</button>
+    </div>
+    <span id="cursor"></span>
+  </section>
+  <aside>
+    <div class="eyebrow"><span>四 季 岛 志　/　01</span><span>64 × 64</span></div>
+    <h1 id="name"></h1>
+    <div class="seasons" aria-label="切换季节"></div>
+    <div class="line"><b id="today"></b><button id="next">下一天　→</button></div>
+    <p id="note"></p>
+    <hr>
+    <div class="line"><h2>从火塘出发</h2><button id="shortcut">找近道</button></div>
+    <label class="dest">去往<select id="target" aria-label="探路目的地"></select></label>
+    <div class="readout" aria-live="polite">
+      <button id="low"><span>常水期</span><strong></strong></button>
+      <button id="high"><span>涨水期</span><strong></strong></button>
+    </div>
+    <p id="difference"></p>
+    <div class="controls"><button id="walk">沿路走一趟</button><button id="follow" aria-pressed="false">跟随</button></div>
+    <div id="status" role="status"></div>
+    <div class="legend"><span>当前路线</span><span>另一水位</span></div>
+    <details>
+      <summary>岛屿踏查　·　果地 6　枯木 3</summary>
+      <p id="survey"></p>
+      <table aria-label="资源距离，从火塘出发的步数">
+        <thead><tr><th>采集点</th><th>常水</th><th>涨水</th></tr></thead>
+        <tbody id="distances"></tbody>
+      </table>
+      <p>近、中、远按涨水时的步数划分。白点是当前路线，金色短线是另一种水位的路线。点地图可查格子，拖动平移，滚轮缩放。</p>
+      <label><input id="births" type="checkbox"> 显示 8 个预留出生格</label>
+    </details>
+  </aside>
+</main>
+<script type="module" src="web/app.mjs"></script>
+</body>
+</html>

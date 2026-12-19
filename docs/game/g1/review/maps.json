@@ -1,0 +1,125 @@
+{
+  "seeds": [
+    1,
+    1000
+  ],
+  "distinctTiles": 1000,
+  "attempts": {
+    "1": 992,
+    "2": 8
+  },
+  "rejects": {
+    "coast": 4,
+    "sites": 4
+  },
+  "retries": [
+    [
+      84,
+      "coast"
+    ],
+    [
+      150,
+      "sites"
+    ],
+    [
+      405,
+      "sites"
+    ],
+    [
+      700,
+      "coast"
+    ],
+    [
+      828,
+      "sites"
+    ],
+    [
+      831,
+      "coast"
+    ],
+    [
+      879,
+      "sites"
+    ],
+    [
+      942,
+      "coast"
+    ]
+  ],
+  "fallback": 0,
+  "failures": [],
+  "metrics": {
+    "land": {
+      "min": 0.400146484375,
+      "mean": 0.4933,
+      "max": 0.59521484375
+    },
+    "forestCells": {
+      "min": 162,
+      "mean": 622.16,
+      "max": 1212
+    },
+    "riverCells": {
+      "min": 16,
+      "mean": 26.897,
+      "max": 49
+    },
+    "coverage": {
+      "min": 0.9732142857142857,
+      "mean": 0.9997,
+      "max": 1
+    },
+    "near": {
+      "min": 5,
+      "mean": 7.724,
+      "max": 10
+    },
+    "mid": {
+      "min": 11,
+      "mean": 15.1245,
+      "max": 18
+    },
+    "far": {
+      "min": 19,
+      "mean": 23.8275,
+      "max": 28
+    },
+    "across": {
+      "min": 2,
+      "mean": 2.235,
+      "max": 4
+    },
+    "saved": {
+      "min": 4,
+      "mean": 7.91,
+      "max": 20
+    },
+    "nearestWood": {
+      "min": 5,
+      "mean": 7.414,
+      "max": 12
+    }
+  },
+  "fixtures": [
+    [
+      0,
+      "57586bc2fbdac647da0a7cdf22e0a28bc99b1de3d03b6f7ce60159b08f0015e3"
+    ],
+    [
+      1,
+      "229fe76c1f8df6b41a0369caaea7e13d9f3b4f8a83d4ee00897e5515b3b6fc57"
+    ],
+    [
+      84,
+      "b2010d432697e9db5486e17f84ddc9b5725318512080f9c7313f216ec121880c"
+    ],
+    [
+      150,
+      "443b82e93fea8242f3497f5964fdda938d94271b2f0d78418c079c6a5ed0135c"
+    ],
+    [
+      4294967295,
+      "cc6f26e35c9c53af2bdb51ed343fc8566a08181cbc31ef0b0a0567f7c775a2ef"
+    ]
+  ]
+}

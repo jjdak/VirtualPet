@@ -1,0 +1,30 @@
+{
+  "browser": "151.0.7922.34",
+  "matchedMaps": 1000,
+  "widths": [
+    320,
+    390,
+    768,
+    820,
+    1280
+  ],
+  "seed87": {
+    "normal": 9,
+    "flood": 27
+  },
+  "checks": [
+    "worker",
+    "calendar",
+    "walking",
+    "follow",
+    "tide replan",
+    "map picking",
+    "grid",
+    "seed validation",
+    "random",
+    "reload",
+    "mobile",
+    "main thread fallback"
+  ],
+  "errors": []
+}
