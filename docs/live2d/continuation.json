@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W17-local-evidence",
-    "status": "verified_locally",
-    "nextAction": "Review W17 and gather player feedback. Consider separating site availability from the listener’s chance of harvesting, using route length and party size before testing speaker identity.",
+    "status": "merged_and_tagged",
+    "nextAction": "W18: use travel time, group size and experience to anticipate a harvest. Test earlier departures, avoidance and yielding with matched controls.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1062,7 +1062,7 @@
     "launch": "./living_world/w17.command",
     "url": "http://127.0.0.1:4211/w17/",
     "ownerAccepted": false,
-    "status": "verified_locally",
+    "status": "merged_and_tagged",
     "implementationCommit": "9f604d6b23ecb9f1d2676b2d775cb8b4ee9f271f",
     "validation": {
       "worldTests": 109,
@@ -1074,6 +1074,10 @@
       "firstWaivedSeeds": 100,
       "followupSteps": 4200
     },
-    "observation": "Local cues improved the departure stock score over full penalties in 98 worlds, but pooling across speakers did better in 95. Neither forecast beat a constant 50 percent in aggregate. Among 96 one-time reclassifications, four matched later choices diverged and two harvests favored each side. Cue interpretation is rule-based, ratings are learned."
+    "observation": "Local cues improved the departure stock score over full penalties in 98 worlds, but pooling across speakers did better in 95. Neither forecast beat a constant 50 percent in aggregate. Among 96 one-time reclassifications, four matched later choices diverged and two harvests favored each side. Cue interpretation is rule-based, ratings are learned.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/31",
+    "mergeCommit": "a8e10ec39fa90d36d9646bb9dde276c5ced2bd09",
+    "milestoneTag": "living-world-w17-local-evidence-2026-12-19",
+    "featureBranchCleaned": true
   }
 }
