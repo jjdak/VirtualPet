@@ -2,6 +2,10 @@
 
 开发、PR 合并及里程碑归档遵循 [Git 工作流程](docs/GIT_WORKFLOW.md)。[本次主线整合记录](docs/archive/integration-2026-11-12/PROGRESS.md)。
 
+## G2 · 微光纪元 · 今天，走哪条路
+
+在仓库根目录运行 `./game/run.command`，打开[八人小岛](http://127.0.0.1:4214/g2.html?seed=20)。第 160 步给小岚提示绯果，点「过一天」对照等待的世界。也可始终旁观。查看[体验说明、规则和独立样本](docs/game/g2/PROGRESS.md)。W19 继续暂停。
+
 ## G1 · 微光纪元 · 岛上的两条路
 
 在仓库根目录启动 `./game/run.command`，打开[四季岛屿](http://127.0.0.1:4214/?seed=87)。换种子、点选资源，比较浅滩和石桥的路线。[地图进展与 1,000 种子验证](docs/game/g1/PROGRESS.md) · [G0 设计归档](docs/game/g0/PROGRESS.md)。G1 使用探路标记，居民模拟留到 G2。W19 暂停。

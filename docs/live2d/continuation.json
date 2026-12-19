@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-19",
   "latestOwnerFeedback": {
     "date": "2026-12-19",
-    "quote": "再按设计推进 G1，做出可以随机生成的方格岛屿、河流、森林和季节地形，验证地图的可达性和资源分布。",
-    "interpretation": "Deliver an interactive, independently audited seasonal map. Reserve resident simulation for G2."
+    "quote": "再按设计推进 G2，让小岚和其他七名居民在岛上自主觅食、学习和互助，看看能不能根据经历调整路线，保留玩家干预和平行世界对照。",
+    "interpretation": "Observe eight autonomous residents and distinguish learned destination changes from changes forced by terrain. Retain player cues and a synchronized comparison."
   },
-  "activeTrack": "game-g1",
+  "activeTrack": "game-g2",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G1-seasonal-island",
-    "status": "merged_and_tagged",
-    "nextAction": "Plan G2 foraging, individual learning, assistance and paired worlds. Keep W19 paused.",
+    "id": "G2-island-residents",
+    "status": "local_checks_passed_pending_review",
+    "nextAction": "Review G2 player experience. Keep W19 paused. Consider isolating depletion and storage effects in G3.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Start G2 from main with a plan and a separately testable simulation. Keep G1 available."
+    "Run ./game/run.command and visit /g2.html?seed=20. Compare a glow for Xiaolan against waiting. Preserve G1 and W18."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1151,5 +1151,28 @@
     "mergeCommit": "cfc55e3c2c65c5efef601f4c2ccda54e441ee8e0",
     "milestoneTag": "game-g1-seasonal-island-2026-12-19",
     "featureBranchCleaned": true
+  },
+  "gameG2": {
+    "plan": "docs/game/g2/PLAN.md",
+    "planCommit": "8d5473da6e462d4e10bf37d8dbaea9c9832ffe7a",
+    "implementationCommit": "d180429e7b223cca49dbe1b105befb0dd1b63485",
+    "progress": "docs/game/g2/PROGRESS.md",
+    "launch": "./game/run.command",
+    "url": "http://127.0.0.1:4214/g2.html?seed=20",
+    "validation": {
+      "nodeTests": 19,
+      "heldOutSeeds": [
+        101,
+        200
+      ],
+      "pairedHints": 100,
+      "choseCue": 52,
+      "differentSite": 22,
+      "changedPeerTotals": 18,
+      "yearSurvivorsWithScore": 397,
+      "yearSurvivorsWithoutScore": 353
+    },
+    "scope": "One year, eight residents, local experience and assistance. One cue per season. Compare only the latest cue. No storage shed yet.",
+    "ownerAccepted": false
   }
 }
