@@ -79,7 +79,7 @@ function leave(w, p, reason) {
   depart(w, p);
 }
 
-function setOut(w, host, guests) {
+function setOut(w, host, guests, guestChoice) {
   const plan = decide(w, host);
   const entries = [{ person: host, decision: plan }];
   for (const p of guests) {
@@ -88,7 +88,7 @@ function setOut(w, host, guests) {
       leave(w, p, 'decline');
       continue;
     }
-    const decision = decide(w, p, {
+    const decision = guestChoice?.(w,p,host,plan,'visit') ?? decide(w, p, {
       place: plan.place, host: host.id, weight: 0.12 + 0.48 * expectation(w, p, host.id),
     });
     if (decision.place !== plan.place) {
@@ -123,7 +123,7 @@ export function travelTogether(w, host, entries, rally) {
   log(w, 'depart', party);
 }
 
-export function prepareTrips(w, chooseHost, gather) {
+export function prepareTrips(w, chooseHost, gather, guestChoice) {
   const people = Object.values(w.residents);
   // Resolve prior commitments before making new ones. Everyone at a door
   // on the same tick has a chance to join the same departure.
@@ -162,7 +162,7 @@ export function prepareTrips(w, chooseHost, gather) {
       w.outings.waitedSteps++;
     }
   }
-  for (const [host, guests] of doors) setOut(w, host, guests);
+  for (const [host, guests] of doors) setOut(w, host, guests, guestChoice);
   gather?.(w);
   if (w.outings.mode !== 'solo') {
     for (const p of people) if (ready(w, p)) startVisit(w, p, chooseHost);

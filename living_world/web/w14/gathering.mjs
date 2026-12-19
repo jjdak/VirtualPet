@@ -101,7 +101,8 @@ function finish(w,m,reason,talk) {
       continue;
     }
     const weight = 0.12 + 0.48 * score(w,p,host.id,m.mode);
-    const decision = decide(w,p,{place:plan.place, host:host.id, weight});
+    const decision = talk?.guest?.(w,p,host,plan,'gather',m.mode) ??
+      decide(w,p,{place:plan.place, host:host.id, weight});
     if (decision.place !== plan.place) {
       leave(w,m,p,'separate',decision);
       continue;
@@ -173,7 +174,7 @@ function record(w,treatment) {
 }
 
 export function prepareGatherings(w,talk) {
-  prepareTrips(w,chooseHost,world => gather(world,talk));
+  prepareTrips(w,chooseHost,world => gather(world,talk),talk?.guest);
 }
 
 export const policy = { ...witness, version:8, initialize,

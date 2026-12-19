@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>这次我自己走 · 庭院小记</title>
+  <link rel="stylesheet" href="../w7/style.css">
+  <link rel="stylesheet" href="../w8/style.css">
+  <link rel="stylesheet" href="../w9/style.css">
+  <link rel="stylesheet" href="../w10/style.css">
+  <link rel="stylesheet" href="../w11/style.css">
+  <link rel="stylesheet" href="../w12/style.css">
+  <link rel="stylesheet" href="../w13/style.css">
+  <link rel="stylesheet" href="../w14/style.css">
+  <link rel="stylesheet" href="../w15/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="../w8/app.mjs"></script>
+</head>
+<body data-outings data-learning data-help data-trace data-reputation data-rally data-goals data-advice>
+<main>
+  <header>
+    <div class="brand"><i aria-hidden="true"></i> 庭院小记</div>
+    <form id="new-world">
+      <label for="seed">世界种子</label>
+      <input id="seed" type="number" required min="0" max="4294967295" value="4">
+      <button>重新开始</button>
+    </form>
+  </header>
+  <div class="title">
+    <h1>这次我自己走</h1>
+    <span id="save"></span>
+  </div>
+  <div class="layout">
+    <article>
+      <div class="toolbar">
+        <strong id="clock"></strong>
+        <div class="buttons">
+          <button id="play" class="primary">继续观察</button>
+          <button id="step">走一步</button>
+          <button id="failed">看听劝后扑空</button>
+          <button id="split">看仍来往却没听劝</button>
+          <button id="revisit" hidden>看再次找人</button>
+          <button id="compare-choice" hidden>看后来的分歧</button>
+          <button id="route-outcome" hidden>看两边收获</button>
+          <button data-stop="gift" hidden>看首次回赠</button>
+          <button data-stop="third" hidden>看第三人</button>
+          <button data-stop="end" hidden>看完 4200 步</button>
+        </div>
+      </div>
+      <div class="maps">
+        <figure>
+          <figcaption id="left-label"></figcaption>
+          <canvas id="actual" width="576" height="432" role="img" aria-label="跟随的庭院" aria-describedby="actual-description"></canvas>
+          <span id="actual-description" class="sr"></span>
+          <div class="caption" id="left-caption"></div>
+        </figure>
+        <figure id="parallel" hidden>
+          <figcaption id="right-label"></figcaption>
+          <canvas id="other" width="576" height="432" role="img" aria-label="对照庭院" aria-describedby="other-description"></canvas>
+          <span id="other-description" class="sr"></span>
+          <div class="caption" id="right-caption"></div>
+        </figure>
+      </div>
+      <div class="under">
+        <button id="camera">看全景</button>
+        <span id="stock"></span>
+        <button id="rewind" hidden>回到分岔前</button>
+        <button id="present" hidden>回到现在</button>
+      </div>
+      <p id="status" role="status"></p>
+      <section id="advice" aria-label="分粮与带路">
+        <div class="section-title"><h2 id="judges"></h2><small id="observed"></small></div>
+        <ol id="chain"></ol>
+        <div id="estimates"></div>
+        <details>
+          <summary>怎样判断还愿意来往，却没听这次建议？</summary>
+          <p>分粮预期来自求助与亲眼看到的回应。路线预期只看本人听从对方后有没有采到食物。两种预期都从三分之一开始。没采纳就没有这条路线的成绩，未知不等于不可靠。</p>
+          <p>去掉这条建议就会选别处，才算听从。多人提同一地点时不给个人记成绩。听劝后扑空，又主动去找或邀请这位曾经帮过自己的同伴，再次选址时没采纳，且单独还原上次扑空前的路线预期就会改选，才记为一次分歧。界面另列真实的平行世界结果。</p>
+        </details>
+      </section>
+      <div class="buttons more-controls">
+        <button id="offer">听不同提议</button>
+        <button id="personal">看谁让人改道</button>
+        <button id="outcome" hidden>看两边结果</button>
+        <button id="season">看三段同行</button>
+      </div>
+      <section id="goals" aria-label="目的地协商">
+        <div class="section-title"><h2>商量去处</h2><small id="goal-count"></small></div>
+        <div id="plans"></div>
+        <details>
+          <summary>如何判断是谁影响了选择？</summary>
+          <p>召集人邀请时先说一个地点。答应的人也能提议，没到场或已退出的人不参与最后选址。出发前，每人仍可探索、改道或各走各的。</p>
+          <p>先检查召集人此刻独自决定是否仍会选最初的地点。改去客人提议的地方且和那位客人一起抵达，才记一次采纳同行。再保持其他条件不变，单独略过这条建议、或把对这人的路线预期换成本人对三人的平均值。两次都改选，才标记对这位同伴的路线判断起了作用。</p>
+        </details>
+      </section>
+      <div class="buttons more-controls">
+        <button id="call">看下次集合</button>
+        <button id="result" hidden>看这次结果</button>
+        <button id="trio">看三人抵达</button>
+      </div>
+      <section id="gathering" aria-label="集合经过">
+        <div class="section-title"><h2>门口的约定</h2><button id="reply">看信任改变的答复</button></div>
+        <p id="round"></p>
+        <div id="meetings"></div>
+        <details>
+          <summary>谁会收到邀请？怎么判断稳定同行？</summary>
+          <p>准备出发时，居民可以在门口招呼两格内看得见的熟人。每人单独回应，答应后要走到门口。客人有自己的耐心，饥饿会让人提前离开。即使到齐了，三人也各自选目的地。</p>
+          <p>先生活 600 步，此后每 1200 步算一段。只有同三人连续三段每段至少一起抵达一次才算稳定同行。三段统计包括自然拜访形成的队伍，下面另列主动集合促成的次数。中途分岔会保留先前记录。</p>
+        </details>
+      </section>
+      <div class="buttons more-controls">
+        <button id="watch">看下次旁观</button>
+        <button id="influence">看旁观的影响</button>
+      </div>
+      <section id="witness" aria-label="旁观和亲历">
+        <div class="section-title"><h2 id="witness-name"></h2><small id="witness-count"></small></div>
+        <p id="evidence"></p>
+        <div id="beliefs"></div>
+      </section>
+      <section id="reputation" aria-label="声誉与群体">
+        <div class="section-title"><h2>大家最信任谁</h2><small id="reputation-age"></small></div>
+        <div id="reputation-boards"></div>
+        <details>
+          <summary>什么算共同信任？怎样判断三人圈子？</summary>
+          <p>每人单独判断。向谁求助过，谁曾回应过别人，都只记在自己这里。只有距双方各不超过两格、视线通畅，才能看到一次求助。一次旁观按半次亲历计。没遇上求助就没有证据。</p>
+          <p>从第 1800 步开始，每隔 1200 步记录一次。有过证据、比第二名高至少 5 个百分点才算首选。最近三次都由同两人或更多人首选同一位，才计持续声誉。</p>
+          <p>三人圈要求每人对其余三人都有证据，而且对圈内两人的预期都比圈外高至少 5 个百分点，连续三次成员一致。这里的搭档、三人同行和互助小团体也都要求连续三段。实际给粮和同行分别核对。中途分岔会保留此前的记录。</p>
+        </details>
+      </section>
+      <section id="trace" hidden aria-label="这份粮的后来">
+        <div class="section-title"><h2 id="trace-title"></h2><span id="trace-age"></span></div>
+        <p id="moment"></p>
+        <div id="returns"></div>
+        <div id="check-wrap" hidden>
+          <button id="check-return">只改这笔回赠</button>
+          <p id="return-result" role="status"></p>
+        </div>
+        <div id="events"></div>
+        <h3>小岚的回赠意愿</h3>
+        <p>同样只剩一份粮，假设帮助者求助 100 次。点步数可回看当时。</p>
+        <div id="scores"></div>
+        <p id="duration"></p>
+        <details>
+          <summary>如何区分记忆和后来的经历</summary>
+          <p>左边记住受助，右边只略过这一次学习。两边实际吃到同一份粮，此后各自生活。「单独扣除」用左边当前的全部后续经历，只从求助记录扣除最初的这一次成功。测算时小岚饥饿 30，求助者饥饿 90，两人相邻。</p>
+          <p>回赠只计受助后小岚真实交给帮助者的粮。第三人指另两名居民，记录是否收到、由谁给和总份数。两边收粮不同可能来自路线或时间差，光看先后无法判定由哪次回赠造成。</p>
+        </details>
+      </section>
+      <div class="buttons more-controls">
+          <button id="preference">看偏好变化</button>
+          <button id="actual-gift">看实际抉择</button>
+          <button id="outing">看下一趟同行</button>
+
+      </div>
+      <section id="matched" aria-label="同等条件下的分享意愿">
+        <div class="section-title">
+          <h2 id="help-title"></h2>
+          <select id="condition" aria-label="假设条件">
+            <option value="last">余粮 1 份 · 对方饥饿 90</option>
+            <option value="spare">余粮 2 份 · 对方饥饿 90</option>
+            <option value="lessUrgent">余粮 1 份 · 对方饥饿 70</option>
+          </select>
+        </div>
+        <p id="help-rule"></p>
+        <div id="help-panels"></div>
+        <details>
+          <summary>怎样看这些数字</summary>
+          <p>每位同伴都单独在身旁求助，背包为空。每次从同一状态出发，用相同的 100 个取值覆盖决定时的随机波动。横条显示愿意给粮的次数。只读记忆，不会实际给粮。只用总体经验时，三人都用同一份求助成功预期。</p>
+          <p>三次记录固定用余粮 1 份、对方饥饿 90。先观察 600 步，再每隔 1200 步记录。某人比第二名多至少 10 次才标出，三次都领先才计持续偏好。真实分粮机会另列。</p>
+        </details>
+      </section>
+      <section id="recall" aria-label="拜访选择">
+        <div class="section-title"><h2 id="choice-title"></h2><button id="switch">看下次改选</button><small id="choice-time"></small></div>
+        <p id="choice-summary"></p>
+        <div id="candidates"></div>
+        <small id="choice-note"></small>
+      </section>
+      <section id="trail" aria-label="同行见闻">
+        <div class="section-title"><h2>路上见闻</h2><span id="trip-count"></span></div>
+        <ol id="footsteps"></ol>
+      </section>
+      <p id="reason" hidden></p>
+      <section id="lasting">
+        <div class="section-title">
+          <h2>谁还在一起走</h2>
+          <span id="span"></span>
+        </div>
+        <p id="progress"></p>
+        <div id="periods"></div>
+        <details>
+          <summary>怎样认定长期伙伴和小团体</summary>
+          <p>先生活 600 步，之后每 1200 步为一段。连续三段每段都达成同行和双向给粮，算三段稳定搭档。下方也单列最近两段的记录。每段一起抵达食源至少两次，算持续同行；同三人每段一起抵达至少一次，另记持续三人同行。最近两个完整时段里，双方每段都至少各给对方一份粮，才算持续互助。三人中每两人都达标，而且两个时段内各自统计的团内给粮率都高于向外给粮率，才列为小团体候选。缺少对外机会时暂不认定。</p>
+        </details>
+      </section>
+    </article>
+    <aside>
+      <section class="actions">
+        <h2 id="fork-title">同一个起点</h2>
+        <div id="options">
+          <p id="advice-note"></p>
+          <button id="omit" class="primary wide">略过一次扑空的学习</button>
+          <button id="kindness" class="wide">对照按分粮经验听劝</button>
+          <button id="combined" class="wide">对照不区分带路人的世界</button>
+          <details>
+            <summary>提议、等候、送粮或其他对照</summary>
+          <p id="goal-note">先听一条不同的提议，或直接找一次因个人信任而改道的同行。</p>
+          <select id="speaker" aria-label="选择要略过的提议" class="wide" hidden></select>
+          <button id="quiet" class="wide">对照略过一条建议</button>
+          <button id="mean" class="wide">对照听建议时不区分人</button>
+          <button id="announce" class="wide">对照只报地点、不听反提议</button>
+            <button id="legacy" class="wide">对照邀请时不报地点的世界</button>
+            <p id="call-note"></p>
+            <button id="extend" class="wide">多等三步</button>
+            <button id="neutral" class="wide">对照集合时不区分人的世界</button>
+            <button id="off" class="wide">对照不主动召集的世界</button>
+            <button id="miss" class="wide">让小岚漏看一次</button>
+            <button id="direct" class="wide">对照只凭亲历的世界</button>
+            <button id="meal" class="wide">追踪下一次受助</button>
+            <button id="giving" class="wide">对照分粮时不区分人的世界</button>
+            <button id="baseline" class="wide">对照不计等待和收获的世界</button>
+            <button id="solo" class="wide">对照各自出发的世界</button>
+            <p>每局可分岔一次。送粮或提醒时，另一边全程旁观。</p>
+            <div class="row"><select id="recipient" aria-label="送粮给谁"></select><button id="food">送一份粮</button></div>
+            <div class="row"><select id="place" aria-label="提醒地点"></select><button id="hint">提醒小岚</button></div>
+            <button id="pooled" class="wide">对照只记总体经验的世界</button>
+            <div class="row"><select id="treatment" aria-label="受助对照"><option value="forget">略过学习</option><option value="skip">跳过转交</option></select><button id="seek">等小岚受助</button></div>
+          </details>
+        </div>
+        <p id="fork-note" hidden></p>
+      </section>
+      <section id="inspect">
+        <div class="section-title">
+          <h2>往来手记</h2>
+          <select id="branch" aria-label="查看时间线" hidden><option value="actual"></option><option value="other"></option></select>
+        </div>
+        <div id="people"></div>
+        <h3 id="name"></h3>
+        <p id="intent"></p>
+        <p id="basis"></p>
+        <div id="relations"></div>
+        <details id="context">
+          <summary>最近的寻伴、求助与分享</summary>
+          <div id="notes"></div>
+        </details>
+      </section>
+      <section>
+        <h2>沿途相遇</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
