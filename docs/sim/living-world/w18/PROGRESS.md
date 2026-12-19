@@ -75,3 +75,7 @@ node living_world/tests/browser-w18.cjs
 121 项本地规则测试通过，含 W18 的 12 项。覆盖路线与实际步数、抵达才更新、不同人收获、远方库存和同伴私有记忆隔离、单次分岔与重放。100 个沿用 W17 等候的世界去掉观察字段后终点与 W17 一致。隔离副本逐字节复现 W17、W18 研究文件。[Chromium 34 组检查](review/browser.json)通过，含三种单次干预、旧对照、[390 像素布局](review/mobile.png)、768 像素与键盘操作。W6–W17 另通过 228 组浏览器回归。复用已有 Playwright，可设置 `PLAYWRIGHT_MODULE_PATH` 和 `PLAYWRIGHT_BROWSERS_PATH`。主观体验待反馈。
 
 下一步可以先检验同伴能否看出有人为自己改道。把现场看得见的离开方向、余粮和事后相遇与只有玩家知道的平行世界结果分开，避免直接给同伴写入“他帮助了我”的结论。
+
+## GitHub 里程碑
+
+2026-12-19，[PR #33](https://github.com/jjdak/VirtualPet/pull/33) 已合入 [main 的 96e85a3](https://github.com/jjdak/VirtualPet/commit/96e85a3fd1a4ce6178ca766a1c029edf361367f1)。已核对远端 [W18 注释标签](https://github.com/jjdak/VirtualPet/tree/living-world-w18-harvest-forecast-2026-12-19) 指向同一提交。从 3ba3dee 的隔离副本复验 121 项规则和 34 组 Chromium 操作，浏览器记录和研究文件逐字节复现。GitHub 未返回自动检查。源提交为 main 的祖先，合入文件树一致，确认分支头未变后已清理本地与远端开发分支。主观体验待反馈。按用户决定暂停 W19，转入 G0 游戏设计与选型。

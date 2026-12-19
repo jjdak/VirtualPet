@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "W18-harvest-forecast",
-    "status": "verified_locally",
-    "nextAction": "Review W18 and gather player feedback. Consider whether companions can infer the effect of a detour using only local observations.",
+    "status": "merged_and_tagged",
+    "nextAction": "Pause W19. Start G0 with a plan, reuse research, game design, world rules and architecture.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1086,7 +1086,7 @@
     "launch": "./living_world/w18.command",
     "url": "http://127.0.0.1:4212/w18/",
     "ownerAccepted": false,
-    "status": "verified_locally",
+    "status": "merged_and_tagged",
     "implementationCommit": "312957c8f71f88ce9d5a19bc4fb04d214a9f949c",
     "validation": {
       "worldTests": 121,
@@ -1098,6 +1098,10 @@
       "pairedSeeds": 100,
       "followupSteps": 64
     },
-    "observation": "78 earlier arrivals at the same destination, 78 size-dependent diversions and four costly care-sensitive choices. Another 100 seeds yielded six paired care comparisons, two with opposite harvests. Forecast error exceeded using personal overall harvest rates. Care and choice rules are designed, harvest estimates are learned."
+    "observation": "78 earlier arrivals at the same destination, 78 size-dependent diversions and four costly care-sensitive choices. Another 100 seeds yielded six paired care comparisons, two with opposite harvests. Forecast error exceeded using personal overall harvest rates. Care and choice rules are designed, harvest estimates are learned.",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/33",
+    "mergeCommit": "96e85a3fd1a4ce6178ca766a1c029edf361367f1",
+    "milestoneTag": "living-world-w18-harvest-forecast-2026-12-19",
+    "featureBranchCleaned": true
   }
 }
