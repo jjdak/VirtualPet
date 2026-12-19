@@ -1,5 +1,9 @@
 # 依赖与制作工具清单
 
+## G1 四季岛屿（2026-12-19）
+
+`game/` 沿用本地 Python 3 标准库 HTTP 服务、浏览器 Canvas、ES 模块和 Worker。地图、美术与图标均由代码绘制，无第三方图集、远端请求或新增包。Node 24.13.0 与已有 Playwright、Chromium 仅用于[本机验证](game/g1/PROGRESS.md)。
+
 ## G0 设计验证（2026-12-19）
 
 离线草图仅用浏览器原生 Canvas、HTML、CSS 与 JS。复用本机 Node、Playwright 和 Chromium。只在仓库外的临时目录试用 simplex-noise 4.0.3、pathfinding 0.4.18（间接使用 heap 0.2.5）、rot-js 2.2.1，关闭安装脚本。未添加运行时包、外部图集或服务。详见[授权边界、来源与复验](game/g0/REUSE.md)。
