@@ -2,6 +2,8 @@
 
 2026-12-19 · [先行计划](PLAN.md)（[8e0110d](https://github.com/jjdak/VirtualPet/commit/8e0110d23ea3fdf1d49ca86fa2baaa37e8586743)） · [地图实现与本机证据 365dff4](https://github.com/jjdak/VirtualPet/commit/365dff4013f6bce4eb56512e83dc19c36de061f8) · [G0 回执 #36](https://github.com/jjdak/VirtualPet/pull/36) · [世界规则](../g0/WORLD.md)
 
+[PR #37](https://github.com/jjdak/VirtualPet/pull/37) 合入 [cfc55e3](https://github.com/jjdak/VirtualPet/commit/cfc55e3c2c65c5efef601f4c2ccda54e441ee8e0)，注释标签 [game-g1-seasonal-island-2026-12-19](https://github.com/jjdak/VirtualPet/tree/game-g1-seasonal-island-2026-12-19)。独立副本重跑 7 组 Node 测试、1,000 个种子审计和 Chromium 验证，两份 JSON 逐字节复现。GitHub 未返回自动检查。核对合并树、祖先关系及远端头后清理已合入分支。G1 只记录地图与路线，主观体验待反馈。
+
 ## 先走一趟
 
 仓库根目录运行 `./game/run.command`，打开[青谷岛 · 种子 87](http://127.0.0.1:4214/?seed=87)。也可用 `./game/run.command --port 其他端口号`。服务仅监听本机。换岛后地址栏保留种子，可以收藏或重新输入，刷新会回到秋季起点。

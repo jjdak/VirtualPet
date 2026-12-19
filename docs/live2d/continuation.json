@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "G1-seasonal-island",
-    "status": "local_checks_passed_pending_review",
-    "nextAction": "Review the G1 island and crossings. Keep W19 paused. G2 is a separate stage.",
+    "status": "merged_and_tagged",
+    "nextAction": "Plan G2 foraging, individual learning, assistance and paired worlds. Keep W19 paused.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Launch ./game/run.command and compare seed 87 during normal water and summer flood. Review G1 before planning G2."
+    "Start G2 from main with a plan and a separately testable simulation. Keep G1 available."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1145,6 +1145,11 @@
       "matchedChromiumMaps": 1000
     },
     "scope": "v1 geography, seasonal crossings, resource sites and route marker. No resident AI or survival simulation.",
-    "ownerAccepted": false
+    "ownerAccepted": false,
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/37",
+    "mergeCommit": "cfc55e3c2c65c5efef601f4c2ccda54e441ee8e0",
+    "milestoneTag": "game-g1-seasonal-island-2026-12-19",
+    "featureBranchCleaned": true
   }
 }
