@@ -99,15 +99,16 @@ function story(pair,miss,choice) {
   return rows.sort((a,b)=>a.tick-b.tick).map(r=>r.row);
 }
 
-function panel(w,id,label,focus) {
+export function panel(w,id,label,focus) {
   const box = el('div'), p = w.residents[id];
   box.append(el('b',label));
   for (const peer of ids.filter(k=>k!==id)) {
     const e = w.advice.edges[id+peer], row = el('div');
     if (peer===focus) row.className = 'highlight';
     row.append(el('b',NAMES[peer]),el('span','会分粮 '+pct(w.social.individual?trust(p,peer):outlook(p))),
-      el('span','能采到 '+pct(rate(e))));
+      el('span',(w.evidence?'路线评分 ':'能采到 ')+pct(rate(e))));
     let note = e.tries ? '听从后采到 '+e.food+' / '+e.tries+' 趟' : '尚无听从后的收获记录';
+    if (w.evidence && e.tries>e.food) note+=' · 计入失败 '+(e.tries-e.food-(e.waived ?? 0))+' 次';
     if (w.advice.mode!=='separate') note+=' · 实际选址用 '+pct(estimate(w,p,peer));
     row.append(el('small',note));
     box.append(row);

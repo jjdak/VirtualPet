@@ -12,12 +12,13 @@ function initialize(w) {
   w.advice = {mode:'separate',edges,pending:{},choices:[],results:[],contacts:[],lastSplit:null};
 }
 
-export const rate = e => (1+e.food)/(3+e.tries);
+export const rate = e => (1+e.food)/(3+e.tries-(e.waived ?? 0));
 const others = p => ids.filter(id=>id!==p.id);
 const goodwill = (w,p,id)=>w.social.individual ? trust(p,id) : outlook(p);
 function pooled(w,p) {
   const records = others(p).map(id=>w.advice.edges[p.id+id]);
-  return rate({food:records.reduce((sum,e)=>sum+e.food,0), tries:records.reduce((sum,e)=>sum+e.tries,0)});
+  return rate({food:records.reduce((sum,e)=>sum+e.food,0),
+    tries:records.reduce((sum,e)=>sum+e.tries-(e.waived ?? 0),0)});
 }
 
 export function estimate(w,p,id) {
@@ -139,7 +140,7 @@ function compare(w,action,apply=false) {
 // from the recipe and never becomes part of either resident's observations.
 function afterStep(pair) {
   goals.afterStep(pair);
-  if (pair.action?.kind!=='omit') return;
+  if (pair.action?.kind!=='omit' && pair.action?.kind!=='charge') return;
   const key = pair.action.target;
   const left = pair.actual.advice.choices.find(c=>c.key===key && c.unique);
   if (left) {
