@@ -173,4 +173,4 @@ DEVICE_ID='你的 Apple Watch CoreDevice ID' PLATFORM=watchos ./scripts/run_phys
 
 该脚本使用项目的 Automatic Signing；如需覆盖团队，可额外传入 `DEVELOPMENT_TEAM`。它只在 Developer Mode、DDI 服务和 tunnel 均就绪后执行安装与启动。
 
-依赖与制作工具登记规则见 [依赖清单](../../docs/DEPENDENCIES.md)，状态结构见 [架构说明](../../docs/ARCHITECTURE.md)。
+依赖与制作工具登记规则见 [依赖清单](../../docs/DEPENDENCIES.md)，状态结构见 [架构说明](../../docs/archive/PROTOTYPE_ARCHITECTURE.md)。

@@ -1,0 +1,33 @@
+# 项目目录与记录
+
+[试玩小岛](../game/README.md) · [居民决策](ARCHITECTURE.md) · [路线图](../ROADMAP.md) · [交接状态](live2d/continuation.json)
+
+## 游戏主线
+
+源代码集中在 [game/](../game/)。新阶段先写计划，完成后在同一目录记录观察、反例与复验命令。截图和可重复生成的小型结果放在各阶段的 `review/`。
+
+| 阶段 | 计划 | 记录 |
+| --- | --- | --- |
+| G3 生产、储藏与越冬 | [计划](game/g3/PLAN.md) | [试玩与结果](game/g3/PROGRESS.md) · [独立样本](game/g3/review/held-out.json) |
+| G2 觅食、学习与互助 | [计划](game/g2/PLAN.md) | [试玩与结果](game/g2/PROGRESS.md) · [独立样本](game/g2/review/held-out.json) |
+| G1 岛屿与季节 | [计划](game/g1/PLAN.md) | [试玩与结果](game/g1/PROGRESS.md) · [地图检查](game/g1/review/maps.json) |
+| G0 游戏设计 | [计划](game/g0/PLAN.md) | [总览](game/g0/PROGRESS.md) · [玩法](game/g0/GAMEPLAY.md) · [世界](game/g0/WORLD.md) · [架构草案](game/g0/ARCHITECTURE.md) · [复用调研](game/g0/REUSE.md) |
+
+## 保留的项目
+
+历史实验仍可单独运行。下列路径保留原启动脚本、校验记录和素材引用。
+
+| 方向 | 项目 | 查阅记录 |
+| --- | --- | --- |
+| W1–W18 实时小世界 | [living_world/](../living_world/README.md) | [首次分岔](sim/living-world/w3/PROGRESS.md) · [到达预测](sim/living-world/w18/PROGRESS.md) |
+| E1–E6 行为实验 | [experiments/](../experiments/README.md) | [实验索引](sim/experiments/README.md) · [0.6B 与 1.7B](sim/TWO_AGENT_EXPERIMENT_RESULTS.md) |
+| Godot 庭院控制 | [sim/](../sim/README.md) | [阶段计划](SIM_STAGE_PLAN.md) · [S2](sim/S2_PROGRESS.md) |
+| Blender 美术源 | [blender/](../blender/README.md) | [美术归档与私有边界](archive/B2_CLOSEOUT.md) |
+| 浏览器庭院 | [courtyard/](../courtyard/README.md) | [原型](COURTYARD_PROTOTYPE.md) · [画面记录](courtyard/PROGRESS.md) |
+| Apple 应用与原生库 | [legacy/apple/](../legacy/apple/README.md) | [原型架构](archive/PROTOTYPE_ARCHITECTURE.md) · [旧路线](archive/PROTOTYPE_ROADMAP.md) · [Live2D 管线](LIVE2D_PIPELINE.md) |
+
+## 维护与本地数据
+
+- 根目录保留 `VirtualPet.xcodeproj`、`SharedAssets/` 和 [scripts/](../scripts/)，兼容 Xcode、资源暂存和公开树检查。旧源码迁移路径见[本次整理](archive/layout-2026-12-20/PROGRESS.md)。
+- 私有工程、模型和工具留在本机 `PrivateAssets/`，实验运行数据留在 `.runtime/`。另有各原型自己的忽略项，见 [.gitignore](../.gitignore)。小岛存档在浏览器里。不要把私有文件复制到静态服务目录。
+- [Git 流程](GIT_WORKFLOW.md) · [依赖清单](DEPENDENCIES.md) · [早期整合记录](archive/integration-2026-11-12/PROGRESS.md)。项目首页和路线图只链接到阶段记录，历史原型说明不再逐轮追加游戏进展。

@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-20",
   "latestOwnerFeedback": {
     "date": "2026-12-20",
-    "quote": "再按设计推进 G3，做生产、储藏与越冬，看看居民能不能在生存压力下自然学会储粮、分工建设和克制采集。不要预设分工，保留玩家干预和平行世界对照。",
-    "interpretation": "Separate voluntary storage, observed contributions and actual overnight restraint. Preserve single-cue comparisons and no assigned jobs."
+    "quote": "重新整理整个项目目录，当前的方向很满意，值得继续探索下去。目前人物的行为或者说思考是后台小模型在计算吗？",
+    "interpretation": "Keep the island direction. Organize the project and explain resident decisions. No change to G3 acceptance, model integration or merge status."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -17,10 +17,10 @@
       "Cubism 5.4 Alpha External Application Integration does not expose ArtMesh vertex-coordinate editing, so MCP or GUI automation does not remove the real rigging bottleneck.",
       "A custom canvas automation layer is not economical for one character and must not block the app."
     ],
-    "productDirection": "A quiet small simulation world: observe, intervene, and take over a character; grounded actions and consequences.",
+    "productDirection": "微光纪元 · Observe eight residents, intervene with a cue and compare the consequences against waiting.",
     "legacyAppStatus": "preserved; physical acceptance and cross-device expansion deferred",
     "courtyardRenderer": "Three.js 0.185.1 + three-vrm 3.5.5; independent fixed-camera browser prototype",
-    "learningStatus": "W2 weather-indexed personal and social evidence. Fixed-context probes and autonomous comparison completed locally.",
+    "learningStatus": "G3 uses local rule-based action scores and individual experience in the browser. The E1 model experiment is separate.",
     "authoringDirection": "Original Blender art source unchanged. Godot S2 uses Quaternius Idle/Walk, CMU turn/stop recordings with collision-resolved root motion and bounded foot contact correction.",
     "courtyardAuthoringSoftware": "Blender 5.2.1 LTS, macOS arm64",
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "local_checks_passed_pending_review",
-    "nextAction": "Review G3 first-winter results and playability. Keep W19 paused.",
+    "nextAction": "Review G3 and the project layout before choosing the next scope. Keep W19 paused.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Try /g3.html?seed=13 with one cue at tick 160. Inspect the ledger and compare pre-winter stocks with waiting. Discuss next scope before extending."
+    "Start from README.md and game/README.md. Review G3 at /g3.html?seed=13 and its evidence. Discuss G4 before extending."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1204,5 +1204,11 @@
     },
     "scope": "One year, one shared shed. Voluntary storage increased. Distinct contributions do not establish long-term roles. Collective restraint was not demonstrated.",
     "ownerAccepted": false
+  },
+  "projectLayout": {
+    "index": "docs/README.md",
+    "architecture": "docs/ARCHITECTURE.md",
+    "legacyApple": "legacy/apple/README.md",
+    "progress": "docs/archive/layout-2026-12-20/PROGRESS.md"
   }
 }
