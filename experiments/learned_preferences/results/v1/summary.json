@@ -1,0 +1,295 @@
+{
+  "digest": "9b4a66e821d9571552a24b5edc4e9f71ec3e7df0b9ebded064de1a3b54f760d3",
+  "groups": 100,
+  "noCue": [],
+  "checkpoints": [
+    {
+      "day": 6,
+      "scores": {
+        "n": 799,
+        "diff": 90,
+        "up": 36,
+        "down": 54,
+        "sumAbs": 194,
+        "meanAbs": 0.243
+      },
+      "gifts": {
+        "n": 799,
+        "diff": 1,
+        "up": 1,
+        "down": 0,
+        "sumAbs": 1,
+        "meanAbs": 0.001
+      },
+      "cueScores": {
+        "n": 800,
+        "diff": 12,
+        "up": 7,
+        "down": 5,
+        "sumAbs": 18,
+        "meanAbs": 0.022
+      },
+      "cueGifts": {
+        "n": 800,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0
+      }
+    },
+    {
+      "day": 12,
+      "scores": {
+        "n": 798,
+        "diff": 253,
+        "up": 114,
+        "down": 139,
+        "sumAbs": 591,
+        "meanAbs": 0.741
+      },
+      "gifts": {
+        "n": 798,
+        "diff": 4,
+        "up": 1,
+        "down": 3,
+        "sumAbs": 4,
+        "meanAbs": 0.005
+      },
+      "cueScores": {
+        "n": 800,
+        "diff": 35,
+        "up": 16,
+        "down": 19,
+        "sumAbs": 70,
+        "meanAbs": 0.087
+      },
+      "cueGifts": {
+        "n": 800,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0
+      }
+    },
+    {
+      "day": 18,
+      "scores": {
+        "n": 798,
+        "diff": 290,
+        "up": 131,
+        "down": 159,
+        "sumAbs": 663,
+        "meanAbs": 0.831
+      },
+      "gifts": {
+        "n": 798,
+        "diff": 4,
+        "up": 2,
+        "down": 2,
+        "sumAbs": 4,
+        "meanAbs": 0.005
+      },
+      "cueScores": {
+        "n": 800,
+        "diff": 38,
+        "up": 14,
+        "down": 24,
+        "sumAbs": 75,
+        "meanAbs": 0.094
+      },
+      "cueGifts": {
+        "n": 800,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0
+      }
+    }
+  ],
+  "choices": {
+    "standard": {
+      "n": 798,
+      "diff": 4,
+      "up": 2,
+      "down": 2,
+      "sumAbs": 4,
+      "meanAbs": 0.005
+    },
+    "friend": {
+      "n": 798,
+      "diff": 5,
+      "up": 4,
+      "down": 1,
+      "sumAbs": 5,
+      "meanAbs": 0.006
+    },
+    "other": {
+      "n": 798,
+      "diff": 4,
+      "up": 1,
+      "down": 3,
+      "sumAbs": 4,
+      "meanAbs": 0.005
+    },
+    "exclude": {
+      "n": 798,
+      "diff": 3,
+      "up": 2,
+      "down": 1,
+      "sumAbs": 3,
+      "meanAbs": 0.004
+    },
+    "recent": {
+      "n": 798,
+      "diff": 1,
+      "up": 1,
+      "down": 0,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    },
+    "zero": {
+      "n": 798,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0
+    }
+  },
+  "comparableBoth": 233,
+  "noComparison": 178,
+  "persistentGap": 245,
+  "repeatedSwitch": 3,
+  "tracks": {
+    "n": 1598,
+    "positive": 9,
+    "negative": 333,
+    "sameSign": 293,
+    "reversal": 3
+  },
+  "bothDifferentHosts": 0,
+  "robustNoPartner": 3,
+  "shuffled": {
+    "replicates": 99,
+    "percentiles": [
+      5,
+      50,
+      95
+    ],
+    "sumAbs": [
+      828,
+      908,
+      974
+    ],
+    "switched": [
+      2,
+      5,
+      8
+    ]
+  },
+  "winter": {
+    "worlds": {
+      "n": 52,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0,
+      "people": 48,
+      "changedPeople": 0
+    },
+    "noBond": {
+      "n": 52,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0,
+      "people": 48,
+      "changedPeople": 0
+    },
+    "cue": {
+      "n": 52,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0,
+      "people": 48,
+      "changedPeople": 0
+    },
+    "zero": {
+      "n": 52,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0,
+      "people": 48,
+      "changedPeople": 0
+    }
+  },
+  "cueB": {
+    "scores": {
+      "n": 798,
+      "diff": 66,
+      "up": 30,
+      "down": 36,
+      "sumAbs": 129,
+      "meanAbs": 0.162
+    },
+    "gifts": {
+      "n": 798,
+      "diff": 1,
+      "up": 1,
+      "down": 0,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    }
+  },
+  "cueAOthers": {
+    "n": 700,
+    "diff": 32,
+    "up": 11,
+    "down": 21,
+    "sumAbs": 56,
+    "meanAbs": 0.08
+  },
+  "life": {
+    "cueGiftsA": {
+      "n": 800,
+      "diff": 106,
+      "up": 55,
+      "down": 51,
+      "sumAbs": 227,
+      "meanAbs": 0.284
+    },
+    "cueMissA": {
+      "n": 800,
+      "diff": 108,
+      "up": 59,
+      "down": 49,
+      "sumAbs": 282,
+      "meanAbs": 0.352
+    },
+    "cueGiftsB": {
+      "n": 800,
+      "diff": 165,
+      "up": 83,
+      "down": 82,
+      "sumAbs": 354,
+      "meanAbs": 0.443
+    },
+    "cueMissB": {
+      "n": 800,
+      "diff": 167,
+      "up": 93,
+      "down": 74,
+      "sumAbs": 363,
+      "meanAbs": 0.454
+    }
+  }
+}
