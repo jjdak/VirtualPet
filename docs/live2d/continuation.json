@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "latestOwnerFeedback": {
     "date": "2026-12-19",
     "quote": "再按设计推进 G2，让小岚和其他七名居民在岛上自主觅食、学习和互助，看看能不能根据经历调整路线，保留玩家干预和平行世界对照。",
@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "G2-island-residents",
-    "status": "local_checks_passed_pending_review",
-    "nextAction": "Review G2 player experience. Keep W19 paused. Consider isolating depletion and storage effects in G3.",
+    "status": "merged_and_tagged",
+    "nextAction": "Plan G3 production, storage, winter and experience controls. Keep W19 paused.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Run ./game/run.command and visit /g2.html?seed=20. Compare a glow for Xiaolan against waiting. Preserve G1 and W18."
+    "Start G3 from main and keep G2 independently reproducible."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1173,6 +1173,11 @@
       "yearSurvivorsWithoutScore": 353
     },
     "scope": "One year, eight residents, local experience and assistance. One cue per season. Compare only the latest cue. No storage shed yet.",
-    "ownerAccepted": false
+    "ownerAccepted": false,
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/39",
+    "mergeCommit": "aa0caf10749f24808b97c89d3d337f8b644f571b",
+    "milestoneTag": "game-g2-island-residents-2026-12-20",
+    "featureBranchCleaned": true
   }
 }
