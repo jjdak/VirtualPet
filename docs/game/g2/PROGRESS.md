@@ -4,6 +4,8 @@
 
 **小岚会根据亲历改选。她跟着光走，也可能本来就要去那里。** 在独立的 100 座岛中，52 次她选了提示地点，只有 22 次改变了她和等待世界相比的目的地。其余 30 次即使没有引光，她也会选同一处。
 
+2026-12-20 · [PR #39](https://github.com/jjdak/VirtualPet/pull/39) 合入 [aa0caf1](https://github.com/jjdak/VirtualPet/commit/aa0caf10749f24808b97c89d3d337f8b644f571b)，注释标签 [game-g2-island-residents-2026-12-20](https://github.com/jjdak/VirtualPet/tree/game-g2-island-residents-2026-12-20)。隔离复验 19 组 Node 测试通过，两批各 100 个种子的输出与 Chromium 报告均逐字节复现。GitHub 未返回自动检查。核对合并树、祖先与远端头后清理已合入分支。技术里程碑不代替玩家体验反馈。
+
 ## 自己试一次
 
 在仓库根目录运行 `./game/run.command`。打开[八人小岛](http://127.0.0.1:4214/g2.html?seed=20)。新岛默认从零演算到第 160 步暂停，便于看第一天的经历。点「从第一步看」能回到出生。按「开始」让居民继续，单步、加速、下顿饭和过一天都使用同一个模拟。
