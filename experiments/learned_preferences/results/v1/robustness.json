@@ -1,0 +1,72 @@
+[
+  {
+    "seed": 1707,
+    "id": 0,
+    "kind": "matched",
+    "roll": 47,
+    "scores": [
+      0,
+      -5
+    ],
+    "changesRemovingOneRecord": [
+      0,
+      2
+    ]
+  },
+  {
+    "seed": 1716,
+    "id": 6,
+    "kind": "matched",
+    "roll": 46,
+    "scores": [
+      -6,
+      0
+    ],
+    "changesRemovingOneRecord": [
+      4,
+      0
+    ]
+  },
+  {
+    "seed": 1753,
+    "id": 7,
+    "kind": "matched",
+    "roll": 47,
+    "scores": [
+      0,
+      -10
+    ],
+    "changesRemovingOneRecord": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 1791,
+    "id": 6,
+    "kind": "matched",
+    "roll": 50,
+    "scores": [
+      -1,
+      0
+    ],
+    "changesRemovingOneRecord": [
+      2,
+      0
+    ]
+  },
+  {
+    "seed": 2089,
+    "id": 2,
+    "kind": "winter",
+    "roll": 47,
+    "scores": [
+      0,
+      -5
+    ],
+    "changesRemovingOneRecord": [
+      0,
+      1
+    ]
+  }
+]

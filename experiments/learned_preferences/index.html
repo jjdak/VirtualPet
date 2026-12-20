@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个人，两段人生 · 微光纪元</title>
+<link rel="stylesheet" href="screen.css">
+<main>
+<header>
+  <div><div class="kicker">微光纪元　 /　 岛上观察手记　02</div>
+  <h1>同一个人，两段人生</h1>
+  <p>手上只剩两份粮。过去的经历，会改变今天的选择吗？</p></div>
+  <svg viewBox="0 0 285 110" aria-hidden="true">
+    <circle cx="191" cy="39" r="28" fill="#e5ad65"/>
+    <path d="M0 80Q44 49 74 62Q93 69 127 41T197 57L244 82Z" fill="#c4d5c1"/>
+    <path d="M25 79L92 32 155 82ZM130 80L220 47 280 80" fill="#84ada2"/>
+    <path d="M66 50L92 32 114 50 91 44Z" fill="#f8f5ea"/>
+    <path d="M0 83Q46 62 96 76T191 73Q241 60 285 83" fill="#365f55"/>
+    <path d="M31 90H262M72 97h85m19 0h52M92 104h53" stroke="#8db4ad" stroke-width="2"/>
+    <g fill="#244b42"><path id="pine" d="M36 73l9-15h-4l8-14 8 14h-4l9 15Z"/><use href="#pine" x="19" y="2"/><use href="#pine" x="181" y="-3"/><use href="#pine" x="194" y="1"/></g>
+    <path d="M126 77V63h23v14" fill="#ffebbd"/><path d="M121 64l16-12 17 12" fill="#a45a39"/>
+    <path d="M136 76v-8h5v8" fill="#5b5343"/>
+  </svg>
+</header>
+<div class="links">
+  <button id="example">小岚的两段人生</button>
+  <button id="light">一束光改变了什么</button>
+  <button id="snow">冬日里的小苔</button>
+</div>
+<nav>
+  <label>岛屿组 <select id="pair"></select></label>
+  <label>居民 <select id="who"></select></label>
+  <div class="switch"><button id="lives">换一段人生</button><button id="cue">给小岚引光</button></div>
+</nav>
+<div id="controls" hidden>
+  <label>在哪座岛 <select id="land"><option value="0">甲岛</option><option value="1">乙岛</option></select></label>
+  <label>何时 <select id="day"><option value="1">第 1 天</option><option value="6">第 6 天</option><option value="12">第 12 天</option></select></label>
+  <label>提示她去 <select id="site"></select></label>
+  <button id="apply">引光并对照</button>
+  <small id="status" role="status"></small>
+</div>
+<section class="stage">
+<div class="lead">
+  <div><span id="tag" class="kicker"></span><h2 id="question"></h2></div>
+  <div class="switch" aria-label="累计经历"><button data-at="6">第 6 天</button><button data-at="12">第 12 天</button><button data-at="18">第 18 天</button></div>
+</div>
+<p id="conditions"></p>
+<div id="cards" aria-live="polite"></div>
+<div id="verdict"></div>
+<div class="adjust">
+  <label>对方连续漏餐 <select id="hunger"><option value="0">0 次</option><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option></select></label>
+  <label>对方过去帮过我 <select id="bond"><option value="0">0 次</option><option value="1">1 次</option><option value="3">3 次</option></select></label>
+  <label>经历 <select id="memory"><option value="all">保留全部</option><option value="omit">排除对方</option><option value="none">清零</option></select></label>
+  <button id="reset">恢复现场</button>
+</div>
+</section>
+<section class="winter">
+  <span class="kicker">真实相遇　 /　 第 19–24 天</span>
+  <h2 id="winter-title"></h2><p id="winter-body"></p>
+</section>
+<details>
+  <summary>查看经历和计算依据</summary>
+  <p>每餐只记录视距内最近同伴有没有吃上。到下一餐，才把自己吃没吃上补进记录。只有同一季节、自己当时饱饿相同的记录才放在一起比较。看见同伴吃上之后，自己下一餐也更常吃上，意愿会上调，反之下调。没有两种经历可比较时保持中性。卡片选取单独拿掉后分数变动最大的一条记录，平局取最早。仅对当前分粮试算，原始生活记录与下方依据不变。</p>
+  <div id="evidence"></div>
+  <p>机会范围是 130 个可能的抽样值中会给粮的个数。分粮线等于基础 50 加上经历、人情与对方饥饿的调整。抽样值不超过这条线就给。两栏使用同一个抽样值。改变条件只重算此刻，不改写已经走过的人生。</p>
+</details>
+<footer>首批 100 组 · 798 对可比居民中 4 对在第 18 天的标准现场改选。2089 组单独取自追加复核。意愿来自一条可检验的学习假设，页面不推断人物的内心独白。</footer>
+</main>
+<script src="src/preference.js"></script>
+<script src="src/influence.js"></script>
+<script src="results/v1/islands.js"></script>
+<script src="results/v1/winter-case.js"></script>
+<script src="reader.js"></script>
+</html>
