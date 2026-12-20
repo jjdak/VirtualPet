@@ -26,4 +26,6 @@
 | [平行世界](../game/core/parallel.mjs) | 引光前复制状态，给其中一边加入提示。下一次引光会替换比较起点。存档记录版本、种子、步数和指令，读取时重演。 |
 | [动作标签](../game/web/colony.mjs) · [账本](../game/web/winter-panel.mjs) | “去取木”“搭粮棚”等来自当前动作。选择说明读取实际分数和经历，头顶文字本身不参与决策。 |
 
+[三日目标调研](game/resident-goals/PROGRESS.md)独立使用了本机模型。[可能的接入方式](game/resident-goals/DESIGN.md)仍处于设计阶段。
+
 早期 [E1 小模型实验](sim/TWO_AGENT_EXPERIMENT_RESULTS.md) 单独比较过 0.6B、1.7B 和经验价值表。当前游戏不加载那些模型。想检查经历是否真的改变行为，可读 [G2 选址对照](game/g2/PROGRESS.md)和 [G3 关闭不同经验后的结果](game/g3/PROGRESS.md)。

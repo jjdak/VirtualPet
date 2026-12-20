@@ -1,5 +1,9 @@
 # 依赖与制作工具清单
 
+## 居民目标调研（2026-12-20）
+
+[离线探针](../experiments/resident_goals/README.md) 复用 E1 的 Python、MLX-LM、Qwen3 0.6B 与 1.7B 4-bit 固定版本及现有 Node。没有新增安装。模型与缓存继续在忽略目录，Ollama、llama.cpp、4B 和 8B 仅作调研。游戏运行不依赖本实验。
+
 ## G1 四季岛屿（2026-12-19）
 
 `game/` 沿用本地 Python 3 标准库 HTTP 服务、浏览器 Canvas、ES 模块和 Worker。地图、美术与图标均由代码绘制，无第三方图集、远端请求或新增包。Node 24.13.0 与已有 Playwright、Chromium 仅用于[本机验证](game/g1/PROGRESS.md)。

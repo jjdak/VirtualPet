@@ -13,6 +13,10 @@
 | G1 岛屿与季节 | [计划](game/g1/PLAN.md) | [试玩与结果](game/g1/PROGRESS.md) · [地图检查](game/g1/review/maps.json) |
 | G0 游戏设计 | [计划](game/g0/PLAN.md) | [总览](game/g0/PROGRESS.md) · [玩法](game/g0/GAMEPLAY.md) · [世界](game/g0/WORLD.md) · [架构草案](game/g0/ARCHITECTURE.md) · [复用调研](game/g0/REUSE.md) |
 
+## 进行中的研究
+
+[居民的三日目标](game/resident-goals/PROGRESS.md) · [本机接入建议](game/resident-goals/DESIGN.md) · [离线实验](../experiments/resident_goals/README.md)。调研以 G3 为基线，日常游戏不加载模型。
+
 ## 保留的项目
 
 历史实验仍可单独运行。下列路径保留原启动脚本、校验记录和素材引用。

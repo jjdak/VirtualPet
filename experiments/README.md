@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [resident_goals/](resident_goals/README.md) | G3 后的独立调研 | 两套本地模型、目标选择、开放回答与时间互换。结果解读见[游戏调研](../docs/game/resident-goals/PROGRESS.md)。 |
 | `two_agents/` | E1，冻结 | 0.6B/1.7B 与经验价值表的受控经验利用对照；保留历史路径和指纹。 |
 | `adaptive_agents/` | E2，冻结 | 连续经验修正与来源信任；结果与源码保持。 |
 | `reinspection_agents/` | E3，冻结 | 意外触发复查与随机探索比较；包括噪声成本和隐蔽改善反例。 |

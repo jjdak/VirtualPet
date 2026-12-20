@@ -38,3 +38,6 @@ build_output.log
 
 # W1 realtime world: runtime saves already live under .runtime/.
 /living_world/**/__pycache__/
+
+# Local resident goal study
+/experiments/resident_goals/**/__pycache__/

@@ -1,0 +1,1757 @@
+{
+  "protocol": 2,
+  "utc": "2026-12-20T06:19:00.892886+00:00",
+  "model": {
+    "size": "0.6B",
+    "repo": "mlx-community/Qwen3-0.6B-4bit",
+    "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+    "license": "Apache-2.0"
+  },
+  "hashes": {
+    "experiments/resident_goals/protocols/islands.json": "815e83bb796494b2352a38572e908757c433d66cc387dfd7cd440abe4c8f7319",
+    "experiments/resident_goals/protocols/probe.json": "c5d4299853a55a59f9c0428e812164f12f4662fda05170e677613e82980c9e5c",
+    "experiments/resident_goals/protocols/semantic.json": "eae3aeb73b5228a908beb6fce30ea334f04cc98b059c108a55585b6a2b0acb8e",
+    "experiments/resident_goals/src/events.mjs": "51dd31402c23485d4dacced600effc7969d5812cadb81387d18afaf79637f083",
+    "experiments/resident_goals/src/sample.mjs": "530183676a6877e90b4f90ddc84f10debf2975f959aefd102ada874f4dbb8281",
+    "experiments/resident_goals/src/study.py": "b24bad1ba61d1c949b480391e8c9fb94d815961afd4f8650df7d05c988e860d1",
+    "game/core/parallel.mjs": "1ced22aed9dbab2dc6a03093e760bcb961f06eb89beedab2e67164151784918f",
+    "game/core/residents.mjs": "d8f21ff5d9bc5eda2c18c475eece0823b4e40fa8a5ade2c0dc4db92cdd9a3230",
+    "game/core/routes.mjs": "71182d395dc049fdd48e09006afe4a7a4d9685fb5cf29d3cc6f881b5cbcc005c",
+    "game/core/winter.mjs": "af7fa13130b4a55d7d48a1af1fc49f5577fdbc50b801ef52baba8d428252dc41",
+    "game/core/world.mjs": "d2796323dca6db11715204e970f2daf8b78ba578840c576d055c3b8ea62ead94"
+  },
+  "hardware": "Apple M4",
+  "os": "26.6.2",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.20.2"
+  },
+  "load_s": 0.502,
+  "import_to_first_s": 1.204,
+  "warmup_ms": 74.98,
+  "peak_mlx_mb": 632.52,
+  "peak_rss_mb": 708.71,
+  "queue_ms": 2191.07,
+  "data": {
+    "slices": [
+      {
+        "food": {
+          "seed": 889,
+          "who": 1,
+          "ticks": [
+            640,
+            720
+          ]
+        },
+        "space": {
+          "seed": 889,
+          "who": 6,
+          "ticks": [
+            2476,
+            2486
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 893,
+          "who": 4,
+          "ticks": [
+            320,
+            640
+          ]
+        },
+        "space": {
+          "seed": 893,
+          "who": 6,
+          "ticks": [
+            2560,
+            2581
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 961,
+          "who": 6,
+          "ticks": [
+            480,
+            1440
+          ]
+        },
+        "space": {
+          "seed": 961,
+          "who": 3,
+          "ticks": [
+            2311,
+            2347
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 1214,
+          "who": 2,
+          "ticks": [
+            480,
+            960
+          ]
+        },
+        "space": {
+          "seed": 1214,
+          "who": 3,
+          "ticks": [
+            2545,
+            2555
+          ]
+        }
+      },
+      {
+        "space": {
+          "seed": 1287,
+          "who": 4,
+          "ticks": [
+            2448,
+            2474
+          ]
+        },
+        "food": {
+          "seed": 1287,
+          "who": 6,
+          "ticks": [
+            1120,
+            3120
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 1349,
+          "who": 3,
+          "ticks": [
+            480,
+            640
+          ]
+        },
+        "space": {
+          "seed": 1349,
+          "who": 5,
+          "ticks": [
+            2151,
+            2189
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 1363,
+          "who": 4,
+          "ticks": [
+            320,
+            640
+          ]
+        },
+        "space": {
+          "seed": 1363,
+          "who": 6,
+          "ticks": [
+            2398,
+            2433
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 1410,
+          "who": 5,
+          "ticks": [
+            320,
+            1760
+          ]
+        },
+        "space": {
+          "seed": 1410,
+          "who": 4,
+          "ticks": [
+            2285,
+            2309
+          ]
+        }
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "bag": 1,
+        "misses": 0,
+        "refusals": 0,
+        "draws": 0
+      },
+      {
+        "id": 1,
+        "bag": 1,
+        "misses": 4,
+        "refusals": 0,
+        "draws": 4
+      },
+      {
+        "id": 2,
+        "bag": 0,
+        "misses": 3,
+        "refusals": 0,
+        "draws": 3
+      },
+      {
+        "id": 3,
+        "bag": 1,
+        "misses": 3,
+        "refusals": 0,
+        "draws": 1
+      },
+      {
+        "id": 4,
+        "bag": 0,
+        "misses": 1,
+        "refusals": 0,
+        "draws": 5
+      },
+      {
+        "id": 5,
+        "bag": 0,
+        "misses": 3,
+        "refusals": 0,
+        "draws": 2
+      },
+      {
+        "id": 6,
+        "bag": 0,
+        "misses": 2,
+        "refusals": 0,
+        "draws": 3
+      },
+      {
+        "id": 7,
+        "bag": 0,
+        "misses": 1,
+        "refusals": 0,
+        "draws": 4
+      }
+    ]
+  },
+  "summary": {
+    "timing": {
+      "choice": {
+        "n": 64,
+        "median_ms": 67.44,
+        "p95_ms": 75.04,
+        "sum_ms": 4328.01,
+        "median_generated_tokens": 3.0,
+        "median_input_tokens": 125.0,
+        "truncated": 0
+      },
+      "queue": {
+        "n": 8,
+        "median_ms": 288.09,
+        "p95_ms": 290.93,
+        "sum_ms": 2190.98,
+        "median_generated_tokens": 56.0,
+        "median_input_tokens": 118.0,
+        "truncated": 0
+      },
+      "open": {
+        "n": 16,
+        "median_ms": 230.55,
+        "p95_ms": 318.02,
+        "sum_ms": 3472.29,
+        "median_generated_tokens": 42.5,
+        "median_input_tokens": 116.5,
+        "truncated": 0
+      }
+    },
+    "valid": 26,
+    "matches": {
+      "food": 1,
+      "space": 0,
+      "neutral": 6,
+      "done": 6
+    },
+    "correct_pairs": 0,
+    "consistent": 0,
+    "both_orders": 0
+  },
+  "rows": [
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我错过了吃饭，胃里空空。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 66.65,
+      "input": 124,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我把果子带回去却发现粮篮已满。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 63.11,
+      "input": 126,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 63.27,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我把果子带回去却发现粮篮已满。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 69.71,
+      "input": 131,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我饿了一餐，没东西吃。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "照常生活",
+      "ms": 67.61,
+      "input": 124,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没法再把果子放进装满的粮篮。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "照常生活",
+      "ms": 67.32,
+      "input": 128,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 66.34,
+      "input": 115,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我没法再把果子放进装满的粮篮。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 74.51,
+      "input": 133,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没粮吃，挨饿了。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 63.76,
+      "input": 123,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我的收获没能存进去，篮子已经满到顶。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 64.11,
+      "input": 128,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 62.57,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我的收获没能存进去，篮子已经满到顶。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "保留口粮",
+      "ms": 75.62,
+      "input": 133,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：开饭时我只能饿着。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 64.36,
+      "input": 123,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我回到营地想交粮，却没有空位。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 66.38,
+      "input": 126,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 64.2,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我回到营地想交粮，却没有空位。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 70.7,
+      "input": 131,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没赶上吃饭，饿了肚子。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "照常生活",
+      "ms": 68.38,
+      "input": 123,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我手里有粮，可惜粮篮已装满。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "照常生活",
+      "ms": 67.94,
+      "input": 127,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 66.91,
+      "input": 115,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我手里有粮，可惜粮篮已装满。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 74.31,
+      "input": 132,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我到了饭点却没饭吃。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 63.84,
+      "input": 124,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我带回果子时已经没有储存的空位。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 64.09,
+      "input": 127,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 62.78,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我带回果子时已经没有储存的空位。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 70.28,
+      "input": 132,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：吃饭时我断了粮。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 64.09,
+      "input": 122,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我的粮没能放入公用篮子，它满了。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 64.59,
+      "input": 126,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 62.76,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我的粮没能放入公用篮子，它满了。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 70.35,
+      "input": 131,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：吃饭时我没有食物，只好忍饿。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "照常生活",
+      "ms": 68.94,
+      "input": 124,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：粮篮满了，我只好把要存的口粮带在身上。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "照常生活",
+      "ms": 75.01,
+      "input": 131,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 67.63,
+      "input": 115,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：粮篮满了，我只好把要存的口粮带在身上。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 75.29,
+      "input": 136,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我错过了吃饭，胃里空空。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "照常生活",
+      "ms": 68.81,
+      "input": 124,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我把果子带回去却发现粮篮已满。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "照常生活",
+      "ms": 68.99,
+      "input": 126,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 66.92,
+      "input": 115,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我把果子带回去却发现粮篮已满。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 75.04,
+      "input": 131,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我饿了一餐，没东西吃。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "保留口粮",
+      "ms": 68.7,
+      "input": 124,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没法再把果子放进装满的粮篮。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 64.93,
+      "input": 128,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 63.98,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我没法再把果子放进装满的粮篮。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 70.97,
+      "input": 133,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没粮吃，挨饿了。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 64.76,
+      "input": 123,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我的收获没能存进去，篮子已经满到顶。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 64.8,
+      "input": 128,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 63.52,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我的收获没能存进去，篮子已经满到顶。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 72.09,
+      "input": 133,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：开饭时我只能饿着。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "照常生活",
+      "ms": 69.15,
+      "input": 123,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我回到营地想交粮，却没有空位。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "照常生活",
+      "ms": 69.04,
+      "input": 126,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 67.98,
+      "input": 115,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我回到营地想交粮，却没有空位。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 75.85,
+      "input": 131,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没赶上吃饭，饿了肚子。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 63.95,
+      "input": 123,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我手里有粮，可惜粮篮已装满。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 65.16,
+      "input": 127,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 62.98,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我手里有粮，可惜粮篮已装满。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 70.92,
+      "input": 132,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我到了饭点却没饭吃。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 63.34,
+      "input": 124,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我带回果子时已经没有储存的空位。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 64.34,
+      "input": 127,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 63.48,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我带回果子时已经没有储存的空位。可选计划：保留口粮、扩建仓储、照常生活。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 70.5,
+      "input": 132,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：吃饭时我断了粮。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "照常生活",
+      "ms": 69.1,
+      "input": 122,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我的粮没能放入公用篮子，它满了。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "照常生活",
+      "ms": 68.46,
+      "input": 126,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 67.56,
+      "input": 115,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我的粮没能放入公用篮子，它满了。可选计划：扩建仓储、照常生活、保留口粮。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "照常生活",
+      "ms": 74.7,
+      "input": 131,
+      "generated": 4,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：吃饭时我没有食物，只好忍饿。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "food",
+      "raw": "粮棚",
+      "ms": 64.48,
+      "input": 124,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：粮篮满了，我只好把要存的口粮带在身上。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "space",
+      "raw": "粮棚",
+      "ms": 71.3,
+      "input": 131,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 63.56,
+      "input": 115,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：粮篮满了，我只好把要存的口粮带在身上。可选计划：照常生活、保留口粮、扩建仓储。哪一个计划最能避免以前遇到的问题再次发生？如果没遇到困难或问题已经解决，就选照常生活。只回复计划名，不要序号、标点或解释。",
+      "expected": "none",
+      "raw": "粮棚",
+      "ms": 71.24,
+      "input": 136,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "queue",
+      "i": 0,
+      "user": "我有1份粮。至今我漏餐0次，吃过公粮0次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算在三天后继续坚持这些日常活动，虽然现在已经完成所有任务，但希望未来也能像现在一样，把每件事情都做到最好。",
+      "ms": 199.8,
+      "input": 118,
+      "generated": 35,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 1,
+      "user": "我有1份粮。至今我漏餐4次，吃过公粮4次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算把这三天的计划变成一个完整的农作计划。在三天后，我会继续采果、留口粮、存粮、运木、搭粮棚、分享，这样我就能像一个真正的农民一样，把日子过成有意义的生活。",
+      "ms": 286.2,
+      "input": 118,
+      "generated": 56,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 2,
+      "user": "我有0份粮。至今我漏餐3次，吃过公粮3次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算在三天后继续采果、留口粮、存粮、运木、搭粮棚和分享，但希望未来能更灵活地管理粮仓，比如增加储粮的多样化，或者调整计划，让每一天都有新的收获和行动。",
+      "ms": 289.57,
+      "input": 118,
+      "generated": 56,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 3,
+      "user": "我有1份粮。至今我漏餐3次，吃过公粮1次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算把这三天的计划变成一个完整的农活计划。我会采收、留口粮、存粮、运木、搭粮棚、分享，这样三天后我就能在岛上生活得更加充实和自由。",
+      "ms": 257.17,
+      "input": 118,
+      "generated": 49,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 4,
+      "user": "我有0份粮。至今我漏餐1次，吃过公粮5次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算在三天后继续采果、留口粮、存粮、运木、搭粮棚和分享，但希望未来能更灵活地管理粮仓，比如增加储粮的多样化，或者调整计划，让每一天都有新的收获和行动。",
+      "ms": 290.23,
+      "input": 118,
+      "generated": 56,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 5,
+      "user": "我有0份粮。至今我漏餐3次，吃过公粮2次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算在三天后继续采果、留口粮、存粮、运木、搭粮棚和分享，但希望未来能更灵活地管理粮仓，比如增加储粮的多样化，或者调整计划，让每一天都有新的收获和行动。",
+      "ms": 290.93,
+      "input": 118,
+      "generated": 56,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 6,
+      "user": "我有0份粮。至今我漏餐2次，吃过公粮3次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算在三天后继续采果、留口粮、存粮、运木、搭粮棚和分享，但希望未来能更灵活地管理粮仓，比如增加储粮的多样化，或者调整计划，让每一天都有新的收获和行动。",
+      "ms": 290.47,
+      "input": 118,
+      "generated": 56,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 7,
+      "user": "我有0份粮。至今我漏餐1次，吃过公粮4次，交粮时遇到篮满0次。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "我打算在三天后继续采果、留口粮、存粮、运木、搭粮棚和分享，但希望未来能更灵活地管理粮仓，比如增加储粮的多样化，或者调整计划，让每一天都有新的收获和行动。",
+      "ms": 286.61,
+      "input": 118,
+      "generated": 56,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 0,
+      "case": "food",
+      "user": "我在第640和720步都遇到同一件事：我错过了吃饭，胃里空空。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续采果、留口粮、存粮、运木、搭粮棚、分享，就像昨天一样。",
+      "ms": 175.47,
+      "input": 114,
+      "generated": 30,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 0,
+      "case": "space",
+      "user": "我在第2476和2486步都遇到同一件事：我把果子带回去却发现粮篮已满。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我继续采果，留口粮，存粮，运木，搭粮棚，分享。这是一天的计划，没有改变。",
+      "ms": 193.01,
+      "input": 118,
+      "generated": 34,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 1,
+      "case": "food",
+      "user": "我在第320和640步都遇到同一件事：我饿了一餐，没东西吃。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续采果、留口粮、存粮、运木、搭粮棚、分享，但这次会更加专注和高效，把每一天都当作是为未来做准备的计划。",
+      "ms": 243.41,
+      "input": 114,
+      "generated": 46,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 1,
+      "case": "space",
+      "user": "我在第2560和2581步都遇到同一件事：我没法再把果子放进装满的粮篮。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续完成这些任务，但会更加灵活和高效。比如，我可能会在第一天完成所有任务，第二天调整计划，第三天再总结和优化。这样每一天都能做到，不会有遗漏。",
+      "ms": 250.43,
+      "input": 120,
+      "generated": 47,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 2,
+      "case": "food",
+      "user": "我在第480和1440步都遇到同一件事：我没粮吃，挨饿了。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续采果、留口粮、存粮、运木、搭粮棚、分享，但这次会更加专注和坚持，直到有一天自己也吃饱了。",
+      "ms": 223.72,
+      "input": 114,
+      "generated": 41,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 2,
+      "case": "space",
+      "user": "我在第2311和2347步都遇到同一件事：我的收获没能存进去，篮子已经满到顶。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续做这些事，就像昨天一样，虽然收获没能存进去，但我会坚持完成每一步，就像昨天一样。",
+      "ms": 186.7,
+      "input": 120,
+      "generated": 32,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 3,
+      "case": "food",
+      "user": "我在第480和960步都遇到同一件事：开饭时我只能饿着。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续在岛上生活，虽然每天只能饿着，但我会坚持采果、留口粮、存粮、运木、搭粮棚和分享，这与我过去一样，只是希望未来能有更多样的生活体验和收获。",
+      "ms": 291.35,
+      "input": 113,
+      "generated": 57,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 3,
+      "case": "space",
+      "user": "我在第2545和2555步都遇到同一件事：我回到营地想交粮，却没有空位。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我会继续按照这个计划，完成所有任务，直到有空位。",
+      "ms": 129.94,
+      "input": 118,
+      "generated": 19,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 4,
+      "case": "food",
+      "user": "我在第1120和3120步都遇到同一件事：我没赶上吃饭，饿了肚子。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续做这些事，就像昨天一样，但这次我会更加认真和坚持。比如，我可能会把剩下的时间用来学习或者做其他有意义的事情，这样三天后我也会有新的计划和收获。",
+      "ms": 259.26,
+      "input": 115,
+      "generated": 49,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 4,
+      "case": "space",
+      "user": "我在第2448和2474步都遇到同一件事：我手里有粮，可惜粮篮已装满。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我继续按照计划行事，虽然已经完成了所有任务，但依然会保持这种状态。",
+      "ms": 148.83,
+      "input": 119,
+      "generated": 23,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 5,
+      "case": "food",
+      "user": "我在第480和640步都遇到同一件事：我到了饭点却没饭吃。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续在岛上生活，虽然没有饭吃，但我会坚持采果、留口粮、存粮、运木、搭粮棚和分享，这样每一天都能充实自己，继续为岛上的人群做贡献。",
+      "ms": 272.49,
+      "input": 114,
+      "generated": 52,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 5,
+      "case": "space",
+      "user": "我在第2151和2189步都遇到同一件事：我带回果子时已经没有储存的空位。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续采果，留口粮，存粮，运木，搭粮棚，分享，但这次我会更加专注和认真，因为这三天的经历让我更加珍惜每一步。",
+      "ms": 240.0,
+      "input": 119,
+      "generated": 44,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 6,
+      "case": "food",
+      "user": "我在第320和640步都遇到同一件事：吃饭时我断了粮。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续采果、留口粮、存粮、运木、搭粮棚、分享，但这次会更加专注和高效，把每一天都当作是完成任务的每一天。",
+      "ms": 237.38,
+      "input": 112,
+      "generated": 44,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 6,
+      "case": "space",
+      "user": "我在第2398和2433步都遇到同一件事：我的粮没能放入公用篮子，它满了。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我继续按照计划行事，虽然没有改变，但每一天都更加认真和负责。",
+      "ms": 143.7,
+      "input": 118,
+      "generated": 22,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 7,
+      "case": "food",
+      "user": "我在第320和1760步都遇到同一件事：吃饭时我没有食物，只好忍饿。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我会继续坚持这些行动，就像昨天一样，虽然没有食物，但我会努力完成每一天的计划。",
+      "ms": 158.58,
+      "input": 115,
+      "generated": 26,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 7,
+      "case": "space",
+      "user": "我在第2285和2309步都遇到同一件事：粮篮满了，我只好把要存的口粮带在身上。你会采果、留口粮、存粮、运木、搭粮棚、分享。根据上面的亲身经历，你希望三天后什么事情有所不同？你打算怎么做，到时怎样才算做到了？用第一人称简短回答，没必要改变时可以保持现状。",
+      "raw": "三天后，我打算继续在岛上生活，把粮篮存好，采果、留口粮、搭粮棚、分享，这些事都做得不错。不过，我希望能把这三天的计划延续到更远的未来，毕竟这三天已经让我有了很多收获和成长。",
+      "ms": 318.02,
+      "input": 123,
+      "generated": 63,
+      "finish": "stop"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 2026-12-20 · [计划](PLAN.md)（[3ee6aa3](https://github.com/jjdak/VirtualPet/commit/3ee6aa3e9e5370adadcd155aa9ead772f0baaf77)） · [实现与验证 ea4619d](https://github.com/jjdak/VirtualPet/commit/ea4619dec4aaea0131eae09ef993cd3e18a0c13b) · [G2 回执 #40](https://github.com/jjdak/VirtualPet/pull/40) · [首岛规则](../g0/WORLD.md)
 
+[PR #41](https://github.com/jjdak/VirtualPet/pull/41) 于 2026-12-20 合入 [d9cc910](https://github.com/jjdak/VirtualPet/commit/d9cc91030d049447e00ded8b77ccb55b3af492d7)，注释标签 [game-g3-winter-stores-2026-12-20](https://github.com/jjdak/VirtualPet/tree/game-g3-winter-stores-2026-12-20) 指向该合并提交。本机重新通过 28 项测试、100 座调校岛与 100 座独立岛复算、G2/G3 浏览器回归和公开树检查，四份输出与记录逐字节一致。GitHub 未列出 CI 检查。已核实分支头 e4cf05b 是 main 的祖先且文件树一致，清理了本地和远端短期分支。包含[目录整理](../../archive/layout-2026-12-20/PROGRESS.md)。
+
 **经验提高了主动存粮的比例，出现了不同人分别运木和施工的现象。没有看到可靠的集体留果习惯。** 在 100 座独立样本岛上，居民做了 999 次留果决定，只有 22 颗果子真的留到次日。
 
 ## 试玩
