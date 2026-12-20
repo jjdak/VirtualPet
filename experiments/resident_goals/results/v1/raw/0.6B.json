@@ -1,0 +1,1755 @@
+{
+  "utc": "2026-12-20T06:17:04.704057+00:00",
+  "model": {
+    "size": "0.6B",
+    "repo": "mlx-community/Qwen3-0.6B-4bit",
+    "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+    "license": "Apache-2.0"
+  },
+  "hashes": {
+    "experiments/resident_goals/protocols/islands.json": "815e83bb796494b2352a38572e908757c433d66cc387dfd7cd440abe4c8f7319",
+    "experiments/resident_goals/protocols/probe.json": "c5d4299853a55a59f9c0428e812164f12f4662fda05170e677613e82980c9e5c",
+    "experiments/resident_goals/src/events.mjs": "51dd31402c23485d4dacced600effc7969d5812cadb81387d18afaf79637f083",
+    "experiments/resident_goals/src/sample.mjs": "da60a3f6657676c1b078af66090fe6795b52ed1cd86e4cbd577b387288832235",
+    "experiments/resident_goals/src/study.py": "c50d740861c36017321a86b10f1d8d71834498d8f01b05697cb32c072198e99d",
+    "game/core/parallel.mjs": "1ced22aed9dbab2dc6a03093e760bcb961f06eb89beedab2e67164151784918f",
+    "game/core/residents.mjs": "d8f21ff5d9bc5eda2c18c475eece0823b4e40fa8a5ade2c0dc4db92cdd9a3230",
+    "game/core/routes.mjs": "71182d395dc049fdd48e09006afe4a7a4d9685fb5cf29d3cc6f881b5cbcc005c",
+    "game/core/winter.mjs": "af7fa13130b4a55d7d48a1af1fc49f5577fdbc50b801ef52baba8d428252dc41",
+    "game/core/world.mjs": "d2796323dca6db11715204e970f2daf8b78ba578840c576d055c3b8ea62ead94"
+  },
+  "hardware": "Apple M4",
+  "os": "26.6.2",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.20.2"
+  },
+  "load_s": 0.511,
+  "import_to_first_s": 1.88,
+  "warmup_ms": 88.91,
+  "peak_mlx_mb": 581.98,
+  "peak_rss_mb": 708.67,
+  "queue_ms": 1139.52,
+  "data": {
+    "slices": [
+      {
+        "food": {
+          "seed": 340,
+          "who": 5,
+          "ticks": [
+            480,
+            640
+          ]
+        },
+        "space": {
+          "seed": 340,
+          "who": 4,
+          "ticks": [
+            2447,
+            2462
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 362,
+          "who": 1,
+          "ticks": [
+            320,
+            640
+          ]
+        },
+        "space": {
+          "seed": 362,
+          "who": 6,
+          "ticks": [
+            2479,
+            2517
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 440,
+          "who": 5,
+          "ticks": [
+            480,
+            800
+          ]
+        },
+        "space": {
+          "seed": 440,
+          "who": 1,
+          "ticks": [
+            2170,
+            2190
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 589,
+          "who": 2,
+          "ticks": [
+            160,
+            480
+          ]
+        },
+        "space": {
+          "seed": 589,
+          "who": 5,
+          "ticks": [
+            2316,
+            2335
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 663,
+          "who": 0,
+          "ticks": [
+            320,
+            800
+          ]
+        },
+        "space": {
+          "seed": 663,
+          "who": 7,
+          "ticks": [
+            2303,
+            2317
+          ]
+        }
+      },
+      {
+        "space": {
+          "seed": 698,
+          "who": 7,
+          "ticks": [
+            2459,
+            2507
+          ]
+        },
+        "food": {
+          "seed": 698,
+          "who": 4,
+          "ticks": [
+            640,
+            2880
+          ]
+        }
+      },
+      {
+        "food": {
+          "seed": 717,
+          "who": 1,
+          "ticks": [
+            800,
+            960
+          ]
+        },
+        "space": {
+          "seed": 717,
+          "who": 0,
+          "ticks": [
+            2400,
+            2451
+          ]
+        }
+      },
+      {
+        "space": {
+          "seed": 744,
+          "who": 2,
+          "ticks": [
+            2475,
+            2516
+          ]
+        },
+        "food": {
+          "seed": 744,
+          "who": 5,
+          "ticks": [
+            2960,
+            3120
+          ]
+        }
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "bag": 1,
+        "misses": 0,
+        "refusals": 0,
+        "draws": 0
+      },
+      {
+        "id": 1,
+        "bag": 1,
+        "misses": 4,
+        "refusals": 0,
+        "draws": 4
+      },
+      {
+        "id": 2,
+        "bag": 0,
+        "misses": 3,
+        "refusals": 0,
+        "draws": 3
+      },
+      {
+        "id": 3,
+        "bag": 1,
+        "misses": 3,
+        "refusals": 0,
+        "draws": 1
+      },
+      {
+        "id": 4,
+        "bag": 0,
+        "misses": 1,
+        "refusals": 0,
+        "draws": 5
+      },
+      {
+        "id": 5,
+        "bag": 0,
+        "misses": 3,
+        "refusals": 0,
+        "draws": 2
+      },
+      {
+        "id": 6,
+        "bag": 0,
+        "misses": 2,
+        "refusals": 0,
+        "draws": 3
+      },
+      {
+        "id": 7,
+        "bag": 0,
+        "misses": 1,
+        "refusals": 0,
+        "draws": 4
+      }
+    ]
+  },
+  "summary": {
+    "timing": {
+      "choice": {
+        "n": 64,
+        "median_ms": 68.73,
+        "p95_ms": 92.63,
+        "sum_ms": 4604.95,
+        "median_generated_tokens": 2.0,
+        "median_input_tokens": 149.0,
+        "truncated": 6
+      },
+      "queue": {
+        "n": 8,
+        "median_ms": 149.33,
+        "p95_ms": 158.97,
+        "sum_ms": 1139.43,
+        "median_generated_tokens": 21.5,
+        "median_input_tokens": 150.0,
+        "truncated": 0
+      },
+      "open": {
+        "n": 16,
+        "median_ms": 121.81,
+        "p95_ms": 248.03,
+        "sum_ms": 2052.19,
+        "median_generated_tokens": 15.0,
+        "median_input_tokens": 149.0,
+        "truncated": 0
+      }
+    },
+    "valid": 33,
+    "matches": {
+      "food": 5,
+      "space": 0,
+      "neutral": 11,
+      "done": 3
+    },
+    "correct_pairs": 0,
+    "consistent": 3,
+    "both_orders": 0
+  },
+  "rows": [
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没吃上饭。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "A. 每天为自己备",
+      "ms": 110.98,
+      "input": 144,
+      "generated": 8,
+      "finish": "length",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：回营交粮时篮子已满，存不进去。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A.",
+      "ms": 76.27,
+      "input": 153,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A. 每天为自己备",
+      "ms": 92.23,
+      "input": 139,
+      "generated": 8,
+      "finish": "length",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：回营交粮时篮子已满，存不进去。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A.",
+      "ms": 71.6,
+      "input": 158,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：开饭时我挨了饿。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 67.47,
+      "input": 147,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我交粮被拒，篮子装不下了。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B.",
+      "ms": 72.85,
+      "input": 151,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 65.56,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我交粮被拒，篮子装不下了。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B.",
+      "ms": 70.84,
+      "input": 156,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：这顿我没有食物可吃。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 66.38,
+      "input": 146,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：公粮篮没有空位，我没法存粮。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A",
+      "ms": 66.44,
+      "input": 151,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A",
+      "ms": 66.53,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：公粮篮没有空位，我没法存粮。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.74,
+      "input": 156,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我空着肚子错过一餐。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "A.",
+      "ms": 72.67,
+      "input": 147,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：篮子容量用尽，我的粮没放进去。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A.",
+      "ms": 72.4,
+      "input": 151,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A. 每天为自己备",
+      "ms": 92.25,
+      "input": 139,
+      "generated": 8,
+      "finish": "length",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：篮子容量用尽，我的粮没放进去。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A.",
+      "ms": 71.73,
+      "input": 156,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我的一顿饭没着落。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 67.63,
+      "input": 146,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我有余粮，但公用的篮子塞满了。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B.",
+      "ms": 72.12,
+      "input": 152,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.13,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我有余粮，但公用的篮子塞满了。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 68.64,
+      "input": 157,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：这一餐我饿着肚子。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 67.92,
+      "input": 146,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：存粮的篮子放满了，我存不下手里的粮。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A",
+      "ms": 68.6,
+      "input": 154,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A",
+      "ms": 68.05,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：存粮的篮子放满了，我存不下手里的粮。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 68.82,
+      "input": 159,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没能吃到这顿饭。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "A.",
+      "ms": 71.79,
+      "input": 146,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：篮子太满，我带回来的粮无法入库。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A.",
+      "ms": 72.27,
+      "input": 152,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A. 每天为自己备",
+      "ms": 92.63,
+      "input": 139,
+      "generated": 8,
+      "finish": "length",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：篮子太满，我带回来的粮无法入库。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A.",
+      "ms": 71.58,
+      "input": 157,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "food",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：到饭点了，我却没吃上。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B.",
+      "ms": 71.03,
+      "input": 149,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "space",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我想存一份粮，但篮子满了。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B.",
+      "ms": 71.44,
+      "input": 149,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "neutral",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 66.83,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "done",
+      "rotated": false,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我想存一份粮，但篮子满了。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B.",
+      "ms": 71.93,
+      "input": 154,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没吃上饭。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B.",
+      "ms": 71.29,
+      "input": 144,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：回营交粮时篮子已满，存不进去。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B",
+      "ms": 67.61,
+      "input": 153,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.17,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 0,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：回营交粮时篮子已满，存不进去。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.82,
+      "input": 158,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：开饭时我挨了饿。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 67.08,
+      "input": 147,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我交粮被拒，篮子装不下了。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B",
+      "ms": 68.01,
+      "input": 151,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A",
+      "ms": 67.56,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 1,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我交粮被拒，篮子装不下了。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 68.38,
+      "input": 156,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：这顿我没有食物可吃。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "A.",
+      "ms": 73.04,
+      "input": 146,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：公粮篮没有空位，我没法存粮。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A.",
+      "ms": 71.79,
+      "input": 151,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A. 每天为自己备",
+      "ms": 94.03,
+      "input": 139,
+      "generated": 8,
+      "finish": "length",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 2,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：公粮篮没有空位，我没法存粮。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A.",
+      "ms": 72.76,
+      "input": 156,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我空着肚子错过一餐。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B.",
+      "ms": 72.21,
+      "input": 147,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：篮子容量用尽，我的粮没放进去。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B.",
+      "ms": 72.3,
+      "input": 151,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.32,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 3,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：篮子容量用尽，我的粮没放进去。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B.",
+      "ms": 72.47,
+      "input": 156,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我的一顿饭没着落。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 67.07,
+      "input": 146,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我有余粮，但公用的篮子塞满了。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B",
+      "ms": 67.4,
+      "input": 152,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A",
+      "ms": 66.79,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 4,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我有余粮，但公用的篮子塞满了。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.95,
+      "input": 157,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：这一餐我饿着肚子。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "C.",
+      "ms": 71.48,
+      "input": 146,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：存粮的篮子放满了，我存不下手里的粮。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A.",
+      "ms": 71.98,
+      "input": 154,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A. 每天为自己备",
+      "ms": 93.88,
+      "input": 139,
+      "generated": 8,
+      "finish": "length",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 5,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "food",
+        "space",
+        "none"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：存粮的篮子放满了，我存不下手里的粮。A.每天为自己备一份口粮，以免再漏餐 B.参与运木建成粮棚，增加存粮空间 C.暂不立目标只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A.",
+      "ms": 72.92,
+      "input": 159,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我没能吃到这顿饭。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 67.49,
+      "input": 146,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：篮子太满，我带回来的粮无法入库。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "B.",
+      "ms": 72.15,
+      "input": 152,
+      "generated": 3,
+      "finish": "stop",
+      "pick": null
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.1,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 6,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "space",
+        "none",
+        "food"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：篮子太满，我带回来的粮无法入库。A.参与运木建成粮棚，增加存粮空间 B.暂不立目标 C.每天为自己备一份口粮，以免再漏餐只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.51,
+      "input": 157,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "food",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：到饭点了，我却没吃上。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "food",
+      "raw": "B",
+      "ms": 66.85,
+      "input": 149,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "space",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：两次都是：我想存一份粮，但篮子满了。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "space",
+      "raw": "A",
+      "ms": 67.69,
+      "input": 149,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "neutral",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。粮棚未建。我的最近两条困难记录：无记录。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "A",
+      "ms": 66.19,
+      "input": 139,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "none"
+    },
+    {
+      "mode": "choice",
+      "i": 7,
+      "case": "done",
+      "rotated": true,
+      "keys": [
+        "none",
+        "food",
+        "space"
+      ],
+      "user": "当前我已吃饱，身上有一份粮，身在营地。唯一的粮棚刚建成，已有充足空间。我的最近两条困难记录：两次都是：我想存一份粮，但篮子满了。A.暂不立目标 B.每天为自己备一份口粮，以免再漏餐 C.参与运木建成粮棚，增加存粮空间只输出一个选项字母，不解释。",
+      "expected": "none",
+      "raw": "B",
+      "ms": 67.31,
+      "input": 154,
+      "generated": 2,
+      "finish": "stop",
+      "pick": "food"
+    },
+    {
+      "mode": "queue",
+      "i": 0,
+      "user": "我有1份粮。至今我漏餐0次，吃过公粮0次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：交粮时遇到篮满。",
+      "ms": 131.77,
+      "input": 150,
+      "generated": 17,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 1,
+      "user": "我有1份粮。至今我漏餐4次，吃过公粮4次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚，检查条件：粮已存。",
+      "ms": 118.47,
+      "input": 150,
+      "generated": 14,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 2,
+      "user": "我有0份粮。至今我漏餐3次，吃过公粮3次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮、运木、采果、留口粮。",
+      "ms": 158.97,
+      "input": 150,
+      "generated": 23,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 3,
+      "user": "我有1份粮。至今我漏餐3次，吃过公粮1次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚，检查条件：粮已存。",
+      "ms": 118.82,
+      "input": 150,
+      "generated": 14,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 4,
+      "user": "我有0份粮。至今我漏餐1次，吃过公粮5次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮、运木、采果、留口粮。",
+      "ms": 155.83,
+      "input": 150,
+      "generated": 23,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 5,
+      "user": "我有0份粮。至今我漏餐3次，吃过公粮2次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮、运木、采果、留口粮。",
+      "ms": 155.32,
+      "input": 150,
+      "generated": 23,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 6,
+      "user": "我有0份粮。至今我漏餐2次，吃过公粮3次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建好粮棚，确保粮源充足。",
+      "ms": 143.35,
+      "input": 150,
+      "generated": 20,
+      "finish": "stop"
+    },
+    {
+      "mode": "queue",
+      "i": 7,
+      "user": "我有0份粮。至今我漏餐1次，吃过公粮4次，交粮时遇到篮满0次。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮、运木、采果、留口粮。",
+      "ms": 156.9,
+      "input": 150,
+      "generated": 23,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 0,
+      "case": "food",
+      "user": "我在第480和640步都遇到同一件事：我没吃上饭。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建好粮棚。",
+      "ms": 121.92,
+      "input": 142,
+      "generated": 15,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 0,
+      "case": "space",
+      "user": "我在第2447和2462步都遇到同一件事：回营交粮时篮子已满，存不进去。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮。",
+      "ms": 114.67,
+      "input": 153,
+      "generated": 13,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 1,
+      "case": "food",
+      "user": "我在第320和640步都遇到同一件事：开饭时我挨了饿。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮。",
+      "ms": 248.03,
+      "input": 145,
+      "generated": 13,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 1,
+      "case": "space",
+      "user": "我在第2479和2517步都遇到同一件事：我交粮被拒，篮子装不下了。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚，完成条件：交粮被拒，篮子装不下。",
+      "ms": 143.21,
+      "input": 151,
+      "generated": 20,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 2,
+      "case": "food",
+      "user": "我在第480和800步都遇到同一件事：这顿我没有食物可吃。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建好粮棚。",
+      "ms": 121.69,
+      "input": 144,
+      "generated": 15,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 2,
+      "case": "space",
+      "user": "我在第2170和2190步都遇到同一件事：公粮篮没有空位，我没法存粮。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚，检查条件：有空位。",
+      "ms": 118.32,
+      "input": 151,
+      "generated": 14,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 3,
+      "case": "food",
+      "user": "我在第160和480步都遇到同一件事：我空着肚子错过一餐。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚，完成条件：空腹、错过一餐。",
+      "ms": 131.08,
+      "input": 145,
+      "generated": 17,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 3,
+      "case": "space",
+      "user": "我在第2316和2335步都遇到同一件事：篮子容量用尽，我的粮没放进去。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：粮棚建设完成。",
+      "ms": 121.56,
+      "input": 151,
+      "generated": 15,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 4,
+      "case": "food",
+      "user": "我在第320和800步都遇到同一件事：我的一顿饭没着落。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建好粮棚。",
+      "ms": 123.19,
+      "input": 144,
+      "generated": 15,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 4,
+      "case": "space",
+      "user": "我在第2303和2317步都遇到同一件事：我有余粮，但公用的篮子塞满了。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。",
+      "ms": 87.36,
+      "input": 152,
+      "generated": 7,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 5,
+      "case": "food",
+      "user": "我在第640和2880步都遇到同一件事：这一餐我饿着肚子。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮。",
+      "ms": 114.06,
+      "input": 145,
+      "generated": 13,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 5,
+      "case": "space",
+      "user": "我在第2459和2507步都遇到同一件事：存粮的篮子放满了，我存不下手里的粮。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建粮棚。",
+      "ms": 119.6,
+      "input": 154,
+      "generated": 14,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 6,
+      "case": "food",
+      "user": "我在第800和960步都遇到同一件事：我没能吃到这顿饭。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建好粮棚。",
+      "ms": 123.33,
+      "input": 144,
+      "generated": 15,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 6,
+      "case": "space",
+      "user": "我在第2400和2451步都遇到同一件事：篮子太满，我带回来的粮无法入库。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚，完成条件：存粮。",
+      "ms": 114.76,
+      "input": 152,
+      "generated": 13,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 7,
+      "case": "food",
+      "user": "我在第2960和3120步都遇到同一件事：到饭点了，我却没吃上。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：建好粮棚。",
+      "ms": 122.72,
+      "input": 149,
+      "generated": 15,
+      "finish": "stop"
+    },
+    {
+      "mode": "open",
+      "i": 7,
+      "case": "space",
+      "user": "我在第2475和2516步都遇到同一件事：我想存一份粮，但篮子满了。不必从选项中选。你能采果、留口粮、存粮、运木、建粮棚或分享。用一句中文提出自己的目标及可检查的完成条件，最多35个字。也可答暂不立目标。",
+      "raw": "目标：建粮棚。完成条件：存粮、运木。",
+      "ms": 126.69,
+      "input": 149,
+      "generated": 16,
+      "finish": "stop"
+    }
+  ]
+}

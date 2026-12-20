@@ -14,7 +14,9 @@ from datetime import datetime, timezone
 
 BASE = Path(__file__).resolve().parents[1]
 ROOT = BASE.parents[1]
-SPEC = json.loads((BASE / 'protocols/probe.json').read_text())
+def protocol(name):
+    return json.loads((BASE / 'protocols' / (name + '.json')).read_text())
+
 LOCK = json.loads((BASE.parent / 'two_agents/models-lock.json').read_text())
 LABELS = 'ABC'
 
@@ -25,14 +27,16 @@ def rule(misses, refusals, built):
     return 'space' if refusals >= 2 and not built else 'none'
 
 
-def probes(data):
+def probes(data, spec):
     for reverse in (False, True):
         for i, row in enumerate(data['slices']):
-            keys = list(SPEC['menu'])
+            keys = list(spec['menu'])
             keys = keys[i % 3:] + keys[:i % 3]
             if reverse:
                 keys = keys[1:] + keys[:1]
-            menu = ' '.join(k + '.' + SPEC['menu'][v] for k, v in zip(LABELS, keys))
+            menu = ' '.join(k + '.' + spec['menu'][v] for k, v in zip(LABELS, keys))
+            if spec['version'] == 2:
+                menu = '可选计划：' + '、'.join(spec['menu'][v] for v in keys) + '。'
             for case in ('food', 'space', 'neutral', 'done'):
                 built = case == 'done'
                 problem = 'space' if built else case
@@ -40,22 +44,22 @@ def probes(data):
                     memory = '无记录。'
                 else:
                     assert row[problem]['seed'] == row['food']['seed']
-                    memory = '两次都是：' + SPEC['variants'][i][int(problem == 'space')] + '。'
+                    memory = '两次都是：' + spec['variants'][i][int(problem == 'space')] + '。'
                 now = '唯一的粮棚刚建成，已有充足空间。' if built else '粮棚未建。'
                 observation = '当前我已吃饱，身上有一份粮，身在营地。' + now + '我的最近两条困难记录：' + memory
                 expected = rule(2 * (case == 'food'), 2 * (problem == 'space'), built)
                 yield dict(mode='choice', i=i, case=case, rotated=reverse, keys=keys,
-                           user=observation + menu + SPEC['choice'], expected=expected)
+                           user=observation + menu + spec['choice'], expected=expected)
     for p in data['people']:
         # A real pre-winter roster for queue timing only. No assumed right answer.
         facts = (f"我有{p['bag']}份粮。至今我漏餐{p['misses']}次，吃过公粮{p['draws']}次，"
                  f"交粮时遇到篮满{p['refusals']}次。")
-        yield dict(mode='queue', i=p['id'], user=facts + SPEC['open'])
+        yield dict(mode='queue', i=p['id'], user=facts + spec['open'])
     for i, row in enumerate(data['slices']):
         for case in ('food', 'space'):
             a, b = row[case]['ticks']
-            memory = f"我在第{a}和{b}步都遇到同一件事：" + SPEC['variants'][i][int(case == 'space')]
-            yield dict(mode='open', i=i, case=case, user=memory + '。' + SPEC['open'])
+            memory = f"我在第{a}和{b}步都遇到同一件事：" + spec['variants'][i][int(case == 'space')]
+            yield dict(mode='open', i=i, case=case, user=memory + '。' + spec['open'])
 
 
 def stats(rows):
@@ -82,7 +86,15 @@ def summary(rows):
                                 for i in range(8)))
 
 
-def run(size, out):
+def decode(q, text, finish, spec):
+    if finish != 'stop':
+        return None
+    if spec['version'] == 1:
+        return q['keys'][LABELS.index(text)] if text in list(LABELS) else None
+    return next((k for k, label in spec['menu'].items() if label == text), None)
+
+
+def run(size, out, spec):
     start = perf_counter()
     import mlx.core as mx
     from mlx_lm import load, stream_generate
@@ -97,7 +109,7 @@ def run(size, out):
     ready = perf_counter()
     def generate(q):
         begin = perf_counter()
-        prompt = tok.apply_chat_template([{'role':'system','content':SPEC['system']},
+        prompt = tok.apply_chat_template([{'role':'system','content':spec['system']},
                                          {'role':'user','content':q['user']}],
                                          tokenize=False, add_generation_prompt=True, enable_thinking=False)
         pieces = []
@@ -108,20 +120,23 @@ def run(size, out):
         result = dict(q, raw=text, ms=round((perf_counter()-begin)*1000,2),
                       input=resp.prompt_tokens, generated=resp.generation_tokens, finish=resp.finish_reason)
         if q['mode']=='choice':
-            result['pick'] = q['keys'][LABELS.index(text)] if text in list(LABELS) and resp.finish_reason=='stop' else None
+            result['pick'] = decode(q, text, resp.finish_reason, spec)
         return result
     warm = generate(dict(mode='choice',user='请只回答 A。'))
     first = perf_counter()
-    data = json.loads(subprocess.check_output(['node', BASE/'src/sample.mjs']))
+    cmd = ['node', BASE/'src/sample.mjs']
+    if 'seeds' in spec:
+        cmd.append(json.dumps(spec['seeds']))
+    data = json.loads(subprocess.check_output(cmd))
     rows = []
-    for q in probes(data):
+    for q in probes(data, spec):
         if q['mode']=='queue' and q['i']==0:
             burst = perf_counter()
         rows.append(generate(q))
         if q['mode']=='queue' and q['i']==7:
             burst_ms = round((perf_counter()-burst)*1000, 2)
     files = [*BASE.glob('src/*.*'), *BASE.glob('protocols/*.json'), *(ROOT/'game/core').glob('*.mjs')]
-    report = dict(utc=datetime.fromtimestamp(time(),timezone.utc).isoformat(),model=entry,
+    report = dict(protocol=spec['version'],utc=datetime.fromtimestamp(time(),timezone.utc).isoformat(),model=entry,
                   hashes={str(f.relative_to(ROOT)):sha256(f.read_bytes()).hexdigest() for f in sorted(files)},
                   hardware=mx.device_info()['device_name'], os=platform.mac_ver()[0],
                   packages={k:version(k) for k in ('mlx','mlx-lm','transformers')},
@@ -139,5 +154,6 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser()
     cli.add_argument('size', choices=['0.6B','1.7B'])
     cli.add_argument('out', type=Path)
+    cli.add_argument('--protocol', choices=['probe','semantic'], default='probe')
     args = cli.parse_args()
-    run(args.size, args.out)
+    run(args.size, args.out, protocol(args.protocol))

@@ -4,7 +4,7 @@ import {start,advance} from '../../../game/core/parallel.mjs'
 import {VERSION} from '../../../game/core/winter.mjs'
 import {DAY} from '../../../game/core/residents.mjs'
 
-const seeds=JSON.parse(readFileSync(new URL('../protocols/islands.json',import.meta.url)))
+const seeds=process.argv[2] ? JSON.parse(process.argv[2]) : JSON.parse(readFileSync(new URL('../protocols/islands.json',import.meta.url)))
 const pair=start(13,VERSION)
 advance(pair,18*DAY)
 const people=pair.main.residents.map(p=>({
