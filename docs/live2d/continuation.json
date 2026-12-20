@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-20",
   "latestOwnerFeedback": {
     "date": "2026-12-20",
-    "quote": "重新整理整个项目目录，当前的方向很满意，值得继续探索下去。目前人物的行为或者说思考是后台小模型在计算吗？",
-    "interpretation": "Keep the island direction. Organize the project and explain resident decisions. No change to G3 acceptance, model integration or merge status."
+    "quote": "调研一下如何接入本地小模型，让居民根据经历自主产生长期目标，看看我的 Mac 能支持到什么程度。",
+    "interpretation": "Research local goal proposals separately. Preserve the released G3 simulation and replay."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -27,8 +27,8 @@
   },
   "milestone": {
     "id": "G3-winter-stores",
-    "status": "local_checks_passed_pending_review",
-    "nextAction": "Review G3 and the project layout before choosing the next scope. Keep W19 paused.",
+    "status": "merged_and_tagged",
+    "nextAction": "Study local goal proposals from personal experience before changing the game.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Start from README.md and game/README.md. Review G3 at /g3.html?seed=13 and its evidence. Discuss G4 before extending."
+    "Follow docs/game/resident-goals/PLAN.md. Keep W19 and G4 paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1203,7 +1203,12 @@
       "diverged": 14
     },
     "scope": "One year, one shared shed. Voluntary storage increased. Distinct contributions do not establish long-term roles. Collective restraint was not demonstrated.",
-    "ownerAccepted": false
+    "ownerAccepted": false,
+    "status": "merged_and_tagged",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/41",
+    "mergeCommit": "d9cc91030d049447e00ded8b77ccb55b3af492d7",
+    "milestoneTag": "game-g3-winter-stores-2026-12-20",
+    "featureBranchCleaned": true
   },
   "projectLayout": {
     "index": "docs/README.md",
