@@ -66,3 +66,19 @@ class CheckStudy(unittest.TestCase):
             for size in ('0.6B','1.7B'):
                 with self.subTest(name=name, size=size):
                     self.check_run(spec, size, data)
+
+    def test_time_swap(self):
+        from swap import swapped
+        raw = BASE/'results/v2/raw'
+        source = raw/'1.7B.json'
+        before = json.loads(source.read_text())
+        after = json.loads((raw/'swap.json').read_text())
+        self.assertEqual(after['model'], before['model'])
+        self.assertEqual(after['original'], sha256(source.read_bytes()).hexdigest())
+        self.assertEqual(after['script'], sha256((BASE/'src/swap.py').read_bytes()).hexdigest())
+        for q, row in zip(swapped(before), after['rows'], strict=True):
+            self.assertEqual(q, {k: row[k] for k in q})
+        def counts(rows):
+            return [sum('不会运木' in r['raw'] for r in rows if r['case']==c) for c in ('food','space')]
+        self.assertEqual(counts(before['rows'][-16:]), [5,0])
+        self.assertEqual(counts(after['rows']), [0,0])

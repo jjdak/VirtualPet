@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "merged_and_tagged",
-    "nextAction": "Study local goal proposals from personal experience before changing the game.",
+    "nextAction": "Discuss a three-day intention experiment with the existing rules, a persistent rule baseline and validated local proposals.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Follow docs/game/resident-goals/PLAN.md. Keep W19 and G4 paused."
+    "Read docs/game/resident-goals/PROGRESS.md and DESIGN.md before extending G3. No live model is connected. Keep W19 and G4 paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1215,5 +1215,19 @@
     "architecture": "docs/ARCHITECTURE.md",
     "legacyApple": "legacy/apple/README.md",
     "progress": "docs/archive/layout-2026-12-20/PROGRESS.md"
+  },
+  "residentGoals": {
+    "plan": "docs/game/resident-goals/PLAN.md",
+    "progress": "docs/game/resident-goals/PROGRESS.md",
+    "design": "docs/game/resident-goals/DESIGN.md",
+    "experiment": "experiments/resident_goals/README.md",
+    "status": "offline_research_only",
+    "base": "d9cc91030d049447e00ded8b77ccb55b3af492d7",
+    "trials": 368,
+    "models": [
+      "Qwen3 0.6B MLX 4-bit",
+      "Qwen3 1.7B MLX 4-bit"
+    ],
+    "inGame": false
   }
 }
