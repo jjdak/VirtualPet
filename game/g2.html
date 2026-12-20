@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微光纪元 · 八人的岛</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/style.css">
+<link rel="stylesheet" href="web/island.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1L22 14L35 18L22 22L18 35L14 22L1 18L14 14Z" fill="#efc470"/><path d="M18 9L20 16L27 18L20 20L18 27L16 20L9 18L16 16Z" fill="#163d3b"/></svg>微光纪元</div>
+  <form id="seeds">
+    <label>岛屿 <input id="seed" required pattern="[0-9]{1,10}" inputmode="numeric" maxlength="10" aria-label="地图种子"></label>
+    <button class="load">上岛</button><button id="random" type="button">换一座岛</button>
+  </form>
+  <div class="storage"><a href="./" id="atlas">地图</a><button id="save">存档</button><button id="restore">读档</button></div>
+</header>
+<main>
+<section class="stage">
+  <div id="chart">
+    <canvas aria-label="岛上八名居民的实时位置，可点击人物或果丛。右侧也可选择。"></canvas>
+    <div id="date"></div><div id="population"></div>
+    <div class="tools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="full">全岛</button><button id="watch" aria-pressed="true">跟随</button></div>
+    <div id="sighting"></div>
+  </div>
+  <div class="timebar">
+    <div class="meter"><div id="line"></div></div>
+    <button id="play">▶ 开始</button><button id="one">单步</button><button id="speed">1×</button>
+    <span id="tick"></span><button id="meal">下顿饭</button><button id="day">过一天</button>
+  </div>
+</section>
+<aside>
+  <div class="eyebrow"><span>岛 上 的 人</span><button id="begin">从第一步看 ↺</button></div>
+  <div id="people"></div>
+  <div class="line"><h1 id="person"></h1><span id="food"></span></div>
+  <p id="mind"></p>
+  <div id="thought"></div>
+  <details id="mem"><summary>个人记忆与选择依据</summary>
+    <p id="traits"></p>
+    <table><thead><tr><th>果地</th><th>采到 / 尝试</th><th>最近所见</th></tr></thead><tbody id="memory"></tbody></table>
+    <p id="decision"></p><p id="bond"></p>
+  </details>
+  <div class="power">
+    <h2>✦　引一束光</h2>
+    <p id="limit"></p>
+    <div class="proposal"><select id="site" aria-label="已发现的果地"></select><button id="hint">引光</button></div>
+    <div id="confirmBox" hidden><p id="question"></p><div class="controls"><button id="cancel">等等看</button><button id="confirm">确认引光</button></div></div>
+  </div>
+  <section id="comparison" hidden>
+    <h2>那天，假如没有引光</h2>
+    <div class="seasons"><button id="actual">引光的岛</button><button id="other">等待的岛</button></div>
+    <p id="result"></p><p id="forkInfo"></p>
+    <table><thead><tr><th id="who"></th><th>引光</th><th>等待</th></tr></thead><tbody id="stats"></tbody></table>
+    <div class="line"><button id="first">回看首次分歧</button><button id="rewind">退回引光前</button></div>
+  </section>
+  <h2 class="history">岛上足迹</h2>
+  <div id="events"></div>
+  <small>一年 24 天 · 每日两餐 · 当前为无粮棚的生存试验</small>
+</aside>
+</main>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="web/island.mjs"></script>
+</body>
+</html>
