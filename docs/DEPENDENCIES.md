@@ -1,5 +1,9 @@
 # 依赖与制作工具清单
 
+## 跨日目标实验（2026-12-20）
+
+复用上轮 MLX 与 Python 隔离环境。新增本地 [mlx-community/Qwen3-4B-Instruct-2507-4bit](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit/tree/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b)，模型元数据标注 Apache-2.0。[固定版本与校验值](../experiments/cross_day_goals/protocols/model.json) · [获取与复验](../experiments/cross_day_goals/README.md)。权重在本机忽略目录，占用约 2.28 GB。仅离线实验使用，回放和游戏不加载模型。
+
 ## 居民目标调研（2026-12-20）
 
 [离线探针](../experiments/resident_goals/README.md) 复用 E1 的 Python、MLX-LM、Qwen3 0.6B 与 1.7B 4-bit 固定版本及现有 Node。没有新增安装。模型与缓存继续在忽略目录，Ollama、llama.cpp、4B 和 8B 仅作调研。游戏运行不依赖本实验。

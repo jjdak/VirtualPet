@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-20",
   "latestOwnerFeedback": {
     "date": "2026-12-20",
-    "quote": "调研一下如何接入本地小模型，让居民根据经历自主产生长期目标，看看我的 Mac 能支持到什么程度。",
-    "interpretation": "Research local goal proposals separately. Preserve the released G3 simulation and replay."
+    "quote": "做跨日目标实验，对比原有机制、规则目标和模型提出目标的三个世界，同时测试 4B 模型，看看居民能不能根据经历形成、坚持和修正自己的长期目标。",
+    "interpretation": "Evaluate offline, keep the G3 game independent."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "merged_and_tagged",
-    "nextAction": "Discuss a three-day intention experiment with the existing rules, a persistent rule baseline and validated local proposals.",
+    "nextAction": "Review the cross-day trial and the limits of goal selection before extending G3.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/resident-goals/PROGRESS.md and DESIGN.md before extending G3. No live model is connected. Keep W19 and G4 paused."
+    "Read docs/game/cross-day-goals/PROGRESS.md and open experiments/cross_day_goals/replay.html. Keep G3 independent of local models."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1221,13 +1221,38 @@
     "progress": "docs/game/resident-goals/PROGRESS.md",
     "design": "docs/game/resident-goals/DESIGN.md",
     "experiment": "experiments/resident_goals/README.md",
-    "status": "offline_research_only",
+    "status": "merged_research_only",
     "base": "d9cc91030d049447e00ded8b77ccb55b3af492d7",
     "trials": 368,
     "models": [
       "Qwen3 0.6B MLX 4-bit",
       "Qwen3 1.7B MLX 4-bit"
     ],
-    "inGame": false
+    "inGame": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/42",
+    "mergeCommit": "a1971ac1dd1f49ca9c809f2ed4cca743e4103a89",
+    "featureBranchCleaned": true
+  },
+  "crossDayGoals": {
+    "plan": "docs/game/cross-day-goals/PLAN.md",
+    "progress": "docs/game/cross-day-goals/PROGRESS.md",
+    "experiment": "experiments/cross_day_goals/README.md",
+    "replay": "experiments/cross_day_goals/replay.html",
+    "version": "v1",
+    "base": "a1971ac1dd1f49ca9c809f2ed4cca743e4103a89",
+    "status": "offline_trial_pending_review",
+    "seeds": [
+      1501,
+      1600
+    ],
+    "conditions": [
+      "G3",
+      "rule",
+      "4B"
+    ],
+    "pairedCue": true,
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "inGame": false,
+    "ownerAccepted": false
   }
 }
