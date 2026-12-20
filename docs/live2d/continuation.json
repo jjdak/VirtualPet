@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-20",
   "latestOwnerFeedback": {
     "date": "2026-12-20",
-    "quote": "做跨日目标实验，对比原有机制、规则目标和模型提出目标的三个世界，同时测试 4B 模型，看看居民能不能根据经历形成、坚持和修正自己的长期目标。",
-    "interpretation": "Evaluate offline, keep the G3 game independent."
+    "quote": "让居民根据不同的人生经历逐渐形成自己的价值偏好，看看在相同的生存压力和分粮机会下，会不会做出不同的选择。不要预设性格走向，保留玩家干预和平行世界对照。",
+    "interpretation": "Compare matched G3 gift choices with separate histories and a single optional cue."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "merged_and_tagged",
-    "nextAction": "Review the cross-day trial and the limits of goal selection before extending G3.",
+    "nextAction": "Review matched choices and weak evidence before considering personal outcomes of giving.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/cross-day-goals/PROGRESS.md and open experiments/cross_day_goals/replay.html. Keep G3 independent of local models."
+    "Read docs/game/learned-preferences/PROGRESS.md and run experiments/learned_preferences/run.command. Review 1707 and 2089. Keep G3 separate, G4 and W19 paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1240,7 +1240,7 @@
     "replay": "experiments/cross_day_goals/replay.html",
     "version": "v1",
     "base": "a1971ac1dd1f49ca9c809f2ed4cca743e4103a89",
-    "status": "offline_trial_pending_review",
+    "status": "merged_offline_trial",
     "seeds": [
       1501,
       1600
@@ -1252,6 +1252,32 @@
     ],
     "pairedCue": true,
     "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "inGame": false,
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/43",
+    "mergeCommit": "0a161c723582c1790fdfcfab452f4b5643293ed4",
+    "featureBranchCleaned": true
+  },
+  "learnedPreferences": {
+    "plan": "docs/game/learned-preferences/PLAN.md",
+    "progress": "docs/game/learned-preferences/PROGRESS.md",
+    "protocol": "experiments/learned_preferences/protocols/README.md",
+    "experiment": "experiments/learned_preferences/README.md",
+    "replay": "experiments/learned_preferences/index.html",
+    "results": "experiments/learned_preferences/results/v1/",
+    "base": "0a161c723582c1790fdfcfab452f4b5643293ed4",
+    "status": "offline_trial_pending_review",
+    "pairedCue": true,
+    "matchedSwitches": [
+      35,
+      4794
+    ],
+    "winterSwitches": [
+      1,
+      290
+    ],
+    "limits": "Shadow choices only. Shuffled histories also yield switches. No reliable evidence of stable values.",
+    "localChecks": "42 Node, 6 Python, Chromium five widths, archive reproduction",
     "inGame": false,
     "ownerAccepted": false
   }

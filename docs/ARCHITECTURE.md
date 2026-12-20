@@ -26,6 +26,8 @@
 | [平行世界](../game/core/parallel.mjs) | 引光前复制状态，给其中一边加入提示。下一次引光会替换比较起点。存档记录版本、种子、步数和指令，读取时重演。 |
 | [动作标签](../game/web/colony.mjs) · [账本](../game/web/winter-panel.mjs) | “去取木”“搭粮棚”等来自当前动作。选择说明读取实际分数和经历，头顶文字本身不参与决策。 |
 
+[分粮偏好实验](game/learned-preferences/PROGRESS.md)从 G3 每餐结果累计个人经验，只在克隆现场替换分粮意愿。浏览器共享同一计算模块，离线读取精简记录，本机服务可重演自选的引光时刻和地点。
+
 [跨日三世界实验](game/cross-day-goals/PROGRESS.md)在独立运行器内使用本机 4B 提案对照原版和规则目标。模拟只读取已归档的建议，实验和 G3 浏览器存档相互独立。
 
 [三日目标调研](game/resident-goals/PROGRESS.md)独立使用了本机模型。[可能的接入方式](game/resident-goals/DESIGN.md)仍处于设计阶段。
