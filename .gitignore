@@ -41,3 +41,6 @@ build_output.log
 
 # Local resident goal study
 /experiments/resident_goals/**/__pycache__/
+
+# Cross-day intention experiments
+/experiments/cross_day_goals/**/__pycache__/

@@ -1,0 +1,43 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH||'playwright')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const assert=require('node:assert/strict')
+
+;(async()=>{
+  const browser=await chromium.launch()
+  try{
+    const p=await browser.newPage({viewport:{width:1200,height:900}})
+    const errors=[]
+    p.on('pageerror',e=>errors.push(String(e)))
+    p.on('requestfailed',r=>errors.push(r.url()))
+    await p.context().setOffline(true)
+    await p.goto(pathToFileURL(resolve(__dirname,'../replay.html')).href)
+    assert.equal(await p.locator('#island option').count(),100)
+    assert.equal(await p.locator('#island').inputValue(),'1548')
+    assert.equal(await p.locator('article section').count(),9)
+    assert.match(await p.locator('article').nth(1).innerText(),/1829.*交公粮 → 不交出/)
+    assert.match(await p.locator('article').nth(2).innerText(),/1989.*不交出 → 交公粮/)
+    if(process.argv[2])await p.screenshot({path:resolve(process.argv[2],'desktop.png'),fullPage:true})
+    await p.click('#hint')
+    assert.match(await p.locator('#intro').innerText(),/提醒小岚/)
+    await p.click('#wait')
+    await p.selectOption('#filter','persistent')
+    assert.equal(await p.locator('#island option').count(),5)
+    await p.click('#next')
+    assert.notEqual(await p.locator('#island').inputValue(),'1548')
+    await p.selectOption('#filter','revisionEffect')
+    assert.equal(await p.locator('article').count(),0)
+    assert.equal(await p.locator('#next').isDisabled(),true)
+    await p.selectOption('#filter','revised')
+    assert.equal(await p.locator('#island option').count(),10)
+    await p.selectOption('#filter','')
+    await p.selectOption('#island','1597')
+    for(const width of [320,390,768,860,1280]){
+      await p.setViewportSize({width,height:850})
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      if(width===390 && process.argv[2])await p.screenshot({path:resolve(process.argv[2],'mobile.png'),fullPage:true})
+    }
+    assert.deepEqual(errors,[])
+    console.log(browser.version(),'offline controls, 5 widths, real decisions OK')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

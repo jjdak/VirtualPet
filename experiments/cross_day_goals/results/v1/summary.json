@@ -1,0 +1,575 @@
+{
+  "digest": "2cd3212c7ca4217b115813655d63787343a37ce5838e1028c1bca4e8eea8eb1f",
+  "skipped": [],
+  "diagnostics": {
+    "valid": 48,
+    "reverseValid": 48,
+    "stable": 30,
+    "deleteChanged": [
+      5,
+      45
+    ],
+    "swapChanged": [
+      10,
+      36
+    ],
+    "reverseDayChanged": [
+      10,
+      36
+    ]
+  },
+  "wait": {
+    "A": {
+      "episodes": 100,
+      "formed": 0,
+      "held": 0,
+      "persistent": 0,
+      "heldAndActed": 0,
+      "revised": 0,
+      "revisionEffect": 0,
+      "dropped": 0,
+      "rejected": 0,
+      "acted": 0,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 100,
+        "keep": 0,
+        "give": 0
+      },
+      "dayCounts": {
+        "start": 0,
+        "continue": 0,
+        "revise": 0,
+        "drop": 0,
+        "reject": 0,
+        "idle": 300,
+        "dead": 0
+      },
+      "activeDays": 0,
+      "metDays": 0,
+      "noChanceDays": 0,
+      "changedDays": 0,
+      "affected": 0,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 54,
+          "less": 0,
+          "more": 0
+        },
+        "peerMiss": {
+          "total": 365,
+          "less": 0,
+          "more": 0
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 21,
+          "less": 0,
+          "more": 0
+        },
+        "stored": {
+          "total": 48,
+          "less": 0,
+          "more": 0
+        }
+      },
+      "differentFinal": 0
+    },
+    "B": {
+      "episodes": 100,
+      "formed": 100,
+      "held": 75,
+      "persistent": 4,
+      "heldAndActed": 4,
+      "revised": 25,
+      "revisionEffect": 3,
+      "dropped": 0,
+      "rejected": 0,
+      "acted": 23,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 0,
+        "keep": 42,
+        "give": 58
+      },
+      "dayCounts": {
+        "start": 100,
+        "continue": 168,
+        "revise": 32,
+        "drop": 0,
+        "reject": 0,
+        "idle": 0,
+        "dead": 0
+      },
+      "activeDays": 300,
+      "metDays": 154,
+      "noChanceDays": 186,
+      "changedDays": 30,
+      "affected": 62,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 55,
+          "less": 4,
+          "more": 5
+        },
+        "peerMiss": {
+          "total": 365,
+          "less": 4,
+          "more": 5
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 14,
+          "less": 9,
+          "more": 2
+        },
+        "stored": {
+          "total": 46,
+          "less": 7,
+          "more": 7
+        }
+      },
+      "differentFinal": 66
+    },
+    "C": {
+      "episodes": 100,
+      "formed": 45,
+      "held": 35,
+      "persistent": 5,
+      "heldAndActed": 5,
+      "revised": 10,
+      "revisionEffect": 0,
+      "dropped": 0,
+      "rejected": 55,
+      "acted": 11,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 55,
+        "keep": 42,
+        "give": 3
+      },
+      "dayCounts": {
+        "start": 47,
+        "continue": 82,
+        "revise": 10,
+        "drop": 0,
+        "reject": 161,
+        "idle": 0,
+        "dead": 0
+      },
+      "activeDays": 139,
+      "metDays": 98,
+      "noChanceDays": 83,
+      "changedDays": 17,
+      "affected": 42,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 52,
+          "less": 3,
+          "more": 1
+        },
+        "peerMiss": {
+          "total": 369,
+          "less": 1,
+          "more": 5
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 16,
+          "less": 5,
+          "more": 0
+        },
+        "stored": {
+          "total": 43,
+          "less": 5,
+          "more": 2
+        }
+      },
+      "differentFinal": 30
+    },
+    "modelVsRule": {
+      "episodes": 100,
+      "formed": 45,
+      "held": 35,
+      "persistent": 5,
+      "heldAndActed": 5,
+      "revised": 10,
+      "revisionEffect": 0,
+      "dropped": 0,
+      "rejected": 55,
+      "acted": 11,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 55,
+        "keep": 42,
+        "give": 3
+      },
+      "dayCounts": {
+        "start": 47,
+        "continue": 82,
+        "revise": 10,
+        "drop": 0,
+        "reject": 161,
+        "idle": 0,
+        "dead": 0
+      },
+      "activeDays": 139,
+      "metDays": 98,
+      "noChanceDays": 83,
+      "changedDays": 17,
+      "affected": 42,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 52,
+          "less": 4,
+          "more": 1
+        },
+        "peerMiss": {
+          "total": 369,
+          "less": 0,
+          "more": 3
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 16,
+          "less": 2,
+          "more": 4
+        },
+        "stored": {
+          "total": 43,
+          "less": 6,
+          "more": 2
+        }
+      },
+      "differentFinal": 37
+    }
+  },
+  "hint": {
+    "A": {
+      "episodes": 100,
+      "formed": 0,
+      "held": 0,
+      "persistent": 0,
+      "heldAndActed": 0,
+      "revised": 0,
+      "revisionEffect": 0,
+      "dropped": 0,
+      "rejected": 0,
+      "acted": 0,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 100,
+        "keep": 0,
+        "give": 0
+      },
+      "dayCounts": {
+        "start": 0,
+        "continue": 0,
+        "revise": 0,
+        "drop": 0,
+        "reject": 0,
+        "idle": 300,
+        "dead": 0
+      },
+      "activeDays": 0,
+      "metDays": 0,
+      "noChanceDays": 0,
+      "changedDays": 0,
+      "affected": 0,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 55,
+          "less": 0,
+          "more": 0
+        },
+        "peerMiss": {
+          "total": 365,
+          "less": 0,
+          "more": 0
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 23,
+          "less": 0,
+          "more": 0
+        },
+        "stored": {
+          "total": 46,
+          "less": 0,
+          "more": 0
+        }
+      },
+      "differentFinal": 0
+    },
+    "B": {
+      "episodes": 100,
+      "formed": 100,
+      "held": 74,
+      "persistent": 4,
+      "heldAndActed": 4,
+      "revised": 26,
+      "revisionEffect": 3,
+      "dropped": 0,
+      "rejected": 0,
+      "acted": 21,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 0,
+        "keep": 42,
+        "give": 58
+      },
+      "dayCounts": {
+        "start": 100,
+        "continue": 167,
+        "revise": 33,
+        "drop": 0,
+        "reject": 0,
+        "idle": 0,
+        "dead": 0
+      },
+      "activeDays": 300,
+      "metDays": 154,
+      "noChanceDays": 187,
+      "changedDays": 28,
+      "affected": 60,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 55,
+          "less": 4,
+          "more": 4
+        },
+        "peerMiss": {
+          "total": 367,
+          "less": 3,
+          "more": 6
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 16,
+          "less": 9,
+          "more": 2
+        },
+        "stored": {
+          "total": 44,
+          "less": 6,
+          "more": 6
+        }
+      },
+      "differentFinal": 65
+    },
+    "C": {
+      "episodes": 100,
+      "formed": 45,
+      "held": 35,
+      "persistent": 5,
+      "heldAndActed": 5,
+      "revised": 10,
+      "revisionEffect": 0,
+      "dropped": 0,
+      "rejected": 55,
+      "acted": 10,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 55,
+        "keep": 42,
+        "give": 3
+      },
+      "dayCounts": {
+        "start": 47,
+        "continue": 82,
+        "revise": 10,
+        "drop": 0,
+        "reject": 161,
+        "idle": 0,
+        "dead": 0
+      },
+      "activeDays": 139,
+      "metDays": 99,
+      "noChanceDays": 83,
+      "changedDays": 16,
+      "affected": 41,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 53,
+          "less": 3,
+          "more": 1
+        },
+        "peerMiss": {
+          "total": 369,
+          "less": 1,
+          "more": 5
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 18,
+          "less": 5,
+          "more": 0
+        },
+        "stored": {
+          "total": 42,
+          "less": 4,
+          "more": 2
+        }
+      },
+      "differentFinal": 29
+    },
+    "modelVsRule": {
+      "episodes": 100,
+      "formed": 45,
+      "held": 35,
+      "persistent": 5,
+      "heldAndActed": 5,
+      "revised": 10,
+      "revisionEffect": 0,
+      "dropped": 0,
+      "rejected": 55,
+      "acted": 10,
+      "noChance": 30,
+      "fullCycle": 0,
+      "initial": {
+        "none": 55,
+        "keep": 42,
+        "give": 3
+      },
+      "dayCounts": {
+        "start": 47,
+        "continue": 82,
+        "revise": 10,
+        "drop": 0,
+        "reject": 161,
+        "idle": 0,
+        "dead": 0
+      },
+      "activeDays": 139,
+      "metDays": 99,
+      "noChanceDays": 83,
+      "changedDays": 16,
+      "affected": 41,
+      "otherFlips": 0,
+      "net": {
+        "miss": {
+          "total": 53,
+          "less": 3,
+          "more": 1
+        },
+        "peerMiss": {
+          "total": 369,
+          "less": 1,
+          "more": 2
+        },
+        "dead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "peerDead": {
+          "total": 0,
+          "less": 0,
+          "more": 0
+        },
+        "gifts": {
+          "total": 18,
+          "less": 2,
+          "more": 4
+        },
+        "stored": {
+          "total": 42,
+          "less": 5,
+          "more": 2
+        }
+      },
+      "differentFinal": 37
+    }
+  },
+  "cue": {
+    "A": {
+      "goalDiff": 0,
+      "netDiff": 8
+    },
+    "B": {
+      "goalDiff": 1,
+      "netDiff": 8
+    },
+    "C": {
+      "goalDiff": 0,
+      "netDiff": 8
+    }
+  }
+}

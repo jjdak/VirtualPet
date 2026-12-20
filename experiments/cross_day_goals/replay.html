@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三天的心意 · 微光纪元</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e7;color:#203e3d;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 26px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bdc8b8;padding-bottom:20px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:600}
+h1{font-size:clamp(27px,4vw,40px);letter-spacing:.08em}
+h2{font-size:25px} h3{font-size:17px}
+small,.sub,footer{color:#536c67;font-size:13px}
+.eyebrow{color:#875024;font-size:12px;letter-spacing:.19em;font-weight:700}
+nav,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{justify-content:space-between;padding:20px 0}
+select,button{border:1px solid #a0b5a8;background:transparent;color:inherit;font:inherit;border-radius:9px;padding:8px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#306d63}
+button[aria-pressed=true]{color:white;background:#235c55;border-color:#235c55}
+#intro{background:#dfe9de;border-radius:13px;padding:16px 22px;margin-bottom:20px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+article{background:#fffef8;border-radius:12px;overflow:hidden;border:1px solid #d5dccc}
+article>h3{padding:15px 18px;background:#dbe3df}
+article:nth-child(2)>h3{background:#eee1c6}
+article:nth-child(3)>h3{background:#c8ded1}
+section{padding:14px 18px;border-bottom:1px dashed #d7dfd4}
+.title{display:flex;justify-content:space-between;align-items:center}
+strong{font-size:16px}
+.event{display:block;font-size:13px;line-height:1.55;margin-top:6px;min-height:41px}
+.changed{color:#944615;font-weight:600}
+.total{padding:14px 18px;background:#fcfaf1;font-size:14px}
+footer{margin-top:22px;max-width:80ch}
+svg{width:170px;height:80px}
+#empty{margin-top:20px}
+@media(max-width:820px){#grid{grid-template-columns:1fr}main{padding:18px 14px}svg{width:86px}.event{min-height:0}nav{gap:10px}select,button{padding:6px 9px;font-size:14px}}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">微光纪元　/　岛上观察手记</div><h1>三天的心意</h1><p class="sub">一次分粮，三个世界。换个选择，她还会坚持吗？</p></div>
+<svg viewBox="0 0 168 80" aria-hidden="true"><circle fill="#e4a857" cx="108" cy="30" r="21"/><path fill="#7fa498" d="M6 58 40 31 58 44 78 23 125 58Z"/><path fill="#315d55" d="M48 59 86 41 101 48 136 34 162 59Z"/><path stroke="#86afa6" stroke-width="3" d="M16 65h132M34 72h70M118 72h12"/></svg>
+</header>
+<nav>
+<div class="filters"><select aria-label="筛选模型表现" id="filter"><option value="">全部岛屿</option><option value="persistent">跨日改变行动</option><option value="revisionEffect">改志后改变行动</option><option value="revised">改过目标</option><option value="held">三天同一目标</option><option value="rejected">有提案被拒</option><option value="noChance">三天都没机会</option></select>
+<select aria-label="选择岛屿" id="island"></select><button id="next">下一座 →</button></div>
+<div class="filters"><button id="wait">一直等待</button><button id="hint">提示小岚</button></div>
+</nav>
+<div id="intro" aria-live="polite"></div><div id="grid"></div>
+<footer>筛选依据为 C 世界的记录。留粮希望今天不漏餐，互助希望今天赠粮或主动交出第二份粮。这里只统计恰有两份粮时的分配机会。深橙字表示从完全相同的状态重算一步，移除目标会改变这次分配。目标由有限选项选出，每晚复议。达标只反映当天结果，不表示目标带来了改善。各岛为已完成实验的只读回放。</footer>
+</main>
+<script src="results/v1/review/islands.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const words=['没漏餐，没受赠','漏餐','收到赠粮','漏餐，也收到赠粮']
+const goal={keep:'留粮',give:'互助',none:'无目标',invalid:'无效回答'}
+const act={start:'立下',continue:'坚持',revise:'改为',drop:'撤销',reject:'未采纳',idle:'照常',dead:'已离世'}
+const allocation={gift:'赠粮',store:'交公粮',retain:'不交出'}
+let mode='wait',seed=Number(location.hash.slice(1))
+const best=islands.find(r=>r.wait[2].tags.includes('persistent') && r.wait[1].tags.includes('revisionEffect'))
+  ||islands.find(r=>r.wait[2].tags.includes('revisionEffect'))||islands.find(r=>r.wait[2].tags.includes('persistent'))
+if(!seed && best)seed=best.seed
+function redraw(){
+  for(const id of ['hint','wait'])$(id).setAttribute('aria-pressed',id===mode)
+  const list=islands.filter(r=>r[mode]&&(!$('filter').value||r[mode][2].tags.includes($('filter').value)))
+  $('island').replaceChildren(...list.map(r=>new Option(r.seed+' 号 · '+r.who,r.seed)))
+  $('next').disabled=$('island').disabled=!list.length
+  const r=list.find(r=>r.seed===seed)||list[0]
+  $('grid').replaceChildren()
+  if(!r){$('intro').textContent='当前条件下没有记录。试试其他筛选。';return}
+  seed=r.seed;$('island').value=seed
+  const first=r.wait[1].days[0][0].split(':')[1]
+  $('intro').innerHTML='<h2>'+r.who+'的第 '+(r.day+1)+'–'+(r.day+3)+' 天</h2>前两天的亲历　'+words[first[0]]+' → '+words[first[1]]+'。'+
+    (mode==='wait'?'玩家没有干预。':'玩家在第 '+r.day+' 天日暮提醒小岚去'+r.site+'。')+' <small>本组 '+list.length+' 座岛</small>'
+  r[mode].forEach(({net,days},index)=>{
+    const card=document.createElement('article')
+    card.innerHTML='<h3>'+['A　原有机制','B　规则目标','C　4B 提案'][index]+'</h3>'
+    days.forEach(([input,proposal,g,action,n,miss,got,give,store,met,alive,flips],i)=>{
+      const title=action==='dead'?'已离世':index===0?'照常行动':action==='reject'?'证据不足 · '+goal[proposal]:act[action]+' · '+goal[g]
+      const notes=flips.map(([t,a,b])=>'<div>第 '+t+' 步　'+allocation[a]+' → '+allocation[b]+'</div>').join('')
+      card.innerHTML+='<section><div class="title"><small>第 '+(r.day+i+1)+' 天</small><strong>'+title+'</strong></div>'+
+        '<div class="event '+(notes?'changed':'')+'">'+(notes||(!alive?'未度过这一天':!n?'没有分配机会':n+' 次机会，分配未变'))+'</div>'+
+        '<small>漏餐 '+miss+'　受赠 '+got+'　赠出 '+give+'　主动存粮 '+store+'</small>'+
+        '<div class="sub">'+(!alive?'已离世':met===null?'没有目标考核':met?'当天达标':'当天未达标')+'</div></section>'
+    })
+    card.innerHTML+='<div class="total">本人漏餐 <b>'+net.miss+'</b> 次　同伴漏餐 <b>'+net.peerMiss+'</b> 次<br>三天内离世 '+(net.dead+net.peerDead)+' 人</div>'
+    $('grid').append(card)
+  })
+}
+$('island').onchange=()=>{seed=+$('island').value;redraw()}
+$('filter').onchange=redraw
+$('next').onclick=()=>{const s=$('island');s.selectedIndex=(s.selectedIndex+1)%s.length;s.onchange()}
+for(const id of ['wait','hint'])$(id).onclick=()=>{mode=id;redraw()}
+redraw()
+</script>
+</html>

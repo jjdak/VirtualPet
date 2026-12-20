@@ -15,6 +15,8 @@
 
 ## 进行中的研究
 
+[跨日三世界实验](game/cross-day-goals/PROGRESS.md) · [三天的心意回放](../experiments/cross_day_goals/replay.html) · [复验入口](../experiments/cross_day_goals/README.md)。查看 100 座岛的目标、分粮与修正。
+
 [居民的三日目标](game/resident-goals/PROGRESS.md) · [本机接入建议](game/resident-goals/DESIGN.md) · [离线实验](../experiments/resident_goals/README.md)。调研以 G3 为基线，日常游戏不加载模型。
 
 ## 保留的项目

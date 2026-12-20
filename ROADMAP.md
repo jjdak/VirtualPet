@@ -10,7 +10,7 @@ G3 的 100 座独立样本岛上，开启新增经验后，主动存粮比例从
 
 ## 近期探索 · 居民能否坚持自己的计划
 
-[本地模型调研](docs/game/resident-goals/PROGRESS.md)已完成。八名居民可以共享一套间歇运行的模型，但两轮对照都暴露了目标选择偏差。优先考虑[跨日目标的规则与模型对照](docs/game/resident-goals/DESIGN.md)，验证意图是否在之后两天改变实际行动。正式游戏仍为 G3。
+[本地模型调研](docs/game/resident-goals/PROGRESS.md)已完成。八名居民可以共享一套间歇运行的模型，但两轮对照都暴露了目标选择偏差。[三世界对照](docs/game/cross-day-goals/PROGRESS.md)中，4B 组有 5 人跨日改变行动，其中 4 人在提案器看不到原经历时仍表现相同。下一步可在相同机会下验证居民会为谁改变计划。[打开回放](experiments/cross_day_goals/replay.html)。正式游戏仍为 G3。
 
 ## 下一步候选 · G4 神明与年鉴
 
