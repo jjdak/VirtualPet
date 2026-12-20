@@ -31,6 +31,10 @@ def questions():
 
 
 def run(out):
+    if out.exists():
+        raise FileExistsError(out)
+    if not out.parent.is_dir():
+        raise FileNotFoundError(out.parent)
     verify()
     previous = study.protocol('semantic')
     data = json.loads(subprocess.check_output(['node', study.BASE/'src/sample.mjs',

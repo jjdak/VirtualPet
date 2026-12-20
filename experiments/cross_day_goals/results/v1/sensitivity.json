@@ -1,0 +1,35 @@
+{
+  "primary": {
+    "formed": 45,
+    "revised": 10,
+    "opportunityAfterRevision": 4,
+    "acted": 11,
+    "persistent": 5,
+    "revisionEffect": 0,
+    "plansChangedVsMain": 0,
+    "netChangedVsMain": 0,
+    "samePersistentAsMain": 5
+  },
+  "noEvents": {
+    "formed": 42,
+    "revised": 0,
+    "opportunityAfterRevision": 0,
+    "acted": 12,
+    "persistent": 4,
+    "revisionEffect": 0,
+    "plansChangedVsMain": 13,
+    "netChangedVsMain": 3,
+    "samePersistentAsMain": 4
+  },
+  "reversed": {
+    "formed": 100,
+    "revised": 24,
+    "opportunityAfterRevision": 8,
+    "acted": 22,
+    "persistent": 4,
+    "revisionEffect": 2,
+    "plansChangedVsMain": 72,
+    "netChangedVsMain": 11,
+    "samePersistentAsMain": 4
+  }
+}
