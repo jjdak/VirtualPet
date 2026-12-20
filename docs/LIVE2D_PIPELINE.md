@@ -35,7 +35,7 @@ xcodebuild -scheme VirtualPet -destination 'platform=macOS' \
   CODE_SIGNING_ALLOWED=NO ENABLE_USER_SCRIPT_SANDBOXING=NO build
 ```
 
-`scripts/verify_live2d_moc.sh` 已用 R5 Core 直接加载新的 `phoebe.moc3`：Core 版本 6.0.1、Moc 版本 6、28 个参数、6 个 Drawable，九个逻辑参数全部可读取。该结果只证明 ID 与 Core 数据完整，不代表帽子已有可见变形；Native wrapper 的离线探针接口位于 `Live2DRuntime/include/PhoebeLive2DRuntime.h`。
+`scripts/verify_live2d_moc.sh` 已用 R5 Core 直接加载新的 `phoebe.moc3`：Core 版本 6.0.1、Moc 版本 6、28 个参数、6 个 Drawable，九个逻辑参数全部可读取。该结果只证明 ID 与 Core 数据完整，不代表帽子已有可见变形；Native wrapper 的离线探针接口位于 `legacy/apple/Live2DRuntime/include/PhoebeLive2DRuntime.h`。
 
 2026-08-24 又完成了 Native R5 的第一步 `model3` 资源加载门禁：`PLDProbeModel3File` 在不引入第三方 JSON 库的前提下解析 `phoebe.model3.json` 的相对 `moc3`、纹理和可选 `cdi3` 引用，拒绝绝对路径与 `..` 路径，再交给 Cubism Core 读取 Moc。`scripts/verify_live2d_model3.sh` 对源目录和 macOS App bundle 均通过（1 张纹理、cdi3 存在、28 参数、6 Drawable、`0x1ff`）。这仍是资源/模型加载证明，不等同于 Metal 画面已显示；`PLDRenderingBridgeReady()` 继续为 `false`，SpriteKit 回退保持不变。
 
@@ -146,8 +146,8 @@ ParamHatSwing
 
 ```bash
 mkdir -p PrivateAssets/Config
-cp Config/Live2D.private.xcconfig.example PrivateAssets/Config/Live2D.private.xcconfig
-./Live2DRuntime/scripts/build_xcframework.sh
+cp legacy/apple/Config/Live2D.private.xcconfig.example PrivateAssets/Config/Live2D.private.xcconfig
+./legacy/apple/Live2DRuntime/scripts/build_xcframework.sh
 ```
 
 删除或不创建 `PrivateAssets/Config/Live2D.private.xcconfig` 即切回公开 SpriteKit 构建；不需要修改 Xcode 工程文件。

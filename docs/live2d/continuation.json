@@ -55,7 +55,7 @@
     "scripts/run_ios_preview.sh passes shell syntax and a full cold build/install/launch/screenshot run on iPhone 17 Simulator; a 4-second post-launch wait avoids capturing the SpriteKit texture-loading placeholder",
     "scripts/run_watch_preview.sh passes shell syntax and a full build/install/launch/screenshot run on Apple Watch SE 3 (40mm) Simulator; the compact title, character, two-line message and 啾比 button remain inside the viewport",
     "macOS arm64 runtime preview launches the private Phoebe artwork and the 叫她一声 action updates mood, message, pose and reaction glyph without a renderer error",
-    "docs/PHYSICAL_ACCEPTANCE.md records the device-specific handoff checklist and keeps unavailable physical destinations explicitly ineligible",
+    "legacy/apple/docs/PHYSICAL_ACCEPTANCE.md records the device-specific handoff checklist and keeps unavailable physical destinations explicitly ineligible",
     "GitHub connector and local git remote both return 404 or no accessible repositories for jjdak/VirtualPet; no remote publish or overwrite was attempted",
     "earlier verification checkpoint passed: iOS UI 6 tests, macOS arm64 VirtualPetTests 11 tests, and watchOS Simulator build on Apple Watch SE 3 (40mm); the current matrix is recorded by the later 2026-08-31 entries below",
     "macOS arm64 VirtualPetTests passes 11 tests after the iOS-only UI orientation setup was made conditional for cross-platform test compilation",

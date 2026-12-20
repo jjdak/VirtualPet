@@ -30,7 +30,7 @@ C2 在 `courtyard/` 实现，不改旧 Swift App。`environment.js` 生成庭院
 
 ## Targets
 
-`VirtualPet` 是 iOS/iPadOS/macOS 多平台 App target。`VirtualPetWatch` 是 watchOS App target。两者直接引用 `Shared/` 和 `SharedAssets/`，避免复制状态逻辑、反馈逻辑或角色视图。
+`VirtualPet` 是 iOS/iPadOS/macOS 多平台 App target。`VirtualPetWatch` 是 watchOS App target。两者直接引用 `legacy/apple/Shared/` 和 `SharedAssets/`，避免复制状态逻辑、反馈逻辑或角色视图。
 
 ## State
 

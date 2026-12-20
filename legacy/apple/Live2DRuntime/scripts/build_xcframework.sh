@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-readonly PROJECT_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-readonly SOURCE_ROOT="${PROJECT_ROOT}/Live2DRuntime"
+readonly PROJECT_ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+readonly SOURCE_ROOT="${PROJECT_ROOT}/legacy/apple/Live2DRuntime"
 readonly SDK_ROOT="${PROJECT_ROOT}/PrivateAssets/SDK/CubismSdkForNative-5-r.5"
 readonly IOS_TOOLCHAIN="${SDK_ROOT}/Samples/Metal/thirdParty/ios-cmake/ios.toolchain.cmake"
 readonly BUILD_ROOT="${PROJECT_ROOT}/PrivateAssets/Build/PhoebeLive2DRuntime"

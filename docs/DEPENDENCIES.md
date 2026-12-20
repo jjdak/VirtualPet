@@ -161,7 +161,7 @@
 | `scripts/verify_public_build.sh` | 随项目 | 从当前 `HEAD` 生成无私人素材公开副本并依次构建 iOS Simulator、macOS arm64 与 generic watchOS | 无需安装；依赖 Git、Xcode `xcodebuild` 与 `tar` | 否 | 项目脚本 |
 | `scripts/verify_public_regression.sh` | 随项目 | 从当前 `HEAD` 生成无私人素材公开副本，验证 macOS Swift Testing 真实计数与 iPhone 17 Simulator UI 回归；拒绝 0-test 假阳性 | 无需安装；依赖 Git、Xcode `xcodebuild`、`tar` 与 `rg` | 否 | 项目脚本 |
 | `scripts/play_audio_ab.sh` | 随项目 | 顺序或单独播放三条私有 A/B 连续试听候选；不修改 App 资源 | 无需安装；依赖 macOS 内置 `/usr/bin/afplay` | 否 | 项目脚本 |
-| `docs/PHYSICAL_ACCEPTANCE.md` | 随项目 | 记录 iPhone、iPad、Apple Watch 与 Mac 的真机验收动作和证据格式 | 无需安装 | 否 | 项目文档 |
+| `legacy/apple/docs/PHYSICAL_ACCEPTANCE.md` | 随项目 | 记录 iPhone、iPad、Apple Watch 与 Mac 的真机验收动作和证据格式 | 无需安装 | 否 | 项目文档 |
 | yt-dlp | 2026.07.04 | 下载项目所有者指定的公开视频独立音轨，供本地私人候选裁剪 | `brew install yt-dlp` | 否 | Unlicense；Homebrew |
 | FFmpeg | 8.1.1 | 从公开视频独立音轨裁剪、单声道化、淡入淡出和响度统一 | `brew install ffmpeg` | 否 | GPL-3.0-or-later；Homebrew |
 | whisper.cpp | 1.9.1 | 对候选音轨做本地中文转写并输出时间戳 | `brew install whisper-cpp` | 否 | MIT |
@@ -194,7 +194,7 @@ Pillow、psd-tools、NumPy、PyYAML、yt-dlp、FFmpeg、whisper.cpp 和 Whisper 
 
 R5 Core 的二进制最低系统标记为 iOS 26.2、macOS 15.7。项目所有者已接受同步提高私人测试版的最低系统；watchOS 仍维持 10，并且不链接 Cubism Core。
 
-`Live2DRuntime/scripts/build_xcframework.sh` 会把三套 Core 静态库与轻量 bootstrap 合并为被忽略的 `PrivateAssets/Build/PhoebeLive2DRuntime.xcframework`；脚本使用 Unix Makefiles，避免 CMake/Xcode 临时 DerivedData 写入受限用户目录。公开的 `Config/VirtualPet.xcconfig` 使用可选 include：没有私人配置和 Core 时不增加链接参数，App 自动保持 SpriteKit 后备。
+`legacy/apple/Live2DRuntime/scripts/build_xcframework.sh` 会把三套 Core 静态库与轻量 bootstrap 合并为被忽略的 `PrivateAssets/Build/PhoebeLive2DRuntime.xcframework`；脚本使用 Unix Makefiles，避免 CMake/Xcode 临时 DerivedData 写入受限用户目录。公开的 `legacy/apple/Config/VirtualPet.xcconfig` 使用可选 include：没有私人配置和 Core 时不增加链接参数，App 自动保持 SpriteKit 后备。
 
 2026-08-24 Native R5 bootstrap 增加了无第三方依赖的 `model3.json` 相对引用解析器；由于该解析器使用 C++ 标准库，私有配置为 iOS、Simulator 和 macOS 三个 slice 补充 `-lc++`。该库随 Apple SDK 提供，不另行下载，也不复制到 App 包中。
 
