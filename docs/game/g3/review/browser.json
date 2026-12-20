@@ -1,0 +1,32 @@
+{
+  "browser": "151.0.7922.34",
+  "widths": [
+    320,
+    390,
+    768,
+    820,
+    1280
+  ],
+  "seed13": {
+    "firstSpare": 239,
+    "taken": 240,
+    "timber": 960,
+    "work": 1712,
+    "built": 1827,
+    "withCue": 40,
+    "waiting": 30
+  },
+  "checks": [
+    "worker",
+    "cue",
+    "ledger",
+    "first difference",
+    "year end",
+    "rewind",
+    "save/load",
+    "G2 isolation",
+    "main thread fallback",
+    "unfinished project"
+  ],
+  "errors": []
+}

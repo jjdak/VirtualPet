@@ -2,12 +2,19 @@ import {names,places,found,DAY} from '../core/residents.mjs'
 import {available,compare,recipe} from '../core/parallel.mjs'
 import {session} from './session.mjs'
 import {makeChart,coats,thought} from './colony.mjs'
+import {VERSION} from '../core/winter.mjs'
+import {attachWinter,winterPanel,comparisonRows} from './winter-panel.mjs'
 
 const $=id=>document.getElementById(id)
-const KEY='island-g2-v1'
+const winter=document.body.classList.contains('winter')
+const KEY=winter?VERSION:'island-g2-v1'
 let pair,worker,local,timer,toast,preview=false,busy=false,playing=false,speed=1
 let focus=0,other=false,site=-1,ask=false,prior
 const chart=makeChart(document.querySelector('canvas'),selectPerson,selectFruit)
+if(winter)attachWinter((type,target)=>{
+  if(type==='until')manual('run',Math.max(0,target-pair.main.tick))
+  else manual(type,other?'other':'main')
+})
 const selected=()=>other?pair.other:pair.main
 const current=()=>selected().residents[focus]
 function notify(message){
@@ -54,13 +61,15 @@ function receive(msg){
     $('seed').setCustomValidity('')
     history.replaceState(null,'','?seed='+seed)
     $('atlas').href='./?seed='+seed
-    $('watch').click()
+    if(!winter)$('watch').click()
   }
-  if(action.type!=='run'){ask=false;other=false}
+  if(!['run','progress'].includes(action.type)){ask=false;other=false}
   if(action.type==='restore')notify('已恢复到第 '+pair.main.tick+' 步')
-  if(action.type==='hint')notify('已引光。点「单步」或「过一天」查看两边。')
+  if(action.type==='hint')notify(winter?'已引光。点「下一件事」看接下来发生什么。':'已引光。点「单步」或「过一天」查看两边。')
+  if(action.type==='progress'||action.type==='run')$('notice').hidden=true
   if(pair.main.end || preview)pause()
   draw(action.type==='run' && action.data===1 && playing?250/speed:0)
+  if(winter && ['new','restore'].includes(action.type))$('camp').click()
   if(playing)timer=setTimeout(()=>send('run',1),250/speed)
 }
 function manual(type,data){
@@ -71,6 +80,7 @@ function manual(type,data){
 }
 function selectPerson(i){
   if(!pair)return
+  if(winter)$('watch').click()
   focus=i;ask=false;draw()
 }
 function selectFruit(i){
@@ -100,6 +110,11 @@ function eventLine(e) {
     case 'accept':return n+' 选了光指向的'+f
     case 'decline':return n+' 没有选择光指向的'+f
     case 'expired':return n+' 的微光已熄灭'
+    case 'timber':return n+'把一束枯木送到工地'
+    case 'work':return n+'开始搭粮棚'
+    case 'built':return n+'完成了最后一道工序'
+    case 'store':return n+'存入一份公粮'
+    case 'spare':return n+'在'+f+'留下了最后一颗'
   }
 }
 function decision(p){
@@ -114,7 +129,7 @@ function decision(p){
 function personPanel(p,w){
   const info=p.lastVisit
   $('person').textContent=names[focus]
-  $('food').textContent=p.alive?'背包 '+p.bag+' / 4　·　连缺 '+p.miss+' 餐':'已离世'
+  $('food').textContent=p.alive?(winter?'粮 '+p.bag+' · 木 '+p.job.wood:'背包 '+p.bag+' / 4')+'　·　连缺 '+p.miss+' 餐':'已离世'
   $('mind').textContent=thought(p)+'　·　采到 '+p.picked+'　送出 '+p.given+'　受助 '+p.received
   const change=p.lastChange
   $('thought').textContent=change?'第 '+change.tick+' 步选了'+places[change.site]+'。若忽略以往收获，会选'+places[change.neutral]+'。':
@@ -149,7 +164,7 @@ function showComparison(){
   if(main.tick!==b.tick)text+='有一边已结束，当前步数不同。'
   $('forkInfo').textContent=text
   $('who').textContent=names[focus]
-  intoTable('stats',[['采到 / 走了几趟',a.picked+' / '+a.outings.length,z.picked+' / '+z.outings.length],['送出 / 收到',a.given+' / '+a.received,z.given+' / '+z.received],['全岛赠食',main.shares,b.shares]])
+  intoTable('stats',[['采到 / 走了几趟',a.picked+' / '+a.outings.length,z.picked+' / '+z.outings.length],['送出 / 收到',a.given+' / '+a.received,z.given+' / '+z.received],['全岛赠食',main.shares,b.shares],...(winter?comparisonRows(main,b):[])])
   $('first').disabled=!first
   $('first').textContent=preview?'返回现在':'回看首次分歧'
 }
@@ -181,8 +196,10 @@ function draw(ms=0){
   for(const id of ['one','play','meal','day'])$(id).disabled=preview||a.end||ask
   $('save').disabled=preview
   personPanel(p,w)
+  if(winter)winterPanel(w,p,intoTable,preview||a.end||ask,pair.other&&
+    {w:other?pair.main:pair.other,name:other?'引光的岛':'等待的岛'})
   showComparison()
-  const important=w.events.filter(e=>['give','water','death','accept','decline','expired'].includes(e.type)).slice(-2)
+  const important=w.events.filter(e=>['give','water','death','accept','decline','expired','work','built','spare','timber'].includes(e.type)).slice(-2)
   const events=[...new Set([...important,...w.events.filter(e=>e.who===focus||e.to===focus).slice(-4)])].sort((a,b)=>b.tick-a.tick)
   $('events').replaceChildren(...events.map(e=>{
     const el=document.createElement('p'),stamp=document.createElement('time')
@@ -212,9 +229,10 @@ $('meal').onclick=()=>manual('run',80-pair.main.tick%80)
 $('day').onclick=()=>manual('run',DAY)
 $('actual').onclick=()=>{pause();other=false;ask=false;draw()}
 $('other').onclick=()=>{pause();other=true;ask=false;draw()}
+if(winter)$('swapWorld').onclick=()=>$(other?'actual':'other').click()
 $('first').onclick=()=>manual('first')
 $('rewind').onclick=()=>manual('rewind')
-$('begin').onclick=()=>manual('new',{seed:pair.main.map.seed,tick:0})
+$('begin').onclick=()=>manual('new',{seed:pair.main.map.seed,tick:0,version:KEY})
 $('save').onclick=()=>{
   pause()
   if(!pair||busy)return
@@ -224,11 +242,12 @@ $('save').onclick=()=>{
 $('restore').onclick=()=>{
   try{
     const data=JSON.parse(localStorage.getItem(KEY))
-    if(data)manual('restore',data)
+    if(data && data.version!==KEY)notify('存档版本不匹配，保留当前岛')
+    else if(data)manual('restore',data)
     else notify('还没有保存的岛屿')
   }catch{notify('存档不可读，保留当前岛')}
 }
-function load(seed){manual('new',{seed,tick:160})}
+function load(seed){manual('new',{seed,tick:160,version:KEY})}
 $('seed').oninput=()=>$('seed').setCustomValidity('')
 $('seeds').onsubmit=e=>{
   e.preventDefault()
@@ -239,4 +258,4 @@ $('seeds').onsubmit=e=>{
 $('random').onclick=()=>load(crypto.getRandomValues(new Uint32Array(1))[0])
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 const param=new URLSearchParams(location.search).get('seed')
-load(param && /^\d{1,10}$/.test(param) && Number(param)<=0xffffffff ? Number(param):20)
+load(param && /^\d{1,10}$/.test(param) && Number(param)<=0xffffffff ? Number(param):winter?13:20)

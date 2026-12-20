@@ -1,4 +1,7 @@
 import { distance, field, navigatorFor, calendar } from './routes.mjs'
+import {actions,abandon,capacity,checkWood,closeDay,dawn,see} from './winter.mjs'
+
+const production=actions({assign,roll,walk,route,note,home})
 
 export const names=['小岚','阿禾','小苔','阿栗','冬青','南星','小满','山茶']
 export const places=['绯果','青果','蜜果','野莓','山梨','朱樱']
@@ -55,7 +58,7 @@ export function grow(w) {
   const amount=[20,22,26,4][w.water.season], offset=roll(w.map.seed,2,0,dayOf(w.tick))%6
   w.stock.forEach((v,i)=>{
     const quota=Math.floor(amount/6)+Number((i+offset)%6<amount%6)
-    const loss=Number(w.empty[i] && quota>0)
+    const loss=Number(w.empty[i] && quota>0 && w.winter?.penalty!==false)
     const added=Math.min(10-v,quota-loss)
     w.stock[i]+=added
     w.grown+=added
@@ -90,6 +93,7 @@ export function rank(w,p) {
   const rows=[]
   for(let i=0;i<6;i++){
     const r=p.memory[i],hint=p.hint?.site===i
+    if(r.restUntil>=w.tick)continue
     if(r.seen<0 && !hint)continue
     const fresh=r.seen>=0 && dayOf(r.seen)===dayOf(w.tick)
     if(fresh && !r.stock)continue
@@ -201,6 +205,7 @@ function share(w,live) {
 }
 function harvest(w,p) {
   if(--p.wait>0)return
+  if(w.winter && production.leave(w,p))return
   const r=p.memory[p.site], got=w.stock[p.site]>0 && p.bag<4
   if(got){
     p.bag++;p.picked++
@@ -215,10 +220,14 @@ function harvest(w,p) {
 function meal(w,live) {
   for(const p of live.sort((a,b)=>order(w,a,b,10))){
     if(p.bag) p.bag--
-    else if(distance(p.pos,w.map.camp)<=1 && w.basket)w.basket--
+    else if(distance(p.pos,w.map.camp)<=1 && w.basket){
+      w.basket--
+      if(w.winter){p.job.draws++;w.winter.draws++}
+    }
     else{
       p.missed++;p.miss++
       if(p.miss===4){
+        if(w.winter)abandon(w,p)
         p.alive=false;assign(p,'dead');p.hint=null
         note(w,'death',p.id)
       }else note(w,'hungry',p.id)
@@ -229,7 +238,7 @@ function meal(w,live) {
 }
 export function checkFood(w) {
   const total=w.stock.reduce((a,b)=>a+b,0)+w.basket+w.eaten+w.residents.reduce((n,p)=>n+p.bag,0)
-  if(total!==16+w.grown || w.basket<0 || w.basket>24 || w.stock.some(n=>n<0||n>10)
+  if(total!==16+w.grown || w.basket<0 || w.basket>capacity(w) || w.stock.some(n=>n<0||n>10)
       || w.residents.some(p=>p.bag<0||p.bag>4))throw Error('食物收支异常 · '+w.tick)
 }
 
@@ -240,6 +249,7 @@ export function step(w) {
   if((w.tick-1)%DAY===0){
     const old=w.water
     w.water=calendar(dayOf(w.tick))
+    if(w.winter)dawn(w)
     grow(w)
     if(w.water.flood!==old.flood){
       for(const p of live) if(p.goal!==null) {
@@ -252,17 +262,19 @@ export function step(w) {
       }
     }
   }
-  for(const p of live){expire(w,p);observe(w,p)}
+  for(const p of live){expire(w,p);observe(w,p);if(w.winter)see(w,p)}
   exchange(w,live)
   const busy=share(w,live)
   const picking=[]
   for(const p of live.slice().sort((a,b)=>order(w,a,b,12))){
     if(busy.has(p.id))continue
-    if(p.pos===w.map.camp && p.bag>=3 && w.basket<24){
+    if(w.winter){
+      if(production.job(w,p))continue
+    }else if(p.pos===w.map.camp && p.bag>=3 && w.basket<24){
       p.bag--;p.delivered++;w.basket++
       continue
     }
-    if(p.pos===w.map.camp && p.bag>=3 && w.basket===24){
+    if(!w.winter && p.pos===w.map.camp && p.bag>=3 && w.basket===24){
       assign(p,'rest');p.wait=1;continue
     }
     decide(w,p)
@@ -273,4 +285,5 @@ export function step(w) {
   if(w.tick%80===0)meal(w,live)
   w.end=w.tick===YEAR || !live.some(p=>p.alive)
   checkFood(w)
+  if(w.winter){checkWood(w);closeDay(w)}
 }
