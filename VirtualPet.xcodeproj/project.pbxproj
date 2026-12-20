@@ -24,7 +24,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A20000000000000000000001 /* VirtualPet.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/VirtualPet.xcconfig; sourceTree = "<group>"; };
+		A20000000000000000000001 /* VirtualPet.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = legacy/apple/Config/VirtualPet.xcconfig; sourceTree = "<group>"; };
 		A10000000000000000000004 /* VirtualPetWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VirtualPetWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		588081FC2F27BF2200B4351A /* VirtualPet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VirtualPet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5880820B2F27BF2400B4351A /* VirtualPetTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VirtualPetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -34,7 +34,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000001 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Shared;
+			path = legacy/apple/Shared;
 			sourceTree = "<group>";
 		};
 		A10000000000000000000002 /* SharedAssets */ = {
@@ -48,22 +48,22 @@
 		};
 		A10000000000000000000003 /* VirtualPetWatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = VirtualPetWatch;
+			path = legacy/apple/VirtualPetWatch;
 			sourceTree = "<group>";
 		};
 		588081FE2F27BF2200B4351A /* VirtualPet */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = VirtualPet;
+			path = legacy/apple/VirtualPet;
 			sourceTree = "<group>";
 		};
 		5880820E2F27BF2400B4351A /* VirtualPetTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = VirtualPetTests;
+			path = legacy/apple/VirtualPetTests;
 			sourceTree = "<group>";
 		};
 		588082182F27BF2400B4351A /* VirtualPetUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = VirtualPetUITests;
+			path = legacy/apple/VirtualPetUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */

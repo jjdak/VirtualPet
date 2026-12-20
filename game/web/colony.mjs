@@ -4,8 +4,36 @@ import {names,places,found,route} from '../core/residents.mjs'
 
 export const coats=['#ffb447','#4faeb1','#96bc50','#db7350','#8099db','#d68ca0','#f2d98b','#ac90c4']
 const hair=['#353439','#4d3830','#75422c','#382d2b','#554035','#714735','#423335','#4b4650']
+function drawShed(c,u,v,k,s,basket){
+  c.save()
+  c.translate(Math.round(u),Math.round(v))
+  c.scale(k,k)
+  const r=(a,b,w,h,color)=>{c.fillStyle=color;c.fillRect(a,b,w,h)}
+  r(-13,-4,28,11,'#17372e56')
+  r(-11,-5,22,8,'#a67141')
+  for(let i=-10;i<11;i+=5)r(i,-5,4,7,'#eec483')
+  if(s.built || s.work){
+    for(const x of [-11,8])r(x,-17,3,21,'#67442e')
+    r(-11,-17,22,3,'#775132')
+    for(let i=0;i<Math.floor(s.work/12);i++)r(-8,-3-i*4,16,3,'#c18c45')
+  }
+  if(s.built){
+    r(-6,-10,12,13,'#633e28')
+    for(let i=0;i<Math.ceil(6*basket/s.capacity);i++)
+      r(-5+i%2*6,-1-Math.floor(i/2)*4,5,3,'#ffc251')
+    for(let i=0;i<5;i++){
+      r(-14+i*2,-16-i*3,28-i*4,4,'#244944')
+      r(-14+i*2,-16-i*3,26-i*4,2,'#588473')
+    }
+    r(-7,-30,14,3,'#ffcc70')
+  }else{
+    for(let i=0;i<s.stock;i++)r(-9+(i%2)*9,1-Math.floor(i/2)*3,8,2,'#814329')
+    r(-10,-13,2,13,'#66432b');r(-8,-13,7,5,'#ffe099')
+  }
+  c.restore()
+}
 export function thought(p){
-  return ({go:'去'+places[p.site],pick:'摘'+places[p.site],return:'回火塘',explore:'找果林',rest:'等一等',choose:'想一想',dead:'已离世'})[p.mode]
+  return ({go:'去'+places[p.site],pick:'摘'+places[p.site],return:'回火塘',explore:'找果林',rest:'等一等',choose:'想一想',dead:'已离世',wood:'去取木',haul:'运木料',build:'搭粮棚'})[p.mode]
 }
 
 function sprite(c,p,u,v,k,walking){
@@ -22,6 +50,7 @@ function sprite(c,p,u,v,k,walking){
   if(p.id%2)r(-6,-20,8,3,coats[p.id])
   else r(2,-18,3,3,coats[p.id])
   if(p.bag){r(4,-9,4,6,'#825631');r(4,-10,4,3,'#e5ad60')}
+  if(p.job?.wood){r(-9,-10,7,8,'#764630');r(-9,-11,6,4,'#ffc778');r(-8,-9,2,2,'#995329')}
   c.restore()
 }
 
@@ -59,6 +88,12 @@ export function makeChart(canvas,selectPerson,selectFruit){
     if(p.alive && p.goal!==null)path(route(world,p.pos,p.goal),'#fffada')
     if(world.tick%160>123){c.fillStyle='#28344930';c.fillRect(0,0,width,height)}
     icon(c,'camp',...at(map.camp),scale)
+    if(world.winter){
+      const s=world.winter
+      for(const i of new Set(residents.flatMap(r=>r.job.known)))icon(c,'wood',...at(map.wood[i]),scale)
+      const [a,b]=at(s.site)
+      drawShed(c,a,b,scale,s,world.basket)
+    }
     const fruit=found(world)
     const lastSeen=i=>residents.map(r=>r.memory[i]).sort((a,b)=>b.seen-a.seen)[0]
     pointHits=[]
@@ -112,12 +147,18 @@ export function makeChart(canvas,selectPerson,selectFruit){
       const last=lastSeen(site)
       tag(a,b+17*scale+24,'✦ '+places[site]+(world.tick-last.seen>=320?'':' · 上次 '+last.stock+' 份'))
     }
-    const [a,b]=at(map.camp);tag(a,b+16*scale+23,'火塘')
+    const [a,b]=at(map.camp);tag(a,b+16*scale+23,world.winter?(world.winter.built?'粮棚 · '+world.basket+' 份':'火塘 · 工地'):'火塘')
   }
   const watch=document.getElementById('watch')
   function center(v){follow=v;watch.setAttribute('aria-pressed',v);redraw()}
   function reset(){zoom=1;cx=cy=32;center(false)}
   watch.onclick=()=>{zoom=Math.max(zoom,1.78);center(true)}
+  const camp=document.getElementById('camp')
+  if(camp)camp.onclick=()=>{
+    if(!world)return
+    cx=x(world.map.camp)+1.5;cy=y(world.map.camp)+.5
+    zoom=1.65;center(false)
+  }
   document.getElementById('full').onclick=reset
   function change(n){zoom=Math.min(4,Math.max(1,zoom*n));if(zoom===1)reset();redraw()}
   document.getElementById('plus').onclick=()=>change(1.25)

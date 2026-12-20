@@ -1,0 +1,35 @@
+.stage{grid-template-rows:minmax(0,1fr) 50px 68px}
+.seasonbar{display:flex;align-items:center;gap:8px;padding:0 20px;background:#1b4945;color:#f8f1dc}
+#seasonTitle{margin-right:auto;letter-spacing:2px;font:600 17px "Songti SC",serif}
+.seasonbar button{padding:6px 11px;font-size:14px;background:#316056}
+#progress{color:#253f35;background:#e8ca87}
+.pantry{margin-bottom:14px;border-bottom:1px solid #cecbbb;padding-bottom:11px}
+.pantry p{font-size:13px;margin-top:6px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.counts span{font-size:12px;color:#536454;border-right:1px solid #d9d7c8}
+.counts span:last-child{border:0}
+.counts b{display:block;color:#234d3e;font-size:19px;font-variant-numeric:tabular-nums}
+#reserve{height:6px;background:#e5dfce;border-radius:4px;overflow:hidden}
+#reserve div{height:100%;background:#b67935}
+#swapWorld:not([hidden]){width:100%;background:#eee8d6;padding:7px 9px;margin-top:8px;color:#31564b;font-size:13px}
+#historyTitle,.quarters{font-size:12px;color:#52675a;margin:6px 0}
+#historyBars,.quarters{display:grid;gap:3px;grid-template-columns:repeat(24,1fr)}
+#historyBars span{height:58px;background:linear-gradient(0deg,#337563 var(--n),#eae7da var(--n))}
+#historyBars span.empty{border-bottom:2px solid #a86c35}
+.quarters span{grid-column:span 6;text-align:center}
+#ledger{padding:2px 0 4px}
+#ledger table{font-size:13px;margin-top:6px}
+#ledger tr.active{font-weight:bold;color:#855422}
+#trace,#reason{color:#885625}
+#milestone{position:absolute;top:70px;left:22px;padding:8px 14px;max-width:80%;color:#314531;background:#fff1ccf2;border-radius:6px;font-size:13px;pointer-events:none}
+#milestone:empty{display:none}
+#comparison:not([hidden]){border-top:1px solid #d3d4bf;padding-top:12px}
+@media(max-width:1060px){#seasonTitle{display:none}.seasonbar{justify-content:space-between;padding:0 10px}.seasonbar button{font-size:13px;padding:6px 8px}}
+@media(max-width:800px){
+ .stage{grid-template-rows:min(96vw,55vh) 44px 48px}
+ #milestone{top:43px;left:8px;font-size:11px;padding:5px 7px}
+ #sighting{bottom:49px}
+ .pantry{margin-bottom:10px}
+ .counts{margin:6px 0}
+ .counts b{font-size:16px}
+}

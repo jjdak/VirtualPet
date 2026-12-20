@@ -16,10 +16,10 @@ readonly PROBE_BINARY="${PROBE_ROOT}/probe_model3"
 
 mkdir -p "${PROBE_ROOT}"
 clang++ -std=c++14 \
-  -I"${PROJECT_ROOT}/Live2DRuntime/include" \
+  -I"${PROJECT_ROOT}/legacy/apple/Live2DRuntime/include" \
   -I"${SDK_ROOT}/Core/include" \
-  "${PROJECT_ROOT}/Live2DRuntime/src/PhoebeLive2DRuntime.cpp" \
-  "${PROJECT_ROOT}/Live2DRuntime/tools/probe_model3.cpp" \
+  "${PROJECT_ROOT}/legacy/apple/Live2DRuntime/src/PhoebeLive2DRuntime.cpp" \
+  "${PROJECT_ROOT}/legacy/apple/Live2DRuntime/tools/probe_model3.cpp" \
   "${CORE_LIBRARY}" \
   -o "${PROBE_BINARY}"
 

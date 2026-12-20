@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-20",
   "latestOwnerFeedback": {
-    "date": "2026-12-19",
-    "quote": "再按设计推进 G2，让小岚和其他七名居民在岛上自主觅食、学习和互助，看看能不能根据经历调整路线，保留玩家干预和平行世界对照。",
-    "interpretation": "Observe eight autonomous residents and distinguish learned destination changes from changes forced by terrain. Retain player cues and a synchronized comparison."
+    "date": "2026-12-20",
+    "quote": "重新整理整个项目目录，当前的方向很满意，值得继续探索下去。目前人物的行为或者说思考是后台小模型在计算吗？",
+    "interpretation": "Keep the island direction. Organize the project and explain resident decisions. No change to G3 acceptance, model integration or merge status."
   },
-  "activeTrack": "game-g2",
+  "activeTrack": "game-g3",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -17,18 +17,18 @@
       "Cubism 5.4 Alpha External Application Integration does not expose ArtMesh vertex-coordinate editing, so MCP or GUI automation does not remove the real rigging bottleneck.",
       "A custom canvas automation layer is not economical for one character and must not block the app."
     ],
-    "productDirection": "A quiet small simulation world: observe, intervene, and take over a character; grounded actions and consequences.",
+    "productDirection": "微光纪元 · Observe eight residents, intervene with a cue and compare the consequences against waiting.",
     "legacyAppStatus": "preserved; physical acceptance and cross-device expansion deferred",
     "courtyardRenderer": "Three.js 0.185.1 + three-vrm 3.5.5; independent fixed-camera browser prototype",
-    "learningStatus": "W2 weather-indexed personal and social evidence. Fixed-context probes and autonomous comparison completed locally.",
+    "learningStatus": "G3 uses local rule-based action scores and individual experience in the browser. The E1 model experiment is separate.",
     "authoringDirection": "Original Blender art source unchanged. Godot S2 uses Quaternius Idle/Walk, CMU turn/stop recordings with collision-resolved root motion and bounded foot contact correction.",
     "courtyardAuthoringSoftware": "Blender 5.2.1 LTS, macOS arm64",
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G2-island-residents",
-    "status": "merged_and_tagged",
-    "nextAction": "Plan G3 production, storage, winter and experience controls. Keep W19 paused.",
+    "id": "G3-winter-stores",
+    "status": "local_checks_passed_pending_review",
+    "nextAction": "Review G3 and the project layout before choosing the next scope. Keep W19 paused.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -55,7 +55,7 @@
     "scripts/run_ios_preview.sh passes shell syntax and a full cold build/install/launch/screenshot run on iPhone 17 Simulator; a 4-second post-launch wait avoids capturing the SpriteKit texture-loading placeholder",
     "scripts/run_watch_preview.sh passes shell syntax and a full build/install/launch/screenshot run on Apple Watch SE 3 (40mm) Simulator; the compact title, character, two-line message and 啾比 button remain inside the viewport",
     "macOS arm64 runtime preview launches the private Phoebe artwork and the 叫她一声 action updates mood, message, pose and reaction glyph without a renderer error",
-    "docs/PHYSICAL_ACCEPTANCE.md records the device-specific handoff checklist and keeps unavailable physical destinations explicitly ineligible",
+    "legacy/apple/docs/PHYSICAL_ACCEPTANCE.md records the device-specific handoff checklist and keeps unavailable physical destinations explicitly ineligible",
     "GitHub connector and local git remote both return 404 or no accessible repositories for jjdak/VirtualPet; no remote publish or overwrite was attempted",
     "earlier verification checkpoint passed: iOS UI 6 tests, macOS arm64 VirtualPetTests 11 tests, and watchOS Simulator build on Apple Watch SE 3 (40mm); the current matrix is recorded by the later 2026-08-31 entries below",
     "macOS arm64 VirtualPetTests passes 11 tests after the iOS-only UI orientation setup was made conditional for cross-platform test compilation",
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Start G3 from main and keep G2 independently reproducible."
+    "Start from README.md and game/README.md. Review G3 at /g3.html?seed=13 and its evidence. Discuss G4 before extending."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1179,5 +1179,36 @@
     "mergeCommit": "aa0caf10749f24808b97c89d3d337f8b644f571b",
     "milestoneTag": "game-g2-island-residents-2026-12-20",
     "featureBranchCleaned": true
+  },
+  "gameG3": {
+    "plan": "docs/game/g3/PLAN.md",
+    "planCommit": "3ee6aa3e9e5370adadcd155aa9ead772f0baaf77",
+    "implementationCommit": "ea4619dec4aaea0131eae09ef993cd3e18a0c13b",
+    "progress": "docs/game/g3/PROGRESS.md",
+    "launch": "./game/run.command",
+    "url": "http://127.0.0.1:4214/g3.html?seed=13",
+    "validation": {
+      "nodeTests": 28,
+      "heldOutSeeds": [
+        201,
+        300
+      ],
+      "built": 78,
+      "splitContributions": 69,
+      "alive": 511,
+      "allEight": 14,
+      "distinctSparedFruit": 884,
+      "keptOvernight": 22,
+      "pairedHints": 100,
+      "diverged": 14
+    },
+    "scope": "One year, one shared shed. Voluntary storage increased. Distinct contributions do not establish long-term roles. Collective restraint was not demonstrated.",
+    "ownerAccepted": false
+  },
+  "projectLayout": {
+    "index": "docs/README.md",
+    "architecture": "docs/ARCHITECTURE.md",
+    "legacyApple": "legacy/apple/README.md",
+    "progress": "docs/archive/layout-2026-12-20/PROGRESS.md"
   }
 }
