@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二个春天 · 微光纪元</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/generations.css">
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#264c43" d="M0 0h44v44H0z"/><path d="M8 34h28M12 30l20 7M32 30l-20 7" stroke="#e1bd82" stroke-width="3"/><path fill="#ed8849" d="M20 5l9 14 3-5q6 17-10 17T14 12l3 6Z"/><path fill="#ffdf85" d="M22 16q-11 15 0 15t0-15"/></svg>
+ <div><small>微光纪元　/　G4</small><h1>第二个春天</h1></div></div>
+ <div class="tools">
+ <form id="new"><label>岛屿 <input id="seed" type="number" required min="0" max="4294967295" value="14"></label><button>新世界</button></form>
+ <button id="save">存档</button><button id="load">读档</button>
+ <details><summary>更多</summary><div><button id="export">导出存档</button><button id="import">导入存档</button><input type="file" id="file" accept=".json" hidden><a href="g3.html?seed=13">回到 G3</a></div></details>
+ </div>
+</header>
+<main>
+ <section class="board">
+  <div class="island">
+   <canvas id="map" aria-label="可拖动和缩放的小岛，点击居民或果地"></canvas>
+   <div id="date"></div>
+   <div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
+   <div id="camera"><button id="watch">跟随</button><button id="camp">火塘</button><button id="full">全岛</button></div>
+   <span id="clock"></span>
+  </div>
+  <div class="transport">
+   <button id="play" class="solid">▶ 运行</button>
+   <select id="speed" aria-label="运行速度"><option value="2">漫步</option><option value="24">快进</option><option value="160">逐日</option><option value="960">逐季</option></select>
+   <button data-step="1">一步</button><button data-step="160">一天</button><button data-step="3840">一年</button><button data-step="38400">十年</button>
+   <button id="lesson">下一次传承 ↗</button>
+  </div>
+ </section>
+ <aside>
+  <div class="row"><h2>营地里的人</h2><b id="count"></b></div>
+  <div id="roster"></div>
+  <div id="profile"></div>
+  <div class="hint">
+   <div class="row"><label for="site" id="target">给一束光</label><small>每季一次</small></div>
+   <div class="row"><select id="site" aria-label="引光地点"></select><button id="light" class="solid">✦ 引光</button></div>
+   <p id="tip"></p>
+  </div>
+ </aside>
+ <section class="lineage paper">
+  <div class="row"><h2>两条时间线</h2><button id="rewind">回到引光前</button></div>
+  <div class="arms"><button id="main">当前世界</button><button id="other">等待世界</button></div>
+  <p id="compare"></p><button id="first" class="link" hidden>回看第一次分歧 ↗</button><div id="peopleDiff"></div>
+ </section>
+ <div class="notice" role="status"><span id="status">正在点燃火塘…</span><button id="present" hidden>返回现在</button></div>
+ <section class="paper yearbook">
+  <div class="row"><h2>岛屿年鉴</h2><small>点击年份可回看</small></div>
+  <div id="annual"></div>
+  <details><summary>按姓名查找往代居民</summary><div id="kin"></div></details>
+ </section>
+ <section class="paper journal">
+  <div class="row"><h2>炉边记事</h2><small>最近的出生、传授与离别</small></div>
+  <div id="events"></div>
+ </section>
+</main>
+<footer>一年 24 天 · 幼儿在营地长大，五岁开始采集。传授只影响最初几次选路。人口归零时，这条时间线结束。<br>默认由本机规则运行，存档保留岛号、时刻和命令。地图果量来自居民的上次目击。</footer>
+<script type="module" src="web/generations.mjs"></script>
+</body></html>

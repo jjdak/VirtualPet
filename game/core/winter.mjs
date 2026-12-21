@@ -11,13 +11,16 @@ export function winter(w,{memory=true,fixed=0,penalty=true,omit=null}={}) {
     wood:[4,4,4],grown:0,stock:0,work:0,consumed:0,drops:{},built:0,communal:0,
     firstDeposit:null,firstSpare:null,lastSpare:null,firstTimber:null,firstWork:null,
     pending:Array(6).fill(null),saved:0,taken:0,draws:0,blocked:0,peak:0,days:[]}
-  for(const p of w.residents) p.job={
+  for(const p of w.residents) equip(p)
+  return w
+}
+export function equip(p){
+  p.job={
     wood:0,known:[],source:0,attempts:0,timber:0,labor:0,visits:0,
     deposits:0,draws:0,post:0,refused:0,storeTries:0,storeFlips:0,workFlips:0,
     chances:0,spared:0,restraintFlips:0,protected:0,taken:0,
     outcomes:[{n:0,sum:0},{n:0,sum:0}],trials:Array(6).fill(null),last:null,
     lastStore:null,lastWork:null,lastFruit:null,offered:false,retryAfter:0}
-  return w
 }
 export function dawn(w){
   const s=w.winter
@@ -78,7 +81,7 @@ export function checkWood(w){
 export function actions({assign,roll,walk,route,note,home}){
   // Record the same opportunity twice, with and without learned evidence.
   function consider(w,p,kind,base,experience,domain,n) {
-    const draw=roll(w.map.seed,domain,p.id,n)%100
+    const draw=roll(w.map.seed,domain,p.uid??p.id,n)%100
     const bonus=w.winter.memory && kind!==w.winter.omit?experience:0
     const yes=draw<base+bonus
     const changed=yes!==(draw<base)
@@ -195,7 +198,7 @@ export function actions({assign,roll,walk,route,note,home}){
         }else{
           const choices=j.known.filter(i=>route(w,p.pos,w.map.wood[i]).length)
           if(!choices.length)return false
-          j.source=choices[roll(w.map.seed,43,p.id,++j.attempts)%choices.length]
+          j.source=choices[roll(w.map.seed,43,p.uid??p.id,++j.attempts)%choices.length]
           assign(p,'wood',w.map.wood[j.source])
           p.wait=6
         }

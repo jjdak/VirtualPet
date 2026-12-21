@@ -1,24 +1,25 @@
 # 微光纪元 · VirtualPet
 
-八名居民在一座四季变化的小岛上找食物、分享、建粮棚。你可以一直看着，也可以给一个人一束光，再回到同一刻看看等待会怎样。
+从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
-## 从第一场雪之前开始
+## 先看第二个春天
 
-在仓库根目录运行 `./game/run.command`，用浏览器打开 [13 号岛](http://127.0.0.1:4214/g3.html?seed=13)。只需要 Python 3 和现代浏览器。
+运行 `./game/run.command`，打开 [G4 · 14 号岛](http://127.0.0.1:4214/g4.html?seed=14)。默认只使用本机规则，无需模型。
 
-1. 日暮时选小岚和绯果，点「引光」并确认。
-2. 连点两次「下一件事」，看谁留下最后一颗果子，谁又摘走了它。
-3. 跳到入冬前，切换「引光」与「等待」，比较公粮与建仓贡献。再到年末，看看多存的粮有没有改变结局。
+- **一次提醒。** 给小岚引光去绯果，点「下一次传承」，查看安澄从谁那里学到选路。切到等待世界比较不同的后代。
+- **几十年后。** 重新开始，不引光，点三次「十年」，再点「下一次传承」。展开禾禾的传授记录，点阿栗的名字。
 
-[试玩与存档](game/README.md) · [居民如何做决定](docs/ARCHITECTURE.md) · [G3 结果](docs/game/g3/PROGRESS.md) · [下一步](ROADMAP.md)
+[试玩与存档](game/README.md) · [G4 结果](docs/game/g4/PROGRESS.md) · [接入模型](docs/game/g4/PROVIDERS.md) · [G4～G7 演化路线](ROADMAP.md)
 
-![13 号岛入冬前的粮棚和账本](docs/game/g3/review/autumn.png)
+![第 36 年，禾禾用上上一代的经验](docs/game/g4/review/legacy.png)
+
+[旧版 G3 · 第一场雪之前](http://127.0.0.1:4214/g3.html?seed=13)保留原有的单年越冬与账本。[G3 记录](docs/game/g3/PROGRESS.md)
 
 ## 项目入口
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
-| 继续做岛屿游戏 | [game/](game/README.md) · [G0–G3 设计与证据](docs/README.md) |
+| 继续做岛屿游戏 | [game/](game/README.md) · [G0–G4 设计与证据](docs/README.md) |
 | 看一条线索如何改变选择 | [W1–W18 实时小世界](living_world/README.md) |
 | 复现实验或查找小模型对照 | [E1–E6 行为实验](experiments/README.md) |
 | 回看庭院、美术和旧应用 | [Godot](sim/README.md) · [Blender](blender/README.md) · [浏览器庭院](courtyard/README.md) · [Apple 原型](legacy/apple/README.md) |

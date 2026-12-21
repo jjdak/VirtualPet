@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "latestOwnerFeedback": {
     "date": "2026-12-21",
-    "quote": "让居民根据过去的经历学会权衡时间成本和生存风险，预判能否在下一餐前带回食物，看看能不能减少漏餐、提高生存率。和原有机制做对照，保留玩家干预和平行世界。",
-    "interpretation": "Compare learned time costs with personal evidence and meal learning, keeping intervention and replay."
+    "quote": "重新制定 G4～G7 的演化路线图，开始推进 G4，让世界能够持续跨年运行，加入人口生命周期和代际传承。不要预设剧情，保留玩家干预和平行世界对照。本地模型可能会换成在线其他模型，做好通用接口。",
+    "interpretation": "Start a multi-year G4 with births, deaths, learned traditions, optional interchangeable providers and paired timelines."
   },
-  "activeTrack": "game-g3",
+  "activeTrack": "game-g4",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -17,18 +17,18 @@
       "Cubism 5.4 Alpha External Application Integration does not expose ArtMesh vertex-coordinate editing, so MCP or GUI automation does not remove the real rigging bottleneck.",
       "A custom canvas automation layer is not economical for one character and must not block the app."
     ],
-    "productDirection": "微光纪元 · Observe eight residents, intervene with a cue and compare the consequences against waiting.",
+    "productDirection": "微光纪元 · Observe a living island across generations and compare one intervention against waiting.",
     "legacyAppStatus": "preserved; physical acceptance and cross-device expansion deferred",
     "courtyardRenderer": "Three.js 0.185.1 + three-vrm 3.5.5; independent fixed-camera browser prototype",
-    "learningStatus": "G3 uses local rule-based action scores and individual experience in the browser. The E1 model experiment is separate.",
+    "learningStatus": "G4 uses personal experience and fading lessons. Optional bounded host-side proposals can come from a local function or compatible HTTP service.",
     "authoringDirection": "Original Blender art source unchanged. Godot S2 uses Quaternius Idle/Walk, CMU turn/stop recordings with collision-resolved root motion and bounded foot contact correction.",
     "courtyardAuthoringSoftware": "Blender 5.2.1 LTS, macOS arm64",
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G3-winter-stores",
-    "status": "merged_and_tagged",
-    "nextAction": "Review consecutive hunger and shared meals, including who else goes hungry after a route change.",
+    "id": "G4-generations",
+    "status": "pending_review",
+    "nextAction": "Inspect demography, kinship and care bottlenecks before G5. Preserve independent paired timelines and a rule-only default.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/meal-deadline/PROGRESS.md and run experiments/meal_deadline/run.command. Compare residents 0 and 6 on 3301 after the day 12 hint. Keep G3 independent and G4 and W19 paused."
+    "Read docs/game/g4/PROGRESS.md, docs/game/g4/PROVIDERS.md and ROADMAP.md. Run game/run.command and open g4.html?seed=14. Inspect the third generation and long-run loss of descendants. Keep W19 and the legacy apps paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1419,7 +1419,7 @@
     "results": "experiments/meal_deadline/results/v1/summary.json",
     "base": "c2cd5f1f6f0265d1e2094bbfd72d4b6a5a849aae",
     "experimentCommit": "707a009b9096fc9547cc9427006cfa299d5b5f48",
-    "status": "experimental_runner_pending_review",
+    "status": "merged_experiment",
     "seeds": [
       3301,
       3302,
@@ -1446,6 +1446,21 @@
     "limits": "One new model island. Lower errors but no survival gain. 1250 forecasts violated return <= pickup. Separate 40-island non-model control and 40-island correction.",
     "localChecks": "77 Node, 2 Python, five Chromium widths, live MLX and archive rebuild",
     "inGame": false,
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/49",
+    "mergeCommit": "dafe2699a65745d024778f9039d4941b4c40997d",
+    "featureBranchCleaned": true
+  },
+  "gameG4": {
+    "plan": "docs/game/g4/PLAN.md",
+    "progress": "docs/game/g4/PROGRESS.md",
+    "study": "docs/game/g4/study.json",
+    "providers": "docs/game/g4/PROVIDERS.md",
+    "entry": "game/g4.html?seed=14",
+    "implementation": "159ca96e1c11516ec9ca269efc556010d7a56fd9",
+    "status": "pending_review",
+    "localChecks": "87 Node, 2 Python, G2/G3/G4 Chromium regression, offline replay and loopback provider",
+    "limits": "7/20 islands reached generation three. No population advantage. No externally hosted model tested.",
     "ownerAccepted": false
   }
 }

@@ -14,7 +14,7 @@ export function route(w,from,to) {
 }
 
 // Random choices are addressed by event, never by drawing order or branch.
-function roll(seed,domain,id,n) {
+export function roll(seed,domain,id,n) {
   let a=seed ^ Math.imul(domain,0x9e3779b1) ^ Math.imul(id+1,0x7f4a7c15) ^ Math.imul(n+1,0x165667b1)
   a=Math.imul(a^a>>>16,0x7feb352d)
   a=Math.imul(a^a>>>15,0x846ca68b)
@@ -26,7 +26,7 @@ function note(w,type,who,extra={}) {
   if(w.events.length>100)w.events.shift()
   return e
 }
-function person(seed,id,pos) {
+export function person(seed,id,pos) {
   const trait=k=>roll(seed,1,id,k)%101
   return {id,pos,alive:true,bag:2,miss:0,meals:0,missed:0,received:0,given:0,picked:0,delivered:0,
     curiosity:trait(1),patience:trait(2),generosity:trait(3),skill:3+trait(4)%2,sight:4+trait(5)%2,
@@ -103,7 +103,7 @@ export function rank(w,p) {
     const prior=w.learn && r.tries?Math.round(100*(1+r.hits)/(2+r.tries)):50
     const risk=!p.bag && steps+p.skill>80-(w.tick-1)%80?40:0
     const observed=fresh?Math.min(12,r.stock*4):0
-    const interest=roll(w.map.seed,3+i,p.id,p.choices)% (3+Math.floor(p.curiosity/8))
+    const interest=roll(w.map.seed,3+i,p.uid??p.id,p.choices)% (3+Math.floor(p.curiosity/8))
     const base=50-steps+observed+interest-risk+(hint?12:0)
     rows.push({site:i,steps,base,score:base+prior-50,learned:prior-50,tries:r.tries,hits:r.hits,
       observed,source:r.source,seen:r.seen,risk,interest,hint})
@@ -119,7 +119,7 @@ function choose(w,p,adjustRoute) {
   const best=rows.slice().sort((a,b)=>b.score-a.score||a.site-b.site)[0]
   const neutral=rows.slice().sort((a,b)=>b.base-a.base||a.site-b.site)[0]
   const explore=!best || (rows.length<6 && p.bag>0 && p.scouts<12 &&
-    roll(w.map.seed,5,p.id,p.choices)%100<p.curiosity/6)
+    roll(w.map.seed,5,p.uid??p.id,p.choices)%100<p.curiosity/6)
   p.choices++
   if(p.hint){
     p.glow={site:p.hint.site,tick:w.tick,result:!explore && best.site===p.hint.site?'accept':'decline'}
@@ -133,12 +133,13 @@ function choose(w,p,adjustRoute) {
       p.wait=DAY-(w.tick-1)%DAY
       return
     }
-    const idx=(roll(w.map.seed,6,p.id,0)+p.scouts*5)%w.explore.length
+    const idx=(roll(w.map.seed,6,p.uid??p.id,0)+p.scouts*5)%w.explore.length
     p.scouts++
     assign(p,'explore',w.explore[idx])
     return
   }
   p.site=best.site
+  if(w.life&&p.outings.length>=32)p.outings.shift()
   p.outings.push({tick:w.tick,site:p.site,got:null})
   p.last={tick:w.tick,n:p.choices,site:p.site,neutral:neutral.site,rows}
   if(p.site!==neutral.site){
@@ -188,13 +189,13 @@ function arrival(w,p) {
   }
 }
 function order(w,a,b,domain){
-  return b.miss-a.miss || roll(w.map.seed,domain,a.id,w.tick)-roll(w.map.seed,domain,b.id,w.tick) || a.id-b.id
+  return b.miss-a.miss || roll(w.map.seed,domain,a.uid??a.id,w.tick)-roll(w.map.seed,domain,b.uid??b.id,w.tick) || a.id-b.id
 }
 function share(w,live,shareBias) {
   const busy=new Set()
   for(const q of live.filter(p=>!p.bag).sort((a,b)=>order(w,a,b,7))){
     const donors=live.filter(p=>!busy.has(p.id) && p.bag>=2 && distance(p.pos,q.pos)<=1 &&
-      p.generosity+(shareBias?.[p.id]??0)+Math.min(25,p.bonds[q.id]*8)+q.miss*20>=roll(w.map.seed,8+p.id,q.id,Math.floor(w.tick/16))%130)
+      p.generosity+(shareBias?.[p.id]??0)+Math.min(25,p.bonds[q.id]*8)+q.miss*20>=roll(w.map.seed,8+(p.uid??p.id),q.uid??q.id,Math.floor(w.tick/16))%130)
     if(!donors.length)continue
     const p=donors.sort((a,b)=>order(w,a,b,9))[0]
     p.bag--;q.bag++;p.given++;q.received++;w.shares++
@@ -220,6 +221,7 @@ function harvest(w,p) {
 }
 function meal(w,live) {
   for(const p of live.sort((a,b)=>order(w,a,b,10))){
+    if(p.age<12 && w.tick%DAY!==0)continue
     if(p.bag) p.bag--
     else if(distance(p.pos,w.map.camp)<=1 && w.basket){
       w.basket--
@@ -239,7 +241,7 @@ function meal(w,live) {
 }
 export function checkFood(w) {
   const total=w.stock.reduce((a,b)=>a+b,0)+w.basket+w.eaten+w.residents.reduce((n,p)=>n+p.bag,0)
-  if(total!==16+w.grown || w.basket<0 || w.basket>capacity(w) || w.stock.some(n=>n<0||n>10)
+  if(total!==16+w.grown-(w.life?.lost??0) || w.basket<0 || w.basket>capacity(w) || w.stock.some(n=>n<0||n>10)
       || w.residents.some(p=>p.bag<0||p.bag>4))throw Error('食物收支异常 · '+w.tick)
 }
 
@@ -269,7 +271,7 @@ export function step(w,shareBias,adjustRoute) {
   const busy=share(w,live,shareBias)
   const picking=[]
   for(const p of live.slice().sort((a,b)=>order(w,a,b,12))){
-    if(busy.has(p.id))continue
+    if(busy.has(p.id)||p.age<5)continue
     if(w.winter){
       if(production.job(w,p))continue
     }else if(p.pos===w.map.camp && p.bag>=3 && w.basket<24){
@@ -285,7 +287,7 @@ export function step(w,shareBias,adjustRoute) {
   }
   for(const p of picking.sort((a,b)=>order(w,a,b,11))) harvest(w,p)
   if(w.tick%80===0)meal(w,live)
-  w.end=w.tick===YEAR || !live.some(p=>p.alive)
+  w.end=(!w.life&&w.tick===YEAR) || !live.some(p=>p.alive)
   checkFood(w)
   if(w.winter){checkWood(w);closeDay(w)}
 }
