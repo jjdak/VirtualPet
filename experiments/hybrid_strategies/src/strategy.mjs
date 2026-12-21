@@ -1,16 +1,15 @@
 import {DAY,dayOf} from '../../../game/core/residents.mjs'
 
 export const gates=[4,10,16],seeds=[3301,3302,3303]
-export const actions=['分享','近路','熟路','新路','鲜果','果0至果5中的一个编号']
-const conditions=['总是','空袋','有粮','余粮','挨饿','冬季','非冬']
+export const actions=['分享','近路','熟路','新路','鲜果','果0','果1','果2','果3','果4','果5']
+export const conditions=['总是','空袋','有粮','余粮','挨饿','冬季','非冬']
+export const reflect='你在岛上生活。只根据个人记录简短回顾一件事，自拟一条未来多天可执行的目标，必要时修正旧计划。可以调整果地偏好与分粮意愿。不要捏造事实。只输出含回顾和目标两个字符串的JSON对象，每项限15字。'
 export const menu=reverse=>
-  '你是一名岛民，独立反思亲历，给接下来多天拟定或调整一个可执行的目标。旧计划可改、可留、可放弃。不要编造事实。'+
-  '只输出一行：回顾|目标|条件:动作:权重,条件:动作:权重。回顾和目标各不超过20字。末段写1至3条规则或写无。'+
-  '条件只能写'+conditions.join('、')+'。有粮指至少1份，余粮至少2份，挨饿指上餐没吃。'+
-  '动作只能写'+(reverse?actions.slice().reverse():actions).join('、')+'。'+
-  '分享是有至少2份时给空袋邻居；近路指最近，熟路指曾采到，新路指未尝试，鲜果指当天看见有果，果加数字指定已知果地。'+
-  '权重是-30到30的非零整数，正数鼓励，负数抑制，条件满足时叠加。不加解释。'
-
+  '将你刚写的目标转换成0至3条规则，输出JSON三元组的数组，每条是[条件,动作,权重]。可用空数组。'+
+  '条件：'+conditions.join('、')+'。有粮指至少1份，余粮至少2份，挨饿指上餐没吃。'+
+  '动作：'+(reverse?actions.slice().reverse():actions).join('、')+'。'+
+  '分享是有至少2份时给空袋邻居，近路指最近，熟路指曾采到，新路指未尝试，鲜果指当天看见有果，果加数字指定已知果地。'+
+  '权重可选正负10、20或30。正数鼓励，负数抑制，条件满足时叠加。'
 export function snapshot(s,id){
   const p=s.w.residents[id]
   return [p.meals,p.missed,p.given,p.received,p.picked,p.delivered,p.visits]
@@ -33,25 +32,26 @@ export function facts(s,id,start,prev){
 
 export function question(day,info,old,mode='main'){
   const prior=old?.valid?old.goal+'，'+old.key:'无'
-  return {system:menu(mode==='order'),user:'今天第'+day+'天，第19天入冬。旧计划：'+prior+'。'+
+  return {system:menu(mode==='order'),reflect,conditions,actions:actions.slice(0,5).concat(info.sites.map(i=>'果'+i)),user:'今天第'+day+'天，当前是'+({4:'春天',10:'夏天',16:'秋天'})[day]+'。旧计划：'+prior+'。'+
     (mode==='blind'?'个人经历已隐藏。已知果地：'+info.sites.map(i=>'果'+i).join('、')+'。':info.text)}
 }
 
 export function parse(reply,sites){
   const invalid=reason=>({valid:false,reason,rules:[],key:'无'})
   if(reply.finish!=='stop')return invalid('未完成')
-  const parts=reply.raw.normalize('NFKC').trim().split('|').map(s=>s.trim())
-  if(parts.length!==3||parts.slice(0,2).some(x=>!x||x.length>45||/[\r\n<>]/.test(x)))return invalid('格式')
-  const [reflection,goal,body]=parts
-  const clauses=body==='无'?[]:body.split(/[,;、]/)
-  if(clauses.length>3)return invalid('过多规则')
+  let value
+  try{value=JSON.parse(reply.raw)}catch{return invalid('格式')}
+  if(!value||typeof value!=='object'||Object.keys(value).length!==3)return invalid('字段')
+  const {回顾:reflection,目标:goal,规则:clauses}=value
+  if([reflection,goal].some(x=>typeof x!=='string'||!x.trim()||x.length>40||/[<>]/.test(x)))return invalid('文字')
+  if(!Array.isArray(clauses)||clauses.length>3)return invalid('规则数量')
   const rules=[]
-  for(const clause of clauses){
-    const fields=clause.split(':').map(x=>x.trim())
-    const [when,action,n]=fields
-    if(fields.length!==3||!conditions.includes(when)||!actions.slice(0,-1).includes(action)&&!sites.some(i=>'果'+i===action)||
-      !/^[+-]?[1-9]\d?$/.test(n)||Math.abs(+n)>30||rules.some(r=>r.when===when&&r.action===action))return invalid('未知条件、动作或权重')
-    rules.push({when,action,weight:+n})
+  for(const item of clauses){
+    if(!Array.isArray(item)||item.length!==3)return invalid('格式')
+    const [when,action,n]=item
+    if(!conditions.includes(when)||(!actions.slice(0,5).includes(action)&&!sites.some(i=>'果'+i===action))||
+      !Number.isInteger(n)||![10,20,30].includes(Math.abs(n))||rules.some(r=>r.when===when&&r.action===action))return invalid('未知条件、动作或权重')
+    rules.push({when,action,weight:n})
   }
   const key=rules.map(r=>[r.when,r.action,r.weight].join(':')).sort().join(',')||'无'
   return {valid:true,reflection,goal,rules,key}

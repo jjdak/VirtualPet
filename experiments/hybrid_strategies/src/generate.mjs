@@ -2,8 +2,9 @@ import {spawn} from 'node:child_process'
 import {createInterface} from 'node:readline'
 import {openSync,closeSync,writeSync} from 'node:fs'
 import {fileURLToPath,pathToFileURL} from 'node:url'
-import {isDeepStrictEqual} from 'node:util'
-import {seeds,menu} from './strategy.mjs'
+import {createHash} from 'node:crypto'
+const digest=input=>createHash('sha256').update(JSON.stringify(input)).digest('hex')
+import {seeds,menu,reflect} from './strategy.mjs'
 import {island} from './island.mjs'
 
 export async function worker(fn){
@@ -30,7 +31,7 @@ export function replay(rows){
   if(map.size!==rows.length)throw Error('重复记录')
   return (key,input)=>{
     const row=map.get(key)
-    if(!row||row.user!==input.user||!isDeepStrictEqual(input.system,menu(key.endsWith('/order'))))throw Error('提案现场不一致 '+key)
+    if(!row||row.user!==input.user||row.digest!==digest(input))throw Error('提案现场不一致 '+key)
     return row.reply
   }
 }
@@ -39,11 +40,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const save=row=>writeSync(fd,JSON.stringify(row)+'\n')
   try{
     await worker(async (meta,ask)=>{
-      save({meta,system:menu(false),reverse:menu(true)})
+      save({meta,reflect,system:menu(false),reverse:menu(true)})
       let i=0
       for(const seed of seeds)await island(seed,'C',async(key,input)=>{
         const reply=await ask(input)
-        save({key,user:input.user,reply})
+        save({key,user:input.user,digest:digest(input),reply})
         console.log(++i,key,reply.ms,reply.finish)
         return reply
       },{probes:true})
