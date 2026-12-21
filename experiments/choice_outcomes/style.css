@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--forest:#234f41;--line:#dbd8c6;--paper:#fffdf6;--copper:#9b4b28}
+body{margin:0;background:#f5f3ea;color:#253c34;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+.banner,main{width:min(100% - 42px,990px);margin:auto}
+header{background:linear-gradient(#e4eadb,#f8e4bb);border-bottom:4px solid #426655;overflow:hidden}
+.banner{position:relative;display:flex;align-items:center;height:188px}
+svg{height:100%;position:absolute;right:-4%}
+.headline{position:relative;z-index:1}
+small{color:var(--forest);font-size:13px;font-weight:650;letter-spacing:.1em}
+h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0;letter-spacing:.04em}
+h1{font-size:clamp(32px,4.6vw,47px);line-height:1.45;margin:6px 0}
+h2{font-size:23px}
+h3{font-size:30px;margin:6px 0}
+p{margin:4px 0;color:#53655a}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:38px;max-width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:5px 13px;font-size:14px}
+button:hover,select:hover{border-color:var(--forest)}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],#run{color:white;background:var(--forest);border-color:var(--forest)}
+nav,.controls,.row,#days,#records{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+nav{margin:22px 0 14px}
+nav button{border-radius:24px;flex:auto}
+.controls{padding:15px 18px 18px;background:#e9eadc;border-radius:15px;align-items:end;gap:12px}
+label{display:grid;gap:4px;flex:1 1 auto;color:#475d52;font-size:13px;font-weight:550}
+select{font-weight:500}
+#run{background:#99522d;border-color:#99522d;padding-inline:24px}
+#status{font-size:13px;margin:8px 2px 22px}
+.row{justify-content:space-between}
+#days,#records{gap:5px}
+#note,#intro{font-size:14px;margin:6px 0 14px}
+#worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,#journal{padding:19px 24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;position:relative}
+article{border-top:4px solid #608877}
+article.cue{border-top-color:#c08749}
+.cue small,.cue .bias{color:var(--copper)}
+.bias{position:absolute;right:24px;top:22px;font-size:15px;color:var(--forest)}
+article p{font-size:14px}
+#journal{margin:16px 0 20px}
+#records button{font-size:13px}
+#detail{margin-top:14px;padding:16px;border-radius:10px;background:#f0f2e7}
+#detail p{font-size:14px}
+.opposite{color:#865029}
+#minus{border-top:1px solid #d4daca;padding-top:8px;margin-top:9px}
+footer{color:#677468;font-size:13px;text-align:center;padding:0 0 36px}
+@media(max-width:780px){
+ svg{height:75%;bottom:0;right:-10%}
+ .banner{height:165px}
+ .controls{display:grid;grid-template-columns:1fr 1fr}
+ #run{grid-column:span 2}
+ .headline p{max-width:220px}
+ article,#journal{padding:16px}
+ .bias{right:14px;top:18px}
+}
+@media(max-width:600px){
+ .banner,main{width:calc(100% - 26px)}
+ .banner{height:182px;align-items:start;padding-top:16px}
+ .headline p{font-size:13px;max-width:165px}
+ svg{height:auto;width:80%;right:-14%}
+ nav{gap:5px;margin-top:14px}
+ nav button{padding:4px 8px;font-size:12px}
+ #worlds{gap:7px}
+ article{padding:11px 9px}
+ article p,small{font-size:12px}
+ .bias{position:static;font-size:13px}
+ h2{font-size:20px}
+ h3{font-size:23px;line-height:1.35}
+ #days{width:100%}
+ #days button{flex:1;padding-inline:6px}
+ #journal{padding:13px}
+ #detail{padding:10px}
+ select{padding-inline:6px}
+ .controls{padding:10px;gap:7px}
+}

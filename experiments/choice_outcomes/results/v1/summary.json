@@ -1,0 +1,529 @@
+{
+  "blocks": [
+    {
+      "first": 3001,
+      "islands": 100,
+      "noCue": 0,
+      "residents": 800,
+      "withoutOpportunity": 63,
+      "alive": 491,
+      "windows": 4208,
+      "switchedWindows": 1,
+      "opportunities": 7994,
+      "flips": 1,
+      "flipPeople": 1,
+      "fresh": 5469,
+      "freshFlips": 1,
+      "records": 2329,
+      "completed": 2326,
+      "gave": 935,
+      "returned": 36,
+      "contrasting": 260,
+      "days": [
+        {
+          "day": 6,
+          "n": 800,
+          "positive": 4,
+          "negative": 6,
+          "total": -4,
+          "guest": 0
+        },
+        {
+          "day": 12,
+          "n": 800,
+          "positive": 26,
+          "negative": 22,
+          "total": -1,
+          "guest": 2
+        },
+        {
+          "day": 18,
+          "n": 800,
+          "positive": 42,
+          "negative": 38,
+          "total": -7,
+          "guest": 2
+        },
+        {
+          "day": 24,
+          "n": 491,
+          "positive": 34,
+          "negative": 44,
+          "total": -34,
+          "guest": 2
+        }
+      ],
+      "from12": {
+        "initial": 34,
+        "same": 33,
+        "lost": 1,
+        "reversed": 0,
+        "withNew": 31,
+        "sameWithNew": 30,
+        "disjointSame": 0,
+        "disjointOpposite": 1,
+        "changedGuestInitially": 2,
+        "repeatedGuest": 2
+      },
+      "from18": {
+        "initial": 52,
+        "same": 50,
+        "lost": 1,
+        "reversed": 1,
+        "withNew": 2,
+        "sameWithNew": 2,
+        "disjointSame": 0,
+        "disjointOpposite": 0,
+        "changedGuestInitially": 2,
+        "repeatedGuest": 2
+      },
+      "robust": 0,
+      "guestGive": 2,
+      "guestKeep": 0,
+      "firstAudit": {
+        "n": 737,
+        "actuallyGave": 303,
+        "give": {
+          "fed": 2110,
+          "returned": 23,
+          "saw": 720,
+          "sawFed": 696,
+          "later": 19
+        },
+        "keep": {
+          "fed": 2134,
+          "returned": 18,
+          "saw": 738,
+          "sawFed": 704,
+          "later": 264
+        },
+        "better": 8,
+        "worse": 32,
+        "tie": 697,
+        "preferredBetter": 0,
+        "preferredWorse": 0,
+        "preferGive": 0
+      },
+      "laterAudit": {
+        "n": 64,
+        "actuallyGave": 27,
+        "give": {
+          "fed": 187,
+          "returned": 1,
+          "saw": 59,
+          "sawFed": 58,
+          "later": 1
+        },
+        "keep": {
+          "fed": 189,
+          "returned": 1,
+          "saw": 48,
+          "sawFed": 47,
+          "later": 18
+        },
+        "better": 1,
+        "worse": 3,
+        "tie": 60,
+        "preferredBetter": 1,
+        "preferredWorse": 3,
+        "preferGive": 39
+      },
+      "shuffled": {
+        "active": [
+          77,
+          78,
+          80
+        ],
+        "changes": [
+          0,
+          1,
+          2
+        ],
+        "positive": [
+          34,
+          42,
+          49
+        ],
+        "total": [
+          -27,
+          1,
+          25
+        ]
+      },
+      "cue": {
+        "n": 472,
+        "scores": 23,
+        "guests": 0,
+        "given": 47
+      },
+      "others": {
+        "n": 410,
+        "scores": 18,
+        "guests": 0,
+        "given": 38
+      },
+      "baseline": {
+        "given": 2087,
+        "missed": 5416,
+        "alive": 489,
+        "peopleChanged": 7
+      },
+      "learned": {
+        "given": 2090,
+        "missed": 5424,
+        "alive": 491
+      },
+      "digest": "dc52671a3a0602ce13c046715b5b1ee7669443cd5d5eccdbbf25df18224d8653"
+    },
+    {
+      "first": 3101,
+      "islands": 100,
+      "noCue": 0,
+      "residents": 800,
+      "withoutOpportunity": 67,
+      "alive": 495,
+      "windows": 4204,
+      "switchedWindows": 3,
+      "opportunities": 7957,
+      "flips": 14,
+      "flipPeople": 3,
+      "fresh": 5523,
+      "freshFlips": 1,
+      "records": 2293,
+      "completed": 2285,
+      "gave": 945,
+      "returned": 37,
+      "contrasting": 296,
+      "days": [
+        {
+          "day": 6,
+          "n": 800,
+          "positive": 5,
+          "negative": 2,
+          "total": 5,
+          "guest": 0
+        },
+        {
+          "day": 12,
+          "n": 800,
+          "positive": 22,
+          "negative": 23,
+          "total": -5,
+          "guest": 0
+        },
+        {
+          "day": 18,
+          "n": 800,
+          "positive": 36,
+          "negative": 36,
+          "total": -8,
+          "guest": 1
+        },
+        {
+          "day": 24,
+          "n": 495,
+          "positive": 39,
+          "negative": 36,
+          "total": -16,
+          "guest": 1
+        }
+      ],
+      "from12": {
+        "initial": 33,
+        "same": 32,
+        "lost": 1,
+        "reversed": 0,
+        "withNew": 30,
+        "sameWithNew": 29,
+        "disjointSame": 2,
+        "disjointOpposite": 0,
+        "changedGuestInitially": 0,
+        "repeatedGuest": 0
+      },
+      "from18": {
+        "initial": 52,
+        "same": 52,
+        "lost": 0,
+        "reversed": 0,
+        "withNew": 4,
+        "sameWithNew": 4,
+        "disjointSame": 0,
+        "disjointOpposite": 0,
+        "changedGuestInitially": 1,
+        "repeatedGuest": 1
+      },
+      "robust": 0,
+      "guestGive": 0,
+      "guestKeep": 1,
+      "firstAudit": {
+        "n": 733,
+        "actuallyGave": 300,
+        "give": {
+          "fed": 2103,
+          "returned": 12,
+          "saw": 655,
+          "sawFed": 635,
+          "later": 26
+        },
+        "keep": {
+          "fed": 2129,
+          "returned": 11,
+          "saw": 662,
+          "sawFed": 631,
+          "later": 274
+        },
+        "better": 4,
+        "worse": 30,
+        "tie": 699,
+        "preferredBetter": 0,
+        "preferredWorse": 0,
+        "preferGive": 0
+      },
+      "laterAudit": {
+        "n": 60,
+        "actuallyGave": 23,
+        "give": {
+          "fed": 173,
+          "returned": 1,
+          "saw": 48,
+          "sawFed": 44,
+          "later": 5
+        },
+        "keep": {
+          "fed": 172,
+          "returned": 0,
+          "saw": 48,
+          "sawFed": 45,
+          "later": 26
+        },
+        "better": 3,
+        "worse": 2,
+        "tie": 55,
+        "preferredBetter": 1,
+        "preferredWorse": 4,
+        "preferGive": 31
+      },
+      "shuffled": {
+        "active": [
+          74,
+          75,
+          77
+        ],
+        "changes": [
+          0,
+          0,
+          1
+        ],
+        "positive": [
+          35,
+          42,
+          49
+        ],
+        "total": [
+          -24,
+          -1,
+          22
+        ]
+      },
+      "cue": {
+        "n": 475,
+        "scores": 18,
+        "guests": 0,
+        "given": 41
+      },
+      "others": {
+        "n": 423,
+        "scores": 18,
+        "guests": 0,
+        "given": 36
+      },
+      "baseline": {
+        "given": 2108,
+        "missed": 5231,
+        "alive": 495,
+        "peopleChanged": 0
+      },
+      "learned": {
+        "given": 2108,
+        "missed": 5232,
+        "alive": 495
+      },
+      "digest": "0e43aa39187c8faff67b0c132e50e9eac70d6de256ba6ac5fa12b93365b3593b"
+    }
+  ],
+  "combined": {
+    "first": 3001,
+    "islands": 200,
+    "noCue": 0,
+    "residents": 1600,
+    "withoutOpportunity": 130,
+    "alive": 986,
+    "windows": 8412,
+    "switchedWindows": 4,
+    "opportunities": 15951,
+    "flips": 15,
+    "flipPeople": 4,
+    "fresh": 10992,
+    "freshFlips": 2,
+    "records": 4622,
+    "completed": 4611,
+    "gave": 1880,
+    "returned": 73,
+    "contrasting": 556,
+    "days": [
+      {
+        "day": 6,
+        "n": 1600,
+        "positive": 9,
+        "negative": 8,
+        "total": 1,
+        "guest": 0
+      },
+      {
+        "day": 12,
+        "n": 1600,
+        "positive": 48,
+        "negative": 45,
+        "total": -6,
+        "guest": 2
+      },
+      {
+        "day": 18,
+        "n": 1600,
+        "positive": 78,
+        "negative": 74,
+        "total": -15,
+        "guest": 3
+      },
+      {
+        "day": 24,
+        "n": 986,
+        "positive": 73,
+        "negative": 80,
+        "total": -50,
+        "guest": 3
+      }
+    ],
+    "from12": {
+      "initial": 67,
+      "same": 65,
+      "lost": 2,
+      "reversed": 0,
+      "withNew": 61,
+      "sameWithNew": 59,
+      "disjointSame": 2,
+      "disjointOpposite": 1,
+      "changedGuestInitially": 2,
+      "repeatedGuest": 2
+    },
+    "from18": {
+      "initial": 104,
+      "same": 102,
+      "lost": 1,
+      "reversed": 1,
+      "withNew": 6,
+      "sameWithNew": 6,
+      "disjointSame": 0,
+      "disjointOpposite": 0,
+      "changedGuestInitially": 3,
+      "repeatedGuest": 3
+    },
+    "robust": 0,
+    "guestGive": 2,
+    "guestKeep": 1,
+    "firstAudit": {
+      "n": 1470,
+      "actuallyGave": 603,
+      "give": {
+        "fed": 4213,
+        "returned": 35,
+        "saw": 1375,
+        "sawFed": 1331,
+        "later": 45
+      },
+      "keep": {
+        "fed": 4263,
+        "returned": 29,
+        "saw": 1400,
+        "sawFed": 1335,
+        "later": 538
+      },
+      "better": 12,
+      "worse": 62,
+      "tie": 1396,
+      "preferredBetter": 0,
+      "preferredWorse": 0,
+      "preferGive": 0
+    },
+    "laterAudit": {
+      "n": 124,
+      "actuallyGave": 50,
+      "give": {
+        "fed": 360,
+        "returned": 2,
+        "saw": 107,
+        "sawFed": 102,
+        "later": 6
+      },
+      "keep": {
+        "fed": 361,
+        "returned": 1,
+        "saw": 96,
+        "sawFed": 92,
+        "later": 44
+      },
+      "better": 4,
+      "worse": 5,
+      "tie": 115,
+      "preferredBetter": 2,
+      "preferredWorse": 7,
+      "preferGive": 70
+    },
+    "shuffled": {
+      "active": [
+        151,
+        153,
+        155
+      ],
+      "changes": [
+        0,
+        2,
+        3
+      ],
+      "positive": [
+        73,
+        84,
+        97
+      ],
+      "total": [
+        -32,
+        -1,
+        46
+      ]
+    },
+    "cue": {
+      "n": 947,
+      "scores": 41,
+      "guests": 0,
+      "given": 88
+    },
+    "others": {
+      "n": 833,
+      "scores": 36,
+      "guests": 0,
+      "given": 74
+    },
+    "baseline": {
+      "given": 4195,
+      "missed": 10647,
+      "alive": 984,
+      "peopleChanged": 7
+    },
+    "learned": {
+      "given": 4198,
+      "missed": 10656,
+      "alive": 986
+    },
+    "digest": "d601262892c2c6482faafb374bd01b26ef1b7d5c279962d3b4f1bc8e69a0eef1"
+  }
+}
