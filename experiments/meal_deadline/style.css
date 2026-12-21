@@ -1,0 +1,54 @@
+@import url("review.css");
+:root{--leaf:#733d32;--paper:#fffcf5;--line:#e6d7bd;--orange:#9c431f}
+body{background:#f7f2e9;color:#482f29}
+header{background:#f6e4c9;color:#4e2a24;border-color:#804335}
+h1{letter-spacing:.03em}
+.mast p,p{color:#685548}
+#tools{background:#f3e7d3}
+#tag{background:#f2e0bb;color:#5e4130}
+#journeys{margin:14px 0;gap:8px}
+#prev,#next{font-size:18px}
+input{accent-color:var(--leaf)}
+.paths section{background:#f5eddf}
+.paths section.taken{background:#334f49;border-color:#334f49}
+.paths section:only-child{grid-column:1/-1}
+.paths b{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.paths b span{font-size:14px;font-weight:normal}
+.paths svg{display:block;position:static;width:100%;height:auto;max-width:510px}
+.paths .taken strong{color:white}
+#story .legend{font-size:13px}
+#story details{margin:12px 0 0}
+#story summary{color:var(--orange);font-weight:600}
+#status{color:#6c5242}
+#contrast{font-weight:500}
+@media(max-width:600px){
+ .paths{grid-template-columns:1fr}
+ .paths section p{margin:2px 0}
+ .paths b{margin:0}
+ #journeys{gap:5px}
+ #prev,#next{padding:4px 8px}
+ #trip{max-width:146px}
+}
+.paths section .warn{font-size:13px;color:#893c1d}
+.paths section.taken .warn{color:#ffd892}
+@media(max-width:600px){
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ nav button{padding-inline:4px}
+ .mast p{width:140px}
+}
+#impact{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+#jump{min-height:0;padding:2px 0;color:var(--orange);font-weight:550;background:none;border:none;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#meals{margin-top:14px}
+.meal{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:5px;font-size:13px;margin-top:8px}
+.marks{display:grid;grid-template-columns:repeat(48,1fr);gap:2px}
+.marks i{height:17px;border-radius:2px;background:#e5dfd5}
+.marks i:nth-child(12n+1):not(:first-child){margin-left:3px}
+.marks .fed{background:#497667}
+.marks .miss{background:#d85e31}
+.paper .key,#survivors{font-size:13px;margin:10px 0}
+#survivors button{min-height:29px;font-size:13px;margin:3px 4px;padding:4px 9px}
+@media(max-width:700px){
+ .meal{grid-template-columns:1fr}
+ .marks{gap:1px}
+ .marks i:nth-child(12n+1):not(:first-child){margin-left:2px}
+}

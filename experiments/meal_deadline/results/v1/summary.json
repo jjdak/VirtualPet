@@ -1,0 +1,2723 @@
+{
+  "meta": {
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "loadMs": 735,
+    "device": "Apple M4",
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.20.2"
+    }
+  },
+  "newCalls": 175,
+  "cacheInputs": 121,
+  "medianMs": 3466,
+  "peakMB": 2927,
+  "wait": {
+    "totals": {
+      "A": {
+        "alive": 30,
+        "missed": 349,
+        "fed": 1877,
+        "picked": 1782,
+        "given": 115,
+        "missRate": 0.156783
+      },
+      "B": {
+        "alive": 27,
+        "missed": 382,
+        "fed": 1844,
+        "picked": 1748,
+        "given": 154,
+        "missRate": 0.171608
+      },
+      "C": {
+        "alive": 25,
+        "missed": 346,
+        "fed": 1848,
+        "picked": 1752,
+        "given": 149,
+        "missRate": 0.157703
+      }
+    },
+    "previous": {
+      "departures": 4479,
+      "valid": 4441,
+      "spared": 38,
+      "pick": {
+        "hits": 1410,
+        "learned": 0.180438,
+        "fixed": 0.214422,
+        "noDeadline": 0.210001
+      },
+      "home": {
+        "hits": 1200,
+        "learned": 0.144976,
+        "fixed": 0.170457,
+        "noDeadline": 0.207707
+      },
+      "inconsistent": 1209,
+      "switches": 0,
+      "ateAfterSwitch": 0,
+      "audited": 0,
+      "meal": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "brought": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "picked": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "gainsViaBasket": 0,
+      "lossesViaBasket": 0,
+      "shorter": 0,
+      "empty": 0,
+      "alreadyHungry": 0
+    },
+    "local": {
+      "departures": 4415,
+      "valid": 4384,
+      "spared": 31,
+      "pick": {
+        "hits": 1405,
+        "learned": 0.183229,
+        "fixed": 0.213219,
+        "noDeadline": 0.213354
+      },
+      "home": {
+        "hits": 1206,
+        "learned": 0.149075,
+        "fixed": 0.171647,
+        "noDeadline": 0.213538
+      },
+      "inconsistent": 1250,
+      "switches": 216,
+      "ateAfterSwitch": 177,
+      "audited": 216,
+      "meal": {
+        "gain": 21,
+        "loss": 11,
+        "tie": 184
+      },
+      "brought": {
+        "gain": 25,
+        "loss": 12,
+        "tie": 179
+      },
+      "picked": {
+        "gain": 22,
+        "loss": 25,
+        "tie": 169
+      },
+      "gainsViaBasket": 20,
+      "lossesViaBasket": 6,
+      "shorter": 153,
+      "empty": 116,
+      "alreadyHungry": 39
+    }
+  },
+  "cue": {
+    "totals": {
+      "A": {
+        "alive": 29,
+        "missed": 345,
+        "fed": 1876,
+        "picked": 1781,
+        "given": 115,
+        "missRate": 0.155335
+      },
+      "B": {
+        "alive": 27,
+        "missed": 382,
+        "fed": 1844,
+        "picked": 1748,
+        "given": 154,
+        "missRate": 0.171608
+      },
+      "C": {
+        "alive": 25,
+        "missed": 350,
+        "fed": 1848,
+        "picked": 1752,
+        "given": 150,
+        "missRate": 0.159236
+      }
+    },
+    "previous": {
+      "departures": 4479,
+      "valid": 4441,
+      "spared": 38,
+      "pick": {
+        "hits": 1410,
+        "learned": 0.180398,
+        "fixed": 0.214422,
+        "noDeadline": 0.209999
+      },
+      "home": {
+        "hits": 1200,
+        "learned": 0.145016,
+        "fixed": 0.170513,
+        "noDeadline": 0.207705
+      },
+      "inconsistent": 1211,
+      "switches": 0,
+      "ateAfterSwitch": 0,
+      "audited": 0,
+      "meal": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "brought": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "picked": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "gainsViaBasket": 0,
+      "lossesViaBasket": 0,
+      "shorter": 0,
+      "empty": 0,
+      "alreadyHungry": 0
+    },
+    "local": {
+      "departures": 4434,
+      "valid": 4404,
+      "spared": 30,
+      "pick": {
+        "hits": 1408,
+        "learned": 0.183192,
+        "fixed": 0.213556,
+        "noDeadline": 0.212809
+      },
+      "home": {
+        "hits": 1207,
+        "learned": 0.148861,
+        "fixed": 0.171549,
+        "noDeadline": 0.213018
+      },
+      "inconsistent": 1255,
+      "switches": 210,
+      "ateAfterSwitch": 170,
+      "audited": 210,
+      "meal": {
+        "gain": 22,
+        "loss": 14,
+        "tie": 174
+      },
+      "brought": {
+        "gain": 26,
+        "loss": 11,
+        "tie": 173
+      },
+      "picked": {
+        "gain": 22,
+        "loss": 22,
+        "tie": 166
+      },
+      "gainsViaBasket": 20,
+      "lossesViaBasket": 8,
+      "shorter": 149,
+      "empty": 115,
+      "alreadyHungry": 41
+    }
+  },
+  "development": {
+    "totals": {
+      "A": {
+        "alive": 25,
+        "missed": 292,
+        "fed": 1551,
+        "picked": 1472,
+        "given": 93,
+        "missRate": 0.158437
+      },
+      "B": {
+        "alive": 23,
+        "missed": 326,
+        "fed": 1519,
+        "picked": 1439,
+        "given": 125,
+        "missRate": 0.176694
+      },
+      "C": {
+        "alive": 20,
+        "missed": 293,
+        "fed": 1522,
+        "picked": 1442,
+        "given": 128,
+        "missRate": 0.161433
+      }
+    },
+    "previous": {
+      "departures": 3727,
+      "valid": 3694,
+      "spared": 33,
+      "pick": {
+        "hits": 1175,
+        "learned": 0.180293,
+        "fixed": 0.214943,
+        "noDeadline": 0.208528
+      },
+      "home": {
+        "hits": 1006,
+        "learned": 0.14566,
+        "fixed": 0.171021,
+        "noDeadline": 0.206645
+      },
+      "inconsistent": 989,
+      "switches": 0,
+      "ateAfterSwitch": 0,
+      "audited": 0,
+      "meal": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "brought": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "picked": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "gainsViaBasket": 0,
+      "lossesViaBasket": 0,
+      "shorter": 0,
+      "empty": 0,
+      "alreadyHungry": 0
+    },
+    "local": {
+      "departures": 3662,
+      "valid": 3634,
+      "spared": 28,
+      "pick": {
+        "hits": 1163,
+        "learned": 0.182472,
+        "fixed": 0.213264,
+        "noDeadline": 0.212273
+      },
+      "home": {
+        "hits": 997,
+        "learned": 0.14892,
+        "fixed": 0.1724,
+        "noDeadline": 0.212489
+      },
+      "inconsistent": 1019,
+      "switches": 177,
+      "ateAfterSwitch": 143,
+      "audited": 177,
+      "meal": {
+        "gain": 15,
+        "loss": 8,
+        "tie": 154
+      },
+      "brought": {
+        "gain": 22,
+        "loss": 9,
+        "tie": 146
+      },
+      "picked": {
+        "gain": 20,
+        "loss": 20,
+        "tie": 137
+      },
+      "gainsViaBasket": 14,
+      "lossesViaBasket": 4,
+      "shorter": 128,
+      "empty": 94,
+      "alreadyHungry": 32
+    }
+  },
+  "byIsland": [
+    {
+      "seed": 3301,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "fed": 319,
+            "picked": 303,
+            "given": 20,
+            "missRate": 0.151596
+          },
+          "B": {
+            "alive": 6,
+            "missed": 57,
+            "fed": 322,
+            "picked": 306,
+            "given": 22,
+            "missRate": 0.150396
+          },
+          "C": {
+            "alive": 7,
+            "missed": 41,
+            "fed": 336,
+            "picked": 320,
+            "given": 29,
+            "missRate": 0.108753
+          }
+        },
+        "previous": {
+          "departures": 741,
+          "valid": 735,
+          "spared": 6,
+          "pick": {
+            "hits": 232,
+            "learned": 0.172291,
+            "fixed": 0.206803,
+            "noDeadline": 0.215666
+          },
+          "home": {
+            "hits": 196,
+            "learned": 0.137491,
+            "fixed": 0.158844,
+            "noDeadline": 0.218084
+          },
+          "inconsistent": 228,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 729,
+          "valid": 722,
+          "spared": 7,
+          "pick": {
+            "hits": 233,
+            "learned": 0.176719,
+            "fixed": 0.200485,
+            "noDeadline": 0.228808
+          },
+          "home": {
+            "hits": 203,
+            "learned": 0.145729,
+            "fixed": 0.161357,
+            "noDeadline": 0.232345
+          },
+          "inconsistent": 228,
+          "switches": 42,
+          "ateAfterSwitch": 36,
+          "audited": 42,
+          "meal": {
+            "gain": 4,
+            "loss": 1,
+            "tie": 37
+          },
+          "brought": {
+            "gain": 5,
+            "loss": 2,
+            "tie": 35
+          },
+          "picked": {
+            "gain": 4,
+            "loss": 5,
+            "tie": 33
+          },
+          "gainsViaBasket": 4,
+          "lossesViaBasket": 1,
+          "shorter": 30,
+          "empty": 22,
+          "alreadyHungry": 4
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "fed": 319,
+            "picked": 303,
+            "given": 20,
+            "missRate": 0.151596
+          },
+          "B": {
+            "alive": 6,
+            "missed": 57,
+            "fed": 322,
+            "picked": 306,
+            "given": 22,
+            "missRate": 0.150396
+          },
+          "C": {
+            "alive": 7,
+            "missed": 45,
+            "fed": 336,
+            "picked": 320,
+            "given": 30,
+            "missRate": 0.11811
+          }
+        },
+        "previous": {
+          "departures": 741,
+          "valid": 735,
+          "spared": 6,
+          "pick": {
+            "hits": 232,
+            "learned": 0.172291,
+            "fixed": 0.206803,
+            "noDeadline": 0.215666
+          },
+          "home": {
+            "hits": 196,
+            "learned": 0.137491,
+            "fixed": 0.158844,
+            "noDeadline": 0.218084
+          },
+          "inconsistent": 228,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 748,
+          "valid": 742,
+          "spared": 6,
+          "pick": {
+            "hits": 236,
+            "learned": 0.176676,
+            "fixed": 0.20283,
+            "noDeadline": 0.225153
+          },
+          "home": {
+            "hits": 204,
+            "learned": 0.144549,
+            "fixed": 0.161051,
+            "noDeadline": 0.228755
+          },
+          "inconsistent": 233,
+          "switches": 36,
+          "ateAfterSwitch": 29,
+          "audited": 36,
+          "meal": {
+            "gain": 5,
+            "loss": 4,
+            "tie": 27
+          },
+          "brought": {
+            "gain": 6,
+            "loss": 1,
+            "tie": 29
+          },
+          "picked": {
+            "gain": 4,
+            "loss": 2,
+            "tie": 30
+          },
+          "gainsViaBasket": 4,
+          "lossesViaBasket": 3,
+          "shorter": 26,
+          "empty": 21,
+          "alreadyHungry": 6
+        }
+      },
+      "changedPeople": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "seed": 3302,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "fed": 338,
+            "picked": 322,
+            "given": 20,
+            "missRate": 0.119792
+          },
+          "B": {
+            "alive": 8,
+            "missed": 46,
+            "fed": 338,
+            "picked": 322,
+            "given": 30,
+            "missRate": 0.119792
+          },
+          "C": {
+            "alive": 5,
+            "missed": 44,
+            "fed": 338,
+            "picked": 322,
+            "given": 37,
+            "missRate": 0.115183
+          }
+        },
+        "previous": {
+          "departures": 746,
+          "valid": 743,
+          "spared": 3,
+          "pick": {
+            "hits": 253,
+            "learned": 0.183387,
+            "fixed": 0.213997,
+            "noDeadline": 0.218599
+          },
+          "home": {
+            "hits": 196,
+            "learned": 0.131383,
+            "fixed": 0.155451,
+            "noDeadline": 0.216909
+          },
+          "inconsistent": 167,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 749,
+          "valid": 744,
+          "spared": 5,
+          "pick": {
+            "hits": 252,
+            "learned": 0.176544,
+            "fixed": 0.210013,
+            "noDeadline": 0.21389
+          },
+          "home": {
+            "hits": 197,
+            "learned": 0.132141,
+            "fixed": 0.161962,
+            "noDeadline": 0.21348
+          },
+          "inconsistent": 199,
+          "switches": 49,
+          "ateAfterSwitch": 37,
+          "audited": 49,
+          "meal": {
+            "gain": 4,
+            "loss": 2,
+            "tie": 43
+          },
+          "brought": {
+            "gain": 2,
+            "loss": 3,
+            "tie": 44
+          },
+          "picked": {
+            "gain": 2,
+            "loss": 4,
+            "tie": 43
+          },
+          "gainsViaBasket": 4,
+          "lossesViaBasket": 1,
+          "shorter": 42,
+          "empty": 29,
+          "alreadyHungry": 7
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "fed": 338,
+            "picked": 322,
+            "given": 20,
+            "missRate": 0.119792
+          },
+          "B": {
+            "alive": 8,
+            "missed": 46,
+            "fed": 338,
+            "picked": 322,
+            "given": 30,
+            "missRate": 0.119792
+          },
+          "C": {
+            "alive": 5,
+            "missed": 44,
+            "fed": 338,
+            "picked": 322,
+            "given": 37,
+            "missRate": 0.115183
+          }
+        },
+        "previous": {
+          "departures": 746,
+          "valid": 743,
+          "spared": 3,
+          "pick": {
+            "hits": 253,
+            "learned": 0.183387,
+            "fixed": 0.213997,
+            "noDeadline": 0.218599
+          },
+          "home": {
+            "hits": 196,
+            "learned": 0.131383,
+            "fixed": 0.155451,
+            "noDeadline": 0.216909
+          },
+          "inconsistent": 167,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 749,
+          "valid": 744,
+          "spared": 5,
+          "pick": {
+            "hits": 252,
+            "learned": 0.176544,
+            "fixed": 0.210013,
+            "noDeadline": 0.21389
+          },
+          "home": {
+            "hits": 197,
+            "learned": 0.132141,
+            "fixed": 0.161962,
+            "noDeadline": 0.21348
+          },
+          "inconsistent": 199,
+          "switches": 49,
+          "ateAfterSwitch": 37,
+          "audited": 49,
+          "meal": {
+            "gain": 4,
+            "loss": 2,
+            "tie": 43
+          },
+          "brought": {
+            "gain": 2,
+            "loss": 3,
+            "tie": 44
+          },
+          "picked": {
+            "gain": 2,
+            "loss": 4,
+            "tie": 43
+          },
+          "gainsViaBasket": 4,
+          "lossesViaBasket": 1,
+          "shorter": 42,
+          "empty": 29,
+          "alreadyHungry": 7
+        }
+      },
+      "changedPeople": []
+    },
+    {
+      "seed": 3303,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "fed": 331,
+            "picked": 316,
+            "given": 12,
+            "missRate": 0.119681
+          },
+          "B": {
+            "alive": 4,
+            "missed": 83,
+            "fed": 296,
+            "picked": 280,
+            "given": 13,
+            "missRate": 0.218997
+          },
+          "C": {
+            "alive": 3,
+            "missed": 72,
+            "fed": 285,
+            "picked": 269,
+            "given": 15,
+            "missRate": 0.201681
+          }
+        },
+        "previous": {
+          "departures": 805,
+          "valid": 801,
+          "spared": 4,
+          "pick": {
+            "hits": 243,
+            "learned": 0.184475,
+            "fixed": 0.216916,
+            "noDeadline": 0.207139
+          },
+          "home": {
+            "hits": 216,
+            "learned": 0.152387,
+            "fixed": 0.173221,
+            "noDeadline": 0.201777
+          },
+          "inconsistent": 262,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 771,
+          "valid": 765,
+          "spared": 6,
+          "pick": {
+            "hits": 227,
+            "learned": 0.177986,
+            "fixed": 0.21732,
+            "noDeadline": 0.198869
+          },
+          "home": {
+            "hits": 206,
+            "learned": 0.152359,
+            "fixed": 0.178758,
+            "noDeadline": 0.196005
+          },
+          "inconsistent": 240,
+          "switches": 35,
+          "ateAfterSwitch": 29,
+          "audited": 35,
+          "meal": {
+            "gain": 3,
+            "loss": 2,
+            "tie": 30
+          },
+          "brought": {
+            "gain": 7,
+            "loss": 0,
+            "tie": 28
+          },
+          "picked": {
+            "gain": 7,
+            "loss": 2,
+            "tie": 26
+          },
+          "gainsViaBasket": 2,
+          "lossesViaBasket": 1,
+          "shorter": 22,
+          "empty": 19,
+          "alreadyHungry": 5
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "fed": 331,
+            "picked": 316,
+            "given": 12,
+            "missRate": 0.119681
+          },
+          "B": {
+            "alive": 4,
+            "missed": 83,
+            "fed": 296,
+            "picked": 280,
+            "given": 13,
+            "missRate": 0.218997
+          },
+          "C": {
+            "alive": 3,
+            "missed": 72,
+            "fed": 285,
+            "picked": 269,
+            "given": 15,
+            "missRate": 0.201681
+          }
+        },
+        "previous": {
+          "departures": 805,
+          "valid": 801,
+          "spared": 4,
+          "pick": {
+            "hits": 243,
+            "learned": 0.184475,
+            "fixed": 0.216916,
+            "noDeadline": 0.207139
+          },
+          "home": {
+            "hits": 216,
+            "learned": 0.152387,
+            "fixed": 0.173221,
+            "noDeadline": 0.201777
+          },
+          "inconsistent": 262,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 771,
+          "valid": 765,
+          "spared": 6,
+          "pick": {
+            "hits": 227,
+            "learned": 0.177986,
+            "fixed": 0.21732,
+            "noDeadline": 0.198869
+          },
+          "home": {
+            "hits": 206,
+            "learned": 0.152359,
+            "fixed": 0.178758,
+            "noDeadline": 0.196005
+          },
+          "inconsistent": 240,
+          "switches": 35,
+          "ateAfterSwitch": 29,
+          "audited": 35,
+          "meal": {
+            "gain": 3,
+            "loss": 2,
+            "tie": 30
+          },
+          "brought": {
+            "gain": 7,
+            "loss": 0,
+            "tie": 28
+          },
+          "picked": {
+            "gain": 7,
+            "loss": 2,
+            "tie": 26
+          },
+          "gainsViaBasket": 2,
+          "lossesViaBasket": 1,
+          "shorter": 22,
+          "empty": 19,
+          "alreadyHungry": 5
+        }
+      },
+      "changedPeople": []
+    },
+    {
+      "seed": 3401,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 68,
+            "fed": 279,
+            "picked": 263,
+            "given": 20,
+            "missRate": 0.195965
+          },
+          "B": {
+            "alive": 2,
+            "missed": 68,
+            "fed": 279,
+            "picked": 263,
+            "given": 31,
+            "missRate": 0.195965
+          },
+          "C": {
+            "alive": 3,
+            "missed": 67,
+            "fed": 279,
+            "picked": 263,
+            "given": 20,
+            "missRate": 0.193642
+          }
+        },
+        "previous": {
+          "departures": 678,
+          "valid": 671,
+          "spared": 7,
+          "pick": {
+            "hits": 235,
+            "learned": 0.187483,
+            "fixed": 0.221684,
+            "noDeadline": 0.204163
+          },
+          "home": {
+            "hits": 209,
+            "learned": 0.160529,
+            "fixed": 0.194113,
+            "noDeadline": 0.197607
+          },
+          "inconsistent": 127,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 669,
+          "valid": 664,
+          "spared": 5,
+          "pick": {
+            "hits": 230,
+            "learned": 0.201088,
+            "fixed": 0.217997,
+            "noDeadline": 0.224344
+          },
+          "home": {
+            "hits": 201,
+            "learned": 0.170783,
+            "fixed": 0.185617,
+            "noDeadline": 0.221536
+          },
+          "inconsistent": 157,
+          "switches": 20,
+          "ateAfterSwitch": 16,
+          "audited": 20,
+          "meal": {
+            "gain": 2,
+            "loss": 1,
+            "tie": 17
+          },
+          "brought": {
+            "gain": 3,
+            "loss": 4,
+            "tie": 13
+          },
+          "picked": {
+            "gain": 2,
+            "loss": 6,
+            "tie": 12
+          },
+          "gainsViaBasket": 2,
+          "lossesViaBasket": 0,
+          "shorter": 14,
+          "empty": 10,
+          "alreadyHungry": 4
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 68,
+            "fed": 279,
+            "picked": 263,
+            "given": 20,
+            "missRate": 0.195965
+          },
+          "B": {
+            "alive": 2,
+            "missed": 68,
+            "fed": 279,
+            "picked": 263,
+            "given": 31,
+            "missRate": 0.195965
+          },
+          "C": {
+            "alive": 3,
+            "missed": 67,
+            "fed": 279,
+            "picked": 263,
+            "given": 20,
+            "missRate": 0.193642
+          }
+        },
+        "previous": {
+          "departures": 678,
+          "valid": 671,
+          "spared": 7,
+          "pick": {
+            "hits": 235,
+            "learned": 0.187483,
+            "fixed": 0.221684,
+            "noDeadline": 0.204163
+          },
+          "home": {
+            "hits": 209,
+            "learned": 0.160529,
+            "fixed": 0.194113,
+            "noDeadline": 0.197607
+          },
+          "inconsistent": 127,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 669,
+          "valid": 664,
+          "spared": 5,
+          "pick": {
+            "hits": 230,
+            "learned": 0.201088,
+            "fixed": 0.217997,
+            "noDeadline": 0.224344
+          },
+          "home": {
+            "hits": 201,
+            "learned": 0.170783,
+            "fixed": 0.185617,
+            "noDeadline": 0.221536
+          },
+          "inconsistent": 157,
+          "switches": 20,
+          "ateAfterSwitch": 16,
+          "audited": 20,
+          "meal": {
+            "gain": 2,
+            "loss": 1,
+            "tie": 17
+          },
+          "brought": {
+            "gain": 3,
+            "loss": 4,
+            "tie": 13
+          },
+          "picked": {
+            "gain": 2,
+            "loss": 6,
+            "tie": 12
+          },
+          "gainsViaBasket": 2,
+          "lossesViaBasket": 0,
+          "shorter": 14,
+          "empty": 10,
+          "alreadyHungry": 4
+        }
+      },
+      "changedPeople": []
+    },
+    {
+      "seed": 3501,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 76,
+            "fed": 284,
+            "picked": 268,
+            "given": 21,
+            "missRate": 0.211111
+          },
+          "B": {
+            "alive": 3,
+            "missed": 72,
+            "fed": 284,
+            "picked": 268,
+            "given": 29,
+            "missRate": 0.202247
+          },
+          "C": {
+            "alive": 2,
+            "missed": 69,
+            "fed": 284,
+            "picked": 268,
+            "given": 27,
+            "missRate": 0.195467
+          }
+        },
+        "previous": {
+          "departures": 757,
+          "valid": 744,
+          "spared": 13,
+          "pick": {
+            "hits": 212,
+            "learned": 0.174124,
+            "fixed": 0.215726,
+            "noDeadline": 0.196851
+          },
+          "home": {
+            "hits": 189,
+            "learned": 0.147337,
+            "fixed": 0.175403,
+            "noDeadline": 0.198487
+          },
+          "inconsistent": 205,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 744,
+          "valid": 739,
+          "spared": 5,
+          "pick": {
+            "hits": 221,
+            "learned": 0.181979,
+            "fixed": 0.220568,
+            "noDeadline": 0.197522
+          },
+          "home": {
+            "hits": 190,
+            "learned": 0.145726,
+            "fixed": 0.175237,
+            "noDeadline": 0.201025
+          },
+          "inconsistent": 195,
+          "switches": 31,
+          "ateAfterSwitch": 25,
+          "audited": 31,
+          "meal": {
+            "gain": 2,
+            "loss": 2,
+            "tie": 27
+          },
+          "brought": {
+            "gain": 5,
+            "loss": 0,
+            "tie": 26
+          },
+          "picked": {
+            "gain": 5,
+            "loss": 3,
+            "tie": 23
+          },
+          "gainsViaBasket": 2,
+          "lossesViaBasket": 1,
+          "shorter": 20,
+          "empty": 14,
+          "alreadyHungry": 12
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 76,
+            "fed": 284,
+            "picked": 268,
+            "given": 21,
+            "missRate": 0.211111
+          },
+          "B": {
+            "alive": 3,
+            "missed": 72,
+            "fed": 284,
+            "picked": 268,
+            "given": 29,
+            "missRate": 0.202247
+          },
+          "C": {
+            "alive": 2,
+            "missed": 69,
+            "fed": 284,
+            "picked": 268,
+            "given": 27,
+            "missRate": 0.195467
+          }
+        },
+        "previous": {
+          "departures": 757,
+          "valid": 744,
+          "spared": 13,
+          "pick": {
+            "hits": 212,
+            "learned": 0.174124,
+            "fixed": 0.215726,
+            "noDeadline": 0.196851
+          },
+          "home": {
+            "hits": 189,
+            "learned": 0.147337,
+            "fixed": 0.175403,
+            "noDeadline": 0.198487
+          },
+          "inconsistent": 205,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 744,
+          "valid": 739,
+          "spared": 5,
+          "pick": {
+            "hits": 221,
+            "learned": 0.181979,
+            "fixed": 0.220568,
+            "noDeadline": 0.197522
+          },
+          "home": {
+            "hits": 190,
+            "learned": 0.145726,
+            "fixed": 0.175237,
+            "noDeadline": 0.201025
+          },
+          "inconsistent": 195,
+          "switches": 31,
+          "ateAfterSwitch": 25,
+          "audited": 31,
+          "meal": {
+            "gain": 2,
+            "loss": 2,
+            "tie": 27
+          },
+          "brought": {
+            "gain": 5,
+            "loss": 0,
+            "tie": 26
+          },
+          "picked": {
+            "gain": 5,
+            "loss": 3,
+            "tie": 23
+          },
+          "gainsViaBasket": 2,
+          "lossesViaBasket": 1,
+          "shorter": 20,
+          "empty": 14,
+          "alreadyHungry": 12
+        }
+      },
+      "changedPeople": []
+    },
+    {
+      "seed": 3601,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 5,
+            "missed": 57,
+            "fed": 326,
+            "picked": 310,
+            "given": 22,
+            "missRate": 0.148825
+          },
+          "B": {
+            "alive": 4,
+            "missed": 56,
+            "fed": 325,
+            "picked": 309,
+            "given": 29,
+            "missRate": 0.146982
+          },
+          "C": {
+            "alive": 5,
+            "missed": 53,
+            "fed": 326,
+            "picked": 310,
+            "given": 21,
+            "missRate": 0.139842
+          }
+        },
+        "previous": {
+          "departures": 752,
+          "valid": 747,
+          "spared": 5,
+          "pick": {
+            "hits": 235,
+            "learned": 0.181154,
+            "fixed": 0.211847,
+            "noDeadline": 0.217286
+          },
+          "home": {
+            "hits": 194,
+            "learned": 0.141594,
+            "fixed": 0.167671,
+            "noDeadline": 0.21296
+          },
+          "inconsistent": 220,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 753,
+          "valid": 750,
+          "spared": 3,
+          "pick": {
+            "hits": 242,
+            "learned": 0.186893,
+            "fixed": 0.213,
+            "noDeadline": 0.218592
+          },
+          "home": {
+            "hits": 209,
+            "learned": 0.149827,
+            "fixed": 0.168,
+            "noDeadline": 0.218623
+          },
+          "inconsistent": 231,
+          "switches": 39,
+          "ateAfterSwitch": 34,
+          "audited": 39,
+          "meal": {
+            "gain": 6,
+            "loss": 3,
+            "tie": 30
+          },
+          "brought": {
+            "gain": 3,
+            "loss": 3,
+            "tie": 33
+          },
+          "picked": {
+            "gain": 2,
+            "loss": 5,
+            "tie": 32
+          },
+          "gainsViaBasket": 6,
+          "lossesViaBasket": 2,
+          "shorter": 25,
+          "empty": 22,
+          "alreadyHungry": 7
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 4,
+            "missed": 53,
+            "fed": 325,
+            "picked": 309,
+            "given": 22,
+            "missRate": 0.140212
+          },
+          "B": {
+            "alive": 4,
+            "missed": 56,
+            "fed": 325,
+            "picked": 309,
+            "given": 29,
+            "missRate": 0.146982
+          },
+          "C": {
+            "alive": 5,
+            "missed": 53,
+            "fed": 326,
+            "picked": 310,
+            "given": 21,
+            "missRate": 0.139842
+          }
+        },
+        "previous": {
+          "departures": 752,
+          "valid": 747,
+          "spared": 5,
+          "pick": {
+            "hits": 235,
+            "learned": 0.180917,
+            "fixed": 0.211847,
+            "noDeadline": 0.217274
+          },
+          "home": {
+            "hits": 194,
+            "learned": 0.141832,
+            "fixed": 0.168005,
+            "noDeadline": 0.212948
+          },
+          "inconsistent": 222,
+          "switches": 0,
+          "ateAfterSwitch": 0,
+          "audited": 0,
+          "meal": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "brought": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "picked": {
+            "gain": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "gainsViaBasket": 0,
+          "lossesViaBasket": 0,
+          "shorter": 0,
+          "empty": 0,
+          "alreadyHungry": 0
+        },
+        "local": {
+          "departures": 753,
+          "valid": 750,
+          "spared": 3,
+          "pick": {
+            "hits": 242,
+            "learned": 0.186893,
+            "fixed": 0.213,
+            "noDeadline": 0.218592
+          },
+          "home": {
+            "hits": 209,
+            "learned": 0.149827,
+            "fixed": 0.168,
+            "noDeadline": 0.218623
+          },
+          "inconsistent": 231,
+          "switches": 39,
+          "ateAfterSwitch": 34,
+          "audited": 39,
+          "meal": {
+            "gain": 6,
+            "loss": 3,
+            "tie": 30
+          },
+          "brought": {
+            "gain": 3,
+            "loss": 3,
+            "tie": 33
+          },
+          "picked": {
+            "gain": 2,
+            "loss": 5,
+            "tie": 32
+          },
+          "gainsViaBasket": 6,
+          "lossesViaBasket": 2,
+          "shorter": 25,
+          "empty": 22,
+          "alreadyHungry": 7
+        }
+      },
+      "changedPeople": []
+    }
+  ],
+  "noModel": {
+    "totals": {
+      "base": {
+        "alive": 210,
+        "missed": 2220,
+        "fed": 12693,
+        "picked": 12060,
+        "given": 812,
+        "missRate": 0.148863
+      },
+      "fixed": {
+        "alive": 193,
+        "missed": 2242,
+        "fed": 12690,
+        "picked": 12054,
+        "given": 814,
+        "missRate": 0.150147
+      },
+      "learn": {
+        "alive": 184,
+        "missed": 2252,
+        "fed": 12637,
+        "picked": 12000,
+        "given": 832,
+        "missRate": 0.151253
+      }
+    },
+    "vsFixed": {
+      "alive": {
+        "better": 10,
+        "worse": 15,
+        "equal": 15
+      },
+      "missed": {
+        "better": 14,
+        "worse": 16,
+        "equal": 10
+      }
+    },
+    "vsBase": {
+      "alive": {
+        "better": 9,
+        "worse": 18,
+        "equal": 13
+      },
+      "missed": {
+        "better": 18,
+        "worse": 17,
+        "equal": 5
+      }
+    },
+    "data": [
+      {
+        "seed": 3701,
+        "base": {
+          "alive": 2,
+          "missed": 66,
+          "fed": 280,
+          "picked": 264,
+          "given": 8
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 68,
+          "fed": 280,
+          "picked": 264,
+          "given": 10
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 77,
+          "fed": 281,
+          "picked": 265,
+          "given": 10
+        }
+      },
+      {
+        "seed": 3702,
+        "base": {
+          "alive": 2,
+          "missed": 74,
+          "fed": 281,
+          "picked": 265,
+          "given": 24
+        },
+        "fixed": {
+          "alive": 3,
+          "missed": 76,
+          "fed": 281,
+          "picked": 265,
+          "given": 8
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 76,
+          "fed": 281,
+          "picked": 265,
+          "given": 9
+        }
+      },
+      {
+        "seed": 3703,
+        "base": {
+          "alive": 4,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 24
+        },
+        "fixed": {
+          "alive": 4,
+          "missed": 41,
+          "fed": 338,
+          "picked": 322,
+          "given": 24
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 43,
+          "fed": 338,
+          "picked": 322,
+          "given": 23
+        }
+      },
+      {
+        "seed": 3704,
+        "base": {
+          "alive": 6,
+          "missed": 34,
+          "fed": 341,
+          "picked": 325,
+          "given": 21
+        },
+        "fixed": {
+          "alive": 4,
+          "missed": 46,
+          "fed": 336,
+          "picked": 320,
+          "given": 17
+        },
+        "learn": {
+          "alive": 7,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3705,
+        "base": {
+          "alive": 7,
+          "missed": 44,
+          "fed": 340,
+          "picked": 324,
+          "given": 33
+        },
+        "fixed": {
+          "alive": 7,
+          "missed": 36,
+          "fed": 342,
+          "picked": 326,
+          "given": 29
+        },
+        "learn": {
+          "alive": 8,
+          "missed": 43,
+          "fed": 341,
+          "picked": 325,
+          "given": 29
+        }
+      },
+      {
+        "seed": 3706,
+        "base": {
+          "alive": 7,
+          "missed": 62,
+          "fed": 321,
+          "picked": 305,
+          "given": 16
+        },
+        "fixed": {
+          "alive": 3,
+          "missed": 61,
+          "fed": 320,
+          "picked": 304,
+          "given": 22
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 63,
+          "fed": 317,
+          "picked": 301,
+          "given": 16
+        }
+      },
+      {
+        "seed": 3707,
+        "base": {
+          "alive": 6,
+          "missed": 42,
+          "fed": 332,
+          "picked": 323,
+          "given": 22
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 28
+        },
+        "learn": {
+          "alive": 8,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 24
+        }
+      },
+      {
+        "seed": 3708,
+        "base": {
+          "alive": 7,
+          "missed": 48,
+          "fed": 336,
+          "picked": 320,
+          "given": 17
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 50,
+          "fed": 333,
+          "picked": 317,
+          "given": 18
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 60,
+          "fed": 292,
+          "picked": 277,
+          "given": 21
+        }
+      },
+      {
+        "seed": 3709,
+        "base": {
+          "alive": 7,
+          "missed": 44,
+          "fed": 340,
+          "picked": 324,
+          "given": 29
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 48,
+          "fed": 334,
+          "picked": 318,
+          "given": 24
+        },
+        "learn": {
+          "alive": 5,
+          "missed": 42,
+          "fed": 339,
+          "picked": 323,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3710,
+        "base": {
+          "alive": 2,
+          "missed": 110,
+          "fed": 226,
+          "picked": 210,
+          "given": 14
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 111,
+          "fed": 226,
+          "picked": 210,
+          "given": 9
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 111,
+          "fed": 226,
+          "picked": 210,
+          "given": 8
+        }
+      },
+      {
+        "seed": 3711,
+        "base": {
+          "alive": 7,
+          "missed": 42,
+          "fed": 340,
+          "picked": 324,
+          "given": 19
+        },
+        "fixed": {
+          "alive": 7,
+          "missed": 42,
+          "fed": 340,
+          "picked": 324,
+          "given": 24
+        },
+        "learn": {
+          "alive": 6,
+          "missed": 47,
+          "fed": 336,
+          "picked": 320,
+          "given": 24
+        }
+      },
+      {
+        "seed": 3712,
+        "base": {
+          "alive": 7,
+          "missed": 47,
+          "fed": 336,
+          "picked": 320,
+          "given": 14
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 48,
+          "fed": 336,
+          "picked": 320,
+          "given": 16
+        },
+        "learn": {
+          "alive": 7,
+          "missed": 41,
+          "fed": 337,
+          "picked": 321,
+          "given": 19
+        }
+      },
+      {
+        "seed": 3713,
+        "base": {
+          "alive": 2,
+          "missed": 74,
+          "fed": 274,
+          "picked": 258,
+          "given": 15
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 78,
+          "fed": 272,
+          "picked": 256,
+          "given": 22
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 70,
+          "fed": 272,
+          "picked": 256,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3714,
+        "base": {
+          "alive": 3,
+          "missed": 69,
+          "fed": 284,
+          "picked": 268,
+          "given": 17
+        },
+        "fixed": {
+          "alive": 3,
+          "missed": 71,
+          "fed": 284,
+          "picked": 268,
+          "given": 24
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 71,
+          "fed": 284,
+          "picked": 268,
+          "given": 18
+        }
+      },
+      {
+        "seed": 3715,
+        "base": {
+          "alive": 4,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 20
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 46,
+          "fed": 337,
+          "picked": 321,
+          "given": 28
+        },
+        "learn": {
+          "alive": 6,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 28
+        }
+      },
+      {
+        "seed": 3716,
+        "base": {
+          "alive": 6,
+          "missed": 50,
+          "fed": 333,
+          "picked": 317,
+          "given": 20
+        },
+        "fixed": {
+          "alive": 4,
+          "missed": 48,
+          "fed": 327,
+          "picked": 311,
+          "given": 20
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 48,
+          "fed": 334,
+          "picked": 318,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3717,
+        "base": {
+          "alive": 5,
+          "missed": 48,
+          "fed": 336,
+          "picked": 320,
+          "given": 14
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 48,
+          "fed": 336,
+          "picked": 320,
+          "given": 16
+        },
+        "learn": {
+          "alive": 5,
+          "missed": 46,
+          "fed": 336,
+          "picked": 320,
+          "given": 17
+        }
+      },
+      {
+        "seed": 3718,
+        "base": {
+          "alive": 6,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 15
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 17
+        },
+        "learn": {
+          "alive": 5,
+          "missed": 44,
+          "fed": 337,
+          "picked": 321,
+          "given": 20
+        }
+      },
+      {
+        "seed": 3719,
+        "base": {
+          "alive": 5,
+          "missed": 51,
+          "fed": 331,
+          "picked": 315,
+          "given": 26
+        },
+        "fixed": {
+          "alive": 6,
+          "missed": 49,
+          "fed": 333,
+          "picked": 317,
+          "given": 21
+        },
+        "learn": {
+          "alive": 6,
+          "missed": 60,
+          "fed": 321,
+          "picked": 305,
+          "given": 17
+        }
+      },
+      {
+        "seed": 3720,
+        "base": {
+          "alive": 4,
+          "missed": 45,
+          "fed": 336,
+          "picked": 320,
+          "given": 19
+        },
+        "fixed": {
+          "alive": 4,
+          "missed": 46,
+          "fed": 336,
+          "picked": 320,
+          "given": 19
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 46,
+          "fed": 336,
+          "picked": 320,
+          "given": 25
+        }
+      },
+      {
+        "seed": 3721,
+        "base": {
+          "alive": 8,
+          "missed": 50,
+          "fed": 334,
+          "picked": 318,
+          "given": 24
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 51,
+          "fed": 333,
+          "picked": 317,
+          "given": 26
+        },
+        "learn": {
+          "alive": 8,
+          "missed": 49,
+          "fed": 335,
+          "picked": 319,
+          "given": 17
+        }
+      },
+      {
+        "seed": 3722,
+        "base": {
+          "alive": 5,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 18
+        },
+        "fixed": {
+          "alive": 7,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 21
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 45,
+          "fed": 337,
+          "picked": 321,
+          "given": 25
+        }
+      },
+      {
+        "seed": 3723,
+        "base": {
+          "alive": 3,
+          "missed": 69,
+          "fed": 287,
+          "picked": 271,
+          "given": 20
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 61,
+          "fed": 288,
+          "picked": 272,
+          "given": 23
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 68,
+          "fed": 287,
+          "picked": 271,
+          "given": 29
+        }
+      },
+      {
+        "seed": 3724,
+        "base": {
+          "alive": 4,
+          "missed": 77,
+          "fed": 280,
+          "picked": 264,
+          "given": 6
+        },
+        "fixed": {
+          "alive": 4,
+          "missed": 78,
+          "fed": 280,
+          "picked": 264,
+          "given": 10
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 77,
+          "fed": 280,
+          "picked": 264,
+          "given": 10
+        }
+      },
+      {
+        "seed": 3725,
+        "base": {
+          "alive": 7,
+          "missed": 45,
+          "fed": 339,
+          "picked": 323,
+          "given": 20
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 47,
+          "fed": 337,
+          "picked": 325,
+          "given": 21
+        },
+        "learn": {
+          "alive": 7,
+          "missed": 37,
+          "fed": 339,
+          "picked": 324,
+          "given": 17
+        }
+      },
+      {
+        "seed": 3726,
+        "base": {
+          "alive": 3,
+          "missed": 66,
+          "fed": 286,
+          "picked": 270,
+          "given": 9
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 63,
+          "fed": 286,
+          "picked": 270,
+          "given": 24
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 63,
+          "fed": 286,
+          "picked": 270,
+          "given": 15
+        }
+      },
+      {
+        "seed": 3727,
+        "base": {
+          "alive": 6,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 24
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 26
+        },
+        "learn": {
+          "alive": 7,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3728,
+        "base": {
+          "alive": 3,
+          "missed": 71,
+          "fed": 280,
+          "picked": 264,
+          "given": 16
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 77,
+          "fed": 280,
+          "picked": 264,
+          "given": 13
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 67,
+          "fed": 279,
+          "picked": 263,
+          "given": 19
+        }
+      },
+      {
+        "seed": 3729,
+        "base": {
+          "alive": 7,
+          "missed": 43,
+          "fed": 333,
+          "picked": 317,
+          "given": 23
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 52,
+          "fed": 332,
+          "picked": 316,
+          "given": 21
+        },
+        "learn": {
+          "alive": 6,
+          "missed": 49,
+          "fed": 331,
+          "picked": 315,
+          "given": 15
+        }
+      },
+      {
+        "seed": 3730,
+        "base": {
+          "alive": 8,
+          "missed": 43,
+          "fed": 341,
+          "picked": 325,
+          "given": 30
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 42,
+          "fed": 342,
+          "picked": 326,
+          "given": 31
+        },
+        "learn": {
+          "alive": 8,
+          "missed": 43,
+          "fed": 341,
+          "picked": 325,
+          "given": 32
+        }
+      },
+      {
+        "seed": 3731,
+        "base": {
+          "alive": 7,
+          "missed": 49,
+          "fed": 335,
+          "picked": 319,
+          "given": 18
+        },
+        "fixed": {
+          "alive": 4,
+          "missed": 47,
+          "fed": 335,
+          "picked": 319,
+          "given": 21
+        },
+        "learn": {
+          "alive": 3,
+          "missed": 45,
+          "fed": 336,
+          "picked": 320,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3732,
+        "base": {
+          "alive": 2,
+          "missed": 65,
+          "fed": 301,
+          "picked": 285,
+          "given": 15
+        },
+        "fixed": {
+          "alive": 3,
+          "missed": 72,
+          "fed": 306,
+          "picked": 290,
+          "given": 13
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 68,
+          "fed": 313,
+          "picked": 297,
+          "given": 15
+        }
+      },
+      {
+        "seed": 3733,
+        "base": {
+          "alive": 2,
+          "missed": 109,
+          "fed": 231,
+          "picked": 215,
+          "given": 21
+        },
+        "fixed": {
+          "alive": 2,
+          "missed": 110,
+          "fed": 231,
+          "picked": 215,
+          "given": 27
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 110,
+          "fed": 231,
+          "picked": 215,
+          "given": 21
+        }
+      },
+      {
+        "seed": 3734,
+        "base": {
+          "alive": 8,
+          "missed": 52,
+          "fed": 332,
+          "picked": 316,
+          "given": 21
+        },
+        "fixed": {
+          "alive": 7,
+          "missed": 45,
+          "fed": 337,
+          "picked": 321,
+          "given": 22
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 49,
+          "fed": 332,
+          "picked": 316,
+          "given": 32
+        }
+      },
+      {
+        "seed": 3735,
+        "base": {
+          "alive": 2,
+          "missed": 65,
+          "fed": 278,
+          "picked": 262,
+          "given": 16
+        },
+        "fixed": {
+          "alive": 1,
+          "missed": 63,
+          "fed": 278,
+          "picked": 262,
+          "given": 10
+        },
+        "learn": {
+          "alive": 2,
+          "missed": 65,
+          "fed": 277,
+          "picked": 262,
+          "given": 12
+        }
+      },
+      {
+        "seed": 3736,
+        "base": {
+          "alive": 7,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 31
+        },
+        "fixed": {
+          "alive": 6,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 24
+        },
+        "learn": {
+          "alive": 7,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 21
+        }
+      },
+      {
+        "seed": 3737,
+        "base": {
+          "alive": 7,
+          "missed": 40,
+          "fed": 339,
+          "picked": 323,
+          "given": 34
+        },
+        "fixed": {
+          "alive": 5,
+          "missed": 47,
+          "fed": 336,
+          "picked": 320,
+          "given": 21
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 50,
+          "fed": 333,
+          "picked": 317,
+          "given": 26
+        }
+      },
+      {
+        "seed": 3738,
+        "base": {
+          "alive": 7,
+          "missed": 45,
+          "fed": 339,
+          "picked": 323,
+          "given": 23
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 46,
+          "fed": 338,
+          "picked": 322,
+          "given": 21
+        },
+        "learn": {
+          "alive": 7,
+          "missed": 47,
+          "fed": 337,
+          "picked": 321,
+          "given": 25
+        }
+      },
+      {
+        "seed": 3739,
+        "base": {
+          "alive": 8,
+          "missed": 42,
+          "fed": 342,
+          "picked": 326,
+          "given": 33
+        },
+        "fixed": {
+          "alive": 8,
+          "missed": 42,
+          "fed": 342,
+          "picked": 326,
+          "given": 23
+        },
+        "learn": {
+          "alive": 5,
+          "missed": 43,
+          "fed": 341,
+          "picked": 325,
+          "given": 22
+        }
+      },
+      {
+        "seed": 3740,
+        "base": {
+          "alive": 7,
+          "missed": 58,
+          "fed": 326,
+          "picked": 310,
+          "given": 23
+        },
+        "fixed": {
+          "alive": 6,
+          "missed": 53,
+          "fed": 331,
+          "picked": 315,
+          "given": 20
+        },
+        "learn": {
+          "alive": 4,
+          "missed": 58,
+          "fed": 325,
+          "picked": 309,
+          "given": 15
+        }
+      }
+    ]
+  },
+  "digest": "b122a7418c98d5bcd4626a6dba493d2a49b8994157a930235b57511bce5c7136"
+}

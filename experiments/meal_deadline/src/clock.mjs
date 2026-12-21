@@ -6,7 +6,7 @@ import {memory,forecast,prediction} from '../../local_evidence/src/evidence.mjs'
 import {travel} from '../../local_evidence/src/travel.mjs'
 
 export function notebook(){
-  return {...memory(),clock:{pick:{},home:{},trips:[],open:null,due:[]}}
+  return {...memory(),clock:{pick:{},home:{},meals:[],trips:[],open:null,due:[]}}
 }
 export const nextMeal=t=>Math.ceil(t/80)*80
 const targets=['pick','home']
@@ -27,6 +27,14 @@ export function assess(m,row,p,t,back){
   return {site:row.site,steps:row.steps,back,cost,chance:personal.chance,
     pick:estimate(m.clock.pick,personal.cell,left-toFruit),
     home:estimate(m.clock.home,personal.cell,left-cost)}
+}
+
+// Supplemental no-model control only. Keep both estimates for the
+// preregistered run, including any violations of home <= pick.
+export function ordered(info){
+  if(info.home.prob<=info.pick.prob)return info
+  const prob=(info.home.prob+info.pick.prob)/2
+  return {...info,pick:{...info.pick,prob},home:{...info.home,prob}}
 }
 
 export function bonus(info,p,policy){
@@ -65,6 +73,7 @@ export function settle(c,p,t,camp){
   if(r){
     const out=p.outings[r.index]
     if(out.spared)r.spared=true
+    if(out.got===false)r.empty=true
     if(out.got===true&&r.pick==null)r.pick=t
     // At a meal tick a newly picked unit may already have been eaten.
     // Before that first meal a donor must hold >=2 units, so cannot give
@@ -76,12 +85,13 @@ export function settle(c,p,t,camp){
     for(const trip of c.due){
       assert.equal(trip.deadline,t)
       trip.fed=p.missed===trip.missed
+      if(trip.fed)trip.via=p.job.draws>trip.draws?'公粮':'随身食物'
     }
     c.due=[]
   }
 }
 
-export function runClock(branch,until,policy='learn'){
+export function runClock(branch,until,policy='learn',skip=null){
   const pending=new Map()
   travel(branch,until,null,null,{
     rank(w,p,rows,m){
@@ -90,13 +100,14 @@ export function runClock(branch,until,policy='learn'){
       const options=rows.map(row=>{
         const back=route(w,w.map.fruit[row.site],w.map.camp).length-1
         assert(back>=0)
-        const x=assess(m,row,p,t,back)
-        const extra=bonus(x,p,policy)
+        const original=assess(m,row,p,t,back)
+        const x=policy==='ordered'?ordered(original):original
+        const extra=skip?.id===p.id&&skip.tick===t?0:bonus(x,p,policy)
         row.score+=extra
         return {...x,extra}
       })
       pending.set(p.id,{tick:t,deadline:nextMeal(t),bag:p.bag,miss:p.miss,
-        missed:p.missed,index:p.outings.length,prior:options.find(x=>x.site===old),options})
+        draws:p.job.draws,missed:p.missed,index:p.outings.length,prior:options.find(x=>x.site===old),options})
     },
     after(w,mem){
       for(const [id,start] of pending){
@@ -111,7 +122,12 @@ export function runClock(branch,until,policy='learn'){
         c.open=record
       }
       pending.clear()
-      for(const p of w.residents)settle(mem[p.id].clock,p,w.tick,w.map.camp)
+      for(const p of w.residents){
+        const c=mem[p.id].clock
+        settle(c,p,w.tick,w.map.camp)
+        // Keep one observation per actual meal, including the fourth miss.
+        if(w.tick%80===0&&p.meals+p.missed===w.tick/80)c.meals.push(Number(!p.miss))
+      }
     }
   })
 }

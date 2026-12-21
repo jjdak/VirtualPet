@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下一餐之前 · 岛上手记</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+ <div class="wrap mast">
+  <div><small>微光纪元　 /　 岛上手记　07</small><h1>下一餐之前</h1>
+  <p>还剩几步开饭，值得多走一段路吗？</p></div>
+  <svg aria-hidden="true" viewBox="0 0 560 202">
+   <defs>
+    <g id="pine"><path d="M0 0L-12 28H-6L-18 50H-10L-22 72H22L10 50H18L6 28H12Z"/><path d="M0 60V81" stroke="currentColor" stroke-width="5"/></g>
+    <g id="bush"><circle r="20"/><circle r="14" cx="19" cy="5"/><circle r="5" cx="-7" cy="-4" fill="#e6ac58"/><circle r="4" cx="10" cy="5" fill="#ffce76"/></g>
+    <linearGradient id="mist"><stop stop-color="#f6e4c9" stop-opacity="0"/><stop offset=".22" stop-color="#dfb396"/></linearGradient>
+   </defs>
+   <circle cx="304" cy="78" r="55" fill="#fff2b6"/>
+   <path fill="url(#mist)" d="M0 152L128 64L186 99L230 65L314 120L409 47L565 147V202H0Z"/>
+   <path fill="#c89072" d="M8 203L155 98L274 143L389 80L559 166V203Z"/>
+   <path fill="#795448" d="M0 203Q130 108 290 144T560 114V205Z"/>
+   <path fill="#a27a53" d="M92 202Q176 111 262 121T500 202Z"/>
+   <path fill="#f8dfab" d="M260 202L286 167Q198 157 194 126Q211 151 303 156Q390 143 409 111Q407 149 320 168L339 202Z"/>
+   <g fill="#533c39" color="#533c39"><use href="#pine" x="133" y="73"/><use href="#pine" x="93" y="90"/><use href="#pine" x="448" y="48"/><use href="#pine" x="495" y="66"/></g>
+   <g fill="#432f31"><use href="#bush" x="161" y="153"/><circle cx="419" cy="155" r="22"/><circle cx="399" cy="158" r="13"/></g>
+   <g transform="translate(301,180)"><path fill="#273e37" d="M-7 0v-13H7V0H2V-6H-2V0Z"/><path fill="#b45931" d="M-13-10L-8-27H8L13-10Z"/><path fill="#f4c284" d="M-9-30H9V-22H-9Z"/><path fill="#2f3930" d="M-10-26V-39H-5V-42H6V-39H10V-26Z"/></g>
+   <g transform="translate(377 102)">
+    <path d="M0 0V-28H43V0" fill="#794433"/><path d="M-8-24L21-48L51-24Z" fill="#503637"/>
+    <path fill="#693d31" d="M33-39V-51H40V-31Z"/><path fill="#ffd576" d="M9-7V-20H19V-7ZM27 0V-21H37V0Z"/>
+    <path d="M36-57C52-72 20-72 30-88" stroke="#fff9e6" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/>
+   </g>
+  </svg>
+ </div>
+</header>
+<main class="wrap">
+ <nav aria-label="回放选段"></nav>
+ <section id="tools">
+  <div class="line">
+   <label>岛屿<select id="seed"></select></label>
+   <label>跟随<select id="who"></select></label>
+   <div class="switch"><button id="wait">一直等待</button><button id="cue">提醒小岚</button></div>
+   <button id="open">亲自引光 ↗</button>
+  </div>
+  <div id="custom" hidden>
+   <div class="line">
+    <label>时刻<select id="day"><option value="6">第 6 天日暮</option><option value="12" selected>第 12 天日暮</option><option value="18">第 18 天日暮</option></select></label>
+    <label>提醒小岚去<select id="site"></select></label>
+    <button id="run">重演两边</button><button id="reset">恢复原档</button>
+   </div>
+   <p>只有个人经历变化、且后续还有复盘时才需本机 4B。结果仅留在当前页面。</p>
+  </div>
+  <p id="status" role="status">正在复算六座岛…</p>
+  <div id="impact"><span id="difference"></span> <button id="jump">查看首次分歧</button></div>
+ </section>
+ <div class="line space"><h2 id="heading"></h2><span id="tag"></span></div>
+ <div class="line" id="journeys">
+  <label>出发记录<select id="trip"></select></label>
+  <button id="prev" aria-label="上一趟">←</button><button id="next" aria-label="下一趟">→</button>
+  <label><input type="checkbox" id="only" checked>只看改道</label>
+ </div>
+ <section id="story" class="paper"></section>
+ <section class="paper"><h2>岛上的一年</h2><p id="contrast"></p>
+ <div id="meals"></div>
+ <p class="key">每格一餐，绿色吃到，橙红漏餐，灰色为离世后。每 12 餐为一季，连续漏四餐就会离世。</p>
+ <div id="survivors"></div><div id="table"></div>
+ <p>三组保留三餐学习。个人线索组沿用上轮的本机复盘。限时组再考虑去程、采集与回程时间。</p></section>
+ <h2>三次复盘</h2>
+ <p>模型写下的目标和选路权重。赶上饭点的概率由每位居民用自己的经历估计。</p>
+ <section id="cards"></section>
+ <footer>本机 Qwen3 4B 的原始日记可能误读事实。仅在回放中重演另一条路，居民不会看到。<br>两项概率各自按余裕分组估计，有时会互相矛盾。留果单列，过了饭点的采集不回填。</footer>
+</main>
+<script src="view.js"></script>
+</body></html>
