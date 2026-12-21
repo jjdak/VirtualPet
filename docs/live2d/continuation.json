@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-21",
   "latestOwnerFeedback": {
     "date": "2026-12-21",
-    "quote": "让居民根据自己能观察到的线索，学会区分运气、环境变化和自身判断失误，证据不足时保留意见，看看能不能提高判断准确性和生存表现。和原有机制做对照，保留玩家干预和平行世界。",
-    "interpretation": "Test personal evidence and abstention against prior verification and meal learning, with paired interventions."
+    "quote": "让居民根据过去的经历学会权衡时间成本和生存风险，预判能否在下一餐前带回食物，看看能不能减少漏餐、提高生存率。和原有机制做对照，保留玩家干预和平行世界。",
+    "interpretation": "Compare learned time costs with personal evidence and meal learning, keeping intervention and replay."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "merged_and_tagged",
-    "nextAction": "Review local forecasts versus survival, including the opportunity to return before the next meal.",
+    "nextAction": "Review consecutive hunger and shared meals, including who else goes hungry after a route change.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/local-evidence/PROGRESS.md and run experiments/local_evidence/run.command. Compare 3301 resident 5 and 3303 resident 7. Keep G3 independent and G4 and W19 paused."
+    "Read docs/game/meal-deadline/PROGRESS.md and run experiments/meal_deadline/run.command. Compare residents 0 and 6 on 3301 after the day 12 hint. Keep G3 independent and G4 and W19 paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1385,7 +1385,7 @@
     "results": "experiments/local_evidence/results/v1/summary.json",
     "base": "8e17083dfaa23cc35cbf73fafdee69051df67a81",
     "experimentCommit": "e51b113f126c69b343302e9c8f245959ffb0406f",
-    "status": "experimental_runner_pending_review",
+    "status": "merged_experiment",
     "seeds": [
       3301,
       3302,
@@ -1405,6 +1405,46 @@
     },
     "limits": "Only one new island, no split same-tick harvest at a dispute. Alternative routes supported 17 of 36 directional judgments. More missed meals.",
     "localChecks": "67 Node, 2 Python, five Chromium widths, MLX custom cue, previous replay, archive rebuild",
+    "inGame": false,
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/48",
+    "mergeCommit": "c2cd5f1f6f0265d1e2094bbfd72d4b6a5a849aae",
+    "featureBranchCleaned": true
+  },
+  "mealDeadline": {
+    "plan": "docs/game/meal-deadline/PLAN.md",
+    "progress": "docs/game/meal-deadline/PROGRESS.md",
+    "experiment": "experiments/meal_deadline/README.md",
+    "replay": "http://127.0.0.1:4222/",
+    "results": "experiments/meal_deadline/results/v1/summary.json",
+    "base": "c2cd5f1f6f0265d1e2094bbfd72d4b6a5a849aae",
+    "experimentCommit": "707a009b9096fc9547cc9427006cfa299d5b5f48",
+    "status": "experimental_runner_pending_review",
+    "seeds": [
+      3301,
+      3302,
+      3303,
+      3401,
+      3501,
+      3601
+    ],
+    "pairedCue": true,
+    "provider": "local MLX Qwen3 4B Instruct 2507 4bit",
+    "valid": 4384,
+    "returnBrier": 0.149075,
+    "fixedOnSame": 0.171647,
+    "alive": {
+      "meal": 30,
+      "local": 27,
+      "deadline": 25
+    },
+    "missed": {
+      "meal": 349,
+      "local": 382,
+      "deadline": 346
+    },
+    "limits": "One new model island. Lower errors but no survival gain. 1250 forecasts violated return <= pickup. Separate 40-island non-model control and 40-island correction.",
+    "localChecks": "77 Node, 2 Python, five Chromium widths, live MLX and archive rebuild",
     "inGame": false,
     "ownerAccepted": false
   }
