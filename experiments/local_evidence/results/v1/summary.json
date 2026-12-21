@@ -1,0 +1,1475 @@
+{
+  "meta": {
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "loadMs": 623,
+    "device": "Apple M4",
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.20.2"
+    }
+  },
+  "newCalls": 106,
+  "cacheInputs": 96,
+  "medianMs": 3436,
+  "peakMB": 2927,
+  "wait": {
+    "totals": {
+      "A": {
+        "alive": 25,
+        "missed": 292,
+        "picked": 1472,
+        "given": 93
+      },
+      "B": {
+        "alive": 18,
+        "missed": 312,
+        "picked": 1409,
+        "given": 115
+      },
+      "C": {
+        "alive": 23,
+        "missed": 326,
+        "picked": 1439,
+        "given": 125
+      }
+    },
+    "previous": {
+      "disputes": 176,
+      "valid": 174,
+      "missing": 2,
+      "brier": 0.25253,
+      "paired": {
+        "n": 174,
+        "better": 41,
+        "worse": 21,
+        "equal": 112
+      }
+    },
+    "local": {
+      "disputes": 187,
+      "valid": 183,
+      "missing": 4,
+      "brier": 0.21188,
+      "paired": {
+        "n": 183,
+        "better": 39,
+        "worse": 22,
+        "equal": 122
+      },
+      "oldOnSame": 0.26312,
+      "pooled": 0.25454,
+      "half": 0.25,
+      "categories": {
+        "先后碰巧": {
+          "total": 0,
+          "n": 0,
+          "better": 0,
+          "worse": 0,
+          "equal": 0
+        },
+        "环境变化": {
+          "total": 13,
+          "n": 13,
+          "better": 0,
+          "worse": 8,
+          "equal": 5
+        },
+        "可能误判": {
+          "total": 6,
+          "n": 6,
+          "better": 0,
+          "worse": 3,
+          "equal": 3
+        },
+        "可能选对": {
+          "total": 30,
+          "n": 30,
+          "better": 14,
+          "worse": 0,
+          "equal": 16
+        },
+        "保留意见": {
+          "total": 134,
+          "n": 134,
+          "better": 25,
+          "worse": 11,
+          "equal": 98
+        }
+      },
+      "directional": 36,
+      "correct": 17,
+      "noVerdict": {
+        "n": 147,
+        "better": 25,
+        "worse": 19,
+        "equal": 103
+      },
+      "peopleUpdated": 18,
+      "changedFromOld": {
+        "n": 31,
+        "better": 10,
+        "worse": 3,
+        "equal": 18
+      },
+      "changedFromContextOnly": {
+        "n": 3,
+        "better": 0,
+        "worse": 0,
+        "equal": 3
+      },
+      "harvested": 102,
+      "oldHarvested": 95,
+      "reportChanges": 36
+    }
+  },
+  "cue": {
+    "totals": {
+      "A": {
+        "alive": 25,
+        "missed": 292,
+        "picked": 1472,
+        "given": 93
+      },
+      "B": {
+        "alive": 18,
+        "missed": 312,
+        "picked": 1409,
+        "given": 115
+      },
+      "C": {
+        "alive": 23,
+        "missed": 326,
+        "picked": 1439,
+        "given": 125
+      }
+    },
+    "previous": {
+      "disputes": 177,
+      "valid": 175,
+      "missing": 2,
+      "brier": 0.25137,
+      "paired": {
+        "n": 175,
+        "better": 41,
+        "worse": 21,
+        "equal": 113
+      }
+    },
+    "local": {
+      "disputes": 188,
+      "valid": 184,
+      "missing": 4,
+      "brier": 0.21081,
+      "paired": {
+        "n": 184,
+        "better": 39,
+        "worse": 22,
+        "equal": 123
+      },
+      "oldOnSame": 0.26214,
+      "pooled": 0.25402,
+      "half": 0.25,
+      "categories": {
+        "先后碰巧": {
+          "total": 0,
+          "n": 0,
+          "better": 0,
+          "worse": 0,
+          "equal": 0
+        },
+        "环境变化": {
+          "total": 13,
+          "n": 13,
+          "better": 0,
+          "worse": 8,
+          "equal": 5
+        },
+        "可能误判": {
+          "total": 6,
+          "n": 6,
+          "better": 0,
+          "worse": 3,
+          "equal": 3
+        },
+        "可能选对": {
+          "total": 31,
+          "n": 31,
+          "better": 14,
+          "worse": 0,
+          "equal": 17
+        },
+        "保留意见": {
+          "total": 134,
+          "n": 134,
+          "better": 25,
+          "worse": 11,
+          "equal": 98
+        }
+      },
+      "directional": 37,
+      "correct": 17,
+      "noVerdict": {
+        "n": 147,
+        "better": 25,
+        "worse": 19,
+        "equal": 103
+      },
+      "peopleUpdated": 18,
+      "changedFromOld": {
+        "n": 31,
+        "better": 10,
+        "worse": 3,
+        "equal": 18
+      },
+      "changedFromContextOnly": {
+        "n": 3,
+        "better": 0,
+        "worse": 0,
+        "equal": 3
+      },
+      "harvested": 103,
+      "oldHarvested": 96,
+      "reportChanges": 37
+    }
+  },
+  "development": {
+    "totals": {
+      "A": {
+        "alive": 23,
+        "missed": 216,
+        "picked": 1204,
+        "given": 72
+      },
+      "B": {
+        "alive": 15,
+        "missed": 238,
+        "picked": 1141,
+        "given": 85
+      },
+      "C": {
+        "alive": 20,
+        "missed": 254,
+        "picked": 1171,
+        "given": 96
+      }
+    },
+    "previous": {
+      "disputes": 141,
+      "valid": 139,
+      "missing": 2,
+      "brier": 0.26382,
+      "paired": {
+        "n": 139,
+        "better": 22,
+        "worse": 13,
+        "equal": 104
+      }
+    },
+    "local": {
+      "disputes": 152,
+      "valid": 149,
+      "missing": 3,
+      "brier": 0.21084,
+      "paired": {
+        "n": 149,
+        "better": 28,
+        "worse": 16,
+        "equal": 105
+      },
+      "oldOnSame": 0.26319,
+      "pooled": 0.25659,
+      "half": 0.25,
+      "categories": {
+        "先后碰巧": {
+          "total": 0,
+          "n": 0,
+          "better": 0,
+          "worse": 0,
+          "equal": 0
+        },
+        "环境变化": {
+          "total": 9,
+          "n": 9,
+          "better": 0,
+          "worse": 5,
+          "equal": 4
+        },
+        "可能误判": {
+          "total": 3,
+          "n": 3,
+          "better": 0,
+          "worse": 1,
+          "equal": 2
+        },
+        "可能选对": {
+          "total": 22,
+          "n": 22,
+          "better": 9,
+          "worse": 0,
+          "equal": 13
+        },
+        "保留意见": {
+          "total": 115,
+          "n": 115,
+          "better": 19,
+          "worse": 10,
+          "equal": 86
+        }
+      },
+      "directional": 25,
+      "correct": 10,
+      "noVerdict": {
+        "n": 124,
+        "better": 19,
+        "worse": 15,
+        "equal": 90
+      },
+      "peopleUpdated": 15,
+      "changedFromOld": {
+        "n": 29,
+        "better": 9,
+        "worse": 3,
+        "equal": 17
+      },
+      "changedFromContextOnly": {
+        "n": 3,
+        "better": 0,
+        "worse": 0,
+        "equal": 3
+      },
+      "harvested": 86,
+      "oldHarvested": 80,
+      "reportChanges": 25
+    }
+  },
+  "byIsland": [
+    {
+      "seed": 3301,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "picked": 303,
+            "given": 20
+          },
+          "B": {
+            "alive": 3,
+            "missed": 63,
+            "picked": 287,
+            "given": 16
+          },
+          "C": {
+            "alive": 6,
+            "missed": 57,
+            "picked": 306,
+            "given": 22
+          }
+        },
+        "previous": {
+          "disputes": 34,
+          "valid": 34,
+          "missing": 0,
+          "brier": 0.26547,
+          "paired": {
+            "n": 34,
+            "better": 5,
+            "worse": 4,
+            "equal": 25
+          }
+        },
+        "local": {
+          "disputes": 27,
+          "valid": 27,
+          "missing": 0,
+          "brier": 0.209,
+          "paired": {
+            "n": 27,
+            "better": 3,
+            "worse": 3,
+            "equal": 21
+          },
+          "oldOnSame": 0.23405,
+          "pooled": 0.2522,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 1,
+              "equal": 0
+            },
+            "可能误判": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "可能选对": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "保留意见": {
+              "total": 24,
+              "n": 24,
+              "better": 3,
+              "worse": 2,
+              "equal": 19
+            }
+          },
+          "directional": 2,
+          "correct": 0,
+          "noVerdict": {
+            "n": 25,
+            "better": 3,
+            "worse": 3,
+            "equal": 19
+          },
+          "peopleUpdated": 2,
+          "changedFromOld": {
+            "n": 7,
+            "better": 3,
+            "worse": 0,
+            "equal": 4
+          },
+          "changedFromContextOnly": {
+            "n": 0,
+            "better": 0,
+            "worse": 0,
+            "equal": 0
+          },
+          "harvested": 12,
+          "oldHarvested": 9,
+          "reportChanges": 2
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "picked": 303,
+            "given": 20
+          },
+          "B": {
+            "alive": 3,
+            "missed": 63,
+            "picked": 287,
+            "given": 16
+          },
+          "C": {
+            "alive": 6,
+            "missed": 57,
+            "picked": 306,
+            "given": 22
+          }
+        },
+        "previous": {
+          "disputes": 34,
+          "valid": 34,
+          "missing": 0,
+          "brier": 0.26547,
+          "paired": {
+            "n": 34,
+            "better": 5,
+            "worse": 4,
+            "equal": 25
+          }
+        },
+        "local": {
+          "disputes": 27,
+          "valid": 27,
+          "missing": 0,
+          "brier": 0.209,
+          "paired": {
+            "n": 27,
+            "better": 3,
+            "worse": 3,
+            "equal": 21
+          },
+          "oldOnSame": 0.23405,
+          "pooled": 0.2522,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 1,
+              "equal": 0
+            },
+            "可能误判": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "可能选对": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "保留意见": {
+              "total": 24,
+              "n": 24,
+              "better": 3,
+              "worse": 2,
+              "equal": 19
+            }
+          },
+          "directional": 2,
+          "correct": 0,
+          "noVerdict": {
+            "n": 25,
+            "better": 3,
+            "worse": 3,
+            "equal": 19
+          },
+          "peopleUpdated": 2,
+          "changedFromOld": {
+            "n": 7,
+            "better": 3,
+            "worse": 0,
+            "equal": 4
+          },
+          "changedFromContextOnly": {
+            "n": 0,
+            "better": 0,
+            "worse": 0,
+            "equal": 0
+          },
+          "harvested": 12,
+          "oldHarvested": 9,
+          "reportChanges": 2
+        }
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3302,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 20
+          },
+          "B": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 29
+          },
+          "C": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 30
+          }
+        },
+        "previous": {
+          "disputes": 42,
+          "valid": 41,
+          "missing": 1,
+          "brier": 0.2538,
+          "paired": {
+            "n": 41,
+            "better": 9,
+            "worse": 2,
+            "equal": 30
+          }
+        },
+        "local": {
+          "disputes": 65,
+          "valid": 63,
+          "missing": 2,
+          "brier": 0.22967,
+          "paired": {
+            "n": 63,
+            "better": 7,
+            "worse": 8,
+            "equal": 48
+          },
+          "oldOnSame": 0.27236,
+          "pooled": 0.25094,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 5,
+              "n": 5,
+              "better": 0,
+              "worse": 3,
+              "equal": 2
+            },
+            "可能误判": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "可能选对": {
+              "total": 6,
+              "n": 6,
+              "better": 2,
+              "worse": 0,
+              "equal": 4
+            },
+            "保留意见": {
+              "total": 51,
+              "n": 51,
+              "better": 5,
+              "worse": 5,
+              "equal": 41
+            }
+          },
+          "directional": 7,
+          "correct": 2,
+          "noVerdict": {
+            "n": 56,
+            "better": 5,
+            "worse": 8,
+            "equal": 43
+          },
+          "peopleUpdated": 4,
+          "changedFromOld": {
+            "n": 10,
+            "better": 0,
+            "worse": 3,
+            "equal": 7
+          },
+          "changedFromContextOnly": {
+            "n": 1,
+            "better": 0,
+            "worse": 0,
+            "equal": 1
+          },
+          "harvested": 35,
+          "oldHarvested": 38,
+          "reportChanges": 7
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 20
+          },
+          "B": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 29
+          },
+          "C": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 30
+          }
+        },
+        "previous": {
+          "disputes": 42,
+          "valid": 41,
+          "missing": 1,
+          "brier": 0.2538,
+          "paired": {
+            "n": 41,
+            "better": 9,
+            "worse": 2,
+            "equal": 30
+          }
+        },
+        "local": {
+          "disputes": 65,
+          "valid": 63,
+          "missing": 2,
+          "brier": 0.22967,
+          "paired": {
+            "n": 63,
+            "better": 7,
+            "worse": 8,
+            "equal": 48
+          },
+          "oldOnSame": 0.27236,
+          "pooled": 0.25094,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 5,
+              "n": 5,
+              "better": 0,
+              "worse": 3,
+              "equal": 2
+            },
+            "可能误判": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "可能选对": {
+              "total": 6,
+              "n": 6,
+              "better": 2,
+              "worse": 0,
+              "equal": 4
+            },
+            "保留意见": {
+              "total": 51,
+              "n": 51,
+              "better": 5,
+              "worse": 5,
+              "equal": 41
+            }
+          },
+          "directional": 7,
+          "correct": 2,
+          "noVerdict": {
+            "n": 56,
+            "better": 5,
+            "worse": 8,
+            "equal": 43
+          },
+          "peopleUpdated": 4,
+          "changedFromOld": {
+            "n": 10,
+            "better": 0,
+            "worse": 3,
+            "equal": 7
+          },
+          "changedFromContextOnly": {
+            "n": 1,
+            "better": 0,
+            "worse": 0,
+            "equal": 1
+          },
+          "harvested": 35,
+          "oldHarvested": 38,
+          "reportChanges": 7
+        }
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3303,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "picked": 316,
+            "given": 12
+          },
+          "B": {
+            "alive": 2,
+            "missed": 61,
+            "picked": 269,
+            "given": 11
+          },
+          "C": {
+            "alive": 4,
+            "missed": 83,
+            "picked": 280,
+            "given": 13
+          }
+        },
+        "previous": {
+          "disputes": 30,
+          "valid": 29,
+          "missing": 1,
+          "brier": 0.26349,
+          "paired": {
+            "n": 29,
+            "better": 3,
+            "worse": 0,
+            "equal": 26
+          }
+        },
+        "local": {
+          "disputes": 35,
+          "valid": 34,
+          "missing": 1,
+          "brier": 0.23812,
+          "paired": {
+            "n": 34,
+            "better": 10,
+            "worse": 3,
+            "equal": 21
+          },
+          "oldOnSame": 0.29256,
+          "pooled": 0.28049,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "可能误判": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 1,
+              "equal": 0
+            },
+            "可能选对": {
+              "total": 7,
+              "n": 7,
+              "better": 4,
+              "worse": 0,
+              "equal": 3
+            },
+            "保留意见": {
+              "total": 25,
+              "n": 25,
+              "better": 6,
+              "worse": 2,
+              "equal": 17
+            }
+          },
+          "directional": 8,
+          "correct": 5,
+          "noVerdict": {
+            "n": 26,
+            "better": 6,
+            "worse": 2,
+            "equal": 18
+          },
+          "peopleUpdated": 5,
+          "changedFromOld": {
+            "n": 6,
+            "better": 2,
+            "worse": 0,
+            "equal": 4
+          },
+          "changedFromContextOnly": {
+            "n": 2,
+            "better": 0,
+            "worse": 0,
+            "equal": 2
+          },
+          "harvested": 22,
+          "oldHarvested": 20,
+          "reportChanges": 8
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "picked": 316,
+            "given": 12
+          },
+          "B": {
+            "alive": 2,
+            "missed": 61,
+            "picked": 269,
+            "given": 11
+          },
+          "C": {
+            "alive": 4,
+            "missed": 83,
+            "picked": 280,
+            "given": 13
+          }
+        },
+        "previous": {
+          "disputes": 30,
+          "valid": 29,
+          "missing": 1,
+          "brier": 0.26349,
+          "paired": {
+            "n": 29,
+            "better": 3,
+            "worse": 0,
+            "equal": 26
+          }
+        },
+        "local": {
+          "disputes": 35,
+          "valid": 34,
+          "missing": 1,
+          "brier": 0.23812,
+          "paired": {
+            "n": 34,
+            "better": 10,
+            "worse": 3,
+            "equal": 21
+          },
+          "oldOnSame": 0.29256,
+          "pooled": 0.28049,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 0,
+              "equal": 1
+            },
+            "可能误判": {
+              "total": 1,
+              "n": 1,
+              "better": 0,
+              "worse": 1,
+              "equal": 0
+            },
+            "可能选对": {
+              "total": 7,
+              "n": 7,
+              "better": 4,
+              "worse": 0,
+              "equal": 3
+            },
+            "保留意见": {
+              "total": 25,
+              "n": 25,
+              "better": 6,
+              "worse": 2,
+              "equal": 17
+            }
+          },
+          "directional": 8,
+          "correct": 5,
+          "noVerdict": {
+            "n": 26,
+            "better": 6,
+            "worse": 2,
+            "equal": 18
+          },
+          "peopleUpdated": 5,
+          "changedFromOld": {
+            "n": 6,
+            "better": 2,
+            "worse": 0,
+            "equal": 4
+          },
+          "changedFromContextOnly": {
+            "n": 2,
+            "better": 0,
+            "worse": 0,
+            "equal": 2
+          },
+          "harvested": 22,
+          "oldHarvested": 20,
+          "reportChanges": 8
+        }
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3401,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 20
+          },
+          "B": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 29
+          },
+          "C": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 31
+          }
+        },
+        "previous": {
+          "disputes": 35,
+          "valid": 35,
+          "missing": 0,
+          "brier": 0.2742,
+          "paired": {
+            "n": 35,
+            "better": 5,
+            "worse": 7,
+            "equal": 23
+          }
+        },
+        "local": {
+          "disputes": 25,
+          "valid": 25,
+          "missing": 0,
+          "brier": 0.12831,
+          "paired": {
+            "n": 25,
+            "better": 8,
+            "worse": 2,
+            "equal": 15
+          },
+          "oldOnSame": 0.23161,
+          "pooled": 0.24306,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 2,
+              "n": 2,
+              "better": 0,
+              "worse": 1,
+              "equal": 1
+            },
+            "可能误判": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "可能选对": {
+              "total": 8,
+              "n": 8,
+              "better": 3,
+              "worse": 0,
+              "equal": 5
+            },
+            "保留意见": {
+              "total": 15,
+              "n": 15,
+              "better": 5,
+              "worse": 1,
+              "equal": 9
+            }
+          },
+          "directional": 8,
+          "correct": 3,
+          "noVerdict": {
+            "n": 17,
+            "better": 5,
+            "worse": 2,
+            "equal": 10
+          },
+          "peopleUpdated": 4,
+          "changedFromOld": {
+            "n": 6,
+            "better": 4,
+            "worse": 0,
+            "equal": 2
+          },
+          "changedFromContextOnly": {
+            "n": 0,
+            "better": 0,
+            "worse": 0,
+            "equal": 0
+          },
+          "harvested": 17,
+          "oldHarvested": 13,
+          "reportChanges": 8
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 20
+          },
+          "B": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 29
+          },
+          "C": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 31
+          }
+        },
+        "previous": {
+          "disputes": 35,
+          "valid": 35,
+          "missing": 0,
+          "brier": 0.2742,
+          "paired": {
+            "n": 35,
+            "better": 5,
+            "worse": 7,
+            "equal": 23
+          }
+        },
+        "local": {
+          "disputes": 25,
+          "valid": 25,
+          "missing": 0,
+          "brier": 0.12831,
+          "paired": {
+            "n": 25,
+            "better": 8,
+            "worse": 2,
+            "equal": 15
+          },
+          "oldOnSame": 0.23161,
+          "pooled": 0.24306,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 2,
+              "n": 2,
+              "better": 0,
+              "worse": 1,
+              "equal": 1
+            },
+            "可能误判": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "可能选对": {
+              "total": 8,
+              "n": 8,
+              "better": 3,
+              "worse": 0,
+              "equal": 5
+            },
+            "保留意见": {
+              "total": 15,
+              "n": 15,
+              "better": 5,
+              "worse": 1,
+              "equal": 9
+            }
+          },
+          "directional": 8,
+          "correct": 3,
+          "noVerdict": {
+            "n": 17,
+            "better": 5,
+            "worse": 2,
+            "equal": 10
+          },
+          "peopleUpdated": 4,
+          "changedFromOld": {
+            "n": 6,
+            "better": 4,
+            "worse": 0,
+            "equal": 2
+          },
+          "changedFromContextOnly": {
+            "n": 0,
+            "better": 0,
+            "worse": 0,
+            "equal": 0
+          },
+          "harvested": 17,
+          "oldHarvested": 13,
+          "reportChanges": 8
+        }
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3501,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 76,
+            "picked": 268,
+            "given": 21
+          },
+          "B": {
+            "alive": 3,
+            "missed": 74,
+            "picked": 268,
+            "given": 30
+          },
+          "C": {
+            "alive": 3,
+            "missed": 72,
+            "picked": 268,
+            "given": 29
+          }
+        },
+        "previous": {
+          "disputes": 35,
+          "valid": 35,
+          "missing": 0,
+          "brier": 0.20769,
+          "paired": {
+            "n": 35,
+            "better": 19,
+            "worse": 8,
+            "equal": 8
+          }
+        },
+        "local": {
+          "disputes": 35,
+          "valid": 34,
+          "missing": 1,
+          "brier": 0.21644,
+          "paired": {
+            "n": 34,
+            "better": 11,
+            "worse": 6,
+            "equal": 17
+          },
+          "oldOnSame": 0.26279,
+          "pooled": 0.24553,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 4,
+              "n": 4,
+              "better": 0,
+              "worse": 3,
+              "equal": 1
+            },
+            "可能误判": {
+              "total": 3,
+              "n": 3,
+              "better": 0,
+              "worse": 2,
+              "equal": 1
+            },
+            "可能选对": {
+              "total": 8,
+              "n": 8,
+              "better": 5,
+              "worse": 0,
+              "equal": 3
+            },
+            "保留意见": {
+              "total": 19,
+              "n": 19,
+              "better": 6,
+              "worse": 1,
+              "equal": 12
+            }
+          },
+          "directional": 11,
+          "correct": 7,
+          "noVerdict": {
+            "n": 23,
+            "better": 6,
+            "worse": 4,
+            "equal": 13
+          },
+          "peopleUpdated": 3,
+          "changedFromOld": {
+            "n": 2,
+            "better": 1,
+            "worse": 0,
+            "equal": 1
+          },
+          "changedFromContextOnly": {
+            "n": 0,
+            "better": 0,
+            "worse": 0,
+            "equal": 0
+          },
+          "harvested": 16,
+          "oldHarvested": 15,
+          "reportChanges": 11
+        }
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 76,
+            "picked": 268,
+            "given": 21
+          },
+          "B": {
+            "alive": 3,
+            "missed": 74,
+            "picked": 268,
+            "given": 30
+          },
+          "C": {
+            "alive": 3,
+            "missed": 72,
+            "picked": 268,
+            "given": 29
+          }
+        },
+        "previous": {
+          "disputes": 36,
+          "valid": 36,
+          "missing": 0,
+          "brier": 0.20329,
+          "paired": {
+            "n": 36,
+            "better": 19,
+            "worse": 8,
+            "equal": 9
+          }
+        },
+        "local": {
+          "disputes": 36,
+          "valid": 35,
+          "missing": 1,
+          "brier": 0.21065,
+          "paired": {
+            "n": 35,
+            "better": 11,
+            "worse": 6,
+            "equal": 18
+          },
+          "oldOnSame": 0.25767,
+          "pooled": 0.24308,
+          "half": 0.25,
+          "categories": {
+            "先后碰巧": {
+              "total": 0,
+              "n": 0,
+              "better": 0,
+              "worse": 0,
+              "equal": 0
+            },
+            "环境变化": {
+              "total": 4,
+              "n": 4,
+              "better": 0,
+              "worse": 3,
+              "equal": 1
+            },
+            "可能误判": {
+              "total": 3,
+              "n": 3,
+              "better": 0,
+              "worse": 2,
+              "equal": 1
+            },
+            "可能选对": {
+              "total": 9,
+              "n": 9,
+              "better": 5,
+              "worse": 0,
+              "equal": 4
+            },
+            "保留意见": {
+              "total": 19,
+              "n": 19,
+              "better": 6,
+              "worse": 1,
+              "equal": 12
+            }
+          },
+          "directional": 12,
+          "correct": 7,
+          "noVerdict": {
+            "n": 23,
+            "better": 6,
+            "worse": 4,
+            "equal": 13
+          },
+          "peopleUpdated": 3,
+          "changedFromOld": {
+            "n": 2,
+            "better": 1,
+            "worse": 0,
+            "equal": 1
+          },
+          "changedFromContextOnly": {
+            "n": 0,
+            "better": 0,
+            "worse": 0,
+            "equal": 0
+          },
+          "harvested": 17,
+          "oldHarvested": 16,
+          "reportChanges": 12
+        }
+      },
+      "changedAfterCue": []
+    }
+  ],
+  "digest": "d14fcf51c58e5e503d7c21be784b7a0eac10795420558dc0e8fdb9522fd095c8"
+}

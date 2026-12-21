@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 
 // Check the counterfactual only after both real worlds have finished. Never
 // append it to the resident's own ledger or call the model on an imagined trip.
-export function recorder(day){
+export function recorder(day,move=travel){
   const starts=new Map()
   function beforeDay(branch,d,arm){
     if(d<5)return
@@ -15,10 +15,10 @@ export function recorder(day){
     const {tick,id}=trip,d=Math.ceil(tick/DAY)
     const fork=structuredClone(starts.get((d<=day?'both':arm)+d))
     const limit=Math.min(...[day*DAY,10*DAY,16*DAY,YEAR].filter(t=>t>=tick))
-    travel(fork,tick-1)
+    move(fork,tick-1)
     const index=fork.mem[id].trips.length
     const alternative=()=>fork.mem[id].trips[index]
-    travel(fork,limit,{id,tick,use:!trip.use},()=>Boolean(alternative()?.end))
+    move(fork,limit,{id,tick,use:!trip.use},()=>Boolean(alternative()?.end))
     const other=alternative()
     for(const k of ['tick','id','plan','base','p','b','draw','trust'])assert.equal(other[k],trip[k])
     assert.notEqual(other.use,trip.use)
