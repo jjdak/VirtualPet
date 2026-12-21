@@ -1,0 +1,527 @@
+[
+  {
+    "first": 2001,
+    "digest": "6908804645111decc703fc14706134085b23d8b229a6768442d264236bde5125",
+    "scores": {
+      "n": 799,
+      "diff": 337,
+      "up": 168,
+      "down": 169,
+      "sumAbs": 842,
+      "meanAbs": 1.054
+    },
+    "gifts": {
+      "n": 799,
+      "diff": 5,
+      "up": 2,
+      "down": 3,
+      "sumAbs": 5,
+      "meanAbs": 0.006
+    },
+    "cueGifts": {
+      "n": 800,
+      "diff": 2,
+      "up": 1,
+      "down": 1,
+      "sumAbs": 2,
+      "meanAbs": 0.003
+    },
+    "cueB": {
+      "n": 799,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0
+    },
+    "repeatedSwitch": 3,
+    "tracks": {
+      "n": 1599,
+      "positive": 5,
+      "negative": 408,
+      "sameSign": 366,
+      "reversal": 1
+    },
+    "shuffled": {
+      "replicates": 99,
+      "percentiles": [
+        5,
+        50,
+        95
+      ],
+      "sumAbs": [
+        1006,
+        1096,
+        1205
+      ],
+      "switched": [
+        6,
+        10,
+        14
+      ]
+    },
+    "noPartner": 4,
+    "winter": {
+      "worlds": {
+        "n": 43,
+        "diff": 1,
+        "up": 0,
+        "down": 1,
+        "sumAbs": 1,
+        "meanAbs": 0.023,
+        "people": 39,
+        "changedPeople": 1
+      },
+      "noBond": {
+        "n": 43,
+        "diff": 1,
+        "up": 0,
+        "down": 1,
+        "sumAbs": 1,
+        "meanAbs": 0.023,
+        "people": 39,
+        "changedPeople": 1
+      },
+      "cue": {
+        "n": 43,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 39,
+        "changedPeople": 0
+      },
+      "zero": {
+        "n": 43,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 39,
+        "changedPeople": 0
+      }
+    }
+  },
+  {
+    "first": 2201,
+    "digest": "88f1fb080776afd256e5b40c43bdd3033f73db62d72e952ae4c465a78d80ad7d",
+    "scores": {
+      "n": 800,
+      "diff": 318,
+      "up": 174,
+      "down": 144,
+      "sumAbs": 788,
+      "meanAbs": 0.985
+    },
+    "gifts": {
+      "n": 800,
+      "diff": 11,
+      "up": 5,
+      "down": 6,
+      "sumAbs": 11,
+      "meanAbs": 0.014
+    },
+    "cueGifts": {
+      "n": 800,
+      "diff": 1,
+      "up": 0,
+      "down": 1,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    },
+    "cueB": {
+      "n": 800,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0
+    },
+    "repeatedSwitch": 5,
+    "tracks": {
+      "n": 1600,
+      "positive": 10,
+      "negative": 359,
+      "sameSign": 317,
+      "reversal": 1
+    },
+    "shuffled": {
+      "replicates": 99,
+      "percentiles": [
+        5,
+        50,
+        95
+      ],
+      "sumAbs": [
+        929,
+        1001,
+        1089
+      ],
+      "switched": [
+        5,
+        8,
+        12
+      ]
+    },
+    "noPartner": 5,
+    "winter": {
+      "worlds": {
+        "n": 54,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      },
+      "noBond": {
+        "n": 54,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      },
+      "cue": {
+        "n": 54,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      },
+      "zero": {
+        "n": 54,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      }
+    }
+  },
+  {
+    "first": 2401,
+    "digest": "237882abb91408b4bcaa7e468ec542fb64bb3c7234cf9ab9d713b7211c93858e",
+    "scores": {
+      "n": 799,
+      "diff": 339,
+      "up": 147,
+      "down": 192,
+      "sumAbs": 876,
+      "meanAbs": 1.096
+    },
+    "gifts": {
+      "n": 799,
+      "diff": 6,
+      "up": 2,
+      "down": 4,
+      "sumAbs": 6,
+      "meanAbs": 0.008
+    },
+    "cueGifts": {
+      "n": 799,
+      "diff": 1,
+      "up": 1,
+      "down": 0,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    },
+    "cueB": {
+      "n": 800,
+      "diff": 0,
+      "up": 0,
+      "down": 0,
+      "sumAbs": 0,
+      "meanAbs": 0
+    },
+    "repeatedSwitch": 5,
+    "tracks": {
+      "n": 1599,
+      "positive": 5,
+      "negative": 391,
+      "sameSign": 343,
+      "reversal": 0
+    },
+    "shuffled": {
+      "replicates": 99,
+      "percentiles": [
+        5,
+        50,
+        95
+      ],
+      "sumAbs": [
+        1029,
+        1101,
+        1179
+      ],
+      "switched": [
+        4,
+        8,
+        13
+      ]
+    },
+    "noPartner": 5,
+    "winter": {
+      "worlds": {
+        "n": 53,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      },
+      "noBond": {
+        "n": 53,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      },
+      "cue": {
+        "n": 53,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      },
+      "zero": {
+        "n": 53,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 50,
+        "changedPeople": 0
+      }
+    }
+  },
+  {
+    "first": 2601,
+    "digest": "b6dfdd78d54344728562321454606bc585b60cb3613ae4e42bec7a863c130a19",
+    "scores": {
+      "n": 799,
+      "diff": 274,
+      "up": 138,
+      "down": 136,
+      "sumAbs": 671,
+      "meanAbs": 0.84
+    },
+    "gifts": {
+      "n": 799,
+      "diff": 5,
+      "up": 3,
+      "down": 2,
+      "sumAbs": 5,
+      "meanAbs": 0.006
+    },
+    "cueGifts": {
+      "n": 799,
+      "diff": 1,
+      "up": 1,
+      "down": 0,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    },
+    "cueB": {
+      "n": 800,
+      "diff": 2,
+      "up": 1,
+      "down": 1,
+      "sumAbs": 2,
+      "meanAbs": 0.003
+    },
+    "repeatedSwitch": 5,
+    "tracks": {
+      "n": 1599,
+      "positive": 18,
+      "negative": 296,
+      "sameSign": 284,
+      "reversal": 0
+    },
+    "shuffled": {
+      "replicates": 99,
+      "percentiles": [
+        5,
+        50,
+        95
+      ],
+      "sumAbs": [
+        780,
+        851,
+        932
+      ],
+      "switched": [
+        6,
+        10,
+        13
+      ]
+    },
+    "noPartner": 4,
+    "winter": {
+      "worlds": {
+        "n": 40,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 39,
+        "changedPeople": 0
+      },
+      "noBond": {
+        "n": 40,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 39,
+        "changedPeople": 0
+      },
+      "cue": {
+        "n": 40,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 39,
+        "changedPeople": 0
+      },
+      "zero": {
+        "n": 40,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 39,
+        "changedPeople": 0
+      }
+    }
+  },
+  {
+    "first": 2801,
+    "digest": "f68e25a9f672ba3a2a86d2ebd567b19563e091abad242ffbb98410c1a5922b38",
+    "scores": {
+      "n": 799,
+      "diff": 335,
+      "up": 168,
+      "down": 167,
+      "sumAbs": 805,
+      "meanAbs": 1.008
+    },
+    "gifts": {
+      "n": 799,
+      "diff": 4,
+      "up": 1,
+      "down": 3,
+      "sumAbs": 4,
+      "meanAbs": 0.005
+    },
+    "cueGifts": {
+      "n": 799,
+      "diff": 1,
+      "up": 0,
+      "down": 1,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    },
+    "cueB": {
+      "n": 800,
+      "diff": 1,
+      "up": 0,
+      "down": 1,
+      "sumAbs": 1,
+      "meanAbs": 0.001
+    },
+    "repeatedSwitch": 3,
+    "tracks": {
+      "n": 1599,
+      "positive": 12,
+      "negative": 388,
+      "sameSign": 346,
+      "reversal": 0
+    },
+    "shuffled": {
+      "replicates": 99,
+      "percentiles": [
+        5,
+        50,
+        95
+      ],
+      "sumAbs": [
+        985,
+        1069,
+        1170
+      ],
+      "switched": [
+        3,
+        6,
+        9
+      ]
+    },
+    "noPartner": 3,
+    "winter": {
+      "worlds": {
+        "n": 48,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 46,
+        "changedPeople": 0
+      },
+      "noBond": {
+        "n": 48,
+        "diff": 1,
+        "up": 0,
+        "down": 1,
+        "sumAbs": 1,
+        "meanAbs": 0.021,
+        "people": 46,
+        "changedPeople": 1
+      },
+      "cue": {
+        "n": 48,
+        "diff": 0,
+        "up": 0,
+        "down": 0,
+        "sumAbs": 0,
+        "meanAbs": 0,
+        "people": 46,
+        "changedPeople": 0
+      },
+      "zero": {
+        "n": 48,
+        "diff": 1,
+        "up": 1,
+        "down": 0,
+        "sumAbs": 1,
+        "meanAbs": 0.021,
+        "people": 46,
+        "changedPeople": 1
+      }
+    }
+  }
+]

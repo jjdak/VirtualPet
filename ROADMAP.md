@@ -8,9 +8,13 @@
 
 G3 的 100 座独立样本岛上，开启新增经验后，主动存粮比例从 20.4% 升至 28.0%。有人运木、有人施工，长期分工还没有得到验证。999 次留果决定中，只有 22 颗果子留到次日。个体愿意留果，旁人仍可能采走它。
 
-## 近期探索 · 居民能否坚持自己的计划
+## 近期探索 · 经历会改变分粮吗？
 
-[本地模型调研](docs/game/resident-goals/PROGRESS.md)已完成。八名居民可以共享一套间歇运行的模型，但两轮对照都暴露了目标选择偏差。[三世界对照](docs/game/cross-day-goals/PROGRESS.md)中，4B 组有 5 人跨日改变行动，其中 4 人在提案器看不到原经历时仍表现相同。下一步可在相同机会下验证居民会为谁改变计划。[打开回放](experiments/cross_day_goals/replay.html)。正式游戏仍为 G3。
+[两段人生](docs/game/learned-preferences/PROGRESS.md)里，4,794 对居民中有 35 对在相同机会下改选。打乱经历后也能出现类似差异，稳定偏好仍缺证据。[回放小岚的选择](experiments/learned_preferences/index.html)。下一轮可观察自己分出食物后的实际得失。
+
+## 此前探索 · 居民能否坚持自己的计划
+
+[本地模型调研](docs/game/resident-goals/PROGRESS.md)已完成。八名居民可以共享一套间歇运行的模型，但两轮对照都暴露了目标选择偏差。[三世界对照](docs/game/cross-day-goals/PROGRESS.md)中，4B 组有 5 人跨日改变行动，其中 4 人在提案器看不到原经历时仍表现相同。[打开回放](experiments/cross_day_goals/replay.html)。正式游戏仍为 G3。
 
 ## 下一步候选 · G4 神明与年鉴
 
