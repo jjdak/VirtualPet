@@ -6,6 +6,8 @@
 
 [跨年模拟](../game/core/generations/life.mjs)复用 G3 的逐步行动与物资守恒。出生创建独立的人格、行囊和账本。传授保留来源与样本，随着本人尝试衰减。[两条时间线](../game/core/generations/timeline.mjs)以出生来源识别居民，各自保存人口、关系和经验。年度记录与命令可复验，单边灭绝不停止另一边。
 
+[人口模块](../game/core/generations/population.mjs)逐季记录真实相遇和出生机会，另算在世居民今后的年龄重叠、亲缘和抚育间隔。评估只读当前状态，不能读取未来抽样。无候选后仍正常推进，直到无人。统计随两条时间线各自复演，无需改变 v1 存档。[五组对照和限制](game/g4/population/PROGRESS.md)。
+
 [页面](../game/web/generations.mjs)通过[工作线程](../game/web/generations-worker.mjs)推进和回看。[模型接口](game/g4/PROVIDERS.md)由宿主显式调用，浏览器不持有密钥。[生命周期与验证](game/g4/PROGRESS.md)给出人群规则和实验边界。下文的八人单年示例仍可在 G2 和 G3 复现。
 
 ## 一次出发
