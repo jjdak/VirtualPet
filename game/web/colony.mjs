@@ -33,7 +33,7 @@ function drawShed(c,u,v,k,s,basket){
   c.restore()
 }
 export function thought(p){
-  return ({go:'去'+places[p.site],pick:'摘'+places[p.site],return:'回火塘',explore:'找果林',rest:'等一等',choose:'想一想',dead:'已离世',wood:'去取木',haul:'运木料',build:'搭粮棚'})[p.mode]
+  return ({nursery:'在营地',go:'去'+places[p.site],pick:'摘'+places[p.site],return:'回火塘',explore:'找果林',rest:'等一等',choose:'想一想',dead:'已离世',wood:'去取木',haul:'运木料',build:'搭粮棚'})[p.mode]
 }
 
 function sprite(c,p,u,v,k,walking){
@@ -42,13 +42,14 @@ function sprite(c,p,u,v,k,walking){
   const r=(a,b,w,h,color)=>{c.fillStyle=color;c.fillRect(a,b,w,h)}
   r(-6,-1,13,3,'#163d386d')
   r(-4,-4,3,4-walking,'#413634');r(1,-4,3,4+walking,'#413634')
-  r(-5,-10,10,7,'#49372c');r(-4,-10,8,6,coats[p.id]);r(-3,-10,5,2,'#fff1cf')
+  r(-5,-10,10,7,'#49372c');r(-4,-10,8,6,coats[p.id%coats.length]);r(-3,-10,5,2,'#fff1cf')
   r(-6,-8,2,3,'#edb984');r(4,-8,2,3,'#edb984')
-  r(-5,-17,10,8,hair[p.id]);r(-4,-19,8,4,hair[p.id]);r(-3,-15,7,5,'#ffda9b')
+  const shade=p.age>=55?'#ddd9c6':hair[p.id%hair.length]
+  r(-5,-17,10,8,shade);r(-4,-19,8,4,shade);r(-3,-15,7,5,'#ffda9b')
   r(-2,-15,1,2,'#3f322e');r(2,-15,1,2,'#3f322e')
-  r(-4,-17,5,3,hair[p.id]);r(-5,-16,2,6,hair[p.id])
-  if(p.id%2)r(-6,-20,8,3,coats[p.id])
-  else r(2,-18,3,3,coats[p.id])
+  r(-4,-17,5,3,hair[p.id%hair.length]);r(-5,-16,2,6,hair[p.id%hair.length])
+  if(p.id%2&&!(p.age>=55))r(-6,-20,8,3,coats[p.id%coats.length])
+  else r(2,-18,3,3,coats[p.id%coats.length])
   if(p.bag){r(4,-9,4,6,'#825631');r(4,-10,4,3,'#e5ad60')}
   if(p.job?.wood){r(-9,-10,7,8,'#764630');r(-9,-11,6,4,'#ffc778');r(-8,-9,2,2,'#995329')}
   c.restore()
@@ -134,12 +135,12 @@ export function makeChart(canvas,selectPerson,selectFruit){
       const offset=group.indexOf(r.id)-(group.length-1)/2
       const u=X(a)+offset*12*scale,v=Y(b)+k*.4
       if(r===p){c.beginPath();c.ellipse(u,v,10*scale,5*scale,0,0,2*Math.PI);c.fillStyle='#ffde88';c.fill()}
-      sprite(c,r,u,v,scale,old[r.id]!==r.pos&&f<1?Math.round(Math.sin(f*6.28)):0)
+      sprite(c,r,u,v,scale*(r.age<5?0.63:r.age<12?0.82:1),old[r.id]!==r.pos&&f<1?Math.round(Math.sin(f*6.28)):0)
       pointHits.push({u,v:v-9*scale,id:r.id,kind:'person'})
       points.unshift({r,u,v})
     }
     for(const {r,u,v} of points){
-      if(r===p)tag(u,v-23*scale,names[r.id]+' · '+thought(r),true)
+      if(r===p)tag(u,v-23*scale,(r.name??names[r.id])+' · '+thought(r),true)
       else if(zoom>=1.3)tag(u,v-22*scale,thought(r))
     }
     if(fruit.includes(site)){
