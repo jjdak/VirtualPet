@@ -221,21 +221,25 @@ function harvest(w,p) {
 }
 function meal(w,live) {
   for(const p of live.sort((a,b)=>order(w,a,b,10))){
-    if(p.age<12 && w.tick%DAY!==0)continue
+    const infant=p.age<5
+    if(p.age<12 && w.tick%DAY!==0 && !(infant&&w.life.doubleMeals))continue
     if(p.bag) p.bag--
     else if(distance(p.pos,w.map.camp)<=1 && w.basket){
       w.basket--
       if(w.winter){p.job.draws++;w.winter.draws++}
     }
     else{
+      if(infant)w.life.record.infantMisses++
       p.missed++;p.miss++
       if(p.miss===4){
+        if(w.life&&w.basket)w.life.record.starvedWithFood++
         if(w.winter)abandon(w,p)
         p.alive=false;assign(p,'dead');p.hint=null
         note(w,'death',p.id)
       }else note(w,'hungry',p.id)
       continue
     }
+    if(infant)w.life.record.infantMeals++
     p.miss=0;p.meals++;w.eaten++
   }
 }
