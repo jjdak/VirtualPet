@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [local_evidence/](local_evidence/README.md) | 扑空之后 | 五岛、个人线索与保留意见，[看结果](../docs/game/local-evidence/PROGRESS.md)。 |
 | [plan_review/](plan_review/README.md) | 岔路口的判断 | 四岛、个人判断与逐趟对照，[看结果](../docs/game/plan-review/PROGRESS.md)。 |
 | [hybrid_strategies/](hybrid_strategies/README.md) | 三次回望 | 本机 4B 反思与选路、分粮和四种机制的对照，[看结果](../docs/game/hybrid-strategies/PROGRESS.md)。 |
 | [choice_outcomes/](choice_outcomes/README.md) | 分出去的那一份 | 200 座岛、三餐反馈、反向复演和陌生人测试，[看结果](../docs/game/choice-outcomes/PROGRESS.md)。 |
