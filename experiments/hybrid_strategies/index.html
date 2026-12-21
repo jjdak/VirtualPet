@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岛上手记 · 三次回望</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+ <div class="wrap mast">
+  <div><small>微光纪元　/　岛上手记　04</small>
+   <h1>三次回望</h1><p>八位居民，一年的选择。哪些想法真的改变了他们的生活？</p>
+  </div>
+  <svg viewBox="0 0 520 190" aria-hidden="true">
+   <defs>
+    <g id="tree"><path d="M0 0L-16 32H-9L-21 55H-12L-26 81H26L12 55H21L9 32H16Z"/><path d="M0 58V95" stroke="currentColor" stroke-width="6"/></g>
+    <g id="light"><path fill="#ffdd89" d="M0 -6L1 -1L5 0L1 1L0 5L-1 1L-5 0L-1 -1Z"/></g>
+   </defs>
+   <circle cx="291" cy="66" r="40" fill="#ffe0a2"/>
+   <path fill="#587669" d="M0 189L131 60 198 110 239 78 294 120 400 44 522 161V191Z"/>
+   <path fill="#3e6056" d="M50 190L203 97 270 136 409 72 520 131V190Z"/>
+   <path fill="#152f2b" d="M12 190Q167 129 285 148Q458 132 520 151V190Z"/>
+   <g fill="#18352e" color="#18352e">
+   <use href="#tree" x="120" y="79"/><use href="#tree" x="166" y="98"/>
+   <use href="#tree" x="416" y="63"/><use href="#tree" x="462" y="89"/>
+   </g>
+   <path fill="#ac7049" d="M248 151V119L281 89L317 121V151Z"/>
+   <path fill="#152f2b" d="M232 124L280 78L333 124H317L281 94L247 124Z"/>
+   <path fill="#ffe6a8" d="M258 124H273V138H258ZM287 121H304V151H287Z"/>
+   <path fill="#ddb77a" d="M287 151h17l14 8-29 8 56 23h-64l-14-22 35-10Z"/>
+   <use href="#light" x="214" y="44"/><use href="#light" x="380" y="25"/><use href="#light" x="168" y="27"/><use href="#light" x="344" y="117"/><use href="#light" x="225" y="132"/>
+  </svg>
+ </div>
+</header>
+<main class="wrap">
+ <section id="tools">
+  <div class="line">
+   <label>岛屿<select id="seed"></select></label>
+   <label>跟随<select id="who"></select></label>
+   <div class="switch"><button id="wait">一直等待</button><button id="cue">提醒小岚</button></div>
+   <button id="case">找一次改选 →</button>
+  </div>
+  <details><summary>亲自引光，重演另一个世界</summary>
+   <div class="line">
+    <label>时刻<select id="day"><option value="6">第 6 天日暮</option><option value="12">第 12 天日暮</option><option value="18">第 18 天日暮</option></select></label>
+    <label>告诉小岚去<select id="site"></select></label>
+    <button id="run">重演</button><button id="reset">恢复原档</button>
+   </div>
+   <p id="hint"></p>
+  </details>
+  <p id="status" role="status">正在复算已归档的世界…</p>
+ </section>
+ <div class="line space"><h2 id="heading">一年的三次复盘</h2><span id="tag"></span></div>
+ <p id="bio"></p>
+ <section id="cards"></section>
+ <section class="paper">
+  <div class="line space"><h2>这一次，行动变了吗？</h2><select id="change" aria-label="个人改选记录"></select></div>
+  <div id="action"></div>
+ </section>
+ <section class="paper">
+  <h2>同一座岛，四种过法</h2>
+  <p id="contrast"></p><div id="table"></div>
+  <p>原机制保留 G3 的人情和觅食记忆。三餐学习看自己分粮或保留之后的温饱。另两组在三餐学习上加入模型的首份计划或三次计划。</p>
+ </section>
+ <footer>本机 Qwen3 4B · 默认回放不调用模型。日记是模型对经历的解读，可能误读事实。分粮和选路由模拟实际结算。<br>测试世界不改动正式游戏存档。</footer>
+</main><script src="view.js"></script></body></html>

@@ -13,10 +13,6 @@ export function policy(plans){
     }
   }
 }
-export function sitesAt(seed,day=6){
-  const s=advance(state(seed),day*DAY)
-  return sites(s.w)
-}
 function sites(w){
   return found(w).filter(i=>w.residents[0].alive&&path(w,w.residents[0].pos,w.map.fruit[i]).length)
 }
@@ -24,7 +20,7 @@ function sites(w){
 export async function island(seed,kind,ask,{day=6,site=null,check=null,probes=false}={}){
   const initial=state(seed)
   const first={s:initial,plans:[],prev:[],when:0,last:initial.people.map((_,id)=>snapshot(initial,id)),
-    log:[],checks:[],days:[]}
+    log:[],checks:[],days:[],available:{}}
   async function until(branch,end,arm){
     const {s,log,days}=branch
     for(let d=s.w.tick/DAY+1;d<=end;d++){
@@ -58,6 +54,7 @@ export async function island(seed,kind,ask,{day=6,site=null,check=null,probes=fa
       const options={learned:kind!=='A',strategy:branch.plans.length?policy(branch.plans):null}
       if(check&&kind==='C'&&branch.plans.length)check(branch,d,options)
       else advance(s,d*DAY,options)
+      if([6,12,18].includes(d))branch.available[d]=sites(s.w)
       days.push(s.w.residents.map(p=>[p.meals,p.missed,p.given,p.received,p.picked,p.delivered,+p.alive]))
     }
   }

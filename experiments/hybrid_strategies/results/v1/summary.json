@@ -1,0 +1,392 @@
+{
+  "model": {
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "loadMs": 457,
+    "device": "Apple M4",
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.20.2"
+    }
+  },
+  "requests": 136,
+  "main": 120,
+  "medianMs": 3107,
+  "p95Ms": 3285,
+  "peakMB": 2832,
+  "generationSeconds": 420.336,
+  "outputsWithNegative": 0,
+  "wait": {
+    "totals": {
+      "A": {
+        "alive": 21,
+        "missed": 148,
+        "given": 52,
+        "picked": 941,
+        "deposited": 180
+      },
+      "B": {
+        "alive": 21,
+        "missed": 148,
+        "given": 52,
+        "picked": 941,
+        "deposited": 180
+      },
+      "C": {
+        "alive": 18,
+        "missed": 174,
+        "given": 55,
+        "picked": 921,
+        "deposited": 178
+      },
+      "D": {
+        "alive": 17,
+        "missed": 172,
+        "given": 55,
+        "picked": 908,
+        "deposited": 165
+      }
+    },
+    "plans": 72,
+    "valid": 72,
+    "nonEmpty": 72,
+    "revisions": 46,
+    "revisedVsOld": 33,
+    "executed": 23,
+    "persist": 21,
+    "changed": 16,
+    "mixed": 6,
+    "routeSteps": 186,
+    "giftSteps": 12
+  },
+  "cue": {
+    "totals": {
+      "A": {
+        "alive": 21,
+        "missed": 148,
+        "given": 52,
+        "picked": 941,
+        "deposited": 180
+      },
+      "B": {
+        "alive": 21,
+        "missed": 148,
+        "given": 52,
+        "picked": 941,
+        "deposited": 180
+      },
+      "C": {
+        "alive": 18,
+        "missed": 174,
+        "given": 55,
+        "picked": 921,
+        "deposited": 178
+      },
+      "D": {
+        "alive": 17,
+        "missed": 172,
+        "given": 55,
+        "picked": 908,
+        "deposited": 165
+      }
+    },
+    "plans": 72,
+    "valid": 72,
+    "nonEmpty": 72,
+    "revisions": 46,
+    "revisedVsOld": 33,
+    "executed": 23,
+    "persist": 21,
+    "changed": 16,
+    "mixed": 6,
+    "routeSteps": 186,
+    "giftSteps": 12
+  },
+  "fractionalControls": {
+    "hideRecent": {
+      "n": 8,
+      "changed": 7
+    },
+    "reverseMenu": {
+      "n": 8,
+      "changed": 8
+    },
+    "cuePlan": {
+      "n": 48,
+      "changed": 0
+    }
+  },
+  "byIsland": [
+    {
+      "seed": 3301,
+      "site": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "given": 20,
+            "picked": 303,
+            "deposited": 57
+          },
+          "B": {
+            "alive": 6,
+            "missed": 57,
+            "given": 20,
+            "picked": 303,
+            "deposited": 57
+          },
+          "C": {
+            "alive": 5,
+            "missed": 67,
+            "given": 23,
+            "picked": 292,
+            "deposited": 49
+          },
+          "D": {
+            "alive": 4,
+            "missed": 67,
+            "given": 24,
+            "picked": 282,
+            "deposited": 36
+          }
+        },
+        "plans": 24,
+        "valid": 24,
+        "nonEmpty": 24,
+        "revisions": 15,
+        "revisedVsOld": 10,
+        "executed": 7,
+        "persist": 6,
+        "changed": 2,
+        "mixed": 2,
+        "routeSteps": 37,
+        "giftSteps": 5
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "given": 20,
+            "picked": 303,
+            "deposited": 57
+          },
+          "B": {
+            "alive": 6,
+            "missed": 57,
+            "given": 20,
+            "picked": 303,
+            "deposited": 57
+          },
+          "C": {
+            "alive": 5,
+            "missed": 67,
+            "given": 23,
+            "picked": 292,
+            "deposited": 49
+          },
+          "D": {
+            "alive": 4,
+            "missed": 67,
+            "given": 24,
+            "picked": 282,
+            "deposited": 36
+          }
+        },
+        "plans": 24,
+        "valid": 24,
+        "nonEmpty": 24,
+        "revisions": 15,
+        "revisedVsOld": 10,
+        "executed": 7,
+        "persist": 6,
+        "changed": 2,
+        "mixed": 2,
+        "routeSteps": 37,
+        "giftSteps": 5
+      }
+    },
+    {
+      "seed": 3302,
+      "site": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "given": 20,
+            "picked": 322,
+            "deposited": 55
+          },
+          "B": {
+            "alive": 8,
+            "missed": 46,
+            "given": 20,
+            "picked": 322,
+            "deposited": 55
+          },
+          "C": {
+            "alive": 7,
+            "missed": 44,
+            "given": 19,
+            "picked": 324,
+            "deposited": 56
+          },
+          "D": {
+            "alive": 7,
+            "missed": 41,
+            "given": 19,
+            "picked": 323,
+            "deposited": 59
+          }
+        },
+        "plans": 24,
+        "valid": 24,
+        "nonEmpty": 24,
+        "revisions": 15,
+        "revisedVsOld": 13,
+        "executed": 8,
+        "persist": 8,
+        "changed": 7,
+        "mixed": 3,
+        "routeSteps": 89,
+        "giftSteps": 5
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "given": 20,
+            "picked": 322,
+            "deposited": 55
+          },
+          "B": {
+            "alive": 8,
+            "missed": 46,
+            "given": 20,
+            "picked": 322,
+            "deposited": 55
+          },
+          "C": {
+            "alive": 7,
+            "missed": 44,
+            "given": 19,
+            "picked": 324,
+            "deposited": 56
+          },
+          "D": {
+            "alive": 7,
+            "missed": 41,
+            "given": 19,
+            "picked": 323,
+            "deposited": 59
+          }
+        },
+        "plans": 24,
+        "valid": 24,
+        "nonEmpty": 24,
+        "revisions": 15,
+        "revisedVsOld": 13,
+        "executed": 8,
+        "persist": 8,
+        "changed": 7,
+        "mixed": 3,
+        "routeSteps": 89,
+        "giftSteps": 5
+      }
+    },
+    {
+      "seed": 3303,
+      "site": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "given": 12,
+            "picked": 316,
+            "deposited": 68
+          },
+          "B": {
+            "alive": 7,
+            "missed": 45,
+            "given": 12,
+            "picked": 316,
+            "deposited": 68
+          },
+          "C": {
+            "alive": 6,
+            "missed": 63,
+            "given": 13,
+            "picked": 305,
+            "deposited": 73
+          },
+          "D": {
+            "alive": 6,
+            "missed": 64,
+            "given": 12,
+            "picked": 303,
+            "deposited": 70
+          }
+        },
+        "plans": 24,
+        "valid": 24,
+        "nonEmpty": 24,
+        "revisions": 16,
+        "revisedVsOld": 10,
+        "executed": 8,
+        "persist": 7,
+        "changed": 7,
+        "mixed": 1,
+        "routeSteps": 60,
+        "giftSteps": 2
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "given": 12,
+            "picked": 316,
+            "deposited": 68
+          },
+          "B": {
+            "alive": 7,
+            "missed": 45,
+            "given": 12,
+            "picked": 316,
+            "deposited": 68
+          },
+          "C": {
+            "alive": 6,
+            "missed": 63,
+            "given": 13,
+            "picked": 305,
+            "deposited": 73
+          },
+          "D": {
+            "alive": 6,
+            "missed": 64,
+            "given": 12,
+            "picked": 303,
+            "deposited": 70
+          }
+        },
+        "plans": 24,
+        "valid": 24,
+        "nonEmpty": 24,
+        "revisions": 16,
+        "revisedVsOld": 10,
+        "executed": 8,
+        "persist": 7,
+        "changed": 7,
+        "mixed": 1,
+        "routeSteps": 60,
+        "giftSteps": 2
+      }
+    }
+  ]
+}
