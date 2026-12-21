@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [meal_deadline/](meal_deadline/README.md) | 下一餐之前 | 六岛、限时选路与无模型对照，[看结果](../docs/game/meal-deadline/PROGRESS.md)。 |
 | [local_evidence/](local_evidence/README.md) | 扑空之后 | 五岛、个人线索与保留意见，[看结果](../docs/game/local-evidence/PROGRESS.md)。 |
 | [plan_review/](plan_review/README.md) | 岔路口的判断 | 四岛、个人判断与逐趟对照，[看结果](../docs/game/plan-review/PROGRESS.md)。 |
 | [hybrid_strategies/](hybrid_strategies/README.md) | 三次回望 | 本机 4B 反思与选路、分粮和四种机制的对照，[看结果](../docs/game/hybrid-strategies/PROGRESS.md)。 |

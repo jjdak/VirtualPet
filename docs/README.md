@@ -15,6 +15,8 @@
 
 ## 进行中的研究
 
+[下一餐之前](game/meal-deadline/PROGRESS.md) · [运行与复验](../experiments/meal_deadline/README.md)。查看小岚能否及时采到、带回并吃上下一餐。
+
 [扑空之后](game/local-evidence/PROGRESS.md) · [运行与复验](../experiments/local_evidence/README.md)。比较个人线索、保留意见、换路结果与越冬表现。
 
 [岔路口的判断](game/plan-review/PROGRESS.md) · [运行与复验](../experiments/plan_review/README.md)。看个人预测、实际收获和另一条路的结果。
