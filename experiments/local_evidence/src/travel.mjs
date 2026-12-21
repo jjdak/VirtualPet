@@ -31,7 +31,7 @@ function settle(m,p,t,live){
   m.active=null
 }
 
-export function travel(branch,until,force=null,stopAt=null){
+export function travel(branch,until,force=null,stopAt=null,hooks=null){
   const {s,plans,mem,gate}=branch
   const {w}=s
   const decisions=[]
@@ -39,6 +39,7 @@ export function travel(branch,until,force=null,stopAt=null){
     share:(p,t)=>share(plans[p.id],p,t),
     route(p,rows,tick){
       if(!rows.length)return
+      hooks?.rank(w,p,rows,mem[p.id])
       const id=p.id,m=mem[id],base=top(rows),delta=route(plans[id],p,rows,tick)
       const plan=top(rows,delta)
       const info=site=>prediction(m,rows.find(r=>r.site===site),tick)
@@ -62,6 +63,7 @@ export function travel(branch,until,force=null,stopAt=null){
       m.active=r
     }
     for(const p of w.residents)settle(mem[p.id],p,w.tick,w.residents)
+    hooks?.after(w,mem)
     if(stopAt&&stopAt())return
   }
 }
