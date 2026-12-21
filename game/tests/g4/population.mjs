@@ -78,7 +78,7 @@ if(parentPort&&workerData?.study==='population'){
 }else if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const seeds=Array.from({length:24},(_,i)=>201+i)
   const groups=await Promise.all([0,1,2,3].map(id=>new Promise((resolve,reject)=>{
-    const worker=new Worker(import.meta.url,{workerData:{study:'population',seeds:seeds.filter(s=>s%4===id)}})
+    const worker=new Worker(new URL(import.meta.url),{workerData:{study:'population',seeds:seeds.filter(s=>s%4===id)}})
     worker.on('message',resolve)
     worker.on('error',reject)
     worker.on('exit',code=>{if(code)reject(Error('worker '+code))})
