@@ -1,6 +1,7 @@
 import {DAY,YEAR,found,places} from '../core/residents.mjs'
 import {stage} from '../core/generations/life.mjs'
 import {available,finished,recipe,VERSION} from '../core/generations/timeline.mjs'
+import {population} from './population.mjs'
 import {makeChart,thought,coats} from './colony.mjs'
 
 const $=id=>document.getElementById(id)
@@ -21,6 +22,7 @@ function stop(){
 function send(type,value){
   if(busy||(!pair&&type!=='new'&&type!=='load'))return
   busy=true
+  $('seek').disabled=true
   if(!playing){
     for(const el of document.querySelectorAll('.transport button,#light,#first,#rewind,#present'))el.disabled=true
   }
@@ -61,7 +63,8 @@ function profile(w,p){
 }
 function timelines(){
   const {main,other,first,fork}=pair
-  const label=(w,title)=>title+'　'+live(w).length+' 人 · 公粮 '+w.basket+' 份 · 出生 '+(w.residents.length-8)+' 人'+(w.end?' · 已终结':'')
+  const label=(w,title)=>title+'　'+live(w).length+' 人 · 公粮 '+w.basket+' 份 · 出生 '+(w.residents.length-8)+' 人'+
+    (w.life.closed?' · 第 '+year(w.life.closed.tick)+' 年断代':'')+(w.end?' · 已终结':'')
   $('main').textContent=label(main,other?'引光后':'当前世界')
   $('other').textContent=other?label(other,'一直等待'):'引光后可在这里切换到等待世界'
   $('other').disabled=!other
@@ -109,6 +112,8 @@ function render(ms=0){
   $('lesson').disabled=preview||w.end
   const expanded=$('history')?.open&&$('history').dataset.person===key
   profile(w,p);timelines();book(w);chart(w,p.id,site,ms)
+  $('seek').disabled=preview||Boolean(w.life.closed)||busy
+  $('demography').innerHTML=population(w,arm,pair.other!==null,time,link)
   if($('history')){
     $('history').dataset.person=key
     $('history').open=!!expanded
@@ -139,6 +144,7 @@ $('play').onclick=()=>{
 }
 document.onvisibilitychange=()=>{if(document.hidden)stop()}
 for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>{stop();send('step',+b.dataset.step)}
+$('seek').onclick=()=>{stop();send('seek',arm)}
 $('lesson').onclick=()=>{stop();send('lesson',arm)}
 $('light').onclick=()=>{stop();send('light',{id:world().residents.find(p=>p.key===key).id,site,tick:pair.tick})}
 $('rewind').onclick=()=>{stop();arm='main';send('rewind')}
