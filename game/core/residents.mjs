@@ -189,11 +189,11 @@ function arrival(w,p) {
 function order(w,a,b,domain){
   return b.miss-a.miss || roll(w.map.seed,domain,a.id,w.tick)-roll(w.map.seed,domain,b.id,w.tick) || a.id-b.id
 }
-function share(w,live) {
+function share(w,live,shareBias) {
   const busy=new Set()
   for(const q of live.filter(p=>!p.bag).sort((a,b)=>order(w,a,b,7))){
     const donors=live.filter(p=>!busy.has(p.id) && p.bag>=2 && distance(p.pos,q.pos)<=1 &&
-      p.generosity+Math.min(25,p.bonds[q.id]*8)+q.miss*20>=roll(w.map.seed,8+p.id,q.id,Math.floor(w.tick/16))%130)
+      p.generosity+(shareBias?.[p.id]??0)+Math.min(25,p.bonds[q.id]*8)+q.miss*20>=roll(w.map.seed,8+p.id,q.id,Math.floor(w.tick/16))%130)
     if(!donors.length)continue
     const p=donors.sort((a,b)=>order(w,a,b,9))[0]
     p.bag--;q.bag++;p.given++;q.received++;w.shares++
@@ -242,7 +242,8 @@ export function checkFood(w) {
       || w.residents.some(p=>p.bag<0||p.bag>4))throw Error('食物收支异常 · '+w.tick)
 }
 
-export function step(w) {
+// Optional experiment offsets apply only to this tick’s donation, never to storage or work.
+export function step(w,shareBias) {
   if(w.end)return
   w.tick++
   const live=w.residents.filter(p=>p.alive)
@@ -264,7 +265,7 @@ export function step(w) {
   }
   for(const p of live){expire(w,p);observe(w,p);if(w.winter)see(w,p)}
   exchange(w,live)
-  const busy=share(w,live)
+  const busy=share(w,live,shareBias)
   const picking=[]
   for(const p of live.slice().sort((a,b)=>order(w,a,b,12))){
     if(busy.has(p.id))continue

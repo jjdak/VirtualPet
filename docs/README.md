@@ -15,6 +15,8 @@
 
 ## 进行中的研究
 
+[分出去的那一份](game/choice-outcomes/PROGRESS.md) · [五个案例](../experiments/choice_outcomes/index.html) · [本机干预与复验](../experiments/choice_outcomes/README.md)。观察亲自选择之后的三餐、偏好保持与陌生人的出现。
+
 [两段人生的分粮实验](game/learned-preferences/PROGRESS.md) · [交互回放](../experiments/learned_preferences/index.html) · [运行与复验](../experiments/learned_preferences/README.md)。在同一现场更换经历，比较等待与一次引光。
 
 [跨日三世界实验](game/cross-day-goals/PROGRESS.md) · [三天的心意回放](../experiments/cross_day_goals/replay.html) · [复验入口](../experiments/cross_day_goals/README.md)。查看 100 座岛的目标、分粮与修正。

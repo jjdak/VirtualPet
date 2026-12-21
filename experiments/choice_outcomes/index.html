@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分出去的那一份 · 微光纪元</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+ <div class="banner">
+  <div class="headline">
+    <small>微光纪元　/　岛上手记　·　03</small>
+    <h1>分出去的那一份</h1>
+    <p>如果那天留下了粮食，后来会怎样？</p>
+  </div>
+  <svg aria-hidden="true" viewBox="0 0 540 202">
+   <defs>
+    <g id="pine"><path fill="#426254" d="M0 0l-12 29h6l-11 21h34L6 29h6Z"/><path fill="#314c43" d="M0 0v50h17L6 29h6Z"/><path stroke="#314c43" stroke-width="4" d="M0 50v8"/></g>
+    <g id="traveler">
+     <path fill="#30473c" d="M-8 0h6v-11h4V0h6v-16H-8Z"/>
+     <path fill="currentColor" d="M-8-30h16v6h4v10h3v6H-13v-8h2v-9h3Z"/>
+     <path fill="#f2c798" d="M-7-42H8v6h4v10H-7Z"/>
+     <path fill="#283c39" d="M-10-42h4v-4H7v3h5v7H2v-3h-3v8h-4v4h-5ZM6-34h2v3H6Z"/>
+     <path fill="#ffdfa4" d="M-8-27H9v4H-3v6h-5Z"/>
+    </g>
+   </defs>
+   <circle fill="#ffe3a5" cx="334" cy="73" r="48"/>
+   <path d="M35 174L180 43l48 54 27-25 58 38 102-76 132 83v90H35Z" fill="#b1bba0"/>
+   <path d="M20 185l159-85 134 43 141-69 94 46v82H20Z" fill="#829c83"/>
+   <path d="M0 203l112-37 98-11 128 8 198-42 30 95Z" fill="#597661"/>
+   <use href="#pine" x="141" y="99"/><use href="#pine" x="178" y="77"/><use href="#pine" x="465" y="80"/><use href="#pine" x="494" y="50"/>
+   <path d="M87 202l107-59h218l87 59Z" fill="#b8b375"/>
+   <path d="M172 202l65-36 104-7 39 12-70 9-16 22Z" fill="#e2c78d"/>
+   <use href="#traveler" transform="translate(266 161) scale(1.5)" color="#b55c38"/>
+   <use href="#traveler" transform="translate(363 161) scale(-1.3 1.3)" color="#426764"/>
+   <path fill="#fff2bc" d="M314 115l3 12 10 3-10 3-3 12-4-12-9-3 9-3Z"/>
+   <path stroke="#465d52" fill="none" stroke-width="2" d="M200 37l7 4 6-6m7-10 5 3 6-5"/>
+  </svg>
+ </div>
+</header>
+<main>
+ <nav aria-label="挑选的案例">
+  <button data-pick="3070,6">小满 · 分给陌生人</button>
+  <button data-pick="3186,2">小苔 · 留了下来</button>
+  <button data-pick="3026,0">小岚 · 一次引光</button>
+  <button data-pick="3058,0">小岚 · 判断失准</button>
+  <button data-pick="3003,3">阿栗 · 冬日转向</button>
+ </nav>
+ <section class="controls">
+  <label>岛屿<select id="seed"></select></label>
+  <label>跟随<select id="who"></select></label>
+  <label>提醒小岚<select id="day"><option value="1">第 1 天日暮</option><option value="6">第 6 天日暮</option><option value="12">第 12 天日暮</option><option value="18">第 18 天日暮</option></select></label>
+  <label>地点<select id="site"></select></label>
+  <button id="run">引光并对照</button>
+ </section>
+ <p id="status" role="status"></p>
+ <section class="row">
+  <h2>遇到一位陌生人</h2>
+  <div id="days">
+   <button data-time="0">春末</button><button data-time="1">夏末</button><button data-time="2">秋末</button><button data-time="3">冬末</button>
+  </div>
+ </section>
+ <p id="note"></p>
+ <div id="worlds"></div>
+ <section id="journal">
+  <div class="row"><h2 id="title"></h2><select id="arm" aria-label="回顾哪一边"><option value="wait">一直等待</option><option value="cue">提醒小岚</option></select></div>
+  <p id="intro"></p>
+  <div id="records"></div>
+  <div id="detail"></div>
+ </section>
+ <footer>上方是按结果挑选的案例。200 座岛的等待分支中，986 人活到冬末，只有 3 人因所学改变对陌生人的选择。<br>岛上生活与陌生人测试分开。重新计算不会修改存档。</footer>
+</main>
+<script src="../learned_preferences/src/preference.js"></script>
+<script src="results/v1/examples.js"></script>
+<script src="view.js"></script>
+</body></html>

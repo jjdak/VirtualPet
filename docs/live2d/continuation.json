@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "latestOwnerFeedback": {
-    "date": "2026-12-20",
-    "quote": "让居民根据不同的人生经历逐渐形成自己的价值偏好，看看在相同的生存压力和分粮机会下，会不会做出不同的选择。不要预设性格走向，保留玩家干预和平行世界对照。",
-    "interpretation": "Compare matched G3 gift choices with separate histories and a single optional cue."
+    "date": "2026-12-21",
+    "quote": "让居民从自己选择分享或保留食物的后果中逐渐形成价值偏好，看看这种偏好能否持续，甚至影响对陌生人的选择。不要预设性格走向，保留玩家干预和平行世界对照。",
+    "interpretation": "Use personal outcomes in subsequent decisions, with an audit-only fork and an unknown ninth recipient."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "merged_and_tagged",
-    "nextAction": "Review matched choices and weak evidence before considering personal outcomes of giving.",
+    "nextAction": "Review the choice-outcome cases and limits of repeated evidence before considering longer lives.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/learned-preferences/PROGRESS.md and run experiments/learned_preferences/run.command. Review 1707 and 2089. Keep G3 separate, G4 and W19 paused."
+    "Read docs/game/choice-outcomes/PROGRESS.md and run experiments/choice_outcomes/run.command. Review 3070 and 3058. Keep G3 separate, G4 and W19 paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1266,7 +1266,7 @@
     "replay": "experiments/learned_preferences/index.html",
     "results": "experiments/learned_preferences/results/v1/",
     "base": "0a161c723582c1790fdfcfab452f4b5643293ed4",
-    "status": "offline_trial_pending_review",
+    "status": "merged_offline_trial",
     "pairedCue": true,
     "matchedSwitches": [
       35,
@@ -1278,6 +1278,35 @@
     ],
     "limits": "Shadow choices only. Shuffled histories also yield switches. No reliable evidence of stable values.",
     "localChecks": "42 Node, 6 Python, Chromium five widths, archive reproduction",
+    "inGame": false,
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/44",
+    "mergeCommit": "70a101aa6981f831eb5ea38d4330606772aabbdb",
+    "featureBranchCleaned": true
+  },
+  "choiceOutcomes": {
+    "plan": "docs/game/choice-outcomes/PLAN.md",
+    "progress": "docs/game/choice-outcomes/PROGRESS.md",
+    "experiment": "experiments/choice_outcomes/README.md",
+    "replay": "experiments/choice_outcomes/index.html",
+    "results": "experiments/choice_outcomes/results/v1/summary.json",
+    "base": "70a101aa6981f831eb5ea38d4330606772aabbdb",
+    "status": "experimental_runner_pending_review",
+    "seeds": [
+      3001,
+      3200
+    ],
+    "pairedCue": true,
+    "guestSwitches": [
+      3,
+      986
+    ],
+    "cueGuestSwitches": [
+      0,
+      947
+    ],
+    "limits": "Personal food feedback only. All three changes depend on individual observations. Generalization built into policy.",
+    "localChecks": "49 Node, 2 Python, Chromium five widths, byte-for-byte reproduction",
     "inGame": false,
     "ownerAccepted": false
   }
