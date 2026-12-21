@@ -1,8 +1,6 @@
-import {strict as assert} from 'node:assert'
 import {region,progress,ended} from '../../core/crossing/region.mjs'
-import {assist} from '../../core/crossing/relief.mjs'
-import {update} from '../../core/generations/life.mjs'
-import {YEAR,DAY} from '../../core/residents.mjs'
+import {compareMeal} from '../../core/crossing/meal.mjs'
+import {YEAR} from '../../core/residents.mjs'
 
 function first(seed){
   const r=region(seed,'relay')
@@ -20,19 +18,6 @@ function trial(seed){
   const {side,e}=sample
   const r=region(seed,'relay')
   while(r.tick<e.tick-1)progress(r)
-  const a=r.camps[side],b=structuredClone(a)
-  const meals=a.residents[e.to].meals
-  assert.equal(b.residents[e.from].errand.to,e.to)
-  b.residents[e.from].errand=null
-  while(a.residents[e.to].alive&&a.residents[e.to].meals===meals){
-    update(a,assist)
-    assert(a.tick<e.tick+DAY)
-  }
-  const meal=a.tick
-  while(b.tick<meal&&!b.end)update(b,assist)
-  assert(a.life.relief.recent.some(v=>v.tick===e.tick&&v.from===e.from&&v.to===e.to))
-  const q=a.residents[e.to],other=b.residents[e.to]
-  return {seed,side,tick:e.tick,source:e.source,from:e.from,to:e.to,meal,
-    delivered:q.alive,cancelled:other.alive,cause:other.cause}
+  return {seed,side,tick:e.tick,source:e.source,from:e.from,to:e.to,...compareMeal(r.camps[side],e)}
 }
 console.log(JSON.stringify(Array.from({length:16},(_,i)=>trial(301+i)),null,2))

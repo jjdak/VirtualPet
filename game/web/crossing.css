@@ -1,0 +1,24 @@
+@import url('./generations.css');
+.shores{display:grid;grid-column:1/-1;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;color:var(--green)}
+.shores button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;background:#fffef7;border-radius:13px}
+.shores button[aria-pressed=true]{background:var(--green);color:white}
+.shores strong{font-family:"Songti SC",serif;font-size:18px}
+.shores span{color:#587d80}
+#aid,#move{background:#fdf2d6;border-color:#ecdbb4;color:#855021}
+#aid{margin-left:auto}
+#profile .lesson{margin-top:14px}
+#deliveries,#trips{max-height:310px;overflow:auto;margin-top:10px}
+#deliveries p,#trips p{border-top:1px solid var(--line);padding:9px 0;line-height:1.75}
+#deliveries small,#trips small{font-weight:600;color:var(--gold)}
+.arms button{line-height:1.7}
+@media(max-width:860px){
+.shores button{flex-direction:column;align-items:start;font-size:13px}
+.shores{gap:6px}
+}
+@media(max-width:560px){
+.shores{grid-template-columns:1fr 1fr}
+.shores button{padding:10px;font-size:12px}.shores span{display:none}
+#aid{margin-left:0}
+#mode{max-width:122px}
+#date{max-width:74%;flex-wrap:wrap}
+}
