@@ -8,9 +8,13 @@
 
 G3 的 100 座独立样本岛上，开启新增经验后，主动存粮比例从 20.4% 升至 28.0%。有人运木、有人施工，长期分工还没有得到验证。999 次留果决定中，只有 22 颗果子留到次日。个体愿意留果，旁人仍可能采走它。
 
-## 近期探索 · 经历会改变分粮吗？
+## 近期探索 · 模型会改变行动吗？
 
-[分出去的那一份](docs/game/choice-outcomes/PROGRESS.md)让每个人从亲自选择后的三餐学习。986 名幸存者中有 3 人改变了面对陌生人的选择，三例均受单条记录影响。[看五个案例](experiments/choice_outcomes/index.html)。下一步可在跨年紧缺期检验旧经验是否仍有用。
+[三次回望](docs/game/hybrid-strategies/PROGRESS.md)接入本机 4B，等待世界中 24 人有 16 人实际执行过修订。三座岛年末合计存活 18 人，原机制为 21 人。仅换序也会改变提案，下一步优先验证执行可行性和稳定性。[本机干预入口](experiments/hybrid_strategies/README.md)。
+
+## 此前探索 · 经历会改变分粮吗？
+
+[分出去的那一份](docs/game/choice-outcomes/PROGRESS.md)让每个人从亲自选择后的三餐学习。986 名幸存者中有 3 人改变了面对陌生人的选择，三例均受单条记录影响。[看五个案例](experiments/choice_outcomes/index.html)。
 
 [两段人生](docs/game/learned-preferences/PROGRESS.md)里，4,794 对居民中有 35 对在相同机会下改选。打乱经历后也能出现类似差异，稳定偏好仍缺证据。[回放小岚的选择](experiments/learned_preferences/index.html)。
 
@@ -22,6 +26,6 @@ G3 的 100 座独立样本岛上，开启新增经验后，主动存粮比例从
 
 沿用 [G0 设计](docs/game/g0/PROGRESS.md)。先讨论怎样让玩家在年末追到一次行动的前因后果，再决定落雨、多次分岔和存档交换的范围。值得继续的标准是玩家能说出谁改变了选择，能回到同一刻检验自己的判断，也愿意再看一年。
 
-G5 的跨年传承取决于前一阶段的体验。尚未启动 G4、G5 或模型接入。W19、旧版庭院与 Apple 应用继续暂停。
+G5 的跨年传承取决于前一阶段的体验。尚未启动 G4、G5。模型只在实验中启用。W19、旧版庭院与 Apple 应用继续暂停。
 
 [启动游戏](game/README.md) · [历史路线图](docs/archive/PROTOTYPE_ROADMAP.md) · [阶段索引](docs/README.md)

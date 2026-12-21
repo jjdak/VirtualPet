@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-21",
   "latestOwnerFeedback": {
     "date": "2026-12-21",
-    "quote": "让居民从自己选择分享或保留食物的后果中逐渐形成价值偏好，看看这种偏好能否持续，甚至影响对陌生人的选择。不要预设性格走向，保留玩家干预和平行世界对照。",
-    "interpretation": "Use personal outcomes in subsequent decisions, with an audit-only fork and an unknown ninth recipient."
+    "quote": "按你的混合智能思路重新接入本地小模型，让居民根据自己的经历反思、制定和调整长期策略，看看能不能产生我们没有预设的行为。和原有机制做对照，保留玩家干预和平行世界。",
+    "interpretation": "Run a local model at review points in paired islands. Separate proposal language, decision effects and survival."
   },
   "activeTrack": "game-g3",
   "decision": {
@@ -28,7 +28,7 @@
   "milestone": {
     "id": "G3-winter-stores",
     "status": "merged_and_tagged",
-    "nextAction": "Review the choice-outcome cases and limits of repeated evidence before considering longer lives.",
+    "nextAction": "Review implemented actions, goal feasibility and ordering sensitivity before any wider model deployment.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -197,7 +197,7 @@
     ]
   },
   "nextActions": [
-    "Read docs/game/choice-outcomes/PROGRESS.md and run experiments/choice_outcomes/run.command. Review 3070 and 3058. Keep G3 separate, G4 and W19 paused."
+    "Read docs/game/hybrid-strategies/PROGRESS.md and run experiments/hybrid_strategies/run.command. Review 3302 resident 6 at tick 2491. Try 3301 day 12 site 0. Keep G3 independent and G4 and W19 paused."
   ],
   "preservedLive2DCheckpoint": {
     "baselineModel": "PrivateAssets/Live2D/Models/PhoebeRigLiteV1/phoebe-rig-lite-v1-imported.cmo3",
@@ -1291,7 +1291,7 @@
     "replay": "experiments/choice_outcomes/index.html",
     "results": "experiments/choice_outcomes/results/v1/summary.json",
     "base": "70a101aa6981f831eb5ea38d4330606772aabbdb",
-    "status": "experimental_runner_pending_review",
+    "status": "merged_experiment",
     "seeds": [
       3001,
       3200
@@ -1307,6 +1307,39 @@
     ],
     "limits": "Personal food feedback only. All three changes depend on individual observations. Generalization built into policy.",
     "localChecks": "49 Node, 2 Python, Chromium five widths, byte-for-byte reproduction",
+    "inGame": false,
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/45",
+    "mergeCommit": "24f883912c8eabe82df06ec7d2e88d3bba5708f1",
+    "featureBranchCleaned": true
+  },
+  "hybridStrategies": {
+    "plan": "docs/game/hybrid-strategies/PLAN.md",
+    "progress": "docs/game/hybrid-strategies/PROGRESS.md",
+    "experiment": "experiments/hybrid_strategies/README.md",
+    "replay": "http://127.0.0.1:4218/",
+    "results": "experiments/hybrid_strategies/results/v1/summary.json",
+    "base": "24f883912c8eabe82df06ec7d2e88d3bba5708f1",
+    "status": "experimental_runner_pending_review",
+    "seeds": [
+      3301,
+      3302,
+      3303
+    ],
+    "pairedCue": true,
+    "provider": "local MLX Qwen3 4B Instruct 2507 4bit",
+    "reviews": [
+      4,
+      10,
+      16
+    ],
+    "changedAfterRevision": 16,
+    "alive": {
+      "original": 21,
+      "hybrid": 18
+    },
+    "limits": "Only 3 islands. All eight menu reorder probes changed. No evidence of better survival.",
+    "localChecks": "54 Node, 2 Python, five Chromium widths, live MLX custom cue, archive rebuild",
     "inGame": false,
     "ownerAccepted": false
   }
