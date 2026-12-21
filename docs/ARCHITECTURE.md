@@ -2,6 +2,12 @@
 
 [试玩入口](../game/README.md) · [设计时的架构方案](game/g0/ARCHITECTURE.md) · [旧版原型架构](archive/PROTOTYPE_ARCHITECTURE.md)
 
+## G4 从一代到下一代
+
+[跨年模拟](../game/core/generations/life.mjs)复用 G3 的逐步行动与物资守恒。出生创建独立的人格、行囊和账本。传授保留来源与样本，随着本人尝试衰减。[两条时间线](../game/core/generations/timeline.mjs)以出生来源识别居民，各自保存人口、关系和经验。年度记录与命令可复验，单边灭绝不停止另一边。
+
+[页面](../game/web/generations.mjs)通过[工作线程](../game/web/generations-worker.mjs)推进和回看。[模型接口](game/g4/PROVIDERS.md)由宿主显式调用，浏览器不持有密钥。[生命周期与验证](game/g4/PROGRESS.md)给出人群规则和实验边界。下文的八人单年示例仍可在 G2 和 G3 复现。
+
 ## 一次出发
 
 小岚在营地选择下一处果林。她只比较已知或被提示、仍有路可走的候选地。当天刚看到空了的果林会被跳过。路程、临近吃饭的风险、眼前的果量、好奇心和引光都会改变排序。
