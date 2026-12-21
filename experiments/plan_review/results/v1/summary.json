@@ -1,0 +1,1011 @@
+{
+  "meta": {
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "loadMs": 575,
+    "device": "Apple M4",
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.20.2"
+    }
+  },
+  "newCalls": 112,
+  "cacheInputs": 72,
+  "median": 3316,
+  "peakMB": 2919,
+  "wait": {
+    "totals": {
+      "A": {
+        "alive": 23,
+        "missed": 216,
+        "picked": 1204,
+        "given": 72
+      },
+      "B": {
+        "alive": 19,
+        "missed": 237,
+        "picked": 1184,
+        "given": 82
+      },
+      "C": {
+        "alive": 15,
+        "missed": 238,
+        "picked": 1141,
+        "given": 85
+      }
+    },
+    "metrics": {
+      "people": 32,
+      "withDispute": 32,
+      "bothTried": 22,
+      "movedUp": 29,
+      "movedDown": 27,
+      "crossed": 10,
+      "disputes": 141,
+      "incomplete": 2,
+      "adopted": 66,
+      "changedFromCoin": 23,
+      "observedPlan": [
+        34,
+        66
+      ],
+      "observedBase": [
+        44,
+        73
+      ],
+      "brier": {
+        "n": 139,
+        "source": 0.2638,
+        "half": 0.25,
+        "pooled": 0.2595
+      },
+      "early": {
+        "n": 59,
+        "source": 0.2588,
+        "half": 0.25,
+        "pooled": 0.2442
+      },
+      "later": {
+        "n": 80,
+        "source": 0.2675,
+        "half": 0.25,
+        "pooled": 0.2707
+      },
+      "planOnly": {
+        "n": 66,
+        "source": 0.2856,
+        "half": 0.25,
+        "pooled": 0.2747
+      },
+      "baseOnly": {
+        "n": 73,
+        "source": 0.2441,
+        "half": 0.25,
+        "pooled": 0.2457
+      },
+      "matched": 139,
+      "actual": 78,
+      "plan": 66,
+      "base": 81,
+      "coin": 75,
+      "switched": 23,
+      "gained": 4,
+      "lost": 1,
+      "newPlanRoute": 19
+    },
+    "reports": 64,
+    "valid": 64,
+    "blind": [
+      4,
+      8
+    ]
+  },
+  "cue": {
+    "totals": {
+      "A": {
+        "alive": 23,
+        "missed": 216,
+        "picked": 1204,
+        "given": 72
+      },
+      "B": {
+        "alive": 20,
+        "missed": 234,
+        "picked": 1186,
+        "given": 81
+      },
+      "C": {
+        "alive": 15,
+        "missed": 238,
+        "picked": 1141,
+        "given": 85
+      }
+    },
+    "metrics": {
+      "people": 32,
+      "withDispute": 32,
+      "bothTried": 22,
+      "movedUp": 29,
+      "movedDown": 27,
+      "crossed": 10,
+      "disputes": 141,
+      "incomplete": 2,
+      "adopted": 66,
+      "changedFromCoin": 23,
+      "observedPlan": [
+        34,
+        66
+      ],
+      "observedBase": [
+        44,
+        73
+      ],
+      "brier": {
+        "n": 139,
+        "source": 0.2638,
+        "half": 0.25,
+        "pooled": 0.2595
+      },
+      "early": {
+        "n": 59,
+        "source": 0.2588,
+        "half": 0.25,
+        "pooled": 0.2442
+      },
+      "later": {
+        "n": 80,
+        "source": 0.2675,
+        "half": 0.25,
+        "pooled": 0.2707
+      },
+      "planOnly": {
+        "n": 66,
+        "source": 0.2856,
+        "half": 0.25,
+        "pooled": 0.2747
+      },
+      "baseOnly": {
+        "n": 73,
+        "source": 0.2441,
+        "half": 0.25,
+        "pooled": 0.2457
+      },
+      "matched": 139,
+      "actual": 78,
+      "plan": 66,
+      "base": 81,
+      "coin": 75,
+      "switched": 23,
+      "gained": 4,
+      "lost": 1,
+      "newPlanRoute": 19
+    },
+    "reports": 64,
+    "valid": 64,
+    "blind": [
+      0,
+      0
+    ]
+  },
+  "development": {
+    "totals": {
+      "A": {
+        "alive": 21,
+        "missed": 148,
+        "picked": 941,
+        "given": 52
+      },
+      "B": {
+        "alive": 18,
+        "missed": 174,
+        "picked": 921,
+        "given": 55
+      },
+      "C": {
+        "alive": 13,
+        "missed": 170,
+        "picked": 878,
+        "given": 56
+      }
+    },
+    "metrics": {
+      "people": 24,
+      "withDispute": 24,
+      "bothTried": 16,
+      "movedUp": 21,
+      "movedDown": 20,
+      "crossed": 5,
+      "disputes": 106,
+      "incomplete": 2,
+      "adopted": 49,
+      "changedFromCoin": 16,
+      "observedPlan": [
+        26,
+        49
+      ],
+      "observedBase": [
+        34,
+        55
+      ],
+      "brier": {
+        "n": 104,
+        "source": 0.2603,
+        "half": 0.25,
+        "pooled": 0.2589
+      },
+      "early": {
+        "n": 53,
+        "source": 0.2525,
+        "half": 0.25,
+        "pooled": 0.2366
+      },
+      "later": {
+        "n": 51,
+        "source": 0.2685,
+        "half": 0.25,
+        "pooled": 0.282
+      },
+      "planOnly": {
+        "n": 49,
+        "source": 0.2783,
+        "half": 0.25,
+        "pooled": 0.2684
+      },
+      "baseOnly": {
+        "n": 55,
+        "source": 0.2443,
+        "half": 0.25,
+        "pooled": 0.2505
+      },
+      "matched": 104,
+      "actual": 60,
+      "plan": 51,
+      "base": 58,
+      "coin": 58,
+      "switched": 16,
+      "gained": 2,
+      "lost": 0,
+      "newPlanRoute": 12
+    },
+    "reports": 48,
+    "valid": 48,
+    "blind": [
+      4,
+      8
+    ]
+  },
+  "byIsland": [
+    {
+      "seed": 3301,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "picked": 303,
+            "given": 20
+          },
+          "B": {
+            "alive": 5,
+            "missed": 67,
+            "picked": 292,
+            "given": 23
+          },
+          "C": {
+            "alive": 3,
+            "missed": 63,
+            "picked": 287,
+            "given": 16
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 5,
+          "movedUp": 7,
+          "movedDown": 7,
+          "crossed": 1,
+          "disputes": 34,
+          "incomplete": 0,
+          "adopted": 22,
+          "changedFromCoin": 4,
+          "observedPlan": [
+            11,
+            22
+          ],
+          "observedBase": [
+            7,
+            12
+          ],
+          "brier": {
+            "n": 34,
+            "source": 0.2655,
+            "half": 0.25,
+            "pooled": 0.2522
+          },
+          "early": {
+            "n": 21,
+            "source": 0.2583,
+            "half": 0.25,
+            "pooled": 0.2405
+          },
+          "later": {
+            "n": 13,
+            "source": 0.2771,
+            "half": 0.25,
+            "pooled": 0.2712
+          },
+          "planOnly": {
+            "n": 22,
+            "source": 0.2947,
+            "half": 0.25,
+            "pooled": 0.2854
+          },
+          "baseOnly": {
+            "n": 12,
+            "source": 0.2118,
+            "half": 0.25,
+            "pooled": 0.1913
+          },
+          "matched": 34,
+          "actual": 18,
+          "plan": 15,
+          "base": 20,
+          "coin": 17,
+          "switched": 4,
+          "gained": 1,
+          "lost": 0,
+          "newPlanRoute": 3
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          4,
+          8
+        ]
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 6,
+            "missed": 57,
+            "picked": 303,
+            "given": 20
+          },
+          "B": {
+            "alive": 5,
+            "missed": 75,
+            "picked": 289,
+            "given": 19
+          },
+          "C": {
+            "alive": 3,
+            "missed": 63,
+            "picked": 287,
+            "given": 16
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 5,
+          "movedUp": 7,
+          "movedDown": 7,
+          "crossed": 1,
+          "disputes": 34,
+          "incomplete": 0,
+          "adopted": 22,
+          "changedFromCoin": 4,
+          "observedPlan": [
+            11,
+            22
+          ],
+          "observedBase": [
+            7,
+            12
+          ],
+          "brier": {
+            "n": 34,
+            "source": 0.2655,
+            "half": 0.25,
+            "pooled": 0.2522
+          },
+          "early": {
+            "n": 21,
+            "source": 0.2583,
+            "half": 0.25,
+            "pooled": 0.2405
+          },
+          "later": {
+            "n": 13,
+            "source": 0.2771,
+            "half": 0.25,
+            "pooled": 0.2712
+          },
+          "planOnly": {
+            "n": 22,
+            "source": 0.2947,
+            "half": 0.25,
+            "pooled": 0.2854
+          },
+          "baseOnly": {
+            "n": 12,
+            "source": 0.2118,
+            "half": 0.25,
+            "pooled": 0.1913
+          },
+          "matched": 34,
+          "actual": 18,
+          "plan": 15,
+          "base": 20,
+          "coin": 17,
+          "switched": 4,
+          "gained": 1,
+          "lost": 0,
+          "newPlanRoute": 3
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3302,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 20
+          },
+          "B": {
+            "alive": 7,
+            "missed": 44,
+            "picked": 324,
+            "given": 19
+          },
+          "C": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 29
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 6,
+          "movedUp": 6,
+          "movedDown": 8,
+          "crossed": 2,
+          "disputes": 42,
+          "incomplete": 1,
+          "adopted": 12,
+          "changedFromCoin": 5,
+          "observedPlan": [
+            7,
+            12
+          ],
+          "observedBase": [
+            20,
+            29
+          ],
+          "brier": {
+            "n": 41,
+            "source": 0.2538,
+            "half": 0.25,
+            "pooled": 0.253
+          },
+          "early": {
+            "n": 24,
+            "source": 0.2438,
+            "half": 0.25,
+            "pooled": 0.2302
+          },
+          "later": {
+            "n": 17,
+            "source": 0.2679,
+            "half": 0.25,
+            "pooled": 0.2851
+          },
+          "planOnly": {
+            "n": 12,
+            "source": 0.2778,
+            "half": 0.25,
+            "pooled": 0.2668
+          },
+          "baseOnly": {
+            "n": 29,
+            "source": 0.2439,
+            "half": 0.25,
+            "pooled": 0.2473
+          },
+          "matched": 41,
+          "actual": 27,
+          "plan": 22,
+          "base": 25,
+          "coin": 26,
+          "switched": 5,
+          "gained": 1,
+          "lost": 0,
+          "newPlanRoute": 2
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 20
+          },
+          "B": {
+            "alive": 7,
+            "missed": 44,
+            "picked": 324,
+            "given": 19
+          },
+          "C": {
+            "alive": 8,
+            "missed": 46,
+            "picked": 322,
+            "given": 29
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 6,
+          "movedUp": 6,
+          "movedDown": 8,
+          "crossed": 2,
+          "disputes": 42,
+          "incomplete": 1,
+          "adopted": 12,
+          "changedFromCoin": 5,
+          "observedPlan": [
+            7,
+            12
+          ],
+          "observedBase": [
+            20,
+            29
+          ],
+          "brier": {
+            "n": 41,
+            "source": 0.2538,
+            "half": 0.25,
+            "pooled": 0.253
+          },
+          "early": {
+            "n": 24,
+            "source": 0.2438,
+            "half": 0.25,
+            "pooled": 0.2302
+          },
+          "later": {
+            "n": 17,
+            "source": 0.2679,
+            "half": 0.25,
+            "pooled": 0.2851
+          },
+          "planOnly": {
+            "n": 12,
+            "source": 0.2778,
+            "half": 0.25,
+            "pooled": 0.2668
+          },
+          "baseOnly": {
+            "n": 29,
+            "source": 0.2439,
+            "half": 0.25,
+            "pooled": 0.2473
+          },
+          "matched": 41,
+          "actual": 27,
+          "plan": 22,
+          "base": 25,
+          "coin": 26,
+          "switched": 5,
+          "gained": 1,
+          "lost": 0,
+          "newPlanRoute": 2
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3303,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "picked": 316,
+            "given": 12
+          },
+          "B": {
+            "alive": 6,
+            "missed": 63,
+            "picked": 305,
+            "given": 13
+          },
+          "C": {
+            "alive": 2,
+            "missed": 61,
+            "picked": 269,
+            "given": 11
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 5,
+          "movedUp": 8,
+          "movedDown": 5,
+          "crossed": 2,
+          "disputes": 30,
+          "incomplete": 1,
+          "adopted": 15,
+          "changedFromCoin": 7,
+          "observedPlan": [
+            8,
+            15
+          ],
+          "observedBase": [
+            7,
+            14
+          ],
+          "brier": {
+            "n": 29,
+            "source": 0.2635,
+            "half": 0.25,
+            "pooled": 0.2751
+          },
+          "early": {
+            "n": 8,
+            "source": 0.2631,
+            "half": 0.25,
+            "pooled": 0.2457
+          },
+          "later": {
+            "n": 21,
+            "source": 0.2637,
+            "half": 0.25,
+            "pooled": 0.2863
+          },
+          "planOnly": {
+            "n": 15,
+            "source": 0.2545,
+            "half": 0.25,
+            "pooled": 0.2446
+          },
+          "baseOnly": {
+            "n": 14,
+            "source": 0.2731,
+            "half": 0.25,
+            "pooled": 0.3078
+          },
+          "matched": 29,
+          "actual": 15,
+          "plan": 14,
+          "base": 13,
+          "coin": 15,
+          "switched": 7,
+          "gained": 0,
+          "lost": 0,
+          "newPlanRoute": 7
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 7,
+            "missed": 45,
+            "picked": 316,
+            "given": 12
+          },
+          "B": {
+            "alive": 7,
+            "missed": 52,
+            "picked": 310,
+            "given": 16
+          },
+          "C": {
+            "alive": 2,
+            "missed": 61,
+            "picked": 269,
+            "given": 11
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 5,
+          "movedUp": 8,
+          "movedDown": 5,
+          "crossed": 2,
+          "disputes": 30,
+          "incomplete": 1,
+          "adopted": 15,
+          "changedFromCoin": 7,
+          "observedPlan": [
+            8,
+            15
+          ],
+          "observedBase": [
+            7,
+            14
+          ],
+          "brier": {
+            "n": 29,
+            "source": 0.2635,
+            "half": 0.25,
+            "pooled": 0.2751
+          },
+          "early": {
+            "n": 8,
+            "source": 0.2631,
+            "half": 0.25,
+            "pooled": 0.2457
+          },
+          "later": {
+            "n": 21,
+            "source": 0.2637,
+            "half": 0.25,
+            "pooled": 0.2863
+          },
+          "planOnly": {
+            "n": 15,
+            "source": 0.2545,
+            "half": 0.25,
+            "pooled": 0.2446
+          },
+          "baseOnly": {
+            "n": 14,
+            "source": 0.2731,
+            "half": 0.25,
+            "pooled": 0.3078
+          },
+          "matched": 29,
+          "actual": 15,
+          "plan": 14,
+          "base": 13,
+          "coin": 15,
+          "switched": 7,
+          "gained": 0,
+          "lost": 0,
+          "newPlanRoute": 7
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "changedAfterCue": []
+    },
+    {
+      "seed": 3401,
+      "target": 0,
+      "wait": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 20
+          },
+          "B": {
+            "alive": 1,
+            "missed": 63,
+            "picked": 263,
+            "given": 27
+          },
+          "C": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 29
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 6,
+          "movedUp": 8,
+          "movedDown": 7,
+          "crossed": 5,
+          "disputes": 35,
+          "incomplete": 0,
+          "adopted": 17,
+          "changedFromCoin": 7,
+          "observedPlan": [
+            8,
+            17
+          ],
+          "observedBase": [
+            10,
+            18
+          ],
+          "brier": {
+            "n": 35,
+            "source": 0.2742,
+            "half": 0.25,
+            "pooled": 0.2612
+          },
+          "early": {
+            "n": 6,
+            "source": 0.3148,
+            "half": 0.25,
+            "pooled": 0.3113
+          },
+          "later": {
+            "n": 29,
+            "source": 0.2658,
+            "half": 0.25,
+            "pooled": 0.2509
+          },
+          "planOnly": {
+            "n": 17,
+            "source": 0.3068,
+            "half": 0.25,
+            "pooled": 0.2929
+          },
+          "baseOnly": {
+            "n": 18,
+            "source": 0.2434,
+            "half": 0.25,
+            "pooled": 0.2313
+          },
+          "matched": 35,
+          "actual": 18,
+          "plan": 15,
+          "base": 23,
+          "coin": 17,
+          "switched": 7,
+          "gained": 2,
+          "lost": 1,
+          "newPlanRoute": 7
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "cue": {
+        "totals": {
+          "A": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 20
+          },
+          "B": {
+            "alive": 1,
+            "missed": 63,
+            "picked": 263,
+            "given": 27
+          },
+          "C": {
+            "alive": 2,
+            "missed": 68,
+            "picked": 263,
+            "given": 29
+          }
+        },
+        "metrics": {
+          "people": 8,
+          "withDispute": 8,
+          "bothTried": 6,
+          "movedUp": 8,
+          "movedDown": 7,
+          "crossed": 5,
+          "disputes": 35,
+          "incomplete": 0,
+          "adopted": 17,
+          "changedFromCoin": 7,
+          "observedPlan": [
+            8,
+            17
+          ],
+          "observedBase": [
+            10,
+            18
+          ],
+          "brier": {
+            "n": 35,
+            "source": 0.2742,
+            "half": 0.25,
+            "pooled": 0.2612
+          },
+          "early": {
+            "n": 6,
+            "source": 0.3148,
+            "half": 0.25,
+            "pooled": 0.3113
+          },
+          "later": {
+            "n": 29,
+            "source": 0.2658,
+            "half": 0.25,
+            "pooled": 0.2509
+          },
+          "planOnly": {
+            "n": 17,
+            "source": 0.3068,
+            "half": 0.25,
+            "pooled": 0.2929
+          },
+          "baseOnly": {
+            "n": 18,
+            "source": 0.2434,
+            "half": 0.25,
+            "pooled": 0.2313
+          },
+          "matched": 35,
+          "actual": 18,
+          "plan": 15,
+          "base": 23,
+          "coin": 17,
+          "switched": 7,
+          "gained": 2,
+          "lost": 1,
+          "newPlanRoute": 7
+        },
+        "reports": 16,
+        "valid": 16,
+        "blind": [
+          0,
+          0
+        ]
+      },
+      "changedAfterCue": []
+    }
+  ],
+  "extraBlindReplay": {
+    "withReport": [
+      287,
+      63,
+      16,
+      3
+    ],
+    "withoutReport": [
+      287,
+      64,
+      16,
+      4
+    ]
+  },
+  "digest": "97b4ae0fd8de976436a0638e629a96453e39b2eba49b2ef19087788c7f6533bd"
+}

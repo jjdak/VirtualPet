@@ -15,6 +15,8 @@
 
 ## 进行中的研究
 
+[岔路口的判断](game/plan-review/PROGRESS.md) · [运行与复验](../experiments/plan_review/README.md)。看个人预测、实际收获和另一条路的结果。
+
 [三次回望](game/hybrid-strategies/PROGRESS.md) · [本机混合策略与复验](../experiments/hybrid_strategies/README.md)。查看 4B 生成的个人计划、真实改选和四种机制的全年结果。
 
 [分出去的那一份](game/choice-outcomes/PROGRESS.md) · [五个案例](../experiments/choice_outcomes/index.html) · [本机干预与复验](../experiments/choice_outcomes/README.md)。观察亲自选择之后的三餐、偏好保持与陌生人的出现。
