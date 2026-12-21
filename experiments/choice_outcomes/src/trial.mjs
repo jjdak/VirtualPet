@@ -46,11 +46,11 @@ function opposite(s,id,give,t){
   return {self,visible,peer,returned,later}
 }
 
-export function advance(s,until,{learned=true,audit=false,force=null}={}){
+export function advance(s,until,{learned=true,audit=false,force=null,strategy=null}={}){
   const {w,people}=s
   while(w.tick<until && !w.end){
     const t=w.tick+1
-    const bias=people.map(a=>learned?a.score:0)
+    const bias=people.map((a,id)=>(learned?a.score:0)+(strategy?.share(w.residents[id],t)??0))
     if(force)bias[force.id]=force.give?200:-200
     const pending=[]
     for(const p of w.residents){
@@ -71,7 +71,7 @@ export function advance(s,until,{learned=true,audit=false,force=null}={}){
       }
       pending.push({p,a,to:q.id,give,flip,fresh,record,previous:p.given})
     }
-    step(w,bias)
+    step(w,bias,strategy?.route)
     force=null
     for(const {p,a,to,give,flip,fresh,record,previous} of pending){
       assert.equal(p.given>previous,give)

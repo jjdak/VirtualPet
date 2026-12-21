@@ -113,8 +113,9 @@ export function rank(w,p) {
 function assign(p,mode,goal=null) {
   p.mode=mode;p.goal=goal
 }
-function choose(w,p) {
+function choose(w,p,adjustRoute) {
   const rows=rank(w,p)
+  if(adjustRoute)adjustRoute(p,rows,w.tick)
   const best=rows.slice().sort((a,b)=>b.score-a.score||a.site-b.site)[0]
   const neutral=rows.slice().sort((a,b)=>b.base-a.base||a.site-b.site)[0]
   const explore=!best || (rows.length<6 && p.bag>0 && p.scouts<12 &&
@@ -156,7 +157,7 @@ function expire(w,p) {
     p.hint=null
   }
 }
-function decide(w,p) {
+function decide(w,p,adjustRoute) {
   if(p.mode==='rest') {
     if(--p.wait>0 && (w.tick-1)%DAY!==0)return
     assign(p,'choose')
@@ -165,7 +166,7 @@ function decide(w,p) {
   if(p.mode==='choose'){
     if(p.bag>=3)home(w,p)
     else if(!p.bag && distance(p.pos,w.map.camp)<=1 && w.basket>0 && (w.tick-1)%80>=60) return
-    else choose(w,p)
+    else choose(w,p,adjustRoute)
   }
 }
 function walk(w,p) {
@@ -243,7 +244,7 @@ export function checkFood(w) {
 }
 
 // Optional experiment offsets apply only to this tick’s donation, never to storage or work.
-export function step(w,shareBias) {
+export function step(w,shareBias,adjustRoute) {
   if(w.end)return
   w.tick++
   const live=w.residents.filter(p=>p.alive)
@@ -278,7 +279,7 @@ export function step(w,shareBias) {
     if(!w.winter && p.pos===w.map.camp && p.bag>=3 && w.basket===24){
       assign(p,'rest');p.wait=1;continue
     }
-    decide(w,p)
+    decide(w,p,adjustRoute)
     if(p.mode==='pick')picking.push(p)
     else {walk(w,p);arrival(w,p)}
   }

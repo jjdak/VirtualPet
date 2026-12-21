@@ -1,5 +1,9 @@
 # 依赖与制作工具清单
 
+## 混合策略实验（2026-12-21）
+
+[三次回望](../experiments/hybrid_strategies/README.md)复用下列固定 4B 权重及已有 MLX 隔离环境，未新增下载和安装。只在新分岔后仍有复盘时启动本机模型。原档重放只需要 Node。
+
 ## 跨日目标实验（2026-12-20）
 
 复用上轮 MLX 与 Python 隔离环境。新增本地 [mlx-community/Qwen3-4B-Instruct-2507-4bit](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit/tree/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b)，模型元数据标注 Apache-2.0。[固定版本与校验值](../experiments/cross_day_goals/protocols/model.json) · [获取与复验](../experiments/cross_day_goals/README.md)。权重在本机忽略目录，占用约 2.28 GB。仅离线实验使用，回放和游戏不加载模型。
