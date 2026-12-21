@@ -16,14 +16,14 @@ export function feedback(m){
     '。0/0 表示没有证据。只见过自己走的路，请据此检验并调整目标。'
 }
 // Draw by personal conflict number. A new hint cannot shift another person's stream.
-function lottery(seed,id,n){
+export function lottery(seed,id,n){
   let x=seed^Math.imul(id+31,0x9e3779b1)^Math.imul(n+11,0x85ebca6b)
   x=Math.imul(x^x>>>16,0x7feb352d)
   x=Math.imul(x^x>>>15,0x846ca68b)
   return ((x^x>>>16)>>>0)/4294967296
 }
 
-function top(rows,add){
+export function top(rows,add){
   let best=-Infinity,site=null
   rows.forEach((r,i)=>{
     const v=r.score+(add?.[i]??0)
