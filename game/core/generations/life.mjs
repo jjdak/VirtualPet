@@ -36,6 +36,10 @@ function welcome(w,a,b){
   equip(p)
   life(p,seed,0,[a.id,b.id],uid)
   p.key=[w.tick,a.uid,b.uid].join('/')
+  if(w.life.region){
+    p.identity=w.map.seed+':'+p.key
+    p.lineage=[a.identity,b.identity,...a.lineage.slice(0,2),...b.lineage.slice(0,2)]
+  }
   p.born=w.tick
   p.generation=Math.max(a.generation,b.generation)+1
   p.bag=1;w.basket--
@@ -97,7 +101,7 @@ export function applyLessons(p,rows){
   if(prior!==site)return {prior,site,teacher:p.lessons.find(t=>t.site===site).teacher}
 }
 
-export function update(w){
+export function update(w,assist){
   if(w.end)return
   const l=w.life
   const changes=[]
@@ -109,7 +113,7 @@ export function update(w){
     }
     const choice=applyLessons(p,rows)
     if(choice)changes.push({p,choice})
-  })
+  },assist)
   for(const {p,choice} of changes){
     if(p.last?.tick!==w.tick||p.last.site!==choice.site)continue
     p.applied++
@@ -119,7 +123,7 @@ export function update(w){
   if(w.tick%8!==0)return
   // Births occur at 8-step meetings, which need not coincide with meals.
   for(const p of w.residents){
-    if(!p.alive&&p.died===null)retire(w,p,'starved')
+    if(!p.alive&&p.died===null&&!p.departed)retire(w,p,'starved')
     else if(p.alive&&(w.tick-p.born)%YEAR===0)birthday(w,p)
   }
   if(w.tick%80===0){

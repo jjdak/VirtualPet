@@ -8,6 +8,8 @@ export const census=()=>({age:0,kin:0,rest:0,fed:0,reserve:0,met:0,draw:0,births
   infantMeals:0,infantMisses:0,starvedWithFood:0})
 
 function family(w,p,depth){
+  // Two-island residents retain both parents and grandparents across local ID changes.
+  if(p.lineage)return [p.identity,...p.lineage]
   let ids=[p.id],parents=p.parents
   for(let i=0;i<depth&&parents.length;i++){
     ids=ids.concat(parents)
