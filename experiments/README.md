@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [choice_outcomes/](choice_outcomes/README.md) | 分出去的那一份 | 200 座岛、三餐反馈、反向复演和陌生人测试，[看结果](../docs/game/choice-outcomes/PROGRESS.md)。 |
 | [learned_preferences/](learned_preferences/README.md) | 两段人生 | 600 组岛屿、同场分粮与引光对照，[看结果](../docs/game/learned-preferences/PROGRESS.md)。 |
 | [cross_day_goals/](cross_day_goals/README.md) | 三日意图 | 100 岛、G3 / 规则 / 4B、引光和等待，[查看回放](cross_day_goals/replay.html)。 |
 | [resident_goals/](resident_goals/README.md) | G3 后的独立调研 | 两套本地模型、目标选择、开放回答与时间互换。结果解读见[游戏调研](../docs/game/resident-goals/PROGRESS.md)。 |

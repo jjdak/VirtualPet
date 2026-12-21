@@ -10,7 +10,9 @@ G3 的 100 座独立样本岛上，开启新增经验后，主动存粮比例从
 
 ## 近期探索 · 经历会改变分粮吗？
 
-[两段人生](docs/game/learned-preferences/PROGRESS.md)里，4,794 对居民中有 35 对在相同机会下改选。打乱经历后也能出现类似差异，稳定偏好仍缺证据。[回放小岚的选择](experiments/learned_preferences/index.html)。下一轮可观察自己分出食物后的实际得失。
+[分出去的那一份](docs/game/choice-outcomes/PROGRESS.md)让每个人从亲自选择后的三餐学习。986 名幸存者中有 3 人改变了面对陌生人的选择，三例均受单条记录影响。[看五个案例](experiments/choice_outcomes/index.html)。下一步可在跨年紧缺期检验旧经验是否仍有用。
+
+[两段人生](docs/game/learned-preferences/PROGRESS.md)里，4,794 对居民中有 35 对在相同机会下改选。打乱经历后也能出现类似差异，稳定偏好仍缺证据。[回放小岚的选择](experiments/learned_preferences/index.html)。
 
 ## 此前探索 · 居民能否坚持自己的计划
 
