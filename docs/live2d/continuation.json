@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-22",
   "latestOwnerFeedback": {
     "date": "2026-12-22",
-    "quote": "研究为什么食物充足的群体仍然会消亡，看看年龄结构、亲缘限制、相遇机会和抚育成本会产生什么影响。不要预设剧情，保留玩家干预和平行世界对照。",
-    "interpretation": "Separate loss of future birth opportunities from extinction. Keep original rules, personal cues and paired replay."
+    "quote": "按照你的计划继续探索",
+    "interpretation": "Extend the open G4 population study with voluntary aid, two independently simulated camps, limited migration and paired player timelines."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G4-population",
+    "id": "G4-crossing",
     "status": "pending_review",
-    "nextAction": "Review population evidence and paired replay. Consider separate G4 tests of emergency aid and limited migration before G5.",
+    "nextAction": "Review paired crossing examples and the critical meal. Consider testing return visits and help across camps before G5.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1474,6 +1474,18 @@
     "status": "pending_review",
     "localChecks": "94 Node, 2 Python, loopback provider, five Chromium widths, paired closure and replay. 120 trajectories and transition audit reproduced, G4 v1 archive unchanged.",
     "limits": "24 seeds, closed population. 11 baseline closures with empty stores and deaths, 10 after failed draws, 3 after births. No rescue or migration intervention yet.",
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/51"
+  },
+  "gameG4Crossing": {
+    "plan": "docs/game/g4/crossing/PLAN.md",
+    "progress": "docs/game/g4/crossing/PROGRESS.md",
+    "entry": "game/crossing.html?seed=3",
+    "implementation": "bd11f7806e6fc6302406045371bd8608740a8626",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/51",
+    "status": "pending_review",
+    "localChecks": "101 Node, 2 Python, loopback provider and Chromium. 80 paired trajectories, critical meal and single island results reproduced.",
+    "limits": "60 years. Transfer is abstract and capped. Only one of 32 camps retained local candidates at year 60 with both mechanisms.",
     "ownerAccepted": false
   }
 }

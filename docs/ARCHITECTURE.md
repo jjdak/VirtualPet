@@ -2,6 +2,10 @@
 
 [试玩入口](../game/README.md) · [设计时的架构方案](game/g0/ARCHITECTURE.md) · [旧版原型架构](archive/PROTOTYPE_ARCHITECTURE.md)
 
+## G4 双岛
+
+[双岛模拟](../game/core/crossing/region.mjs)同步推进两份单岛状态。救助在普通分享前占用行动，迁徙在两地当步结算后转移一个人和实际口粮。双岛使用独立家系标识检查亲缘。[双岛时间线](../game/core/crossing/timeline.mjs)在引光前复制整对岛，存档保留规则、种子、时间和命令。送粮短对照在无渡口模式下单独重演，不写入任一玩家时间线。[方法与复验](game/g4/crossing/PROGRESS.md)。
+
 ## G4 从一代到下一代
 
 [跨年模拟](../game/core/generations/life.mjs)复用 G3 的逐步行动与物资守恒。出生创建独立的人格、行囊和账本。传授保留来源与样本，随着本人尝试衰减。[两条时间线](../game/core/generations/timeline.mjs)以出生来源识别居民，各自保存人口、关系和经验。年度记录与命令可复验，单边灭绝不停止另一边。
