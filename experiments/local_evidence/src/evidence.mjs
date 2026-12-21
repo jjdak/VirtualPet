@@ -4,7 +4,7 @@ import {forecast as oldForecast} from '../../plan_review/src/learning.mjs'
 export const labels=['先后碰巧','环境变化','可能误判','可能选对','保留意见']
 export function memory(){
   return {cells:Array.from({length:8},()=>[0,0]),all:[0,0],
-    plan:[0,0],base:[0,0],old:{plan:[0,0],base:[0,0]},trips:[],active:null}
+    plan:[0,0],base:[0,0],old:{plan:[0,0],base:[0,0]},trips:[],encounters:[],active:null}
 }
 const rate=([hits,n])=>(hits+2)/(n+4)
 export const cell=(row,t)=>4*Number(t>18*DAY)+2*Number(row.observed>0)+Number(row.steps>12)

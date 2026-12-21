@@ -20,6 +20,8 @@ function settle(m,p,t,live){
   if(out.got!==null){
     r.result=+out.got
     r.peer=race(p,live,t)
+    // Retain ordinary encounters for the player only. No feedback to the model.
+    if(r.peer!=null&&r.plan===r.base)m.encounters.push({tick:t,site:r.site,peer:r.peer,result:r.result})
     learn(m,r)
   }else if(out.spared)r.missing='留果'
   else if(!p.alive)r.missing='离世'
@@ -30,7 +32,7 @@ function settle(m,p,t,live){
 }
 
 export function travel(branch,until,force=null,stopAt=null){
-  const {s,plans,previous,mem,gate}=branch
+  const {s,plans,mem,gate}=branch
   const {w}=s
   const decisions=[]
   const strategy={
@@ -38,12 +40,12 @@ export function travel(branch,until,force=null,stopAt=null){
     route(p,rows,tick){
       if(!rows.length)return
       const id=p.id,m=mem[id],base=top(rows),delta=route(plans[id],p,rows,tick)
-      const plan=top(rows,delta),old=top(rows,route(previous[id],p,rows,tick))
+      const plan=top(rows,delta)
       const info=site=>prediction(m,rows.find(r=>r.site===site),tick)
       const planInfo=info(plan),baseInfo=info(base)
       const pred=forecast(m,planInfo,baseInfo),draw=lottery(w.map.seed,id,m.trips.length)
       const use=force?.id===id&&force.tick===tick?force.use:draw<pred.trust
-      decisions.push({id,gate,tick,plan,base,old,planInfo,baseInfo,use,draw,...pred,index:p.outings.length,
+      decisions.push({id,gate,tick,plan,base,planInfo,baseInfo,use,draw,...pred,index:p.outings.length,
         site:use?plan:base,cell:(use?planInfo:baseInfo).cell})
       if(use)rows.forEach((r,i)=>r.score+=delta[i])
     }
