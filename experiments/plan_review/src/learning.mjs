@@ -9,7 +9,7 @@ export const rate=([got,n])=>(got+1)/(n+2)
 export function forecast({plan,base}){
   const p=rate(plan),b=rate(base)
   const pooled=rate([plan[0]+base[0],plan[1]+base[1]])
-  return {p,b,pooled,trust:Math.max(.1,Math.min(.9,.5+p-b))}
+  return {p,b,pooled,trust:Math.max(.1,Math.min(.9,.5+(p-b)))}
 }
 export function feedback(m){
   return '我过去遇到选路分歧时，按计划采到/尝试 '+m.plan.join('/')+'，按原路 '+m.base.join('/')+
