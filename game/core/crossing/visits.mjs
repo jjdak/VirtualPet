@@ -1,4 +1,5 @@
 import {YEAR,checkFood,roll} from '../residents.mjs'
+import {signals,selectBoat,finishBoat} from './ferry.mjs'
 import {distance} from '../routes.mjs'
 
 export const visitModes=['news','roots','ties']
@@ -27,15 +28,17 @@ export function weigh(mode,memory,person,request,tick,draw){
   const {shared=0,taught=0,meet=0,received=0,last=null}=memory??{}
   const base=request?12+Math.floor(person.generosity/3)+Math.min(15,request.miss*5):Math.floor(person.curiosity/10)
   const old=mode==='news'?0:Math.min(36,12*shared+10*taught)
-  const recent=mode==='ties'&&last!==null?Math.max(0,Math.min(38,6*meet+20*received)-Math.floor((tick-last)/YEAR)*3):0
+  const recent=mode!=='news'&&mode!=='roots'&&last!==null?Math.max(0,Math.min(38,6*meet+20*received)-Math.floor((tick-last)/YEAR)*3):0
   return {base,old,recent,draw,margin:base+old+recent-draw,shared,taught,meet,received,last}
 }
 
 function offer(r){
   const t=r.tick,s=Math.floor((t-1)/season)
-  if(r.calls.season===s||!r.trips.length||r.camps.some(w=>w.end))return
-  let chosen
+  if(!r.trips.length||r.camps.some(w=>w.end))return
+  const candidates=[]
   const at=r.camps.map(w=>w.residents.filter(p=>present(w,p)))
+  if(r.ferry)signals(r,at,needs)
+  if(r.calls.season===s)return
   for(const [side,w] of r.camps.entries()){
     // Trip fare and any gift come from a visible surplus at the home dock.
     if(w.basket<10)continue
@@ -48,12 +51,13 @@ function offer(r){
         const request=needs(dest,q)?{miss:q.miss}:null
         const draw=roll(w.map.seed,317+p.uid,q.uid,s)%100
         const score=weigh(r.mode,p.contacts?.[q.identity],p,request,t,draw)
-        if(score.margin<=0||chosen&&chosen.margin>=score.margin)continue
-        chosen={...score,tick:t,side,from:p.id,to:q.id,home:p.origin===dest.map.seed,
-          person:p.identity,target:q.identity,miss:request?.miss??null,cargo:Number(!!request)}
+        if(score.margin<=0)continue
+        candidates.push({...score,tick:t,side,from:p.id,to:q.id,home:p.origin===dest.map.seed,
+          person:p.identity,target:q.identity,miss:request?.miss??null,cargo:Number(!!request)})
       }
     }
   }
+  const chosen=r.ferry?selectBoat(r,candidates):candidates.reduce((a,b)=>a&&a.margin>=b.margin?a:b,null)
   if(!chosen)return
   const w=r.camps[chosen.side],p=w.residents[chosen.from]
   w.basket-=1+chosen.cargo
@@ -99,6 +103,7 @@ export function visit(r){
     if(w.basket<w.winter.capacity)w.basket++
     else w.residents[e.from].bag++
   }
+  if(r.ferry)finishBoat(r,e)
   r.calls.history.push(e)
   r.calls.active=null
   checkFood(w)
