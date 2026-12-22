@@ -1,5 +1,5 @@
 import {YEAR,checkFood,roll} from '../residents.mjs'
-import {signals,selectBoat,finishBoat} from './ferry.mjs'
+import {signals,selectBoat,finishBoat,phase} from './ferry.mjs'
 import {distance} from '../routes.mjs'
 
 export const visitModes=['news','roots','ties']
@@ -32,13 +32,9 @@ export function weigh(mode,memory,person,request,tick,draw){
   return {base,old,recent,draw,margin:base+old+recent-draw,shared,taught,meet,received,last}
 }
 
-function offer(r){
-  const t=r.tick,s=Math.floor((t-1)/season)
-  if(!r.trips.length||r.camps.some(w=>w.end))return
-  const candidates=[]
-  const at=r.camps.map(w=>w.residents.filter(p=>present(w,p)))
-  if(r.ferry)signals(r,at,needs)
-  if(r.calls.season===s)return
+// Physical access and public requests do not depend on willingness.
+function* opportunities(r,at){
+  const t=r.tick
   for(const [side,w] of r.camps.entries()){
     // Trip fare and any gift come from a visible surplus at the home dock.
     if(w.basket<10)continue
@@ -49,15 +45,62 @@ function offer(r){
       for(const q of at[1-side]){
         if(q.errand||q.age<5)continue
         const request=needs(dest,q)?{miss:q.miss}:null
-        const draw=roll(w.map.seed,317+p.uid,q.uid,s)%100
-        const score=weigh(r.mode,p.contacts?.[q.identity],p,request,t,draw)
-        if(score.margin<=0)continue
-        candidates.push({...score,tick:t,side,from:p.id,to:q.id,home:p.origin===dest.map.seed,
-          person:p.identity,target:q.identity,miss:request?.miss??null,cargo:Number(!!request)})
+        yield {side,w,dest,p,q,request}
       }
     }
   }
-  const chosen=r.ferry?selectBoat(r,candidates):candidates.reduce((a,b)=>a&&a.margin>=b.margin?a:b,null)
+}
+
+// Optional single-actor host experiment. No authority to allocate a contested
+// boat. Providers only receive detached observations, never the simulation.
+function direct(r,rows,decide){
+  const {side,w,p}=rows[0],options=[{kind:'wait'}]
+  const people=rows.map(({q,request},index)=>{
+    options.push({kind:'visit',index})
+    if(request)options.push({kind:'deliver',index})
+    const m=p.contacts?.[q.identity]
+    return {name:q.name,miss:request?.miss??null,
+      history:m?{shared:m.shared,taught:m.taught,met:m.meet,received:m.received}:null}
+  })
+  let index
+  try{
+    index=decide(structuredClone({name:p.name,time:phase(r.tick),age:p.age,food:p.bag,store:w.basket,
+      departures:r.ferry.people[p.identity]??[],people,options}))
+  }catch{return}
+  if(!Number.isInteger(index)||index<0||index>=options.length)return
+  const action=options[index]
+  if(action.kind==='wait')return null
+  const {q,request,dest}=rows[action.index]
+  r.ferry.held=null
+  return {tick:r.tick,side,from:p.id,to:q.id,home:p.origin===dest.map.seed,person:p.identity,
+    target:q.identity,miss:request?.miss??null,cargo:Number(action.kind==='deliver'),
+    plan:{slot:phase(r.tick),direct:true}}
+}
+
+function willing(r,rows,s){
+  const candidates=[]
+  for(const {side,w,p,q,request,dest} of rows){
+    const draw=roll(w.map.seed,317+p.uid,q.uid,s)%100
+    const score=weigh(r.mode,p.contacts?.[q.identity],p,request,r.tick,draw)
+    if(score.margin<=0)continue
+    candidates.push({...score,tick:r.tick,side,from:p.id,to:q.id,home:p.origin===dest.map.seed,
+      person:p.identity,target:q.identity,miss:request?.miss??null,cargo:Number(!!request)})
+  }
+  return r.ferry?selectBoat(r,candidates):candidates.reduce((a,b)=>a&&a.margin>=b.margin?a:b,null)
+}
+
+function offer(r,decide){
+  const t=r.tick,s=Math.floor((t-1)/season)
+  if(!r.trips.length||r.camps.some(w=>w.end))return
+  const at=r.camps.map(w=>w.residents.filter(p=>present(w,p)))
+  if(r.ferry)signals(r,at,needs)
+  if(r.calls.season===s)return
+  let rows=opportunities(r,at),chosen
+  if(r.mode==='practice'&&typeof decide==='function'){
+    rows=[...rows]
+    if(rows.length&&rows.every(row=>row.p===rows[0].p))chosen=direct(r,rows,decide)
+  }
+  if(chosen===undefined)chosen=willing(r,rows,s)
   if(!chosen)return
   const w=r.camps[chosen.side],p=w.residents[chosen.from]
   w.basket-=1+chosen.cargo
@@ -86,10 +129,10 @@ function arrive(r,e){
 
 // Launch just after a meeting. Return before the next meeting, meal or birthday.
 // Between them a visitor is absent from the origin's movement and sharing sets.
-export function visit(r){
+export function visit(r,decide){
   const e=r.calls.active
   if(!e){
-    if(r.tick%16===8)offer(r)
+    if(r.tick%16===8)offer(r,decide)
     return
   }
   const elapsed=r.tick-e.tick
