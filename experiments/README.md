@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [eight_intentions/](eight_intentions/README.md) | G4 岛上五日 | 共享 4B、个人打算、连续行动和两种玩家干预。[结果](../docs/game/g4/eight-intentions/PROGRESS.md) |
 | [dock_choices/](dock_choices/README.md) | G4 一班船，谁来选 | 本机 4B 从合法行动中直接选择，比较菜单顺序和个人经历。[试验结果](../docs/game/g4/model-actions/PROGRESS.md) |
 | [meal_deadline/](meal_deadline/README.md) | 下一餐之前 | 六岛、限时选路与无模型对照，[看结果](../docs/game/meal-deadline/PROGRESS.md)。 |
 | [local_evidence/](local_evidence/README.md) | 扑空之后 | 五岛、个人线索与保留意见，[看结果](../docs/game/local-evidence/PROGRESS.md)。 |

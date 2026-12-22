@@ -2,6 +2,10 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 岛上五日 · 八个人的打算
+
+八位居民共用本机 4B 模型。选择等待，或只给小岚、阿禾其中一位一条线索，看看接下来六趟采集会怎样变化。[重建离线回放](experiments/eight_intentions/README.md) · [计划、经历与结果](docs/game/g4/eight-intentions/PROGRESS.md)
+
 ## 等一班船 · 今天该谁出发
 
 运行 `./game/run.command`，打开 [509 号岛](http://127.0.0.1:4214/crossing.html?seed=509&mode=practice)，在船班手记点「留船后送达」。看暖岭为什么推迟探访，若她当时就走，秋夏的下一餐会怎样。[船班、习惯与运输分工](docs/game/g4/ferry/PROGRESS.md)

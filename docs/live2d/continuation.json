@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-22",
   "latestOwnerFeedback": {
     "date": "2026-12-22",
-    "quote": "我希望有小模型参与是想增加多样性，单纯靠我们设计模型太死板复杂，当然需要我们设定最基本的世界观和能力，最后有小模型选择和使用。",
-    "interpretation": "Keep world constraints and primitive abilities in the simulator. Explore resident-owned intentions and model selection of actions, testing diversity against presentation bias."
+    "quote": "让八个居民共享一个小模型，根据各自的经历自主产生意图、调用基础能力并根据结果调整计划，看看能不能逐渐形成不同的生活方式。不要预设行为和分工，保留玩家干预和平行世界对照。",
+    "interpretation": "Share weights across eight personal histories. Test persistent habits, outcome sensitivity and one player cue without prescribed roles."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G4-model-actions",
+    "id": "G4-eight-intentions",
     "status": "pending_review",
-    "nextAction": "Review 4B order sensitivity. Try short resident intentions followed by repeated use of legal abilities, separate from the default game.",
+    "nextAction": "Review five-day island replay. Consider observable crowding and landmark relabeling before assigning any functions to residents.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1523,9 +1523,22 @@
     "progress": "docs/game/g4/model-actions/PROGRESS.md",
     "entry": "experiments/dock_choices/README.md",
     "implementation": "6d60a8af28889707ae889304ebb0bbafeb0bea11",
-    "status": "pending_review",
+    "status": "merged",
     "localChecks": "114 Node, 2 Python, previous ferry results, three crossing browser suites and offline report checks. 192 local MLX model queries.",
     "limits": "One decision at a time. Default browser unchanged. Reordering options changed more choices than masking history.",
+    "ownerAccepted": false,
+    "mergeCommit": "f5083624ba1e0709eef8b9539a14dfbc84a198e4",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/54",
+    "featureBranchCleaned": true
+  },
+  "gameG4EightIntentions": {
+    "plan": "docs/game/g4/eight-intentions/PLAN.md",
+    "progress": "docs/game/g4/eight-intentions/PROGRESS.md",
+    "entry": "experiments/eight_intentions/README.md",
+    "implementation": "f4d9ef5d9077382209f8b90dea30b75ea02ece5a",
+    "status": "pending_review",
+    "localChecks": "123 Node, 2 Python, four exact replays and Chromium at five widths. Offline local Qwen3 4B generated separate intentions and actions.",
+    "limits": "One island, ten meals. Six consecutive changed trips for Xiaolan, two for Ahe. No evidence of stable roles. Web page replays recorded decisions, default simulation unchanged.",
     "ownerAccepted": false
   }
 }
