@@ -1,4 +1,4 @@
-"""Offline one-token choice between the actions available to one resident."""
+"""Offline bounded choice between the actions available to one resident."""
 import json
 import os
 import sys
@@ -18,7 +18,13 @@ SYSTEM = ("你是双岛中的一名居民，今天只有你可以乘船。两岸
 SLOTS = ["季初", "季中", "季末"]
 
 
-def question(view, variant):
+def command(action):
+    if action["kind"] == "wait":
+        return "等"
+    return ("送" if action["kind"] == "deliver" else "探") + str(action["index"] + 1)
+
+
+def question(view, variant, verbs=False):
     lines = [f"你叫{view['name']}，{view['age']}岁。{SLOTS[view['time']]}，随身粮{view['food']}份，营地公粮{view['store']}份。"]
     if variant != "masked":
         for i, cell in enumerate(view["departures"]):
@@ -38,13 +44,37 @@ def question(view, variant):
         lines.append(f"对岸的{name}{info}。")
     actions = ["这次不走" if a["kind"] == "wait" else
                ("探访" if a["kind"] == "visit" else "送粮给") + names[a["index"]] for a in view["options"]]
+    if verbs:
+        menu = [f"{command(a)} {text}" for a, text in zip(view["options"], actions)]
+        return "\n".join(lines + (menu[::-1] if variant == "reverse" else menu))
     if variant == "reverse":
         actions.reverse()
     lines.extend(f"{ascii_uppercase[i]} {action}" for i, action in enumerate(actions))
     return "\n".join(lines)
 
 
+def pick_command(view, ids, model, tok, mx):
+    from mlx_lm.models.cache import make_prompt_cache
+    cache = make_prompt_cache(model)
+    paths = [(tok.encode(command(a), add_special_tokens=False), i)
+             for i, a in enumerate(view["options"])]
+    while len(paths) > 1:
+        if any(not path for path, _ in paths):
+            raise ValueError("Ambiguous command codes")
+        allowed = sorted({path[0] for path, _ in paths})
+        logits = model(mx.array([ids]), cache=cache)[0, -1]
+        chosen = allowed[mx.argmax(logits[mx.array(allowed)]).item()]
+        paths = [(path[1:], i) for path, i in paths if path[0] == chosen]
+        ids = [chosen]
+    return paths[0][1]
+
+
 def run():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verbs", action="store_true")
+    verbs = parser.parse_args().verbs
+    system = SYSTEM.replace("一个行动字母", "一条指令（等、探加编号或送加编号）") if verbs else SYSTEM
     scenes = json.load(sys.stdin)
     verify()
     import mlx.core as mx
@@ -63,10 +93,13 @@ def run():
         if not 2 <= n <= len(labels):
             raise ValueError("Invalid menu")
         for variant in ("model", "reverse", "masked"):
-            messages = [{"role": "system", "content": SYSTEM},
-                        {"role": "user", "content": question(view, variant)}]
+            messages = [{"role": "system", "content": system},
+                        {"role": "user", "content": question(view, variant, verbs)}]
             ids = tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
                                           enable_thinking=False)
+            if verbs:
+                row[variant] = pick_command(view, ids, model, tok, mx)
+                continue
             logits = model(mx.array([ids]))[0, -1]
             index = mx.argmax(logits[mx.array([t[0] for t in labels[:n]])]).item()
             row[variant] = n - 1 - index if variant == "reverse" else index
