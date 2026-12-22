@@ -8,6 +8,8 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| G4 隔水相望 | [计划](game/g4/crossing/PLAN.md) | [双岛试玩与结果](game/g4/crossing/PROGRESS.md) · [五组对照](game/g4/crossing/study.json) · [紧急送粮](game/g4/crossing/urgent.json) |
+| G4 下一代的机会 | [计划](game/g4/population/PLAN.md) | [人口研究](game/g4/population/PROGRESS.md) · [五组对照](game/g4/population/study.json) · [转折复核](game/g4/population/closure.json) |
 | G4 第二个春天 | [计划](game/g4/PLAN.md) | [跨年与传承](game/g4/PROGRESS.md) · [模型接口](game/g4/PROVIDERS.md) · [独立样本](game/g4/study.json) |
 | G3 生产、储藏与越冬 | [计划](game/g3/PLAN.md) | [试玩与结果](game/g3/PROGRESS.md) · [独立样本](game/g3/review/held-out.json) |
 | G2 觅食、学习与互助 | [计划](game/g2/PLAN.md) | [试玩与结果](game/g2/PROGRESS.md) · [独立样本](game/g2/review/held-out.json) |

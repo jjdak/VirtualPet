@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隔水相望 · 微光纪元</title>
+<link rel="stylesheet" href="web/crossing.css">
+<link rel="icon" href="data:,">
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#264c43" d="M0 0h44v44H0z"/><path d="M8 34h28M12 30l20 7M32 30l-20 7" stroke="#e1bd82" stroke-width="3"/><path fill="#ed8849" d="M20 5l9 14 3-5q6 17-10 17T14 12l3 6Z"/><path fill="#ffdf85" d="M22 16q-11 15 0 15t0-15"/></svg>
+ <div><small>微光纪元　/　G4</small><h1>隔水相望</h1></div></div>
+ <div class="tools">
+ <form id="new"><label>西岛 <input id="seed" type="number" required min="0" max="4294967295" value="3"></label><select id="mode" aria-label="双岛规则">
+ <option value="both">救助和渡口</option><option value="base">原规则</option>
+ <option value="store">只送公粮</option><option value="relay">公粮与随身粮</option>
+ <option value="ferry">只开渡口</option></select><button>新世界</button></form>
+ <a href="g4.html?seed=14">单岛 ↗</a>
+ <button id="save">存档</button><button id="load">读档</button>
+ <details><summary>更多</summary><div><button id="export">导出存档</button><button id="import">导入存档</button><input type="file" id="file" accept=".json" hidden><a href="g3.html?seed=13">回到 G3</a></div></details>
+ </div>
+</header>
+<main>
+ <div class="shores" id="shores">
+   <button id="west" data-side="0"></button>
+   <span aria-hidden="true">﹏ ⛵ ﹏</span>
+   <button id="east" data-side="1"></button>
+ </div>
+ <section class="board">
+  <div class="island">
+   <canvas id="map" aria-label="可拖动和缩放的小岛，点击居民或果地"></canvas>
+   <div id="date"></div>
+   <div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
+   <div id="camera"><button id="watch">跟随</button><button id="camp">火塘</button><button id="full">全岛</button></div>
+   <span id="clock"></span>
+  </div>
+  <div class="transport">
+  <button id="play" class="solid">▶ 运行</button>
+  <select id="speed" aria-label="速度"><option value="2">漫步</option><option value="160">逐日</option><option value="960">逐季</option></select>
+  <button data-step="160">一天</button><button data-step="3840">一年</button><button data-step="38400">十年</button>
+  <button id="aid">下次送达</button><button id="move">下次迁入</button>
+ </div>
+ </section>
+ <aside>
+  <div class="row"><h2 id="title">火塘旁的人</h2><small id="count"></small></div>
+  <div id="roster"></div><div id="profile"></div>
+  <div class="hint">
+   <div class="row"><label for="site" id="target">给一束光</label><small>两岛每季共一次</small></div>
+   <div class="row"><select id="site"></select><button id="light" class="solid">✦ 引光</button></div>
+   <p id="tip"></p>
+  </div>
+ </aside>
+ <div class="notice" role="status"><span id="status">正在准备两座岛…</span><button id="rewind">回到引光前</button></div>
+ <section class="paper lineage" id="mirror" hidden><h2>如果这一餐没送到</h2><p id="meal"></p></section>
+ <section class="paper lineage">
+  <div class="row"><h2>一束光之后</h2><small id="compare"></small></div>
+  <div class="arms"><button id="main"></button><button id="other"></button></div>
+ </section>
+ <section class="paper"><div class="row"><h2>渡口来信</h2><small id="visits"></small></div><div id="trips"></div></section>
+ <section class="paper"><div class="row"><h2>一餐之遥</h2><small id="rescues"></small></div><div id="deliveries"></div></section>
+</main>
+<footer>两岛各从八人开始。候选指现有居民中，今后年龄、亲缘和抚育间隔仍允许生育的组合。迁入能让机会重开。<br>每次找事件最多推进二十年，两条时间线同步前进。切换规则后点「新世界」生效。存档与单岛分开。</footer>
+<script type="module" src="web/crossing.mjs"></script>
+</body></html>

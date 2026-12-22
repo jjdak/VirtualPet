@@ -90,3 +90,21 @@ footer{font-size:12px;line-height:1.9;color:var(--dim);text-align:center;padding
 #history p{font-size:13px}
 #first{margin-top:5px}
 [hidden]{display:none!important}
+.population{grid-column:1/-1}
+#seek{background:var(--sage);border-color:#c4d9c8;min-height:32px;padding:5px 11px;font-size:13px}
+.cohorts{margin-top:13px;border-top:1px solid var(--line);padding-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cohorts small{color:var(--gold);font-weight:650}
+.cohorts h3{margin:10px 0;font-size:21px}
+.agebands{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.agebands span{display:inline-flex;gap:10px;align-items:center;font-size:13px;background:#f5f3e8;border-radius:8px;padding:6px 10px}
+.agebands span:nth-child(2){background:var(--sage)}
+.agebands b{font-size:16px}
+.cohorts p{line-height:1.75}
+.cohorts .explain{font-size:12px;margin-top:12px}
+.funnel{margin-top:8px}
+.funnel div{display:grid;grid-template-columns:60px minmax(10px,1fr) 36px;align-items:center;gap:8px;font-size:13px;line-height:1.7}
+.funnel b{text-align:right;font-variant-numeric:tabular-nums}
+.funnel i,.funnel em{display:block;height:8px;border-radius:6px;background:#eff0e7}
+.funnel em{background:#6b9b84}
+.funnel div:last-child em{background:#c37d3b}
+@media(max-width:820px){.cohorts{grid-template-columns:1fr;gap:16px}.agebands span{padding:4px 7px}}

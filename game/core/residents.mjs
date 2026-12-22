@@ -191,9 +191,8 @@ function arrival(w,p) {
 function order(w,a,b,domain){
   return b.miss-a.miss || roll(w.map.seed,domain,a.uid??a.id,w.tick)-roll(w.map.seed,domain,b.uid??b.id,w.tick) || a.id-b.id
 }
-function share(w,live,shareBias) {
-  const busy=new Set()
-  for(const q of live.filter(p=>!p.bag).sort((a,b)=>order(w,a,b,7))){
+function share(w,live,shareBias,busy=new Set()) {
+  for(const q of live.filter(p=>!p.bag&&!busy.has(p.id)).sort((a,b)=>order(w,a,b,7))){
     const donors=live.filter(p=>!busy.has(p.id) && p.bag>=2 && distance(p.pos,q.pos)<=1 &&
       p.generosity+(shareBias?.[p.id]??0)+Math.min(25,p.bonds[q.id]*8)+q.miss*20>=roll(w.map.seed,8+(p.uid??p.id),q.uid??q.id,Math.floor(w.tick/16))%130)
     if(!donors.length)continue
@@ -221,32 +220,36 @@ function harvest(w,p) {
 }
 function meal(w,live) {
   for(const p of live.sort((a,b)=>order(w,a,b,10))){
-    if(p.age<12 && w.tick%DAY!==0)continue
+    const infant=p.age<5
+    if(p.age<12 && w.tick%DAY!==0 && !(infant&&w.life.doubleMeals))continue
     if(p.bag) p.bag--
     else if(distance(p.pos,w.map.camp)<=1 && w.basket){
       w.basket--
       if(w.winter){p.job.draws++;w.winter.draws++}
     }
     else{
+      if(infant)w.life.record.infantMisses++
       p.missed++;p.miss++
       if(p.miss===4){
+        if(w.life&&w.basket)w.life.record.starvedWithFood++
         if(w.winter)abandon(w,p)
         p.alive=false;assign(p,'dead');p.hint=null
         note(w,'death',p.id)
       }else note(w,'hungry',p.id)
       continue
     }
+    if(infant)w.life.record.infantMeals++
     p.miss=0;p.meals++;w.eaten++
   }
 }
 export function checkFood(w) {
   const total=w.stock.reduce((a,b)=>a+b,0)+w.basket+w.eaten+w.residents.reduce((n,p)=>n+p.bag,0)
-  if(total!==16+w.grown-(w.life?.lost??0) || w.basket<0 || w.basket>capacity(w) || w.stock.some(n=>n<0||n>10)
+  if(total!==16+w.grown-(w.life?.lost??0)+(w.life?.netFood??0) || w.basket<0 || w.basket>capacity(w) || w.stock.some(n=>n<0||n>10)
       || w.residents.some(p=>p.bag<0||p.bag>4))throw Error('食物收支异常 · '+w.tick)
 }
 
 // Optional experiment offsets apply only to this tick’s donation, never to storage or work.
-export function step(w,shareBias,adjustRoute) {
+export function step(w,shareBias,adjustRoute,assist) {
   if(w.end)return
   w.tick++
   const live=w.residents.filter(p=>p.alive)
@@ -268,7 +271,7 @@ export function step(w,shareBias,adjustRoute) {
   }
   for(const p of live){expire(w,p);observe(w,p);if(w.winter)see(w,p)}
   exchange(w,live)
-  const busy=share(w,live,shareBias)
+  const busy=share(w,live,shareBias,assist?.(w,live))
   const picking=[]
   for(const p of live.slice().sort((a,b)=>order(w,a,b,12))){
     if(busy.has(p.id)||p.age<5)continue

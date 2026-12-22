@@ -24,7 +24,11 @@ self.onmessage=({data:{type,value}})=>{
       pair=rewind(pair)
       notice='已回到上次引光之前。'
     }else if(type==='step')advance(pair,value)
-    else if(type==='lesson'){
+    else if(type==='seek'){
+      const w=pair[value],stop=pair.tick+50*YEAR
+      while(!w.life.closed&&!w.end&&pair.tick<stop)advance(pair,Math.min(8-pair.tick%8,stop-pair.tick))
+      notice=w.life.closed?'这一边已没有下一次出生的机会。可以继续观察居民的生活。':'又过了五十年，仍有可能迎来下一代。'
+    }else if(type==='lesson'){
       const w=pair[value],start=pair.tick
       while(!w.end&&!finished(pair)&&pair.tick-start<10*YEAR){
         advance(pair)

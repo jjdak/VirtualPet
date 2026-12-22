@@ -3,16 +3,11 @@ import {winter,equip,abandon,checkWood} from '../winter.mjs'
 import {distance} from '../routes.mjs'
 import {generate} from '../world.mjs'
 
-export const SEASON=6*DAY
+import {meetings,track,ages,census} from './population.mjs'
+export {related,SEASON} from './population.mjs'
 export const stage=age=>age<5?'幼儿':age<12?'学徒':age<18?'少年':age<55?'成年':'长者'
 const alive=w=>w.residents.filter(p=>p.alive)
 const label='禾野竹知栖月雨岭初安溪澄桥暖夏秋松白林青舟灯柳风晨晴'
-// Exclude direct relatives and shared ancestors within two generations.
-export function related(w,a,b){
-  const close=p=>p.parents.concat(p.parents.flatMap(i=>w.residents[i].parents))
-  const family=new Set([a.id,...close(a)])
-  return family.has(b.id)||close(b).some(i=>family.has(i))
-}
 function life(p,seed,age,parents,uid){
   const n=roll(seed,82,uid,0)
   Object.assign(p,{uid,key:'f'+p.id,parents,age,born:-age*YEAR,name:names[p.id]??label[n%label.length]+label[(n>>>10)%label.length],
@@ -21,11 +16,12 @@ function life(p,seed,age,parents,uid){
 }
 export function island(seed,teaching=true){
   const w=winter(birth(generate(seed)))
-  w.life={teaching,lost:0,years:[],events:[],attempts:{},record:blank(),advice:[]}
+  w.life={teaching,lost:0,years:[],events:[],pairs:{},record:blank(),advice:[]}
   for(const p of w.residents)life(p,seed,18+roll(seed,81,p.id,0)%23,[],p.id)
+  track(w,w.residents)
   return w
 }
-const blank=()=>({births:0,starved:0,aged:0,taught:0,used:0})
+const blank=()=>({...census(),starved:0,aged:0,taught:0,used:0})
 function remember(w,type,p,fields={}){
   const l=w.life
   l.events.push({tick:w.tick,type,id:p.id,...fields})
@@ -40,6 +36,10 @@ function welcome(w,a,b){
   equip(p)
   life(p,seed,0,[a.id,b.id],uid)
   p.key=[w.tick,a.uid,b.uid].join('/')
+  if(w.life.region){
+    p.identity=w.map.seed+':'+p.key
+    p.lineage=[a.identity,b.identity,...a.lineage.slice(0,2),...b.lineage.slice(0,2)]
+  }
   p.born=w.tick
   p.generation=Math.max(a.generation,b.generation)+1
   p.bag=1;w.basket--
@@ -49,22 +49,12 @@ function welcome(w,a,b){
   for(const k of ['patience','curiosity','generosity'])p[k]=Math.round((a[k]+b[k]+2*p[k])/4)
   a.lastChild=b.lastChild=w.tick
   w.residents.push(p)
+  w.life.lastBirth={tick:w.tick,id,basket:w.basket}
   remember(w,'births',p)
 }
-function meet(w,live){
-  const l=w.life
+function teach(w,live){
+  if(!w.life.teaching)return
   const near=live.filter(p=>distance(p.pos,w.map.camp)<=1)
-  const adults=near.filter(p=>p.age>=18&&p.age<48&&!p.miss&&w.tick-p.lastChild>=2*YEAR)
-  if(w.basket>=8){
-    for(const [i,a] of adults.entries())for(const b of adults.slice(i+1)){
-      if(w.basket<8||a.lastChild===w.tick||b.lastChild===w.tick||distance(a.pos,b.pos)>1)continue
-      const key=a.id+'/'+b.id
-      if(l.attempts[key]||related(w,a,b))continue
-      l.attempts[key]=true
-      if(roll(w.map.seed,87,Math.imul(a.uid,997)^b.uid,Math.floor((w.tick-1)/SEASON))%100<12)welcome(w,a,b)
-    }
-  }
-  if(!l.teaching)return
   for(const p of near){
     if(p.age<2||p.age>=18||p.lessons.length>=3)continue
     const teachers=near.filter(q=>q.age>=18&&q.age>=p.age+12&&distance(p.pos,q.pos)<=1)
@@ -111,7 +101,7 @@ export function applyLessons(p,rows){
   if(prior!==site)return {prior,site,teacher:p.lessons.find(t=>t.site===site).teacher}
 }
 
-export function update(w){
+export function update(w,assist){
   if(w.end)return
   const l=w.life
   const changes=[]
@@ -123,7 +113,7 @@ export function update(w){
     }
     const choice=applyLessons(p,rows)
     if(choice)changes.push({p,choice})
-  })
+  },assist)
   for(const {p,choice} of changes){
     if(p.last?.tick!==w.tick||p.last.site!==choice.site)continue
     p.applied++
@@ -133,19 +123,21 @@ export function update(w){
   if(w.tick%8!==0)return
   // Births occur at 8-step meetings, which need not coincide with meals.
   for(const p of w.residents){
-    if(!p.alive&&p.died===null)retire(w,p,'starved')
+    if(!p.alive&&p.died===null&&!p.departed)retire(w,p,'starved')
     else if(p.alive&&(w.tick-p.born)%YEAR===0)birthday(w,p)
   }
   if(w.tick%80===0){
     l.advice=l.advice.filter(a=>a.until>w.tick)
   }
-  if(w.tick%SEASON===8)l.attempts={}
   if(w.tick%DAY===0&&w.winter.days.length>24)w.winter.days.shift()
-  if(!w.end)meet(w,alive(w))
-  const n=alive(w).length
+  const before=alive(w)
+  const contact=meetings(w,before,welcome)
+  teach(w,before)
+  const live=alive(w),n=live.length
+  track(w,live,contact)
   w.end=n===0
   if(w.tick%YEAR===0||w.end){
-    l.years.push({...l.record,tick:w.tick,count:n,basket:w.basket})
+    l.years.push({...l.record,...ages(live),tick:w.tick,count:n,basket:w.basket,possible:l.horizon.possible})
     l.record=blank()
   }
   checkFood(w);checkWood(w)

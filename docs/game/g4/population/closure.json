@@ -1,0 +1,32 @@
+{
+  "rows":[
+    {"seed":201,"light":false,"step":164800,"basket":0,"before":1,"starved":1,"lostPairs":1,"ifDeathsDeferred":1,"born":0,"drawsThisStep":0},
+    {"seed":202,"light":false,"step":153440,"basket":0,"before":1,"starved":5,"lostPairs":1,"ifDeathsDeferred":1,"born":0,"drawsThisStep":0},
+    {"seed":203,"light":false,"step":60520,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":204,"light":false,"step":157360,"basket":0,"before":1,"starved":2,"lostPairs":1,"ifDeathsDeferred":1,"born":0,"drawsThisStep":0},
+    {"seed":205,"light":false,"step":87920,"basket":0,"before":5,"starved":6,"lostPairs":5,"ifDeathsDeferred":5,"born":0,"drawsThisStep":0},
+    {"seed":206,"light":false,"step":56680,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":207,"light":false,"step":75856,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":208,"light":false,"step":73272,"basket":69,"before":2,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":1,"drawsThisStep":1},
+    {"seed":209,"light":false,"step":56664,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":210,"light":false,"step":76800,"basket":0,"before":3,"starved":3,"lostPairs":3,"ifDeathsDeferred":3,"born":0,"drawsThisStep":0},
+    {"seed":211,"light":false,"step":157360,"basket":0,"before":1,"starved":1,"lostPairs":1,"ifDeathsDeferred":1,"born":0,"drawsThisStep":0},
+    {"seed":212,"light":false,"step":161120,"basket":0,"before":2,"starved":3,"lostPairs":2,"ifDeathsDeferred":2,"born":0,"drawsThisStep":0},
+    {"seed":213,"light":false,"step":33640,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":214,"light":false,"step":69120,"basket":0,"before":1,"starved":1,"lostPairs":1,"ifDeathsDeferred":1,"born":0,"drawsThisStep":0},
+    {"seed":215,"light":false,"step":80240,"basket":0,"before":5,"starved":3,"lostPairs":5,"ifDeathsDeferred":5,"born":0,"drawsThisStep":0},
+    {"seed":216,"light":false,"step":195888,"basket":71,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":1,"drawsThisStep":1},
+    {"seed":217,"light":false,"step":29784,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":218,"light":false,"step":76720,"basket":0,"before":2,"starved":1,"lostPairs":2,"ifDeathsDeferred":2,"born":0,"drawsThisStep":0},
+    {"seed":219,"light":false,"step":41312,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":220,"light":false,"step":107280,"basket":0,"before":3,"starved":3,"lostPairs":3,"ifDeathsDeferred":3,"born":0,"drawsThisStep":0},
+    {"seed":221,"light":false,"step":83584,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":222,"light":false,"step":183512,"basket":71,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":1,"drawsThisStep":1},
+    {"seed":223,"light":false,"step":48992,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1},
+    {"seed":224,"light":false,"step":29792,"basket":72,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":0,"drawsThisStep":1}
+  ],
+  "island14":[
+    {"seed":14,"light":false,"step":187240,"basket":71,"before":1,"starved":0,"lostPairs":0,"ifDeathsDeferred":0,"born":1,"drawsThisStep":1},
+    {"seed":14,"light":true,"step":103440,"basket":0,"before":3,"starved":2,"lostPairs":3,"ifDeathsDeferred":3,"born":0,"drawsThisStep":0}
+  ]
+}
