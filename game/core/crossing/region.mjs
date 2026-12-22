@@ -3,6 +3,7 @@ import {track} from '../generations/population.mjs'
 import {DAY,YEAR,person,roll,checkFood} from '../residents.mjs'
 import {equip} from '../winter.mjs'
 import {distance} from '../routes.mjs'
+import {office,ferryModes,nextMeal} from './ferry.mjs'
 import {visitModes,departureMemory,visit} from './visits.mjs'
 import {assist,ledger,followUp} from './relief.mjs'
 
@@ -11,7 +12,8 @@ export const living=w=>w.residents.filter(p=>p.alive)
 export const ended=r=>r.camps.every(w=>w.end)
 const otherNames=['小汀','青芦','昭月','秋石','木棉','洄舟','江白','栖云']
 export function region(seed,mode='both'){
-  if(!modes.includes(mode)&&!visitModes.includes(mode))throw Error('未知的双岛规则')
+  const visits=visitModes.includes(mode)||ferryModes.includes(mode)
+  if(!modes.includes(mode)&&!visits)throw Error('未知的双岛规则')
   const camps=[island(seed),island((seed+1000)>>>0)]
   for(const [i,w] of camps.entries()){
     Object.assign(w.life,{region:true,netFood:0,relief:ledger(mode!=='store')})
@@ -22,7 +24,8 @@ export function region(seed,mode='both'){
     }
   }
   const r={camps,mode,tick:0,offers:0,refused:0,trips:[],lastContact:-1}
-  if(visitModes.includes(mode))r.calls={season:-1,active:null,history:[]}
+  if(visits)r.calls={season:-1,active:null,history:[]}
+  if(mode==='ties'||ferryModes.includes(mode))r.ferry=office()
   return r
 }
 
@@ -104,6 +107,7 @@ export function progress(r){
       }
     }
   }
+  if(r.ferry&&r.tick%80===0)nextMeal(r)
   contact(r)
   if(r.calls)visit(r)
 }

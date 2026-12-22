@@ -1,3 +1,4 @@
+import {drawSailing,experience} from './ferry.mjs'
 import {drawHarbor,summary,memories} from './homecoming.mjs'
 import {found,places,YEAR} from '../core/residents.mjs'
 import {living,ended} from '../core/crossing/region.mjs'
@@ -16,7 +17,7 @@ const member=(i,id)=>region().camps[i].residents[id]
 const link=(i,id)=>'<button class="link" data-camp="'+i+'" data-id="'+id+'">'+member(i,id).name+'</button>'
 const count=r=>r.camps.reduce((n,w)=>n+living(w).length,0)
 const delivered=w=>w.life.relief.public+w.life.relief.private
-let selected=null,pair,busy=false,arm='main',side=0,who,site=0,playing=false,timer
+let meal,selected=null,pair,busy=false,arm='main',side=0,who,site=0,playing=false,timer
 const chart=makeChart($('map'),id=>pick(side,id),i=>{if(!busy){site=i;render()}})
 function pick(i,id){
   if(busy)return
@@ -58,7 +59,7 @@ function profile(w,p){
   const latest=w.life.relief.recent.findLast(e=>e.to===p.id||e.from===p.id)
   const aid=latest?'<p class="lesson">'+year(latest.tick)+'，'+link(side,latest.from)+'给'+link(side,latest.to)+'送了一份粮。送到时已漏餐 '+latest.miss+' 次。</p>':''
   $('profile').innerHTML='<div class="row"><h3>'+p.name+'</h3><span class="role">'+p.age+' 岁 · 第 '+(p.generation+1)+' 代</span></div>'+
-    '<p>'+state+'</p><p>'+from+'</p>'+(children.length?'<p>本岛子女　'+children.join('、')+'</p>':'')+aid+memories(p,region())
+    '<p>'+state+'</p><p>'+from+'</p>'+(children.length?'<p>本岛子女　'+children.join('、')+'</p>':'')+aid+memories(p,region())+experience(p,region())
   const sites=found(w)
   if(!sites.includes(site))site=sites[0]
   $('site').replaceChildren(...sites.map(i=>new Option(places[i],i,false,site===i)))
@@ -85,6 +86,7 @@ function render(ms=0){
   $('roster').innerHTML=live.map(q=>'<button data-camp="'+side+'" data-id="'+q.id+'" aria-pressed="'+(q===p)+'" style="--coat:'+coats[q.id%8]+'">'+q.name+'</button>').join('')
   profile(w,p);events(r)
   drawHarbor(r,selected,link)
+  drawSailing(r,selected,link,meal?.arm===arm?meal:null)
   for(const k of ['main','other']){
     const v=pair[k]
     press(k,k===arm)
@@ -104,6 +106,7 @@ worker.onmessage=({data})=>{
   busy=false
   if(data.error){stop();text('status',data.error);return}
   pair=data.pair
+  meal=data.meal?{...data.meal,arm}:null
   selected=null
   if(['open','load','rewind'].includes(data.action)){
     side=0;arm='main';site=0;who=null
@@ -140,7 +143,7 @@ document.querySelector('main').addEventListener('click',e=>{
   if(b.dataset.step){stop();send('step',+b.dataset.step)}
 })
 for(const k of ['main','other'])$(k).onclick=()=>{if(!busy){stop();arm=k;selected=null;$('mirror').hidden=true;render()}}
-$('log').onchange=()=>{stop();selected=+$('log').value;render()}
+for(const id of ['log','manifest'])$(id).onchange=()=>{stop();selected=+$(id).value;render()}
 for(const kind of ['move','aid',...visitSearch])$(kind).onclick=()=>{if(!busy){stop();send('seek',{arm,kind})}}
 $('site').onchange=()=>{site=+$('site').value;render()}
 $('light').onclick=()=>{

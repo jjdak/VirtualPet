@@ -2,6 +2,10 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 等一班船 · 今天该谁出发
+
+运行 `./game/run.command`，打开 [509 号岛](http://127.0.0.1:4214/crossing.html?seed=509&mode=practice)，在船班手记点「留船后送达」。看暖岭为什么推迟探访，若她当时就走，秋夏的下一餐会怎样。[船班、习惯与运输分工](docs/game/g4/ferry/PROGRESS.md)
+
 ## 归舟 · 看谁还记得故乡
 
 运行 `./game/run.command`，打开 [3 号岛](http://127.0.0.1:4214/crossing.html?seed=3&mode=ties)，点「下次回乡送粮」查看秋雨为何去找江白。另开 [404 号岛](http://127.0.0.1:4214/crossing.html?seed=404&mode=ties)点「同两人互赠」，观察松风是否因为以前收过粮才出发。[回访与持续互助实验](docs/game/g4/homecoming/PROGRESS.md)

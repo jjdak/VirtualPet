@@ -11,6 +11,7 @@
  <div><small>微光纪元　/　G4</small><h1>隔水相望</h1></div></div>
  <div class="tools">
  <form id="new"><label>西岛 <input id="seed" type="number" required min="0" max="4294967295" value="3"></label><select id="mode" aria-label="双岛规则">
+ <option value="practice">船班 · 个人经验</option><option value="pooled">船班 · 全营共享</option><option value="reserve">船班 · 固定留船</option>
  <option value="ties">归舟 · 往来记忆</option><option value="roots">归舟 · 只记旧识</option><option value="news">归舟 · 只看消息</option>
  <option value="both" selected>救助和渡口</option><option value="base">原规则</option>
  <option value="store">只送公粮</option><option value="relay">公粮与随身粮</option>
@@ -51,6 +52,17 @@
   </div>
  </aside>
  <div class="notice" role="status"><span id="status">正在准备两座岛…</span><button id="rewind">回到引光前</button></div>
+ <section class="paper lineage" id="sailing" hidden>
+  <div class="row"><h2>船班手记</h2><div class="voyages">
+   <button id="reassign">下次换人</button><button id="defer" class="solid">留船后送达 ↗</button>
+  </div></div>
+  <div class="wake">
+   <div><div class="row"><small id="sailDate"></small><select id="manifest" aria-label="选择历史船班"></select></div>
+    <div id="sailStory"></div>
+   </div>
+   <div><small>两岸合计 · 每季最多一趟</small><div id="ferryCount"></div><div id="practice"></div></div>
+  </div>
+ </section>
  <section class="paper lineage" id="harbor" hidden>
   <div class="row"><h2>两岸往来</h2><div class="voyages">
    <button id="call">下次探访</button><button id="gift">下次跨岛送粮</button><button id="returnGift">同两人互赠</button><button id="home" class="solid">下次回乡送粮 ↗</button>
@@ -69,6 +81,6 @@
  <section class="paper"><div class="row"><h2>渡口来信</h2><small id="visits"></small></div><div id="trips"></div></section>
  <section class="paper"><div class="row"><h2>一餐之遥</h2><small id="rescues"></small></div><div id="deliveries"></div></section>
 </main>
-<footer>两岛各从八人开始。候选指现有居民中，今后年龄、亲缘和抚育间隔仍允许生育的组合。迁入能让机会重开。<br>两岸往来每次最多推进四十年，其他事件二十年，两条时间线同步前进。切换规则后点「新世界」生效。存档与单岛分开。</footer>
+<footer>两岛各从八人开始。候选指现有居民中，今后年龄、亲缘和抚育间隔仍允许生育的组合。迁入能让机会重开。<br>船班手记和两岸往来每次最多推进四十年，其他事件二十年，两条时间线同步前进。切换规则后点「新世界」生效。存档与单岛分开。</footer>
 <script type="module" src="web/crossing.mjs"></script>
 </body></html>
