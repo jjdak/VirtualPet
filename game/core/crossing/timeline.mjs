@@ -1,3 +1,4 @@
+import {compareDeparture} from './ferry-meal.mjs'
 import {compareMeal} from './meal.mjs'
 import {found,route,YEAR} from '../residents.mjs'
 import {SEASON} from '../generations/life.mjs'
@@ -26,7 +27,7 @@ export function advance(p,n){
   }
   return p
 }
-export const visitSearch=['call','gift','home','returnGift']
+export const visitSearch=['call','gift','home','returnGift','reassign','defer']
 export function seek(p,arm,kind){
   const visiting=visitSearch.includes(kind)
   const r=p[arm],limit=p.tick+(visiting?40:20)*YEAR
@@ -36,6 +37,10 @@ export function seek(p,arm,kind){
     if(visiting){
       const e=r.calls.history.at(-1)
       if(e?.tick+7!==r.tick)continue
+      if(kind==='defer'&&e.held&&!e.held.cargo&&e.sent)
+        return {side:e.side,id:e.from,event:'留船后送达'}
+      if(kind==='reassign'&&e.replaced&&(e.side!==e.replaced.side||e.from!==e.replaced.from))
+        return {side:e.side,id:e.from,event:'换人出发'}
       if(kind==='returnGift'&&e.sent&&e.received)return {side:e.side,id:e.from,event:'双向送粮'}
       if(kind==='call'||(kind==='gift'&&e.sent)||(kind==='home'&&e.sent&&e.home))
         return {side:e.side,id:e.from,event:e.sent?(e.home?'回乡送粮':'跨岛送粮'):'探访'}
@@ -86,4 +91,15 @@ export function urgentAt(p,arm,side,id){
   data.commands=data.commands.filter(c=>c.tick<=data.tick)
   const before=replay(data).main.camps[side]
   return {...compareMeal(before,e),name:w.residents[e.to].name}
+}
+
+// Never erase a later player action to make a comparison fit.
+export function heldMeal(p,arm){
+  const e=p[arm]?.calls?.history.at(-1)
+  if(!e?.held||e.held.cargo||!e.sent||p.tick!==e.tick+7)return null
+  const data=recipe(p)
+  if(arm==='other')data.commands.pop()
+  data.tick=e.held.tick-1
+  if(data.commands.some(c=>c.tick>data.tick))return null
+  return compareDeparture(replay(data).main,e)
 }

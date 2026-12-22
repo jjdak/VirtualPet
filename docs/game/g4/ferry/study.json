@@ -1,0 +1,231 @@
+{
+  "years":60,"offset":1000,
+  "totals":{
+  "ties": {
+    "trips": 2565,
+    "empty": 502,
+    "loads": 250,
+    "sent": 114,
+    "social": 2315,
+    "visits": 1949,
+    "late": 310,
+    "held": 0,
+    "sameSender": 0,
+    "waitToSend": 0,
+    "unused": 0,
+    "switched": 0,
+    "newSender": 0,
+    "newTask": 0,
+    "favorCargo": 0,
+    "early": 2455,
+    "last": 30,
+    "senders": 240,
+    "habit": 171,
+    "habitIsland": 16,
+    "roleCamps": 2,
+    "roleIsland": 2,
+    "pairs": 3,
+    "first": 4,
+    "retained": 0,
+    "lasting": 8,
+    "senderAte": 2565,
+    "recipientAte": 114,
+    "starved": 428,
+    "alive": 141,
+    "vs_ties": [
+      0,
+      16,
+      0
+    ],
+    "vs_reserve": [
+      2,
+      0,
+      14
+    ],
+    "vs_pooled": [
+      6,
+      0,
+      10
+    ],
+    "vs_practice": [
+      3,
+      2,
+      11
+    ]
+  },
+  "reserve": {
+    "trips": 2531,
+    "empty": 521,
+    "loads": 485,
+    "sent": 252,
+    "social": 2046,
+    "visits": 1757,
+    "late": 108,
+    "held": 2066,
+    "sameSender": 1193,
+    "waitToSend": 138,
+    "unused": 60,
+    "switched": 26,
+    "newSender": 14,
+    "newTask": 26,
+    "favorCargo": 26,
+    "early": 314,
+    "last": 2111,
+    "senders": 244,
+    "habit": 156,
+    "habitIsland": 16,
+    "roleCamps": 15,
+    "roleIsland": 12,
+    "pairs": 36,
+    "first": 20,
+    "retained": 0,
+    "lasting": 13,
+    "senderAte": 2531,
+    "recipientAte": 252,
+    "starved": 444,
+    "alive": 143,
+    "vs_ties": [
+      14,
+      0,
+      2
+    ],
+    "vs_reserve": [
+      0,
+      16,
+      0
+    ],
+    "vs_pooled": [
+      11,
+      1,
+      4
+    ],
+    "vs_practice": [
+      12,
+      2,
+      2
+    ]
+  },
+  "pooled": {
+    "trips": 2611,
+    "empty": 566,
+    "loads": 288,
+    "sent": 156,
+    "social": 2323,
+    "visits": 1889,
+    "late": 311,
+    "held": 1051,
+    "sameSender": 473,
+    "waitToSend": 35,
+    "unused": 36,
+    "switched": 251,
+    "newSender": 241,
+    "newTask": 21,
+    "favorCargo": 7,
+    "early": 1611,
+    "last": 458,
+    "senders": 254,
+    "habit": 156,
+    "habitIsland": 16,
+    "roleCamps": 4,
+    "roleIsland": 4,
+    "pairs": 15,
+    "first": 2,
+    "retained": 0,
+    "lasting": 8,
+    "senderAte": 2611,
+    "recipientAte": 156,
+    "starved": 432,
+    "alive": 155,
+    "vs_ties": [
+      10,
+      0,
+      6
+    ],
+    "vs_reserve": [
+      4,
+      1,
+      11
+    ],
+    "vs_pooled": [
+      0,
+      16,
+      0
+    ],
+    "vs_practice": [
+      7,
+      1,
+      8
+    ]
+  },
+  "practice": {
+    "trips": 2620,
+    "empty": 505,
+    "loads": 308,
+    "sent": 161,
+    "social": 2312,
+    "visits": 1954,
+    "late": 254,
+    "held": 988,
+    "sameSender": 357,
+    "waitToSend": 38,
+    "unused": 17,
+    "switched": 461,
+    "newSender": 448,
+    "newTask": 22,
+    "favorCargo": 10,
+    "early": 1968,
+    "last": 167,
+    "senders": 261,
+    "habit": 160,
+    "habitIsland": 16,
+    "roleCamps": 5,
+    "roleIsland": 5,
+    "pairs": 12,
+    "first": 7,
+    "retained": 0,
+    "lasting": 11,
+    "senderAte": 2620,
+    "recipientAte": 161,
+    "starved": 437,
+    "alive": 153,
+    "vs_ties": [
+      11,
+      2,
+      3
+    ],
+    "vs_reserve": [
+      2,
+      2,
+      12
+    ],
+    "vs_pooled": [
+      8,
+      1,
+      7
+    ],
+    "vs_practice": [
+      0,
+      16,
+      0
+    ]
+  }
+},
+  "rows":[
+    {"seed":501,"ties":{"trips":147,"empty":47,"loads":23,"sent":12,"social":124,"visits":88,"late":36,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":133,"last":4,"senders":19,"habit":13,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":1,"retained":0,"lasting":0,"senderAte":147,"recipientAte":12,"starved":28,"alive":9},"reserve":{"trips":134,"empty":36,"loads":41,"sent":19,"social":93,"visits":79,"late":5,"held":87,"sameSender":59,"waitToSend":9,"unused":4,"switched":2,"newSender":0,"newTask":2,"favorCargo":2,"early":25,"last":100,"senders":16,"habit":8,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":2,"first":2,"retained":0,"lasting":1,"senderAte":134,"recipientAte":19,"starved":36,"alive":6},"pooled":{"trips":159,"empty":41,"loads":20,"sent":8,"social":139,"visits":110,"late":26,"held":38,"sameSender":14,"waitToSend":1,"unused":1,"switched":7,"newSender":7,"newTask":0,"favorCargo":0,"early":124,"last":18,"senders":15,"habit":9,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":159,"recipientAte":8,"starved":26,"alive":10},"practice":{"trips":141,"empty":33,"loads":16,"sent":8,"social":125,"visits":100,"late":16,"held":64,"sameSender":33,"waitToSend":0,"unused":4,"switched":13,"newSender":13,"newTask":0,"favorCargo":0,"early":79,"last":11,"senders":16,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":141,"recipientAte":8,"starved":32,"alive":7}},
+    {"seed":502,"ties":{"trips":137,"empty":27,"loads":5,"sent":2,"social":132,"visits":108,"late":18,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":131,"last":2,"senders":16,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":137,"recipientAte":2,"starved":33,"alive":13},"reserve":{"trips":146,"empty":53,"loads":48,"sent":17,"social":98,"visits":76,"late":8,"held":119,"sameSender":62,"waitToSend":10,"unused":9,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":27,"last":108,"senders":16,"habit":10,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":2,"first":0,"retained":0,"lasting":1,"senderAte":146,"recipientAte":17,"starved":31,"alive":9},"pooled":{"trips":138,"empty":30,"loads":15,"sent":6,"social":123,"visits":102,"late":16,"held":115,"sameSender":46,"waitToSend":1,"unused":7,"switched":25,"newSender":24,"newTask":3,"favorCargo":1,"early":19,"last":38,"senders":17,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":138,"recipientAte":6,"starved":30,"alive":12},"practice":{"trips":152,"empty":33,"loads":20,"sent":11,"social":132,"visits":108,"late":15,"held":102,"sameSender":40,"waitToSend":4,"unused":1,"switched":36,"newSender":35,"newTask":1,"favorCargo":1,"early":72,"last":14,"senders":18,"habit":14,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":1,"retained":0,"lasting":1,"senderAte":152,"recipientAte":11,"starved":32,"alive":14}},
+    {"seed":503,"ties":{"trips":207,"empty":33,"loads":8,"sent":2,"social":199,"visits":172,"late":12,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":202,"last":0,"senders":15,"habit":12,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":207,"recipientAte":2,"starved":28,"alive":11},"reserve":{"trips":205,"empty":39,"loads":38,"sent":22,"social":167,"visits":143,"late":4,"held":166,"sameSender":107,"waitToSend":15,"unused":1,"switched":3,"newSender":1,"newTask":3,"favorCargo":3,"early":24,"last":172,"senders":18,"habit":11,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":2,"first":2,"retained":0,"lasting":1,"senderAte":205,"recipientAte":22,"starved":35,"alive":8},"pooled":{"trips":209,"empty":75,"loads":20,"sent":10,"social":189,"visits":124,"late":42,"held":41,"sameSender":19,"waitToSend":1,"unused":0,"switched":10,"newSender":10,"newTask":2,"favorCargo":0,"early":166,"last":11,"senders":17,"habit":12,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":209,"recipientAte":10,"starved":31,"alive":13},"practice":{"trips":199,"empty":49,"loads":34,"sent":18,"social":165,"visits":132,"late":17,"held":80,"sameSender":29,"waitToSend":6,"unused":1,"switched":27,"newSender":26,"newTask":1,"favorCargo":1,"early":139,"last":14,"senders":17,"habit":13,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":3,"retained":0,"lasting":1,"senderAte":199,"recipientAte":18,"starved":35,"alive":8}},
+    {"seed":504,"ties":{"trips":164,"empty":41,"loads":24,"sent":9,"social":140,"visits":114,"late":23,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":160,"last":2,"senders":16,"habit":13,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":164,"recipientAte":9,"starved":33,"alive":8},"reserve":{"trips":145,"empty":45,"loads":33,"sent":16,"social":112,"visits":84,"late":8,"held":110,"sameSender":64,"waitToSend":8,"unused":5,"switched":3,"newSender":0,"newTask":3,"favorCargo":3,"early":22,"last":114,"senders":19,"habit":10,"habitIsland":1,"roleCamps":2,"roleIsland":1,"pairs":6,"first":3,"retained":0,"lasting":1,"senderAte":145,"recipientAte":16,"starved":40,"alive":9},"pooled":{"trips":173,"empty":27,"loads":16,"sent":10,"social":157,"visits":136,"late":18,"held":78,"sameSender":46,"waitToSend":3,"unused":2,"switched":25,"newSender":23,"newTask":2,"favorCargo":0,"early":89,"last":12,"senders":18,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":173,"recipientAte":10,"starved":30,"alive":8},"practice":{"trips":185,"empty":23,"loads":19,"sent":9,"social":166,"visits":153,"late":16,"held":90,"sameSender":45,"waitToSend":1,"unused":1,"switched":48,"newSender":48,"newTask":1,"favorCargo":0,"early":108,"last":28,"senders":14,"habit":11,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":185,"recipientAte":9,"starved":30,"alive":6}},
+    {"seed":505,"ties":{"trips":221,"empty":51,"loads":28,"sent":12,"social":193,"visits":158,"late":39,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":206,"last":2,"senders":20,"habit":16,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":221,"recipientAte":12,"starved":24,"alive":12},"reserve":{"trips":188,"empty":24,"loads":16,"sent":8,"social":172,"visits":156,"late":4,"held":158,"sameSender":110,"waitToSend":5,"unused":7,"switched":1,"newSender":0,"newTask":1,"favorCargo":1,"early":9,"last":172,"senders":16,"habit":13,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":188,"recipientAte":8,"starved":23,"alive":7},"pooled":{"trips":223,"empty":62,"loads":18,"sent":8,"social":205,"visits":153,"late":38,"held":47,"sameSender":9,"waitToSend":1,"unused":1,"switched":16,"newSender":15,"newTask":1,"favorCargo":0,"early":190,"last":16,"senders":24,"habit":14,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":223,"recipientAte":8,"starved":21,"alive":12},"practice":{"trips":219,"empty":46,"loads":14,"sent":6,"social":205,"visits":167,"late":21,"held":70,"sameSender":15,"waitToSend":2,"unused":0,"switched":37,"newSender":36,"newTask":3,"favorCargo":0,"early":193,"last":3,"senders":18,"habit":11,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":1,"retained":0,"lasting":0,"senderAte":219,"recipientAte":6,"starved":18,"alive":9}},
+    {"seed":506,"ties":{"trips":156,"empty":52,"loads":17,"sent":4,"social":139,"visits":100,"late":37,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":150,"last":2,"senders":14,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":156,"recipientAte":4,"starved":24,"alive":12},"reserve":{"trips":155,"empty":55,"loads":23,"sent":11,"social":132,"visits":89,"late":15,"held":143,"sameSender":57,"waitToSend":8,"unused":4,"switched":2,"newSender":1,"newTask":2,"favorCargo":2,"early":12,"last":136,"senders":14,"habit":9,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":1,"retained":0,"lasting":1,"senderAte":155,"recipientAte":11,"starved":25,"alive":13},"pooled":{"trips":158,"empty":36,"loads":2,"sent":0,"social":156,"visits":122,"late":19,"held":18,"sameSender":2,"waitToSend":0,"unused":0,"switched":8,"newSender":8,"newTask":1,"favorCargo":0,"early":154,"last":0,"senders":13,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":158,"recipientAte":0,"starved":23,"alive":11},"practice":{"trips":157,"empty":25,"loads":12,"sent":5,"social":145,"visits":127,"late":9,"held":36,"sameSender":8,"waitToSend":0,"unused":0,"switched":28,"newSender":28,"newTask":0,"favorCargo":0,"early":138,"last":2,"senders":16,"habit":9,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":157,"recipientAte":5,"starved":24,"alive":9}},
+    {"seed":507,"ties":{"trips":134,"empty":29,"loads":16,"sent":7,"social":118,"visits":98,"late":13,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":124,"last":0,"senders":14,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":134,"recipientAte":7,"starved":30,"alive":7},"reserve":{"trips":138,"empty":29,"loads":35,"sent":19,"social":103,"visits":90,"late":6,"held":111,"sameSender":57,"waitToSend":13,"unused":0,"switched":4,"newSender":3,"newTask":4,"favorCargo":4,"early":29,"last":104,"senders":14,"habit":7,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":3,"first":0,"retained":0,"lasting":1,"senderAte":138,"recipientAte":19,"starved":26,"alive":9},"pooled":{"trips":136,"empty":30,"loads":23,"sent":13,"social":113,"visits":93,"late":16,"held":14,"sameSender":4,"waitToSend":0,"unused":4,"switched":7,"newSender":7,"newTask":1,"favorCargo":1,"early":118,"last":8,"senders":15,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":136,"recipientAte":13,"starved":34,"alive":9},"practice":{"trips":143,"empty":27,"loads":18,"sent":10,"social":125,"visits":106,"late":11,"held":90,"sameSender":16,"waitToSend":4,"unused":1,"switched":37,"newSender":35,"newTask":2,"favorCargo":2,"early":117,"last":2,"senders":14,"habit":8,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":0,"retained":0,"lasting":1,"senderAte":143,"recipientAte":10,"starved":28,"alive":13}},
+    {"seed":508,"ties":{"trips":116,"empty":13,"loads":12,"sent":7,"social":104,"visits":96,"late":9,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":114,"last":2,"senders":11,"habit":11,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":2,"first":1,"retained":0,"lasting":0,"senderAte":116,"recipientAte":7,"starved":23,"alive":3},"reserve":{"trips":137,"empty":26,"loads":17,"sent":6,"social":120,"visits":105,"late":12,"held":116,"sameSender":83,"waitToSend":0,"unused":2,"switched":1,"newSender":1,"newTask":1,"favorCargo":1,"early":14,"last":123,"senders":12,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":137,"recipientAte":6,"starved":18,"alive":7},"pooled":{"trips":155,"empty":19,"loads":6,"sent":4,"social":149,"visits":132,"late":16,"held":144,"sameSender":64,"waitToSend":1,"unused":0,"switched":11,"newSender":11,"newTask":1,"favorCargo":0,"early":7,"last":1,"senders":13,"habit":10,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":0,"retained":0,"lasting":0,"senderAte":155,"recipientAte":4,"starved":20,"alive":11},"practice":{"trips":115,"empty":22,"loads":20,"sent":11,"social":95,"visits":82,"late":12,"held":24,"sameSender":15,"waitToSend":0,"unused":0,"switched":18,"newSender":18,"newTask":1,"favorCargo":1,"early":99,"last":1,"senders":14,"habit":11,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":115,"recipientAte":11,"starved":25,"alive":6}},
+    {"seed":509,"ties":{"trips":132,"empty":27,"loads":16,"sent":7,"social":116,"visits":98,"late":16,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":130,"last":1,"senders":13,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":132,"recipientAte":7,"starved":31,"alive":10},"reserve":{"trips":135,"empty":39,"loads":44,"sent":26,"social":91,"visits":70,"late":4,"held":109,"sameSender":47,"waitToSend":16,"unused":1,"switched":3,"newSender":1,"newTask":3,"favorCargo":3,"early":25,"last":99,"senders":13,"habit":9,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":0,"retained":0,"lasting":1,"senderAte":135,"recipientAte":26,"starved":33,"alive":9},"pooled":{"trips":108,"empty":28,"loads":20,"sent":10,"social":88,"visits":70,"late":6,"held":93,"sameSender":58,"waitToSend":6,"unused":2,"switched":5,"newSender":4,"newTask":1,"favorCargo":1,"early":5,"last":91,"senders":12,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":108,"recipientAte":10,"starved":34,"alive":8},"practice":{"trips":117,"empty":15,"loads":21,"sent":12,"social":96,"visits":90,"late":10,"held":56,"sameSender":30,"waitToSend":1,"unused":1,"switched":16,"newSender":16,"newTask":0,"favorCargo":0,"early":57,"last":16,"senders":17,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":117,"recipientAte":12,"starved":31,"alive":11}},
+    {"seed":510,"ties":{"trips":153,"empty":13,"loads":13,"sent":10,"social":140,"visits":130,"late":11,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":145,"last":4,"senders":15,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":153,"recipientAte":10,"starved":31,"alive":6},"reserve":{"trips":156,"empty":24,"loads":27,"sent":17,"social":129,"visits":115,"late":6,"held":130,"sameSender":83,"waitToSend":10,"unused":2,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":16,"last":132,"senders":15,"habit":10,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":1,"first":1,"retained":0,"lasting":1,"senderAte":156,"recipientAte":17,"starved":32,"alive":17},"pooled":{"trips":153,"empty":25,"loads":26,"sent":19,"social":127,"visits":109,"late":11,"held":108,"sameSender":54,"waitToSend":8,"unused":5,"switched":10,"newSender":9,"newTask":2,"favorCargo":2,"early":14,"last":123,"senders":22,"habit":8,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":4,"first":0,"retained":0,"lasting":1,"senderAte":153,"recipientAte":19,"starved":36,"alive":11},"practice":{"trips":171,"empty":38,"loads":21,"sent":12,"social":150,"visits":121,"late":25,"held":59,"sameSender":25,"waitToSend":3,"unused":4,"switched":19,"newSender":18,"newTask":1,"favorCargo":1,"early":117,"last":16,"senders":21,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":171,"recipientAte":12,"starved":38,"alive":14}},
+    {"seed":511,"ties":{"trips":143,"empty":5,"loads":2,"sent":2,"social":141,"visits":136,"late":3,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":143,"last":0,"senders":10,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":143,"recipientAte":2,"starved":17,"alive":7},"reserve":{"trips":136,"empty":7,"loads":6,"sent":3,"social":130,"visits":126,"late":3,"held":116,"sameSender":53,"waitToSend":2,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":2,"last":133,"senders":10,"habit":9,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":3,"first":2,"retained":0,"lasting":0,"senderAte":136,"recipientAte":3,"starved":17,"alive":7},"pooled":{"trips":144,"empty":4,"loads":6,"sent":5,"social":138,"visits":135,"late":2,"held":80,"sameSender":22,"waitToSend":3,"unused":0,"switched":43,"newSender":42,"newTask":1,"favorCargo":1,"early":109,"last":0,"senders":10,"habit":9,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":144,"recipientAte":5,"starved":17,"alive":7},"practice":{"trips":142,"empty":8,"loads":6,"sent":2,"social":136,"visits":132,"late":4,"held":38,"sameSender":6,"waitToSend":0,"unused":0,"switched":27,"newSender":27,"newTask":0,"favorCargo":0,"early":136,"last":2,"senders":10,"habit":7,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":2,"first":2,"retained":0,"lasting":0,"senderAte":142,"recipientAte":2,"starved":17,"alive":7}},
+    {"seed":512,"ties":{"trips":137,"empty":18,"loads":9,"sent":1,"social":128,"visits":118,"late":7,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":133,"last":1,"senders":12,"habit":7,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":137,"recipientAte":1,"starved":26,"alive":6},"reserve":{"trips":156,"empty":11,"loads":21,"sent":13,"social":135,"visits":132,"late":0,"held":131,"sameSender":87,"waitToSend":7,"unused":2,"switched":1,"newSender":1,"newTask":1,"favorCargo":1,"early":15,"last":138,"senders":13,"habit":9,"habitIsland":1,"roleCamps":2,"roleIsland":1,"pairs":5,"first":2,"retained":0,"lasting":1,"senderAte":156,"recipientAte":13,"starved":25,"alive":7},"pooled":{"trips":160,"empty":47,"loads":45,"sent":29,"social":115,"visits":84,"late":27,"held":76,"sameSender":25,"waitToSend":3,"unused":4,"switched":21,"newSender":21,"newTask":1,"favorCargo":0,"early":103,"last":44,"senders":17,"habit":10,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":5,"first":0,"retained":0,"lasting":0,"senderAte":160,"recipientAte":29,"starved":25,"alive":11},"practice":{"trips":153,"empty":26,"loads":21,"sent":13,"social":132,"visits":114,"late":19,"held":46,"sameSender":19,"waitToSend":3,"unused":0,"switched":15,"newSender":13,"newTask":3,"favorCargo":2,"early":127,"last":14,"senders":17,"habit":8,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":153,"recipientAte":13,"starved":28,"alive":9}},
+    {"seed":513,"ties":{"trips":159,"empty":47,"loads":26,"sent":17,"social":133,"visits":95,"late":31,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":153,"last":2,"senders":15,"habit":9,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":159,"recipientAte":17,"starved":24,"alive":11},"reserve":{"trips":144,"empty":34,"loads":45,"sent":27,"social":99,"visits":83,"late":7,"held":115,"sameSender":67,"waitToSend":12,"unused":7,"switched":2,"newSender":2,"newTask":2,"favorCargo":2,"early":30,"last":103,"senders":17,"habit":8,"habitIsland":1,"roleCamps":2,"roleIsland":1,"pairs":6,"first":1,"retained":0,"lasting":1,"senderAte":144,"recipientAte":27,"starved":30,"alive":9},"pooled":{"trips":132,"empty":7,"loads":8,"sent":6,"social":124,"visits":119,"late":2,"held":60,"sameSender":47,"waitToSend":0,"unused":2,"switched":14,"newSender":14,"newTask":0,"favorCargo":0,"early":62,"last":5,"senders":11,"habit":6,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":132,"recipientAte":6,"starved":24,"alive":6},"practice":{"trips":147,"empty":14,"loads":6,"sent":4,"social":141,"visits":129,"late":6,"held":20,"sameSender":13,"waitToSend":1,"unused":1,"switched":13,"newSender":13,"newTask":0,"favorCargo":0,"early":132,"last":6,"senders":13,"habit":9,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":147,"recipientAte":4,"starved":21,"alive":8}},
+    {"seed":514,"ties":{"trips":161,"empty":52,"loads":26,"sent":11,"social":135,"visits":98,"late":36,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":154,"last":2,"senders":19,"habit":13,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":2,"retained":0,"lasting":0,"senderAte":161,"recipientAte":11,"starved":25,"alive":13},"reserve":{"trips":159,"empty":35,"loads":43,"sent":23,"social":116,"visits":101,"late":18,"held":130,"sameSender":50,"waitToSend":12,"unused":4,"switched":4,"newSender":4,"newTask":4,"favorCargo":4,"early":31,"last":122,"senders":14,"habit":12,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":4,"first":3,"retained":0,"lasting":0,"senderAte":159,"recipientAte":23,"starved":17,"alive":9},"pooled":{"trips":151,"empty":52,"loads":21,"sent":8,"social":130,"visits":91,"late":34,"held":16,"sameSender":9,"waitToSend":0,"unused":0,"switched":11,"newSender":10,"newTask":2,"favorCargo":1,"early":135,"last":9,"senders":16,"habit":10,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":5,"first":2,"retained":0,"lasting":1,"senderAte":151,"recipientAte":8,"starved":25,"alive":10},"practice":{"trips":160,"empty":52,"loads":29,"sent":12,"social":131,"visits":96,"late":30,"held":86,"sameSender":22,"waitToSend":7,"unused":1,"switched":51,"newSender":48,"newTask":6,"favorCargo":2,"early":121,"last":9,"senders":18,"habit":6,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":160,"recipientAte":12,"starved":20,"alive":13}},
+    {"seed":515,"ties":{"trips":217,"empty":25,"loads":12,"sent":6,"social":205,"visits":186,"late":6,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":213,"last":1,"senders":14,"habit":13,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":217,"recipientAte":6,"starved":22,"alive":7},"reserve":{"trips":205,"empty":38,"loads":25,"sent":12,"social":180,"visits":155,"late":3,"held":172,"sameSender":109,"waitToSend":5,"unused":3,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":18,"last":182,"senders":18,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":0,"senderAte":205,"recipientAte":12,"starved":26,"alive":9},"pooled":{"trips":212,"empty":56,"loads":32,"sent":14,"social":180,"visits":142,"late":21,"held":106,"sameSender":47,"waitToSend":7,"unused":4,"switched":27,"newSender":27,"newTask":0,"favorCargo":0,"early":134,"last":73,"senders":19,"habit":16,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":212,"recipientAte":14,"starved":25,"alive":9},"practice":{"trips":212,"empty":57,"loads":27,"sent":15,"social":185,"visits":140,"late":18,"held":78,"sameSender":19,"waitToSend":6,"unused":2,"switched":64,"newSender":63,"newTask":1,"favorCargo":0,"early":173,"last":18,"senders":17,"habit":12,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":5,"first":0,"retained":0,"lasting":0,"senderAte":212,"recipientAte":15,"starved":28,"alive":10}},
+    {"seed":516,"ties":{"trips":181,"empty":22,"loads":13,"sent":5,"social":168,"visits":154,"late":13,"held":0,"sameSender":0,"waitToSend":0,"unused":0,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":164,"last":5,"senders":17,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":181,"recipientAte":5,"starved":29,"alive":6},"reserve":{"trips":192,"empty":26,"loads":23,"sent":13,"social":169,"visits":153,"late":5,"held":153,"sameSender":98,"waitToSend":6,"unused":9,"switched":0,"newSender":0,"newTask":0,"favorCargo":0,"early":15,"last":173,"senders":19,"habit":13,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":3,"retained":0,"lasting":1,"senderAte":192,"recipientAte":13,"starved":30,"alive":8},"pooled":{"trips":200,"empty":27,"loads":10,"sent":6,"social":190,"visits":167,"late":17,"held":17,"sameSender":7,"waitToSend":0,"unused":4,"switched":11,"newSender":9,"newTask":3,"favorCargo":0,"early":182,"last":9,"senders":15,"habit":10,"habitIsland":1,"roleCamps":0,"roleIsland":0,"pairs":0,"first":0,"retained":0,"lasting":1,"senderAte":200,"recipientAte":6,"starved":31,"alive":7},"practice":{"trips":207,"empty":37,"loads":24,"sent":13,"social":183,"visits":157,"late":25,"held":49,"sameSender":22,"waitToSend":0,"unused":0,"switched":12,"newSender":11,"newTask":2,"favorCargo":0,"early":160,"last":11,"senders":21,"habit":15,"habitIsland":1,"roleCamps":1,"roleIsland":1,"pairs":3,"first":0,"retained":0,"lasting":1,"senderAte":207,"recipientAte":13,"starved":30,"alive":9}}
+  ]
+}

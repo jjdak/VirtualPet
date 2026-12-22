@@ -9,6 +9,7 @@ elif [[ $# != 0 ]]; then
   exit 2
 fi
 if [[ "$port" != 0 ]]; then
+  echo "G4 等一班船 · http://127.0.0.1:$port/crossing.html?seed=509&mode=practice"
   echo "G4 第二个春天 · http://127.0.0.1:$port/g4.html?seed=14"
   echo "G3 第一场雪之前 · http://127.0.0.1:$port/g3.html?seed=13"
   echo "G2 八人小岛 · http://127.0.0.1:$port/g2.html?seed=20"

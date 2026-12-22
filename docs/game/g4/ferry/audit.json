@@ -1,0 +1,18 @@
+[
+  {"seed":501,"roles":[],"meals":[]},
+  {"seed":502,"roles":[{"bothPresent":true,"runs":[2,5],"common":2}],"meals":[{"held":95176,"sent":95276,"meal":95280,"wait":"ate","noWait":"ate"},{"held":118136,"sent":118396,"meal":118400,"wait":"ate","noWait":"ate"},{"held":130600,"sent":130908,"meal":130960,"wait":"ate","noWait":"ate"},{"held":141160,"sent":141276,"meal":141280,"wait":"ate","noWait":"ate"}]},
+  {"seed":503,"roles":[{"bothPresent":true,"runs":[14,7],"common":2},{"bothPresent":false,"runs":[3,0],"common":0},{"bothPresent":true,"runs":[3,9],"common":0}],"meals":[{"held":102760,"sent":103484,"meal":103520,"wait":"ate","noWait":"ate"},{"held":106632,"sent":106700,"meal":106720,"wait":"ate","noWait":"ate"},{"held":152760,"sent":153276,"meal":153280,"wait":"ate","noWait":"ate"},{"held":156504,"sent":156636,"meal":156640,"wait":"ate","noWait":"ate"},{"held":160376,"sent":160476,"meal":160480,"wait":"ate","noWait":"ate"},{"held":210280,"sent":210364,"meal":210400,"wait":"ate","noWait":"ate"}]},
+  {"seed":504,"roles":[],"meals":[{"held":93144,"sent":93196,"meal":93200,"wait":"ate","noWait":"ate"}]},
+  {"seed":505,"roles":[{"bothPresent":true,"runs":[0,0],"common":0}],"meals":[{"held":87432,"sent":87500,"meal":87520,"wait":"ate","noWait":"ate"},{"held":91432,"sent":91500,"meal":91520,"wait":"ate","noWait":"miss"}]},
+  {"seed":506,"roles":[],"meals":[]},
+  {"seed":507,"roles":[],"meals":[{"held":114280,"sent":114540,"meal":114560,"wait":"ate","noWait":"ate"},{"held":125800,"sent":125868,"meal":125920,"wait":"ate","noWait":"ate"},{"held":129624,"sent":129708,"meal":129760,"wait":"ate","noWait":"ate"},{"held":161320,"sent":161340,"meal":161360,"wait":"ate","noWait":"ate"}]},
+  {"seed":508,"roles":[],"meals":[]},
+  {"seed":509,"roles":[],"meals":[{"held":141192,"sent":141324,"meal":141440,"wait":"ate","noWait":"miss"}]},
+  {"seed":510,"roles":[],"meals":[{"held":141144,"sent":141676,"meal":141680,"wait":"ate","noWait":"ate"},{"held":171880,"sent":172460,"meal":172480,"wait":"ate","noWait":"ate"},{"held":183416,"sent":183484,"meal":183520,"wait":"ate","noWait":"ate"}]},
+  {"seed":511,"roles":[{"bothPresent":true,"runs":[0,2],"common":0},{"bothPresent":true,"runs":[0,20],"common":0}],"meals":[]},
+  {"seed":512,"roles":[],"meals":[{"held":79704,"sent":79836,"meal":79840,"wait":"ate","noWait":"ate"},{"held":91256,"sent":91356,"meal":91360,"wait":"ate","noWait":"ate"},{"held":98904,"sent":99084,"meal":99120,"wait":"ate","noWait":"miss"}]},
+  {"seed":513,"roles":[],"meals":[{"held":87416,"sent":87548,"meal":87680,"wait":"ate","noWait":"miss"}]},
+  {"seed":514,"roles":[],"meals":[{"held":98936,"sent":99036,"meal":99040,"wait":"ate","noWait":"ate"},{"held":99896,"sent":100348,"meal":100400,"wait":"ate","noWait":"ate"},{"held":102776,"sent":103052,"meal":103120,"wait":"ate","noWait":"miss"},{"held":164200,"sent":164412,"meal":164480,"wait":"ate","noWait":"ate"},{"held":188184,"sent":188204,"meal":188240,"wait":"ate","noWait":"ate"},{"held":207384,"sent":207404,"meal":207440,"wait":"ate","noWait":"ate"},{"held":222904,"sent":223084,"meal":223120,"wait":"ate","noWait":"ate"}]},
+  {"seed":515,"roles":[],"meals":[{"held":98904,"sent":99628,"meal":99680,"wait":"ate","noWait":"ate"},{"held":157464,"sent":157500,"meal":157600,"wait":"ate","noWait":"ate"},{"held":175704,"sent":176476,"meal":176480,"wait":"ate","noWait":"ate"},{"held":179544,"sent":180396,"meal":180400,"wait":"ate","noWait":"ate"},{"held":192024,"sent":192140,"meal":192160,"wait":"ate","noWait":"ate"},{"held":217944,"sent":218236,"meal":218240,"wait":"ate","noWait":"ate"}]},
+  {"seed":516,"roles":[],"meals":[]}
+]

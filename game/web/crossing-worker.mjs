@@ -1,9 +1,9 @@
-import {create,advance,rewind,replay,light,seek,urgentAt,visitSearch} from '../core/crossing/timeline.mjs'
+import {create,advance,rewind,replay,light,seek,urgentAt,visitSearch,heldMeal} from '../core/crossing/timeline.mjs'
 import {DAY} from '../core/residents.mjs'
 let pair
 self.onmessage=({data:{action,value}})=>{
   try{
-    let focus,notice,comparison
+    let focus,notice,comparison,meal
     if(action==='open')pair=advance(create(value.seed,value.mode),DAY)
     else if(action==='load')pair=replay(value)
     else if(action==='step')advance(pair,value)
@@ -14,10 +14,11 @@ self.onmessage=({data:{action,value}})=>{
     }else if(action==='seek'){
       focus=seek(pair,value.arm,value.kind)
       if(focus&&value.kind==='aid')comparison=urgentAt(pair,value.arm,focus.side,focus.id)
+      if(focus&&value.kind==='defer')meal=heldMeal(pair,value.arm)
       const visiting=visitSearch.includes(value.kind)
       notice=focus?'已停在这次'+focus.event+(visiting?'的归程结束时。':'的现场。'):
         '推进最多'+(visiting?'四十':'二十')+'年，未再看到这类事件。'
     }else throw Error('无法识别的操作')
-    self.postMessage({pair,focus,notice,action,comparison})
+    self.postMessage({pair,focus,notice,action,comparison,meal})
   }catch(e){self.postMessage({error:e.message})}
 }

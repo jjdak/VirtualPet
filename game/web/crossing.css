@@ -37,3 +37,9 @@
 .faces summary{color:var(--green);font-size:13px}
 .faces p{font-size:12px}
 @media(max-width:820px){.wake{grid-template-columns:1fr;gap:16px}.voyages button{font-size:12px;padding-inline:6px}}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+.slots div{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;background:#efefe7;color:var(--dim);padding:9px 11px;font-size:13px;border-radius:8px}
+.slots .hold{background:#faedcf;color:#84501a}.slots .leave{background:#dcebdc;color:#235747}
+#sailStory .alternate{background:#fff4d7;border-radius:9px;padding:10px;color:#6f4725}
+#ferryCount{margin-top:12px;font-weight:600;font-size:15px;color:var(--green)}
+#practice .faces{max-height:145px}
