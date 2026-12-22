@@ -1,0 +1,150 @@
+[
+  {
+    "seed": 401,
+    "returns": [],
+    "social": 175,
+    "metNoNeed": 0,
+    "absent": 17
+  },
+  {
+    "seed": 402,
+    "returns": [],
+    "social": 172,
+    "metNoNeed": 0,
+    "absent": 6
+  },
+  {
+    "seed": 403,
+    "returns": [],
+    "social": 114,
+    "metNoNeed": 0,
+    "absent": 4
+  },
+  {
+    "seed": 404,
+    "returns": [
+      {
+        "tick": 99880,
+        "after": 92296,
+        "from": "松风",
+        "to": "南星",
+        "margin": 43,
+        "withoutReceipt": 23
+      }
+    ],
+    "social": 140,
+    "metNoNeed": 0,
+    "absent": 3
+  },
+  {
+    "seed": 405,
+    "returns": [],
+    "social": 143,
+    "metNoNeed": 0,
+    "absent": 6
+  },
+  {
+    "seed": 406,
+    "returns": [
+      {
+        "tick": 211224,
+        "after": 205464,
+        "from": "初柳",
+        "to": "桥晴",
+        "margin": 18,
+        "withoutReceipt": 16
+      }
+    ],
+    "social": 123,
+    "metNoNeed": 0,
+    "absent": 24
+  },
+  {
+    "seed": 407,
+    "returns": [
+      {
+        "tick": 214424,
+        "after": 153656,
+        "from": "风桥",
+        "to": "阿栗",
+        "margin": 101,
+        "withoutReceipt": 101
+      }
+    ],
+    "social": 104,
+    "metNoNeed": 0,
+    "absent": 11
+  },
+  {
+    "seed": 408,
+    "returns": [],
+    "social": 161,
+    "metNoNeed": 0,
+    "absent": 2
+  },
+  {
+    "seed": 409,
+    "returns": [],
+    "social": 109,
+    "metNoNeed": 0,
+    "absent": 6
+  },
+  {
+    "seed": 410,
+    "returns": [],
+    "social": 151,
+    "metNoNeed": 0,
+    "absent": 4
+  },
+  {
+    "seed": 411,
+    "returns": [
+      {
+        "tick": 38424,
+        "after": 2952,
+        "from": "青芦",
+        "to": "小满",
+        "margin": 13,
+        "withoutReceipt": 13
+      }
+    ],
+    "social": 194,
+    "metNoNeed": 0,
+    "absent": 6
+  },
+  {
+    "seed": 412,
+    "returns": [],
+    "social": 119,
+    "metNoNeed": 0,
+    "absent": 4
+  },
+  {
+    "seed": 413,
+    "returns": [],
+    "social": 146,
+    "metNoNeed": 0,
+    "absent": 4
+  },
+  {
+    "seed": 414,
+    "returns": [],
+    "social": 167,
+    "metNoNeed": 0,
+    "absent": 8
+  },
+  {
+    "seed": 415,
+    "returns": [],
+    "social": 127,
+    "metNoNeed": 0,
+    "absent": 6
+  },
+  {
+    "seed": 416,
+    "returns": [],
+    "social": 199,
+    "metNoNeed": 0,
+    "absent": 20
+  }
+]

@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-22",
   "latestOwnerFeedback": {
     "date": "2026-12-22",
-    "quote": "按照你的计划继续探索",
-    "interpretation": "Extend the open G4 population study with voluntary aid, two independently simulated camps, limited migration and paired player timelines."
+    "quote": "探索迁徙后的记忆、回访与跨营地互助，看看居民会不会主动帮助故乡的人，两个群体能不能自然形成长期互助关系。不要预设剧情，保留玩家干预和平行世界对照。",
+    "interpretation": "Separate helping former acquaintances from reciprocal giving and sustained two-way deliveries."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G4-crossing",
+    "id": "G4-homecoming",
     "status": "pending_review",
-    "nextAction": "Review paired crossing examples and the critical meal. Consider testing return visits and help across camps before G5.",
+    "nextAction": "Review dock memories and the matched comparisons. Investigate whether early visits crowd out later requests with the same food and ferry budget.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1471,11 +1471,13 @@
     "progress": "docs/game/g4/population/PROGRESS.md",
     "entry": "game/g4.html?seed=14",
     "implementation": "b66983dc959a5d29ad7d4edfac028ca1d0c0f482",
-    "status": "pending_review",
+    "status": "merged",
     "localChecks": "94 Node, 2 Python, loopback provider, five Chromium widths, paired closure and replay. 120 trajectories and transition audit reproduced, G4 v1 archive unchanged.",
     "limits": "24 seeds, closed population. 11 baseline closures with empty stores and deaths, 10 after failed draws, 3 after births. No rescue or migration intervention yet.",
     "ownerAccepted": false,
-    "pr": "https://github.com/jjdak/VirtualPet/pull/51"
+    "pr": "https://github.com/jjdak/VirtualPet/pull/51",
+    "mergeCommit": "72b558bfdc71d68f0abfd7bf500896f69c4e7d96",
+    "featureBranchCleaned": true
   },
   "gameG4Crossing": {
     "plan": "docs/game/g4/crossing/PLAN.md",
@@ -1483,9 +1485,21 @@
     "entry": "game/crossing.html?seed=3",
     "implementation": "bd11f7806e6fc6302406045371bd8608740a8626",
     "pr": "https://github.com/jjdak/VirtualPet/pull/51",
-    "status": "pending_review",
+    "status": "merged",
     "localChecks": "101 Node, 2 Python, loopback provider and Chromium. 80 paired trajectories, critical meal and single island results reproduced.",
     "limits": "60 years. Transfer is abstract and capped. Only one of 32 camps retained local candidates at year 60 with both mechanisms.",
+    "ownerAccepted": false,
+    "mergeCommit": "72b558bfdc71d68f0abfd7bf500896f69c4e7d96",
+    "featureBranchCleaned": true
+  },
+  "gameG4Homecoming": {
+    "plan": "docs/game/g4/homecoming/PLAN.md",
+    "progress": "docs/game/g4/homecoming/PROGRESS.md",
+    "entry": "game/crossing.html?seed=3&mode=ties",
+    "implementation": "fc54d5a06db88f9caf4d4ab6d56f40ba9996a351",
+    "status": "pending_review",
+    "localChecks": "106 Node, 2 Python, loopback provider and Chromium. 64 trajectories, reverse gifts and previous crossing archives reproduced.",
+    "limits": "8 of 16 pairs sustained two-way deliveries with memories vs 10 on messages alone. Four reverse gifts all remained willing without prior cross-camp receipt bonus. No survival benefit established.",
     "ownerAccepted": false
   }
 }

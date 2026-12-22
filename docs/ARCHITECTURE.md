@@ -2,6 +2,10 @@
 
 [试玩入口](../game/README.md) · [设计时的架构方案](game/g0/ARCHITECTURE.md) · [旧版原型架构](archive/PROTOTYPE_ARCHITECTURE.md)
 
+## G4 回访
+
+[探访规则](../game/core/crossing/visits.mjs)在迁徙时按稳定身份保留真实收粮和受教经历。临时访客在途中缺席，不会成为对岸的常住人口。船费、在途货物和未送达退粮按两地合计检查。三个新模式分别使用当下消息、迁徙前经历和往来记忆。[两岸往来](game/g4/homecoming/PROGRESS.md)把意愿、实际送达与群体持续性分开统计。
+
 ## G4 双岛
 
 [双岛模拟](../game/core/crossing/region.mjs)同步推进两份单岛状态。救助在普通分享前占用行动，迁徙在两地当步结算后转移一个人和实际口粮。双岛使用独立家系标识检查亲缘。[双岛时间线](../game/core/crossing/timeline.mjs)在引光前复制整对岛，存档保留规则、种子、时间和命令。送粮短对照在无渡口模式下单独重演，不写入任一玩家时间线。[方法与复验](game/g4/crossing/PROGRESS.md)。

@@ -8,6 +8,7 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| G4 归舟 | [计划](game/g4/homecoming/PLAN.md) | [记忆与跨岛互助](game/g4/homecoming/PROGRESS.md) · [四组对照](game/g4/homecoming/study.json) · [互赠复核](game/g4/homecoming/returns.json) |
 | G4 隔水相望 | [计划](game/g4/crossing/PLAN.md) | [双岛试玩与结果](game/g4/crossing/PROGRESS.md) · [五组对照](game/g4/crossing/study.json) · [紧急送粮](game/g4/crossing/urgent.json) |
 | G4 下一代的机会 | [计划](game/g4/population/PLAN.md) | [人口研究](game/g4/population/PROGRESS.md) · [五组对照](game/g4/population/study.json) · [转折复核](game/g4/population/closure.json) |
 | G4 第二个春天 | [计划](game/g4/PLAN.md) | [跨年与传承](game/g4/PROGRESS.md) · [模型接口](game/g4/PROVIDERS.md) · [独立样本](game/g4/study.json) |
