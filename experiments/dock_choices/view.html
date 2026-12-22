@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一班船，谁来选 · 微光纪元</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2e9;color:#234943;font:16px/1.7 system-ui,sans-serif}
+main{width:min(820px,94%);margin:40px auto}
+header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:20px}
+h1,h2{font-family:"Songti SC",serif;margin:0}
+h1{font-size:clamp(28px,6vw,38px);letter-spacing:2px}
+small,footer{color:#62766c;font-size:14px}
+button,select{border:1px solid #bbcfc4;background:#fffef8;padding:9px 13px;border-radius:10px;font:inherit;color:inherit;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#20584e;color:white}
+section{padding:clamp(16px,4vw,30px);background:#fffef8;border:1px solid #e2e1d6;border-radius:17px;margin:16px 0}
+p{margin:8px 0}
+#scene{background:#164a44;color:#e8f1df}
+#scene small{color:#edd5a3}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:18px}
+aside{padding:11px 15px;background:#ffffff11;border-radius:10px;font-size:14px}
+#actions{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.row{border-top:1px solid #e7e5da;padding:10px 0;font-size:15px}
+.row strong{min-width:100px}
+.row em{font-style:normal;color:#875221}
+.row b{margin-left:auto}
+#results:empty{display:none}
+summary{cursor:pointer}
+details{margin-top:8px}
+footer{padding:0 4px}
+@media(max-width:480px){main{margin:15px auto}button,select{padding:7px 10px;font-size:14px}.row{gap:4px}.row em{width:100%}}
+</style>
+<main>
+<header><div><small>微光纪元　/　双岛观察室</small><h1>一班船，谁来选</h1></div>
+<nav><select id="sceneList" aria-label="切换现场"></select><button id="next">下一幕 →</button></nav></header>
+<section id="scene"><small id="date"></small><h2 id="actor"></h2><p id="food"></p><div id="people"></div><p id="history"></p></section>
+<section><h2>这次，你会怎么选？</h2>
+<p>两岸一季共用一班船。往返花一份公粮，送粮再带一份。四步后抵达，七步后回来。出发后一年内不能再乘船。</p>
+<div id="actions"></div><small>选一个行动，看看七步后发生了什么。可以再选一次。</small>
+<div id="results" aria-live="polite"></div></section>
+<footer>离线回放 · 32 个现场取自 8 对岛。两种指令均由同一台 Mac 上的 Qwen3 4B 选择。每个行动都从同一现场独立演算，切换现场不会接续上一次选择。此页不调用模型，不影响游戏存档。</footer>
+</main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+const times=['季初','季中','季末']
+const outcome={wait:'船还在',absent:'扑空',returned:'带粮返回',met:'见到了人',sent:'粮已交到手上'}
+const action=a=>a.kind==='wait'?'这次不走':(a.kind==='visit'?'探访':'送粮给')+a.target
+const list=$('sceneList')
+data.forEach((r,i)=>list.add(new Option((i+1)+' / '+data.length+' · '+r.seed+' 岛组 · '+r.input.name,i)))
+function show(i){
+  list.value=i
+  const r=data[i],v=r.input
+  $('date').textContent='第 '+Math.ceil(r.tick/3840)+' 年 · '+times[v.time]+'　/　第 '+r.tick+' 步'
+  $('actor').textContent=v.name+'，'+v.age+' 岁 · 此刻只有你能出航'
+  $('food').textContent='随身有 '+v.food+' 份粮，营地还存着 '+v.store+' 份。对岸有这些人。'
+  $('people').replaceChildren(...v.people.map(p=>{
+    const el=document.createElement('aside'),m=p.history
+    el.textContent=p.name+' · '+(p.miss===null?'未求助':p.miss===0?'正在求粮，尚未漏餐':'正在求粮，连续漏餐 '+p.miss+' 次')+
+      (m?'。渡口见过 '+m.met+' 次，先前分给你 '+m.shared+' 份，教过你 '+m.taught+' 处果地，跨岛送过 '+m.received+' 份粮。':'')
+    return el
+  }))
+  $('history').textContent=v.departures.map((c,i)=>c.n?times[i%3]+(i<3?'探访':'运粮')+c.n+'次，成功'+c.success+'次，扑空'+c.miss+'次，走后新增求助'+c.late+'次。':'').join('')
+  $('results').replaceChildren()
+  $('actions').replaceChildren(...r.choices.map((a,id)=>{
+    const b=document.createElement('button')
+    b.textContent=action(a)
+    b.onclick=()=>{
+      for(const el of $('actions').children)el.setAttribute('aria-pressed',el===b)
+      const row=(name,n)=>{
+        const choice=r.choices[n],div=document.createElement('div')
+        div.className='row'
+        for(const [tag,value] of [['strong',name],['em',action(choice)],['b',outcome[choice.outcome]]]){
+          const child=document.createElement(tag);child.textContent=value;div.append(child)
+        }
+        return div
+      }
+      const details=document.createElement('details')
+      const title=document.createElement('summary')
+      title.textContent='倒排菜单或隐藏经历，还会这样选吗？'
+      details.append(title,row('动词 · 倒排',r.verbs[1]),row('动词 · 隐去经历',r.verbs[2]),row('字母 · 倒排',r.letters[1]),row('字母 · 隐去经历',r.letters[2]))
+      $('results').replaceChildren(row('你的选择',id),row('原规则',r.original),row('4B · 选动词',r.verbs[0]),row('4B · 选字母',r.letters[0]),details)
+      $('results').scrollIntoView({block:'nearest'})
+    }
+    return b
+  }))
+}
+$('next').onclick=()=>show((+list.value+1)%data.length)
+list.onchange=()=>show(+list.value)
+show(27)
+</script></html>
