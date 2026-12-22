@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cross_day_goals/sr
 from weights import MODEL, SPEC, verify
 
 
-def sampler(mx, tok):
+def sampler(mx, tok, actions_only):
     # Separate generator for every resident. Only delimiters and syntax are
     # constrained. Inventory, targets and social outcomes belong to the world.
     encode = lambda s: tok.encode(s, add_special_tokens=False)
@@ -33,7 +33,7 @@ def sampler(mx, tok):
             yield [tok.eos_token_id]
 
     fields = grammar()
-    allowed = None
+    allowed = next(fields) if actions_only else None
     length = 0
 
     def pick(scores):
@@ -53,18 +53,18 @@ def sampler(mx, tok):
     return pick
 
 
-def bounded(model, tok, prompts, mx):
+def bounded(model, tok, prompts, mx, actions_only=False):
     from mlx_lm.generate import BatchGenerator
     gen = BatchGenerator(model, stop_tokens=[[t] for t in tok.eos_token_ids])
     try:
         ids = gen.insert(prompts, max_tokens=[40]*len(prompts),
-                         samplers=[sampler(mx, tok) for _ in prompts])
+                         samplers=[sampler(mx, tok, actions_only) for _ in prompts])
         tokens = {uid: [] for uid in ids}
         while responses := gen.next_generated():
             for r in responses:
                 if r.finish_reason != "stop":
                     tokens[r.uid].append(r.token)
-        return ["我打算"+tok.decode(tokens[uid]) for uid in ids]
+        return [("" if actions_only else "我打算")+tok.decode(tokens[uid]) for uid in ids]
     finally:
         gen.close()
 
@@ -73,16 +73,23 @@ def run():
     verify()
     import mlx.core as mx
     from mlx_lm import load
+    from mlx_lm.generate import batch_generate
     model, tok = load(str(MODEL))
     mx.eval(model.parameters())
-    print(json.dumps({"decoder": "fields", "model": SPEC["repo"], "revision": SPEC["revision"]}), flush=True)
+    version = "intent" if "--intent" in sys.argv else "fields"
+    print(json.dumps({"decoder": version, "model": SPEC["repo"], "revision": SPEC["revision"]}), flush=True)
     for line in sys.stdin:
-        messages = json.loads(line)
+        stage, messages = json.loads(line)
         start = perf_counter()
         prompts = [tok.apply_chat_template(m, tokenize=True, add_generation_prompt=True,
                                            enable_thinking=False) for m in messages]
-        prefix = tok.encode("我打算", add_special_tokens=False)
-        texts = bounded(model, tok, [ids + prefix for ids in prompts], mx)
+        if stage == "intent":
+            texts = batch_generate(model, tok, prompts, max_tokens=36).texts
+        elif stage == "act":
+            texts = bounded(model, tok, prompts, mx, True)
+        else:
+            prefix = tok.encode("我打算", add_special_tokens=False)
+            texts = bounded(model, tok, [ids + prefix for ids in prompts], mx)
         print(json.dumps(dict(texts=texts, ms=round((perf_counter()-start)*1000),
                               peakMB=round(mx.get_peak_memory()/1e6)), ensure_ascii=False), flush=True)
 

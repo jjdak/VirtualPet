@@ -19,18 +19,43 @@ export function prompt(v,reverse=false){
 }
 
 // The model never receives a branch name, a seed or another resident's diary.
-export async function run(ask,hint=control){
+function thinking(view,reverse){
+  const skills=['去一处果地取至多两份','从一处林带回一木','攒满八木后施工扩仓','留营']
+  const info=prompt(view)[1].content
+  return [{role:'system',content:'你是岛上一位居民。每轮出行前可以把一份粮存进公仓、分给一个人或自己留下。随后可以'+
+    (reverse?skills.reverse():skills).join('、')+'。每轮吃一份，缺粮取公粮，连续四餐没吃上会离世。背包限四份，清晨资源再生，可能扑空。'+
+    '根据处境和亲身经历，自己决定之后想实现什么和这次具体怎么办。用第一人称一句中文，25字以内，不写代码或标签。'},
+    {role:'user',content:info}]
+}
+function acting(view,intention,reverse){
+  const [system,user]=prompt({...view,history:[],light:null},reverse)
+  return [{role:'system',content:'把本人的打算落实为两条指令。只输出分粮指令|出行指令。'+
+    system.content.slice(system.content.indexOf('先分粮'))},
+    {role:'user',content:user.content.split('本人最近经历')[0]+'我的打算：'+intention}]
+}
+
+export async function run(ask,hint=control,version='fields'){
   if(!Number.isInteger(hint.id)||hint.id<0||hint.id>=8||!Number.isInteger(hint.site)||hint.site<0||hint.site>=6)
     throw Error('请选择 1–8 号居民和 1–6 号果地')
   const base=start(),tracks={wait:[],light:[]},probes={}
   let fork
   const inputs=(w,cue)=>w.residents.map(p=>observe(w,p,cue))
   async function answer(views,reverse=false){
-    const prompts=views.map(v=>v&&prompt(v,reverse))
-    const rows=await ask(prompts.filter(Boolean))
-    if(rows.length!==prompts.filter(Boolean).length||rows.some(s=>typeof s!=='string'))throw Error('模型返回数量或类型错误')
+    const active=views.filter(Boolean)
+    async function query(prompts,stage){
+      if(!active.length)return []
+      const rows=await ask(prompts,stage)
+      if(rows.length!==active.length||rows.some(s=>typeof s!=='string'))throw Error('模型返回数量或类型错误')
+      return rows
+    }
+    let rows
+    if(version==='intent'){
+      const intents=await query(active.map(v=>thinking(v,reverse)),'intent')
+      const actions=await query(active.map((v,i)=>acting(v,intents[i],reverse)),'act')
+      rows=intents.map((s,i)=>s.trim()+'|'+actions[i])
+    }else rows=await query(active.map(v=>prompt(v,reverse)),'fields')
     let i=0
-    return prompts.map(q=>q?rows[i++]:null)
+    return views.map(v=>v?rows[i++]:null)
   }
   for(let i=0;i<ROUNDS;i++){
     if(i===FORK){
@@ -61,14 +86,14 @@ export async function replay(data){
     const text=data.answers[id]
     if(typeof text!=='string')throw Error('未找到对应输入的原答')
     return text
-  }),data.hint)
+  }),data.hint,data.decoder)
   if(seen.size!==Object.keys(data.answers).length)throw Error('多余的原答')
   return result
 }
 
-async function live(file,hint){
+async function live(file,hint,version){
   const worker=spawn(fileURLToPath(new URL('../../PrivateAssets/Tools/agent-lab-venv/bin/python',import.meta.url)),
-    ['-B',fileURLToPath(new URL('model.py',import.meta.url))],{stdio:['pipe','pipe','inherit']})
+    ['-B',fileURLToPath(new URL('model.py',import.meta.url)),...(version==='intent'?['--intent']:[])],{stdio:['pipe','pipe','inherit']})
   const lines=createInterface({input:worker.stdout})[Symbol.asyncIterator]()
   const read=async()=>{
     const row=await lines.next()
@@ -78,18 +103,18 @@ async function live(file,hint){
   worker.on('error',e=>console.error(e.message))
   try{
     const meta=await read(),answers={}
-    const result=await run(async messages=>{
+    const result=await run(async (messages,stage)=>{
       const missing=messages.filter(m=>!Object.hasOwn(answers,key(m)))
       for(let i=0;i<missing.length;i+=8){
         const chunk=missing.slice(i,i+8)
-        worker.stdin.write(JSON.stringify(chunk)+'\n')
+        worker.stdin.write(JSON.stringify([stage,chunk])+'\n')
         const {texts,ms,peakMB}=await read()
         if(texts.length!==chunk.length)throw Error('推理批次不完整')
         chunk.forEach((m,j)=>{answers[key(m)]=texts[j]})
         console.error(JSON.stringify({count:chunk.length,ms,peakMB,first:texts[0]}))
       }
       return messages.map(m=>answers[key(m)])
-    },hint)
+    },hint,version)
     const data={...meta,hint,answers}
     if(JSON.stringify(result)!==JSON.stringify(await replay(data)))throw Error('复演差异')
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
@@ -98,8 +123,8 @@ async function live(file,hint){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [mode,file,person='1',site='6']=process.argv.slice(2)
-  if(!['live','replay'].includes(mode)||!file)throw Error('live 新档 [居民编号 果地编号] 或 replay 已有档')
-  const result=mode==='live'?await live(file,{id:Number(person)-1,site:Number(site)-1}):
+  if(!['live','fields','replay'].includes(mode)||!file)throw Error('live 新档 [居民编号 果地编号] 或 replay 已有档')
+  const result=mode!=='replay'?await live(file,{id:Number(person)-1,site:Number(site)-1},mode==='live'?'intent':'fields'):
     await replay(JSON.parse(readFileSync(file)))
   console.log(JSON.stringify(result))
 }
