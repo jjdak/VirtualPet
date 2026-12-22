@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {start,parse,play,observe} from './world.mjs'
-import {run,prompt,replay} from './run.mjs'
-import {summary} from './stats.mjs'
+import {start,parse,play,observe} from '../world.mjs'
+import {run,prompt,replay} from '../run.mjs'
+import {summary} from '../stats.mjs'
 
 const idle='无事|无|休'
 const group=(...acts)=>Array.from({length:8},(_,i)=>acts[i]??idle)
@@ -75,4 +75,43 @@ test('prompt diagnostics preserve material state and use three turns at most',()
   assert.equal(v.history[0][0],'记1')
   assert.equal(prompt(v)[1].content,prompt(v,true)[1].content)
   assert.notEqual(prompt(v)[0].content,prompt(v,true)[0].content)
+})
+
+import {readFileSync} from 'node:fs'
+const archive=name=>JSON.parse(readFileSync(new URL('../'+name+'.json',import.meta.url)))
+test('plain and structured trials reproduce without a model and reject missing evidence',async()=>{
+  const plain=await replay(archive('plain'))
+  assert.equal(plain.tracks.wait.length,6)
+  assert(plain.tracks.wait.flat().every(e=>!e.act))
+  const data=archive('fields')
+  const fields=await replay(data)
+  assert.equal(fields.tracks.wait.flat().filter(e=>e?.miss).length,23)
+  delete data.answers[Object.keys(data.answers)[0]]
+  await assert.rejects(replay(data),/对应输入/)
+})
+test('two-stage decisions use separate calls and retain a matched probe with results hidden',async()=>{
+  const data=archive('intent')
+  const result=await replay(data)
+  const s=summary(result)
+  assert.equal(s.wait.missed,25)
+  assert.equal(s.light.missed,14)
+  assert.deepEqual(s.changes.blind.ids,[4])
+  assert.deepEqual(s.divergence.slice(0,5),[[],[],[],[],[1]])
+  assert.equal(s.wait.sites.n,7)
+  assert.equal(s.wait.sites.atLeast,763)
+  assert.deepEqual(result.tracks.wait.slice(0,4),result.tracks.light.slice(0,4))
+  const probes=[]
+  await run(async (batch,stage)=>{
+    probes.push([batch,stage])
+    return batch.map(()=>stage==='intent'?'我希望探索':'无|采4')
+  },undefined,'intent')
+  assert.equal(probes[0][1],'intent')
+  assert.equal(probes[1][1],'act')
+  assert(probes[1][0].every(q=>q[1].content.endsWith('我希望探索')))
+})
+test('alternate player cue keeps the common wait branch and reaches only Ahe initially',async()=>{
+  const a=await replay(archive('intent')),b=await replay(archive('ahe'))
+  assert.deepEqual(a.tracks.wait,b.tracks.wait)
+  assert.deepEqual(b.hint,{id:1,site:2})
+  assert.deepEqual(summary(b).divergence[4],[2])
 })
