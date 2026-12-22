@@ -92,7 +92,7 @@ export function contact(r){
   }
 }
 
-export function progress(r){
+export function progress(r,decideAtDock){
   if(ended(r))return
   r.tick++
   const support=r.calls||['store','relay','both'].includes(r.mode)
@@ -109,5 +109,5 @@ export function progress(r){
   }
   if(r.ferry&&r.tick%80===0)nextMeal(r)
   contact(r)
-  if(r.calls)visit(r)
+  if(r.calls)visit(r,decideAtDock)
 }

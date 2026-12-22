@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-22",
   "latestOwnerFeedback": {
     "date": "2026-12-22",
-    "quote": "让居民根据过去探访、扑空和救助的经历，学会安排出发时间和船班优先级，看看能不能自然形成固定的往来习惯和运输分工。目前有小模型的参与吗。不要预设剧情，保留玩家干预和平行世界对照。",
-    "interpretation": "Compare personal and pooled learning with first-ready and fixed reservation. Keep role detection observational and explain the model boundary."
+    "quote": "我希望有小模型参与是想增加多样性，单纯靠我们设计模型太死板复杂，当然需要我们设定最基本的世界观和能力，最后有小模型选择和使用。",
+    "interpretation": "Keep world constraints and primitive abilities in the simulator. Explore resident-owned intentions and model selection of actions, testing diversity against presentation bias."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G4-ferry",
+    "id": "G4-model-actions",
     "status": "pending_review",
-    "nextAction": "Review the 509 meal comparison and role evidence. Consider coordinating pickup and measuring lost foraging time without adding capacity.",
+    "nextAction": "Review 4B order sensitivity. Try short resident intentions followed by repeated use of legal abilities, separate from the default game.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1510,9 +1510,22 @@
     "progress": "docs/game/g4/ferry/PROGRESS.md",
     "entry": "game/crossing.html?seed=509&mode=practice",
     "implementation": "5fde5e1cd46cd4a804dc7686cd045a5aa1414371",
-    "status": "pending_review",
+    "status": "merged",
     "localChecks": "111 Node, 2 Python, loopback provider, four Chromium suites. Ferry study, meal audit and previous homecoming results reproduced.",
     "limits": "No LLM in twin islands. Personal experience delivered 161 vs 114 first-ready and 252 fixed. Five of 38 selected deliveries changed the next meal. No pair retained roles across both 30-year windows.",
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/53",
+    "mergeCommit": "62b19760e1daf073411130c6aa2d14e55c7583dd",
+    "featureBranchCleaned": true
+  },
+  "gameG4ModelActions": {
+    "plan": "docs/game/g4/model-actions/PLAN.md",
+    "progress": "docs/game/g4/model-actions/PROGRESS.md",
+    "entry": "experiments/dock_choices/README.md",
+    "implementation": "6d60a8af28889707ae889304ebb0bbafeb0bea11",
+    "status": "pending_review",
+    "localChecks": "114 Node, 2 Python, previous ferry results, three crossing browser suites and offline report checks. 192 local MLX model queries.",
+    "limits": "One decision at a time. Default browser unchanged. Reordering options changed more choices than masking history.",
     "ownerAccepted": false
   }
 }

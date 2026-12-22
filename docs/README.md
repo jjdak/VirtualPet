@@ -8,6 +8,7 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| G4 一班船，谁来选 | [计划](game/g4/model-actions/PLAN.md) | [本机 4B 直接选择](game/g4/model-actions/PROGRESS.md) · [重建回放](../experiments/dock_choices/README.md) |
 | G4 等一班船 | [计划](game/g4/ferry/PLAN.md) | [出发选择与分工](game/g4/ferry/PROGRESS.md) · [四组对照](game/g4/ferry/study.json) · [下一餐与共同年份](game/g4/ferry/audit.json) |
 | G4 归舟 | [计划](game/g4/homecoming/PLAN.md) | [记忆与跨岛互助](game/g4/homecoming/PROGRESS.md) · [四组对照](game/g4/homecoming/study.json) · [互赠复核](game/g4/homecoming/returns.json) |
 | G4 隔水相望 | [计划](game/g4/crossing/PLAN.md) | [双岛试玩与结果](game/g4/crossing/PROGRESS.md) · [五组对照](game/g4/crossing/study.json) · [紧急送粮](game/g4/crossing/urgent.json) |
