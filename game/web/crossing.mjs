@@ -1,6 +1,7 @@
+import {drawHarbor,summary,memories} from './homecoming.mjs'
 import {found,places,YEAR} from '../core/residents.mjs'
 import {living,ended} from '../core/crossing/region.mjs'
-import {version,recipe,available,done} from '../core/crossing/timeline.mjs'
+import {version,recipe,available,done,visitSearch} from '../core/crossing/timeline.mjs'
 import {makeChart,coats,thought} from './colony.mjs'
 
 const $=id=>document.getElementById(id)
@@ -15,7 +16,7 @@ const member=(i,id)=>region().camps[i].residents[id]
 const link=(i,id)=>'<button class="link" data-camp="'+i+'" data-id="'+id+'">'+member(i,id).name+'</button>'
 const count=r=>r.camps.reduce((n,w)=>n+living(w).length,0)
 const delivered=w=>w.life.relief.public+w.life.relief.private
-let pair,busy=false,arm='main',side=0,who,site=0,playing=false,timer
+let selected=null,pair,busy=false,arm='main',side=0,who,site=0,playing=false,timer
 const chart=makeChart($('map'),id=>pick(side,id),i=>{if(!busy){site=i;render()}})
 function pick(i,id){
   if(busy)return
@@ -57,12 +58,12 @@ function profile(w,p){
   const latest=w.life.relief.recent.findLast(e=>e.to===p.id||e.from===p.id)
   const aid=latest?'<p class="lesson">'+year(latest.tick)+'，'+link(side,latest.from)+'给'+link(side,latest.to)+'送了一份粮。送到时已漏餐 '+latest.miss+' 次。</p>':''
   $('profile').innerHTML='<div class="row"><h3>'+p.name+'</h3><span class="role">'+p.age+' 岁 · 第 '+(p.generation+1)+' 代</span></div>'+
-    '<p>'+state+'</p><p>'+from+'</p>'+(children.length?'<p>本岛子女　'+children.join('、')+'</p>':'')+aid
+    '<p>'+state+'</p><p>'+from+'</p>'+(children.length?'<p>本岛子女　'+children.join('、')+'</p>':'')+aid+memories(p,region())
   const sites=found(w)
   if(!sites.includes(site))site=sites[0]
   $('site').replaceChildren(...sites.map(i=>new Option(places[i],i,false,site===i)))
   text('target','提醒'+p.name)
-  const reason=arm==='other'?'等待世界只供观察。':!p.alive?'请选择在世的居民。':p.age<5?'五岁后才能独自出发。':
+  const reason=arm==='other'?'等待世界只供观察。':p.away?'等居民回到营地后再提醒。':!p.alive?'请选择在世的居民。':p.age<5?'五岁后才能独自出发。':
     !available(pair)?'本季已经引光。':site==null?'还在寻找果地。':''
   text('tip',reason||'只给下一次选址一条线索。再次引光会更新对照起点。')
   $('light').disabled=$('site').disabled=!!reason
@@ -83,17 +84,18 @@ function render(ms=0){
   text('count',live.length+' 人在世')
   $('roster').innerHTML=live.map(q=>'<button data-camp="'+side+'" data-id="'+q.id+'" aria-pressed="'+(q===p)+'" style="--coat:'+coats[q.id%8]+'">'+q.name+'</button>').join('')
   profile(w,p);events(r)
+  drawHarbor(r,selected,link)
   for(const k of ['main','other']){
     const v=pair[k]
     press(k,k===arm)
     text(k,!v?'引光后可查看等待世界':(k==='other'?'一直等待':pair.other?'引光后':'当前世界')+'　'+count(v)+' 人 · 送达 '+
-      v.camps.reduce((n,c)=>n+delivered(c),0)+' 次 · 迁徙 '+v.trips.length+' 次'+(ended(v)?' · 已终结':''))
+      v.camps.reduce((n,c)=>n+delivered(c),0)+' 次 · 迁徙 '+v.trips.length+' 次'+summary(v)+(ended(v)?' · 已终结':''))
   }
   const c=pair.commands.at(-1)
   text('compare',c?year(c.tick)+' · '+shores[c.side]+'的'+pair.main.camps[c.side].residents[c.id].name+'收到去'+places[c.site]+'的线索':'两座岛将一起分出另一条时间线')
   $('other').disabled=$('rewind').disabled=!pair.other
   for(const el of document.querySelectorAll('[data-step],#play'))el.disabled=done(pair)
-  $('move').disabled=ended(r)||r.trips.length>=3||r.camps.some(c=>c.end)||!['ferry','both'].includes(r.mode)
+  $('move').disabled=ended(r)||r.trips.length>=3||r.camps.some(c=>c.end)||(!r.calls&&!['ferry','both'].includes(r.mode))
   $('aid').disabled=ended(r)||['ferry','base'].includes(r.mode)
   chart(w,p.id,site,ms)
 }
@@ -102,6 +104,7 @@ worker.onmessage=({data})=>{
   busy=false
   if(data.error){stop();text('status',data.error);return}
   pair=data.pair
+  selected=null
   if(['open','load','rewind'].includes(data.action)){
     side=0;arm='main';site=0;who=null
     $('seed').value=pair.main.camps[0].map.seed
@@ -136,8 +139,9 @@ document.querySelector('main').addEventListener('click',e=>{
   if(b.dataset.side){stop();side=+b.dataset.side;who=null;render()}
   if(b.dataset.step){stop();send('step',+b.dataset.step)}
 })
-for(const k of ['main','other'])$(k).onclick=()=>{if(!busy){stop();arm=k;$('mirror').hidden=true;render()}}
-for(const kind of ['move','aid'])$(kind).onclick=()=>{if(!busy){stop();send('seek',{arm,kind})}}
+for(const k of ['main','other'])$(k).onclick=()=>{if(!busy){stop();arm=k;selected=null;$('mirror').hidden=true;render()}}
+$('log').onchange=()=>{stop();selected=+$('log').value;render()}
+for(const kind of ['move','aid',...visitSearch])$(kind).onclick=()=>{if(!busy){stop();send('seek',{arm,kind})}}
 $('site').onchange=()=>{site=+$('site').value;render()}
 $('light').onclick=()=>{
   if(busy)return

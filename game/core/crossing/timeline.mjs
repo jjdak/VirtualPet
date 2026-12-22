@@ -9,7 +9,7 @@ export const done=p=>ended(p.main)&&(!p.other||ended(p.other))
 export const available=p=>!ended(p.main)&&Math.floor(p.tick/SEASON)!==Math.floor(p.commands.at(-1)?.tick/SEASON)
 export function light(p,side,id,site){
   const w=p.main.camps[side],a=w?.residents[id]
-  if(!available(p)||![0,1].includes(side)||!Number.isInteger(id)||!a?.alive||a.age<5||
+  if(!available(p)||![0,1].includes(side)||!Number.isInteger(id)||!a?.alive||a.away||a.age<5||
     !found(w).includes(site)||!route(w,a.pos,w.map.fruit[site]).length)return false
   p.other=structuredClone(p.main)
   p.commands.push({tick:p.tick,side,id,site})
@@ -26,11 +26,20 @@ export function advance(p,n){
   }
   return p
 }
+export const visitSearch=['call','gift','home','returnGift']
 export function seek(p,arm,kind){
-  const r=p[arm],limit=p.tick+20*YEAR
+  const visiting=visitSearch.includes(kind)
+  const r=p[arm],limit=p.tick+(visiting?40:20)*YEAR
+  if(visiting&&!r.calls)return null
   while(!ended(r)&&p.tick<limit){
     advance(p,1)
-    if(kind==='move'){
+    if(visiting){
+      const e=r.calls.history.at(-1)
+      if(e?.tick+7!==r.tick)continue
+      if(kind==='returnGift'&&e.sent&&e.received)return {side:e.side,id:e.from,event:'双向送粮'}
+      if(kind==='call'||(kind==='gift'&&e.sent)||(kind==='home'&&e.sent&&e.home))
+        return {side:e.side,id:e.from,event:e.sent?(e.home?'回乡送粮':'跨岛送粮'):'探访'}
+    }else if(kind==='move'){
       const e=r.trips.at(-1)
       if(e?.tick===r.tick)return {side:1-e.side,id:e.to,event:'迁入'}
     }else{

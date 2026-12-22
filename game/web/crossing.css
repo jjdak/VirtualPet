@@ -22,3 +22,18 @@
 #mode{max-width:122px}
 #date{max-width:74%;flex-wrap:wrap}
 }
+.voyages{display:flex;flex-wrap:wrap;gap:6px}
+.voyages button,.wake select{font-size:13px;padding:5px 9px;min-height:33px}
+.wake{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.wake small{color:var(--gold);font-weight:550}
+.wake h3{font-size:18px;margin-top:10px}
+.wake .proof{color:var(--green);font-weight:600}
+.wake select{max-width:100%}
+#currents div{display:grid;grid-template-columns:90px minmax(12px,1fr) 54px;gap:8px;align-items:center;margin:12px 0;font-size:13px}
+#currents i,#currents b{display:block;background:#edf0e8;height:9px;border-radius:8px}
+#currents b{background:#588673}
+#currents div+div b{background:#c48246}
+.faces{margin-top:10px;max-height:115px;overflow:auto}
+.faces summary{color:var(--green);font-size:13px}
+.faces p{font-size:12px}
+@media(max-width:820px){.wake{grid-template-columns:1fr;gap:16px}.voyages button{font-size:12px;padding-inline:6px}}

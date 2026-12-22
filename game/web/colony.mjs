@@ -33,6 +33,7 @@ function drawShed(c,u,v,k,s,basket){
   c.restore()
 }
 export function thought(p){
+  if(p.away)return '乘船探访'
   if(p.errand)return '赶去送粮'
   return ({nursery:'在营地',go:'去'+places[p.site],pick:'摘'+places[p.site],return:'回火塘',explore:'找果林',rest:'等一等',choose:'想一想',dead:'已离世',wood:'去取木',haul:'运木料',build:'搭粮棚'})[p.mode]
 }
@@ -87,8 +88,8 @@ export function makeChart(canvas,selectPerson,selectFruit){
       for(const i of points)c.lineTo(...at(i))
       c.stroke();c.setLineDash([])
     }
-    if(p.alive && p.errand)path(route(world,p.pos,residents[p.errand.to].pos),'#ffe597')
-    else if(p.alive && p.goal!==null)path(route(world,p.pos,p.goal),'#fffada')
+    if(p.alive && !p.away && p.errand)path(route(world,p.pos,residents[p.errand.to].pos),'#ffe597')
+    else if(p.alive && !p.away && p.goal!==null)path(route(world,p.pos,p.goal),'#fffada')
     if(world.tick%160>123){c.fillStyle='#28344930';c.fillRect(0,0,width,height)}
     icon(c,'camp',...at(map.camp),scale)
     if(world.winter){
@@ -112,7 +113,7 @@ export function makeChart(canvas,selectPerson,selectFruit){
       }
     }
     const spots=new Map()
-    for(const r of residents)if(r.alive){
+    for(const r of residents)if(r.alive&&!r.away){
       if(!spots.has(r.pos))spots.set(r.pos,[])
       spots.get(r.pos).push(r.id)
     }
@@ -132,7 +133,7 @@ export function makeChart(canvas,selectPerson,selectFruit){
     }
     const points=[]
     for(const r of [...residents.filter(r=>r!==p),p]){
-      if(!r.alive)continue
+      if(!r.alive||r.away)continue
       const [a,b]=loc(r),group=spots.get(r.pos)
       const offset=group.indexOf(r.id)-(group.length-1)/2
       const u=X(a)+offset*12*scale,v=Y(b)+k*.4

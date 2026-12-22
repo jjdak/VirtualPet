@@ -1,0 +1,163 @@
+{
+  "years":60,"offset":1000,
+  "totals":{
+  "both": {
+    "moves": 44,
+    "fares": 0,
+    "missed": 0,
+    "home": 0,
+    "metHome": 0,
+    "cargo": 0,
+    "delivered": 0,
+    "west": 0,
+    "toHome": 0,
+    "knownHome": 0,
+    "conditional": 0,
+    "conditionalFood": 0,
+    "conditionalHome": 0,
+    "needsNew": 0,
+    "twoWay": 0,
+    "lasting": 0,
+    "returns": 0,
+    "paired": 0,
+    "starved": 443,
+    "westStarved": 249,
+    "alive": 165,
+    "viable": 0,
+    "campYears": 992,
+    "vs_both": [
+      0,
+      16,
+      0
+    ],
+    "vs_news": [
+      8,
+      1,
+      7
+    ]
+  },
+  "news": {
+    "moves": 46,
+    "fares": 2077,
+    "missed": 429,
+    "home": 273,
+    "metHome": 211,
+    "cargo": 379,
+    "delivered": 204,
+    "west": 95,
+    "toHome": 37,
+    "knownHome": 19,
+    "conditional": 0,
+    "conditionalFood": 0,
+    "conditionalHome": 0,
+    "needsNew": 0,
+    "twoWay": 13,
+    "lasting": 10,
+    "returns": 7,
+    "paired": 6,
+    "starved": 445,
+    "westStarved": 244,
+    "alive": 150,
+    "viable": 1,
+    "campYears": 944,
+    "vs_both": [
+      7,
+      1,
+      8
+    ],
+    "vs_news": [
+      0,
+      16,
+      0
+    ]
+  },
+  "roots": {
+    "moves": 41,
+    "fares": 2229,
+    "missed": 421,
+    "home": 395,
+    "metHome": 314,
+    "cargo": 289,
+    "delivered": 160,
+    "west": 68,
+    "toHome": 17,
+    "knownHome": 11,
+    "conditional": 689,
+    "conditionalFood": 13,
+    "conditionalHome": 4,
+    "needsNew": 0,
+    "twoWay": 12,
+    "lasting": 9,
+    "returns": 5,
+    "paired": 4,
+    "starved": 450,
+    "westStarved": 257,
+    "alive": 146,
+    "viable": 0,
+    "campYears": 960,
+    "vs_both": [
+      6,
+      2,
+      8
+    ],
+    "vs_news": [
+      6,
+      3,
+      7
+    ]
+  },
+  "ties": {
+    "moves": 43,
+    "fares": 2606,
+    "missed": 557,
+    "home": 475,
+    "metHome": 362,
+    "cargo": 262,
+    "delivered": 131,
+    "west": 56,
+    "toHome": 14,
+    "knownHome": 13,
+    "conditional": 1450,
+    "conditionalFood": 16,
+    "conditionalHome": 3,
+    "needsNew": 5,
+    "twoWay": 13,
+    "lasting": 8,
+    "returns": 4,
+    "paired": 4,
+    "starved": 437,
+    "westStarved": 249,
+    "alive": 158,
+    "viable": 0,
+    "campYears": 1000,
+    "vs_both": [
+      7,
+      0,
+      9
+    ],
+    "vs_news": [
+      8,
+      1,
+      7
+    ]
+  }
+},
+  "rows":[
+    {"seed":401,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":32,"westStarved":18,"alive":9,"viable":0,"campYears":76},"news":{"moves":3,"fares":186,"missed":56,"home":35,"metHome":31,"cargo":52,"delivered":23,"west":18,"toHome":4,"knownHome":2,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":2,"paired":1,"starved":32,"westStarved":6,"alive":9,"viable":0,"campYears":65},"roots":{"moves":3,"fares":175,"missed":52,"home":39,"metHome":29,"cargo":45,"delivered":21,"west":18,"toHome":2,"knownHome":1,"conditional":44,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":35,"westStarved":17,"alive":9,"viable":0,"campYears":98},"ties":{"moves":3,"fares":203,"missed":43,"home":39,"metHome":29,"cargo":28,"delivered":11,"west":8,"toHome":0,"knownHome":0,"conditional":107,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":25,"westStarved":7,"alive":9,"viable":0,"campYears":71}},
+    {"seed":402,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":23,"westStarved":17,"alive":13,"viable":0,"campYears":62},"news":{"moves":3,"fares":126,"missed":19,"home":19,"metHome":13,"cargo":12,"delivered":7,"west":0,"toHome":2,"knownHome":2,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":23,"westStarved":17,"alive":12,"viable":0,"campYears":61},"roots":{"moves":3,"fares":132,"missed":20,"home":19,"metHome":13,"cargo":13,"delivered":7,"west":0,"toHome":1,"knownHome":1,"conditional":21,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":23,"westStarved":17,"alive":12,"viable":0,"campYears":61},"ties":{"moves":3,"fares":185,"missed":31,"home":52,"metHome":42,"cargo":13,"delivered":7,"west":1,"toHome":1,"knownHome":1,"conditional":93,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":24,"westStarved":18,"alive":14,"viable":0,"campYears":66}},
+    {"seed":403,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":27,"westStarved":14,"alive":7,"viable":0,"campYears":59},"news":{"moves":3,"fares":126,"missed":32,"home":9,"metHome":9,"cargo":29,"delivered":12,"west":6,"toHome":1,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":27,"westStarved":18,"alive":7,"viable":0,"campYears":62},"roots":{"moves":3,"fares":144,"missed":42,"home":38,"metHome":31,"cargo":15,"delivered":9,"west":3,"toHome":0,"knownHome":0,"conditional":76,"conditionalFood":2,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":29,"westStarved":17,"alive":11,"viable":0,"campYears":82},"ties":{"moves":3,"fares":128,"missed":45,"home":29,"metHome":23,"cargo":14,"delivered":10,"west":1,"toHome":1,"knownHome":1,"conditional":90,"conditionalFood":5,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":33,"westStarved":18,"alive":5,"viable":0,"campYears":77}},
+    {"seed":404,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":29,"westStarved":11,"alive":11,"viable":0,"campYears":66},"news":{"moves":3,"fares":119,"missed":12,"home":9,"metHome":7,"cargo":12,"delivered":10,"west":7,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":21,"westStarved":11,"alive":6,"viable":0,"campYears":31},"roots":{"moves":1,"fares":138,"missed":12,"home":8,"metHome":7,"cargo":11,"delivered":8,"west":5,"toHome":0,"knownHome":0,"conditional":30,"conditionalFood":1,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":21,"westStarved":11,"alive":6,"viable":0,"campYears":31},"ties":{"moves":2,"fares":149,"missed":14,"home":11,"metHome":10,"cargo":9,"delivered":6,"west":3,"toHome":0,"knownHome":0,"conditional":76,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":1,"paired":1,"starved":21,"westStarved":11,"alive":6,"viable":0,"campYears":31}},
+    {"seed":405,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":30,"westStarved":17,"alive":16,"viable":0,"campYears":86},"news":{"moves":3,"fares":137,"missed":35,"home":19,"metHome":15,"cargo":28,"delivered":14,"west":10,"toHome":2,"knownHome":1,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":24,"westStarved":10,"alive":11,"viable":0,"campYears":64},"roots":{"moves":3,"fares":128,"missed":17,"home":35,"metHome":29,"cargo":8,"delivered":4,"west":1,"toHome":2,"knownHome":2,"conditional":53,"conditionalFood":1,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":26,"westStarved":10,"alive":7,"viable":0,"campYears":52},"ties":{"moves":3,"fares":160,"missed":42,"home":44,"metHome":32,"cargo":17,"delivered":11,"west":6,"toHome":3,"knownHome":3,"conditional":110,"conditionalFood":3,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":24,"westStarved":9,"alive":10,"viable":0,"campYears":60}},
+    {"seed":406,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":29,"westStarved":12,"alive":11,"viable":0,"campYears":70},"news":{"moves":3,"fares":134,"missed":33,"home":11,"metHome":8,"cargo":26,"delivered":15,"west":8,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":33,"westStarved":14,"alive":13,"viable":0,"campYears":87},"roots":{"moves":3,"fares":156,"missed":35,"home":20,"metHome":13,"cargo":20,"delivered":14,"west":2,"toHome":0,"knownHome":0,"conditional":41,"conditionalFood":1,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":29,"westStarved":21,"alive":10,"viable":0,"campYears":74},"ties":{"moves":3,"fares":171,"missed":71,"home":10,"metHome":4,"cargo":48,"delivered":24,"west":7,"toHome":0,"knownHome":0,"conditional":56,"conditionalFood":2,"conditionalHome":0,"needsNew":2,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":31,"westStarved":16,"alive":13,"viable":0,"campYears":81}},
+    {"seed":407,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":39,"westStarved":26,"alive":12,"viable":0,"campYears":80},"news":{"moves":3,"fares":101,"missed":24,"home":15,"metHome":10,"cargo":22,"delivered":14,"west":8,"toHome":5,"knownHome":1,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":49,"westStarved":29,"alive":9,"viable":1,"campYears":95},"roots":{"moves":3,"fares":143,"missed":21,"home":30,"metHome":28,"cargo":17,"delivered":11,"west":3,"toHome":2,"knownHome":1,"conditional":69,"conditionalFood":1,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":40,"westStarved":26,"alive":8,"viable":0,"campYears":80},"ties":{"moves":3,"fares":127,"missed":42,"home":23,"metHome":11,"cargo":23,"delivered":12,"west":4,"toHome":1,"knownHome":1,"conditional":56,"conditionalFood":2,"conditionalHome":0,"needsNew":1,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":48,"westStarved":29,"alive":8,"viable":0,"campYears":99}},
+    {"seed":408,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":24,"westStarved":9,"alive":11,"viable":0,"campYears":72},"news":{"moves":3,"fares":150,"missed":44,"home":20,"metHome":13,"cargo":33,"delivered":17,"west":6,"toHome":4,"knownHome":3,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":24,"westStarved":10,"alive":13,"viable":0,"campYears":72},"roots":{"moves":3,"fares":167,"missed":36,"home":35,"metHome":32,"cargo":15,"delivered":5,"west":4,"toHome":0,"knownHome":0,"conditional":85,"conditionalFood":1,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":23,"westStarved":10,"alive":10,"viable":0,"campYears":67},"ties":{"moves":3,"fares":165,"missed":28,"home":41,"metHome":34,"cargo":4,"delivered":2,"west":0,"toHome":1,"knownHome":1,"conditional":97,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":19,"westStarved":10,"alive":13,"viable":0,"campYears":61}},
+    {"seed":409,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":26,"westStarved":11,"alive":7,"viable":0,"campYears":45},"news":{"moves":3,"fares":111,"missed":13,"home":21,"metHome":18,"cargo":18,"delivered":15,"west":10,"toHome":5,"knownHome":4,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":36,"westStarved":22,"alive":7,"viable":0,"campYears":63},"roots":{"moves":3,"fares":124,"missed":31,"home":32,"metHome":23,"cargo":25,"delivered":14,"west":7,"toHome":1,"knownHome":1,"conditional":68,"conditionalFood":1,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":35,"westStarved":19,"alive":14,"viable":0,"campYears":75},"ties":{"moves":3,"fares":126,"missed":24,"home":43,"metHome":39,"cargo":17,"delivered":11,"west":6,"toHome":2,"knownHome":1,"conditional":93,"conditionalFood":2,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":37,"westStarved":23,"alive":11,"viable":0,"campYears":81}},
+    {"seed":410,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":22,"westStarved":14,"alive":11,"viable":0,"campYears":48},"news":{"moves":3,"fares":138,"missed":26,"home":17,"metHome":16,"cargo":17,"delivered":9,"west":1,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":21,"westStarved":13,"alive":10,"viable":0,"campYears":49},"roots":{"moves":2,"fares":128,"missed":7,"home":12,"metHome":11,"cargo":4,"delivered":2,"west":2,"toHome":1,"knownHome":1,"conditional":34,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":16,"westStarved":8,"alive":7,"viable":0,"campYears":25},"ties":{"moves":3,"fares":158,"missed":24,"home":28,"metHome":22,"cargo":7,"delivered":3,"west":2,"toHome":0,"knownHome":0,"conditional":87,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":19,"westStarved":11,"alive":11,"viable":0,"campYears":43}},
+    {"seed":411,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":32,"westStarved":22,"alive":14,"viable":0,"campYears":75},"news":{"moves":3,"fares":154,"missed":21,"home":4,"metHome":2,"cargo":25,"delivered":12,"west":8,"toHome":1,"knownHome":1,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":32,"westStarved":21,"alive":8,"viable":0,"campYears":49},"roots":{"moves":3,"fares":140,"missed":29,"home":7,"metHome":1,"cargo":23,"delivered":11,"west":6,"toHome":0,"knownHome":0,"conditional":7,"conditionalFood":1,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":33,"westStarved":23,"alive":8,"viable":0,"campYears":49},"ties":{"moves":3,"fares":209,"missed":29,"home":36,"metHome":30,"cargo":15,"delivered":9,"west":6,"toHome":2,"knownHome":2,"conditional":128,"conditionalFood":1,"conditionalHome":0,"needsNew":1,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":35,"westStarved":25,"alive":11,"viable":0,"campYears":74}},
+    {"seed":412,"both":{"moves":2,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":21,"westStarved":8,"alive":8,"viable":0,"campYears":30},"news":{"moves":3,"fares":118,"missed":20,"home":10,"metHome":6,"cargo":13,"delivered":3,"west":2,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":19,"westStarved":10,"alive":13,"viable":0,"campYears":34},"roots":{"moves":1,"fares":110,"missed":6,"home":2,"metHome":2,"cargo":6,"delivered":3,"west":2,"toHome":0,"knownHome":0,"conditional":6,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":19,"westStarved":11,"alive":10,"viable":0,"campYears":27},"ties":{"moves":1,"fares":126,"missed":6,"home":2,"metHome":2,"cargo":7,"delivered":3,"west":2,"toHome":0,"knownHome":0,"conditional":69,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":19,"westStarved":11,"alive":10,"viable":0,"campYears":27}},
+    {"seed":413,"both":{"moves":1,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":30,"westStarved":22,"alive":6,"viable":0,"campYears":51},"news":{"moves":3,"fares":60,"missed":10,"home":26,"metHome":23,"cargo":9,"delivered":8,"west":0,"toHome":4,"knownHome":4,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":24,"westStarved":16,"alive":7,"viable":0,"campYears":44},"roots":{"moves":3,"fares":97,"missed":18,"home":42,"metHome":36,"cargo":8,"delivered":4,"west":0,"toHome":3,"knownHome":2,"conditional":57,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":25,"westStarved":17,"alive":7,"viable":0,"campYears":51},"ties":{"moves":3,"fares":154,"missed":24,"home":61,"metHome":46,"cargo":8,"delivered":4,"west":0,"toHome":2,"knownHome":2,"conditional":116,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":23,"westStarved":15,"alive":8,"viable":0,"campYears":38}},
+    {"seed":414,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":22,"westStarved":14,"alive":11,"viable":0,"campYears":57},"news":{"moves":3,"fares":122,"missed":21,"home":22,"metHome":18,"cargo":27,"delivered":17,"west":0,"toHome":5,"knownHome":1,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":26,"westStarved":18,"alive":6,"viable":0,"campYears":46},"roots":{"moves":3,"fares":143,"missed":34,"home":26,"metHome":19,"cargo":28,"delivered":16,"west":4,"toHome":1,"knownHome":1,"conditional":38,"conditionalFood":1,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":32,"westStarved":20,"alive":7,"viable":0,"campYears":65},"ties":{"moves":3,"fares":181,"missed":41,"home":26,"metHome":18,"cargo":14,"delivered":6,"west":2,"toHome":0,"knownHome":0,"conditional":114,"conditionalFood":1,"conditionalHome":0,"needsNew":1,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":30,"westStarved":17,"alive":7,"viable":0,"campYears":71}},
+    {"seed":415,"both":{"moves":3,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":28,"westStarved":13,"alive":12,"viable":0,"campYears":77},"news":{"moves":1,"fares":107,"missed":10,"home":2,"metHome":2,"cargo":7,"delivered":3,"west":2,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":0,"returns":0,"paired":0,"starved":20,"westStarved":7,"alive":8,"viable":0,"campYears":42},"roots":{"moves":1,"fares":98,"missed":12,"home":3,"metHome":1,"cargo":8,"delivered":3,"west":3,"toHome":0,"knownHome":0,"conditional":4,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":20,"westStarved":7,"alive":8,"viable":0,"campYears":38},"ties":{"moves":1,"fares":136,"missed":13,"home":3,"metHome":1,"cargo":9,"delivered":3,"west":3,"toHome":0,"knownHome":0,"conditional":85,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":20,"westStarved":7,"alive":8,"viable":0,"campYears":38}},
+    {"seed":416,"both":{"moves":2,"fares":0,"missed":0,"home":0,"metHome":0,"cargo":0,"delivered":0,"west":0,"toHome":0,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":0,"lasting":0,"returns":0,"paired":0,"starved":29,"westStarved":21,"alive":6,"viable":0,"campYears":38},"news":{"moves":3,"fares":188,"missed":53,"home":34,"metHome":20,"cargo":49,"delivered":25,"west":9,"toHome":4,"knownHome":0,"conditional":0,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":1,"paired":1,"starved":34,"westStarved":22,"alive":11,"viable":0,"campYears":80},"roots":{"moves":3,"fares":206,"missed":49,"home":47,"metHome":39,"cargo":43,"delivered":28,"west":8,"toHome":4,"knownHome":1,"conditional":56,"conditionalFood":3,"conditionalHome":1,"needsNew":0,"twoWay":1,"lasting":1,"returns":2,"paired":1,"starved":44,"westStarved":23,"alive":12,"viable":0,"campYears":85},"ties":{"moves":3,"fares":228,"missed":80,"home":27,"metHome":19,"cargo":29,"delivered":9,"west":5,"toHome":1,"knownHome":1,"conditional":73,"conditionalFood":0,"conditionalHome":0,"needsNew":0,"twoWay":1,"lasting":1,"returns":0,"paired":0,"starved":29,"westStarved":22,"alive":14,"viable":0,"campYears":82}}
+  ]
+}
