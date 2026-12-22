@@ -2,6 +2,10 @@
 
 [试玩入口](../game/README.md) · [设计时的架构方案](game/g0/ARCHITECTURE.md) · [旧版原型架构](archive/PROTOTYPE_ARCHITECTURE.md)
 
+## G4 船班
+
+[出发调度](../game/core/crossing/ferry.mjs)在旧探访意愿筛选后运行，按居民身份或出发地记录已完成的行程与后续新消息。[分工统计](../game/core/crossing/routines.mjs)只读历史，不回写职业。[下一餐复核](../game/core/crossing/ferry-meal.mjs)在独立副本中改动第一次留船选择。双岛没有模型请求，玩家操作仍由种子和引光指令复演。[对照和验证](game/g4/ferry/PROGRESS.md)
+
 ## G4 回访
 
 [探访规则](../game/core/crossing/visits.mjs)在迁徙时按稳定身份保留真实收粮和受教经历。临时访客在途中缺席，不会成为对岸的常住人口。船费、在途货物和未送达退粮按两地合计检查。三个新模式分别使用当下消息、迁徙前经历和往来记忆。[两岸往来](game/g4/homecoming/PROGRESS.md)把意愿、实际送达与群体持续性分开统计。
