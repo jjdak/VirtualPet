@@ -252,7 +252,7 @@ export function checkFood(w) {
 export function step(w,shareBias,adjustRoute,assist) {
   if(w.end)return
   w.tick++
-  const live=w.residents.filter(p=>p.alive)
+  const live=w.residents.filter(p=>p.alive&&!p.away)
   if((w.tick-1)%DAY===0){
     const old=w.water
     w.water=calendar(dayOf(w.tick))
@@ -290,7 +290,7 @@ export function step(w,shareBias,adjustRoute,assist) {
   }
   for(const p of picking.sort((a,b)=>order(w,a,b,11))) harvest(w,p)
   if(w.tick%80===0)meal(w,live)
-  w.end=(!w.life&&w.tick===YEAR) || !live.some(p=>p.alive)
+  w.end=(!w.life&&w.tick===YEAR) || !w.residents.some(p=>p.alive)
   checkFood(w)
   if(w.winter){checkWood(w);closeDay(w)}
 }

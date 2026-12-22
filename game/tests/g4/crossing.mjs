@@ -11,7 +11,11 @@ export function check(r){
   const active=residents.filter(p=>p.alive),born=residents.filter(p=>p.parents.length)
   assert.equal(new Set(active.map(p=>p.identity)).size,active.length)
   assert.equal(active.length+residents.filter(p=>p.died).length,16+born.length)
-  assert.equal(r.camps.reduce((n,w)=>n+w.life.netFood,0)+r.trips.length,0)
+  const boat=r.calls?.active
+  const fare=(r.calls?.history.length??0)+Number(Boolean(boat))
+  const cargo=boat?.cargo&&!boat.sent?1:0
+  assert.equal(r.camps.reduce((n,w)=>n+w.life.netFood,0)+r.trips.length+fare+cargo,0)
+  assert.equal(active.filter(p=>p.away).length,Number(Boolean(boat)))
   assert.equal(residents.filter(p=>p.departed).length,r.trips.length)
   assert.equal(residents.filter(p=>p.arrival).length,r.trips.length)
   assert.equal(r.trips.length,new Set(r.trips.map(e=>e.identity)).size)

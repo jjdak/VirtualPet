@@ -3,6 +3,7 @@ import {track} from '../generations/population.mjs'
 import {DAY,YEAR,person,roll,checkFood} from '../residents.mjs'
 import {equip} from '../winter.mjs'
 import {distance} from '../routes.mjs'
+import {visitModes,departureMemory,visit} from './visits.mjs'
 import {assist,ledger,followUp} from './relief.mjs'
 
 export const modes=['base','store','relay','ferry','both']
@@ -10,7 +11,7 @@ export const living=w=>w.residents.filter(p=>p.alive)
 export const ended=r=>r.camps.every(w=>w.end)
 const otherNames=['小汀','青芦','昭月','秋石','木棉','洄舟','江白','栖云']
 export function region(seed,mode='both'){
-  if(!modes.includes(mode))throw Error('未知的双岛规则')
+  if(!modes.includes(mode)&&!visitModes.includes(mode))throw Error('未知的双岛规则')
   const camps=[island(seed),island((seed+1000)>>>0)]
   for(const [i,w] of camps.entries()){
     Object.assign(w.life,{region:true,netFood:0,relief:ledger(mode!=='store')})
@@ -20,7 +21,9 @@ export function region(seed,mode='both'){
       p.lineage=[]
     }
   }
-  return {camps,mode,tick:0,offers:0,refused:0,trips:[],lastContact:-1}
+  const r={camps,mode,tick:0,offers:0,refused:0,trips:[],lastContact:-1}
+  if(visitModes.includes(mode))r.calls={season:-1,active:null,history:[]}
+  return r
 }
 
 // Source row remains in the family book, never in the active population.
@@ -59,7 +62,7 @@ function refresh(w){
 // An abstract ferry connects the camp clearings for the first day of each season.
 // Neither side can inspect future fertility or surviving candidate counts.
 export function contact(r){
-  if(!['both','ferry'].includes(r.mode)||r.trips.length>=3||r.camps.some(w=>w.end))return
+  if((!r.calls&&!['both','ferry'].includes(r.mode))||r.trips.length>=3||r.camps.some(w=>w.end))return
   const t=r.tick,s=Math.floor((t-1)/SEASON)
   if(t%8||(t-1)%SEASON>=DAY||r.lastContact===s||t-(r.trips.at(-1)?.tick??-Infinity)<5*YEAR)return
   for(const [side,src] of r.camps.entries()){
@@ -77,6 +80,7 @@ export function contact(r){
     }
     const before=r.camps.map(w=>w.life.horizon.possible)
     const q=arrive(src,dst,p)
+    if(r.calls)departureMemory(src,p,q)
     refresh(src);refresh(dst)
     const trip={tick:t,side,from:p.id,to:q.id,host:host.id,identity:p.identity,carried:q.bag,
       stocks:r.camps.map(w=>w.basket),before,after:r.camps.map(w=>w.life.horizon.possible)}
@@ -88,7 +92,7 @@ export function contact(r){
 export function progress(r){
   if(ended(r))return
   r.tick++
-  const support=['store','relay','both'].includes(r.mode)
+  const support=r.calls||['store','relay','both'].includes(r.mode)
   for(const w of r.camps){
     if(w.end)continue
     update(w,support?assist:undefined)
@@ -101,4 +105,5 @@ export function progress(r){
     }
   }
   contact(r)
+  if(r.calls)visit(r)
 }
