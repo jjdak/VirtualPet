@@ -73,7 +73,8 @@ export function randomTrack(){
 }
 export function summary({tracks:{wait,light},probes}){
   const changes={}
-  for(const k of ['empty','swap','reverse']){
+  for(const k of ['empty','swap','reverse','blind']){
+    if(!probes[k])continue
     let all=0,action=0,verb=0,comparable=0
     const ids=[]
     for(const [id,raw] of probes.original.entries()){
