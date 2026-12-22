@@ -10,21 +10,80 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cross_day_goals/sr
 from weights import MODEL, SPEC, verify
 
 
+def sampler(mx, tok):
+    # Separate generator for every resident. Only delimiters and syntax are
+    # constrained. Inventory, targets and social outcomes belong to the world.
+    encode = lambda s: tok.encode(s, add_special_tokens=False)
+    bar = encode("|")
+    if len(bar) != 1:
+        raise ValueError("Expected one separator token")
+
+    def choose(options):
+        paths = [encode(x) for x in options]
+        while all(paths):
+            token = yield sorted({p[0] for p in paths})
+            paths = [p[1:] for p in paths if p[0] == token]
+
+    def grammar():
+        yield from choose(["无", "存"] + ["给" + str(i) for i in range(1, 9)])
+        yield from choose(["|"])
+        yield from choose(["休", "建"] + ["木" + str(i) for i in range(1, 4)]
+                          + ["采" + str(i) for i in range(1, 7)])
+        while True:
+            yield [tok.eos_token_id]
+
+    fields = grammar()
+    allowed = None
+    length = 0
+
+    def pick(scores):
+        nonlocal length, allowed
+        if allowed is None:
+            token = mx.argmax(scores[0]).item()
+            piece = tok.decode([token])
+            if (length >= 22 or token in tok.eos_token_ids
+                    or any(c in piece for c in "|｜\n。！")):
+                token = bar[0]
+                allowed = next(fields)
+            length += 1
+        else:
+            token = allowed[mx.argmax(scores[0, mx.array(allowed)]).item()] if len(allowed) > 1 else allowed[0]
+            allowed = fields.send(token)
+        return mx.array([token], dtype=mx.uint32)
+    return pick
+
+
+def bounded(model, tok, prompts, mx):
+    from mlx_lm.generate import BatchGenerator
+    gen = BatchGenerator(model, stop_tokens=[[t] for t in tok.eos_token_ids])
+    try:
+        ids = gen.insert(prompts, max_tokens=[40]*len(prompts),
+                         samplers=[sampler(mx, tok) for _ in prompts])
+        tokens = {uid: [] for uid in ids}
+        while responses := gen.next_generated():
+            for r in responses:
+                if r.finish_reason != "stop":
+                    tokens[r.uid].append(r.token)
+        return ["我打算"+tok.decode(tokens[uid]) for uid in ids]
+    finally:
+        gen.close()
+
+
 def run():
     verify()
     import mlx.core as mx
     from mlx_lm import load
-    from mlx_lm.generate import batch_generate
     model, tok = load(str(MODEL))
     mx.eval(model.parameters())
-    print(json.dumps({"model": SPEC["repo"], "revision": SPEC["revision"]}), flush=True)
+    print(json.dumps({"decoder": "fields", "model": SPEC["repo"], "revision": SPEC["revision"]}), flush=True)
     for line in sys.stdin:
         messages = json.loads(line)
         start = perf_counter()
         prompts = [tok.apply_chat_template(m, tokenize=True, add_generation_prompt=True,
                                            enable_thinking=False) for m in messages]
-        batch = batch_generate(model, tok, prompts, max_tokens=48)
-        print(json.dumps(dict(texts=batch.texts, ms=round((perf_counter()-start)*1000),
+        prefix = tok.encode("我打算", add_special_tokens=False)
+        texts = bounded(model, tok, [ids + prefix for ids in prompts], mx)
+        print(json.dumps(dict(texts=texts, ms=round((perf_counter()-start)*1000),
                               peakMB=round(mx.get_peak_memory()/1e6)), ensure_ascii=False), flush=True)
 
 
