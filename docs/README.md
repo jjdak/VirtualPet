@@ -8,6 +8,7 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| A2 昨夜随记 | [计划](game/a2/PLAN.md) | [复盘与山茶个案](game/a2/PROGRESS.md) · [回放](../experiments/resident_agents/reflection/README.md) · [统计](game/a2/study.json) |
 | A1 八份记忆 | [计划](game/a1/PLAN.md) · [研究](game/a1/RESEARCH.md) | [性情与记忆对照](game/a1/PROGRESS.md) · [回放](../experiments/resident_agents/README.md) · [统计](game/a1/study.json) |
 | G4 岛上五日 | [计划](game/g4/eight-intentions/PLAN.md) | [八人共享模型与结果](game/g4/eight-intentions/PROGRESS.md) · [试玩和复演](../experiments/eight_intentions/README.md) · [统计](game/g4/eight-intentions/study.json) |
 | G4 一班船，谁来选 | [计划](game/g4/model-actions/PLAN.md) | [本机 4B 直接选择](game/g4/model-actions/PROGRESS.md) · [重建回放](../experiments/dock_choices/README.md) |

@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-23",
   "latestOwnerFeedback": {
     "date": "2026-12-23",
-    "quote": "好的按照这个方向，搜索相关资料，开始建设。",
-    "interpretation": "Build individual agents sharing a model with distinct temperaments, private memories and forgetting. Preserve player intervention and the parallel control."
+    "quote": "持续推进。",
+    "interpretation": "Continue from A1 into personal reflection and compare decisions with the same intervention and waiting baselines."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "A1-resident-memory",
+    "id": "A2-resident-reflection",
     "status": "pending_review",
-    "nextAction": "Review A1. Separate recalled facts from previous intentions before testing reflection on mismatched plans and actions.",
+    "nextAction": "Review A2. Compare intention translation with choosing an executable action directly before adding longer plans.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1551,6 +1551,17 @@
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "localChecks": "128 Node, 2 Python, exact replay, offline Chromium checks and personal exports. Local Qwen3 4B inference.",
     "limits": "One island, ten meals. Swapping personal history includes the last plan. Decay changed one action without changing the focal outcome. No personality development or live browser inference.",
+    "ownerAccepted": false
+  },
+  "gameA2": {
+    "plan": "docs/game/a2/PLAN.md",
+    "progress": "docs/game/a2/PROGRESS.md",
+    "entry": "experiments/resident_agents/reflection/README.md",
+    "implementation": "615534eb6a43d1beb0090ba6d389478f09a30088",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "133 Node, 2 Python, exact replay, Chromium 151, all 16 combinations in the follow-up. Local Qwen3 4B.",
+    "limits": "One island. Reflection did not reduce repeated empty trips. Shancha was selected after observing her response. Offline replay, no default game changes.",
     "ownerAccepted": false
   }
 }

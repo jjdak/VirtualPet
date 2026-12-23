@@ -2,6 +2,10 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 昨夜随记 · 一次提醒怎样影响另一个人
+
+只提醒小岚，山茶两天后也换了果地。试着切换她的上次打算、亲历、随记和公粮数，看看什么改变了她的选择。[重建交互回放](experiments/resident_agents/reflection/README.md) · [实测与反例](docs/game/a2/PROGRESS.md)
+
 ## 八份记忆 · 居民的性情与经历
 
 同一餐，阿栗带回一份朱樱。若他记得冬青经历过的事，带着她上次的打算，他还会出门吗？[打开离线回放说明](experiments/resident_agents/README.md) · [查看同场对照](docs/game/a1/PROGRESS.md)
