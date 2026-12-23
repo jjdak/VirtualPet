@@ -92,7 +92,7 @@ export function play(w,replies){
   return playRound(w,replies)
 }
 // Routes must reflect the upcoming dawn even when the ford closes overnight.
-export function playRound(w,replies,fruitOffset=0){
+export function playRound(w,replies,fruitOffset=0,deferMeal){
   if(w.end||w.tick%SPAN||replies.length!==8||![0,SPAN].includes(fruitOffset))throw Error('非法轮次')
   const pathsNow=paths(w,calendar(dayOf(w.tick+1)))
   const events=w.residents.map(p=>{
@@ -113,7 +113,7 @@ export function playRound(w,replies,fruitOffset=0){
       if(e.path!==null)travel(w,p,e,pathsNow[e.path],n)
     }
     return busy
-  },fruitOffset)
+  },fruitOffset,deferMeal)
   for(const p of live){
     if(p.pos!==w.map.camp||p.job.wood)throw Error('行程未闭合')
     const e=events[p.id]

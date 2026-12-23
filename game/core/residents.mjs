@@ -218,12 +218,13 @@ function harvest(w,p) {
   r.seen=w.tick;r.stock=w.stock[p.site];r.source=p.id
   home(w,p)
 }
-function meal(w,live) {
+function meal(w,live,deferMeal) {
   for(const p of live.sort((a,b)=>order(w,a,b,10))){
     const infant=p.age<5
     if(p.age<12 && w.tick%DAY!==0 && !(infant&&w.life.doubleMeals))continue
-    if(p.bag) p.bag--
-    else if(distance(p.pos,w.map.camp)<=1 && w.basket){
+    // A voluntary fast leaves personal food untouched and cannot draw public food.
+    if(p.bag && !deferMeal?.(p)) p.bag--
+    else if(!p.bag && distance(p.pos,w.map.camp)<=1 && w.basket){
       w.basket--
       if(w.winter){p.job.draws++;w.winter.draws++}
     }
@@ -249,7 +250,7 @@ export function checkFood(w) {
 }
 
 // Optional experiment offsets apply only to this tick’s donation, never to storage or work.
-export function step(w,shareBias,adjustRoute,assist,fruitOffset=0) {
+export function step(w,shareBias,adjustRoute,assist,fruitOffset=0,deferMeal) {
   if(w.end)return
   w.tick++
   const live=w.residents.filter(p=>p.alive&&!p.away)
@@ -290,7 +291,7 @@ export function step(w,shareBias,adjustRoute,assist,fruitOffset=0) {
     else {walk(w,p);arrival(w,p)}
   }
   for(const p of picking.sort((a,b)=>order(w,a,b,11))) harvest(w,p)
-  if(w.tick%80===0)meal(w,live)
+  if(w.tick%80===0)meal(w,live,deferMeal)
   w.end=(!w.life&&w.tick===YEAR) || !w.residents.some(p=>p.alive)
   checkFood(w)
   if(w.winter){checkWood(w);closeDay(w)}

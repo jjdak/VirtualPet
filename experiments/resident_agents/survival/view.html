@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一份粮，十个冬天 · 微光纪元</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f1e9;color:#1a413b;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px;margin:auto}
+header,section{border-radius:20px;overflow:hidden}
+header{background:#163f3b;color:#fff4d7;position:relative;padding:30px}
+header svg{position:absolute;right:0;bottom:0;width:47%;max-height:100%}
+header div{position:relative;width:60%}
+h1,h2,p{margin:0}
+h1{font:600 clamp(26px,4vw,42px)/1.6 Georgia,"Songti SC",serif;letter-spacing:.05em}
+h2{font-size:19px}
+small,footer{font-size:13px;color:#566d67}
+header small{letter-spacing:.16em;color:#edc58b}
+section{margin-top:16px;background:#fffef8;padding:24px;border:1px solid #e0e4d9}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.split{justify-content:space-between}
+button,select{color:inherit;font:inherit;font-weight:550;background:#fffef8;border:1px solid #bfccc3;padding:8px 14px;border-radius:10px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e7eee6}
+button[aria-pressed=true]{background:#236152;color:white;border-color:#236152}
+:focus-visible{outline:3px solid #db8c43;outline-offset:2px}
+#example{font-size:14px;color:#8c511f;border:0;background:#fbedd8}
+#controls{margin:14px 0}
+#story{padding:15px 18px;border-radius:12px;background:#eef3eb;min-height:84px}
+#story b{font-size:17px}
+#story p{margin-top:4px}
+#story small{display:block}
+#years{display:grid;grid-template-columns:repeat(10,1fr);margin:16px 0 10px;gap:5px}
+#years button{padding:6px 0;font-size:13px}
+#years i{display:inline-block;width:22%;border-radius:3px 3px 0 0;background:#85b5a8}
+#years i+i{margin-left:3px;background:#ecb26b}
+#years span{height:54px;display:flex;align-items:end;justify-content:center}
+#years strong{display:block}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#85b5a8;margin:0 5px}
+.gold{background:#ecb26b}
+table{width:100%;border-collapse:collapse;text-align:right;margin:12px auto;line-height:1.35}
+td,th{padding:9px 5px;border-bottom:1px solid #e5e6dd}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:#546960;font-weight:500}
+tr.active{background:#fbefdc}
+#stats{font-size:14px}
+#result{margin:10px 0;font-weight:600}
+#reading{margin:12px 0 0}
+footer{padding:16px 4px}
+@media(max-width:740px){
+main{padding:10px}header,section{padding:15px}
+header div{width:100%}header svg{width:52%;opacity:.32}
+#years{grid-template-columns:repeat(5,1fr)}
+#years span{height:42px}
+body,button,select{font-size:14px}
+td,th{font-size:12px;padding:8px 2px}
+#story{padding:12px}
+button,select{padding:7px 9px}
+.row{gap:7px}
+#stats th:first-child,#stats td:first-child{width:26%}
+}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 450 180" aria-hidden="true">
+<defs>
+ <path id="tree" d="M0 0h4v-15h15L9-32h7L6-51h5L2-72l-11 21h6l-12 19h9l-13 17H0Z"/>
+ <path id="roof" d="M194 96l46-42 78 6 41 43-83-4-36-35-37 35Z"/>
+</defs>
+<circle cx="312" cy="62" r="39" fill="#f6cb87"/>
+<path fill="#62867a" d="M14 151L172 40l49 25 19-7 59 30 93-63 58 33v122H14Z"/>
+<path fill="#dfdfc9" d="M118 78l54-38 49 25-31-5-12 8-13-8-18 12-3-7Zm217-14 57-39 58 33-30-9-16 6-17-14-22 17-4-6Z"/>
+<path fill="#37645b" d="M30 161Q198 64 280 100T450 76v104H30"/>
+<g fill="#214942"><use href="#tree" transform="translate(138 147) scale(1.25)"/><use href="#tree" x="170" y="140"/><use href="#tree" transform="translate(390 152) scale(1.48)"/><use href="#tree" x="423" y="148"/></g>
+<path d="M0 180Q105 120 211 127T450 114V180Z" fill="#cedbcc"/>
+<path fill="#ac6941" d="M207 136V93l33-33 37 37 71 1v38Z"/>
+<path fill="#744837" d="M278 95h70v41h-70zM221 105h21v31h-21z"/>
+<path fill="#ffd18a" d="M250 104h13v15h-13zM308 107h16v13h-16z"/>
+<use href="#roof" fill="#412f2a"/><use href="#roof" y="-5" fill="#fff1d3"/>
+<path fill="#f9f2dc" d="M75 180Q219 121 343 139T450 137v43"/>
+<path fill="#90b1a6" d="M202 180q98-35 29-44 97 5 29 44"/>
+</svg>
+<div><small>微光纪元　 /　岛屿手记　 A2.3</small>
+<h1>一份粮，十个冬天</h1>
+<p>八个人，同一场初雪。只提醒小岚一次，后来谁能吃上饭？</p></div>
+</header>
+<section>
+<div class="row split"><h2>01　从同一餐出发</h2><button id="example">看一个事后找到的分叉 ↗</button></div>
+<div id="controls" class="row">
+<select id="island" aria-label="岛屿"></select>
+<select id="moment" aria-label="首年存粮机会"></select>
+<button id="wait">一直等</button>
+<button id="store">提醒存一份</button>
+<button id="route">第 5 餐指向朱樱</button>
+</div>
+<div id="story" aria-live="polite"></div>
+</section>
+<section>
+<div class="row split"><h2>02　谁走过了冬天</h2><small>年末人数 · 满格 8 人　<i class="dot"></i>等待 <i class="dot gold"></i>所选世界</small></div>
+<div id="years" aria-label="选择年份"></div>
+<p id="result" aria-live="polite"></p>
+<div id="living"></div>
+<table id="ledger"></table>
+<small>点年份查看收支。公仓可在冬季继续收粮。私人余粮只计入冬时还活着的人。吃上饭人次为全年合计。</small>
+</section>
+<section>
+<div class="row split"><h2>03　满仓意味着学会储粮了吗？</h2>
+<select id="capacity" aria-label="切换群体实验"><option value="standard">主试验 · 24 份公仓</option><option value="large">追加检查 · 72 份公仓</option></select></div>
+<p id="reading"></p>
+<table id="stats"></table>
+<small>16 座岛，无人干预。存粮率按有余粮且仓未满的出发机会合并计算。库存取十次入冬均值，吃上饭人次按十年累计，人数看第十年末，均为每岛平均。冻结组只在首年后停止学习存粮。自主进食另开放省餐，风险单列。横线表示没有存粮机会。</small>
+</section>
+<footer>本页为离线模拟回放。前两栏使用 24 份公仓和跨餐学习。可选首年小岚有机会存粮的时刻，切换时从等待线重新分叉。固定的首餐存粮提醒让 16 座岛中的 4 位小岚当场改选，只有 1 座岛的最终人数改变。其余时机仅供探索。</footer>
+</main>
+<script>
+const {islands,names,places,standard,large}=/*DATA*/
+const $=id=>document.getElementById(id)
+const pct=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—'
+const stamp=t=>`第${t+1}餐 · ${'春夏秋冬'[Math.floor(t%48/12)]}第${Math.floor(t%12/2)+1}天${t%2?'午后':'清晨'}`
+const signed=n=>n>0?'+'+n:String(n)
+const fmt=(a,b)=>a===b?a:a+' → '+b
+const row=(values,active=false,tag='td')=>`<tr class="${active?'active':''}">`+values.map(x=>`<${tag}>${x}</${tag}>`).join('')+'</tr>'
+const head=values=>row(values,false,'th')
+let island,year=0,mode='wait'
+$('island').innerHTML=islands.map(i=>`<option value="${i.seed}">${i.seed} 岛</option>`).join('')
+function openIsland(){
+  island=islands[$('island').selectedIndex]
+  $('moment').innerHTML=island.options.filter(o=>o.kind==='store').map(o=>`<option value="${o.t}">${stamp(o.t)}</option>`).join('')
+  choose('wait')
+}
+function choose(kind){
+  mode=kind
+  year=0
+  draw()
+}
+function draw(){
+  for(const key of ['wait','store','route'])$(key).setAttribute('aria-pressed',mode===key)
+  const waiting=mode==='wait',route=mode==='route'
+  $('moment').hidden=route
+  const o=island.options.find(x=>route?x.kind==='route':x.kind==='store'&&x.t===+$('moment').value)
+  const a=o.before,b=waiting?a:o.after
+  const story=waiting?'小岚自己决定':o.impact.changed?'小岚当场改了主意':'小岚这次仍按原来的选择行动'
+  const action=x=>x.p==null?'没有存粮机会':x.paid?'存入一份':x.requested?'想存，但仓满了':'留在身上'
+  const decision=route?'给朱樱一点提示':`存粮意愿 ${fmt(pct(a.p),pct(b.p))}`
+  const peer=o.peer
+  const follow=waiting?'选择提醒方式，比较另一条线。':peer?`第${1+Math.floor(peer.time/48)}年，第${1+peer.time%48}餐，${names[peer.id]}最先做出不同选择。`:'其余人在两边都活着时，选路和存粮决定始终相同。'
+  $('story').innerHTML=`<b>${stamp(o.t)}　${story}</b>
+    <p>${decision}　·　${fmt(action(a),action(b))}　·　去${fmt(places[a.site],places[b.site])}　·　餐后随身 ${fmt(a.bag,b.bag)} 份</p>
+    <small>${waiting?'':'箭头从等待指向提醒。'}${follow}</small>`
+  const base=island.wait,other=waiting?base:o.years
+  $('years').innerHTML=base.map((v,i)=>{
+    const a=v[4],b=other[i][4]
+    return `<button aria-pressed="${year===i}" aria-label="第${i+1}年 等待${a}人 所选${b}人"><strong>${fmt(a,b)}</strong><span><i style="height:${a*12.5}%"></i><i style="height:${b*12.5}%"></i></span>${i+1} 年</button>`
+  }).join('')
+  Array.from($('years').children).forEach((button,i)=>button.onclick=()=>{year=i;draw();$('years').children[i].focus({preventScroll:true})})
+  $('result').textContent=waiting?'目前两边都在等待。':`相对等待，十年吃上饭人次 ${signed(o.impact.fed)}，最后存活人数 ${signed(o.impact.alive)}。`
+  const aYear=base[year],bYear=other[year]
+  const list=ids=>ids.map(i=>names[i]).join('、')||'无人'
+  const same=list(aYear[8])===list(bYear[8])
+  $('living').textContent=same?'两边年末都在岛上 · '+list(aYear[8]):
+    '等待 · '+list(aYear[8])+'　 /　提醒 · '+list(bYear[8])
+  $('ledger').innerHTML=head([`第 ${year+1} 年`,'一直等',waiting?'一直等':route?'指向朱樱':'提醒存粮','变化'])+
+    ['入冬公仓','入冬私人余粮','冬季取用公粮','冬季漏餐人次','年末人数','吃上饭人次','全年存入','冬季离世'].map((k,i)=>
+      row([k,aYear[i],bYear[i],signed(bYear[i]-aYear[i])],aYear[i]!==bYear[i])).join('')
+}
+function summarize(){
+  const sample=$('capacity').value==='large'?large:standard
+  const d=sample.delayed
+  const labels={always:'有粮就存',random:'随机存留',immediate:'只看当餐',delayed:'跨餐学习',frozen:'首冬后冻结',ration:'另试自主进食'}
+  $('reading').textContent=`十年里，跨餐组每岛平均遇到 ${d.totals.fallOpportunities.toFixed(1)} 次秋季存粮机会。给同一批 ${d.survivors} 位幸存者相同余粮，末年秋季的存粮意愿比春夏${d.last.autumnGap>0?'高':'低'} ${Math.abs(d.last.autumnGap*100).toFixed(2)} 个百分点。`
+  $('stats').innerHTML=head(['选择','春夏<br>存粮率','秋季<br>存粮率','入冬<br>库存','吃上饭<br>人次','年末<br>人数'])+
+    Object.keys(labels).filter(k=>sample[k]).map(k=>{
+      const m=sample[k].totals
+      return row([labels[k],pct(m.priorRequests/m.priorOpportunities),pct(m.fallRequests/m.fallOpportunities),
+        m.meanStock.toFixed(2),m.fed.toFixed(1),m.alive.toFixed(2)],k==='delayed')
+    }).join('')
+}
+$('island').onchange=openIsland
+$('moment').onchange=()=>choose('wait')
+for(const k of ['wait','store','route'])$(k).onclick=()=>choose(k)
+$('example').onclick=()=>{
+  $('island').selectedIndex=0
+  openIsland()
+  $('moment').value=22
+  choose('store')
+}
+$('capacity').onchange=summarize
+openIsland()
+summarize()
+</script>
+</html>
