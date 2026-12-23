@@ -27,7 +27,7 @@ function thinking(view,reverse){
     '根据处境和亲身经历，自己决定之后想实现什么和这次具体怎么办。用第一人称一句中文，25字以内，不写代码或标签。'},
     {role:'user',content:info}]
 }
-function acting(view,intention,reverse){
+export function acting(view,intention,reverse){
   const [system,user]=prompt({...view,history:[],light:null},reverse)
   return [{role:'system',content:'把本人的打算落实为两条指令。只输出分粮指令|出行指令。'+
     system.content.slice(system.content.indexOf('先分粮'))},
@@ -79,7 +79,7 @@ export async function run(ask,hint=control,version='fields',feedbackProbe=false)
   }
   return {tracks,probes,hint}
 }
-const key=m=>createHash('sha256').update(JSON.stringify(m)).digest('base64url')
+export const key=m=>createHash('sha256').update(JSON.stringify(m)).digest('base64url')
 export async function replay(data){
   const seen=new Set()
   const result=await run(async messages=>messages.map(m=>{
@@ -93,7 +93,7 @@ export async function replay(data){
   return result
 }
 
-async function live(file,hint,version,mode){
+export async function localModel(version,mode,task){
   const worker=spawn(fileURLToPath(new URL('../../PrivateAssets/Tools/agent-lab-venv/bin/python',import.meta.url)),
     ['-B',fileURLToPath(new URL('model.py',import.meta.url)),...(version==='intent'?['--intent']:[])],{stdio:['pipe','pipe','inherit']})
   const lines=createInterface({input:worker.stdout})[Symbol.asyncIterator]()
@@ -108,7 +108,7 @@ async function live(file,hint,version,mode){
     const feedbackProbe=mode==='probe'
     const cache=feedbackProbe||mode==='branch'?JSON.parse(readFileSync(new URL('intent.json',import.meta.url))):null
     if(cache&&(cache.decoder!==meta.decoder||cache.revision!==meta.revision))throw Error('模型版本不一致')
-    const result=await run(async (messages,stage)=>{
+    const ask=async (messages,stage)=>{
       if(cache)for(const m of messages){
         const id=key(m)
         if(Object.hasOwn(cache.answers,id))answers[id]=cache.answers[id]
@@ -123,12 +123,19 @@ async function live(file,hint,version,mode){
         console.error(JSON.stringify({count:chunk.length,ms,peakMB,first:texts[0]}))
       }
       return messages.map(m=>answers[key(m)])
-    },hint,version,feedbackProbe)
+    }
+    return await task({ask,meta,answers,feedbackProbe})
+  }finally{worker.stdin.end()}
+}
+
+async function live(file,hint,version,mode){
+  return localModel(version,mode,async ({ask,meta,answers,feedbackProbe})=>{
+    const result=await run(ask,hint,version,feedbackProbe)
     const data={...meta,hint,answers,feedbackProbe}
     if(JSON.stringify(result)!==JSON.stringify(await replay(data)))throw Error('复演差异')
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
     return result
-  }finally{worker.stdin.end()}
+  })
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [mode,file,person='1',site='6']=process.argv.slice(2)
