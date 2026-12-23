@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-23",
   "latestOwnerFeedback": {
     "date": "2026-12-23",
-    "quote": "是的如果能做到可以持续学习的决策模型是很好的，比复杂的agent设计要好。先按照计划探索。后面可能会根据分级安排更多的人。",
-    "interpretation": "Prioritize personal decision models that update after real outcomes. Evaluate future tiered scheduling separately from the eight-person world."
+    "quote": "可以，按照你的思路继续推进 A2.3，让居民从长期生存的后果中学习，看看能不能自然形成储粮和越冬的习惯。不要预设行为，保留玩家干预和平行世界对照。先做好计划再推进，记录进展，保持目录整洁。",
+    "interpretation": "Test delayed personal survival feedback without scripted storage habits. Preserve one-time nudges, paired worlds and personal learning."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "A2.2-online-decisions",
+    "id": "A2.3-delayed-survival",
     "status": "pending_review",
-    "nextAction": "Review year two. Test personal retention versus deposits and delayed survival feedback before longer runs or scaling the population.",
+    "nextAction": "Review paired winter replay. Diagnose which single deposits actually affect personal and peer outcomes before choosing another learning rule.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1584,6 +1584,17 @@
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "localChecks": "147 Node, 4 Python, exact multi-island rerun and archive continuation, four previous reports rebuilt, new offline Chromium 151 replay.",
     "limits": "Eight residents learning foraging sites only. Better forecasts, little survival gain over freezing. The 4B comparison replays stored answers. The scaling benchmark excludes world and graphics.",
+    "ownerAccepted": false
+  },
+  "gameA23": {
+    "plan": "docs/game/a23/PLAN.md",
+    "progress": "docs/game/a23/PROGRESS.md",
+    "entry": "experiments/resident_agents/survival/README.md",
+    "implementation": "681bc21108b65dd2a2b968da02242e49d961d831",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "153 Node, 4 Python, paired 16-island runs, five prior reports byte-identical, 311 cue branches precomputed, Chromium 151 offline controls checked at five viewport widths.",
+    "limits": "Eight residents, no births, ten years, 24-meal credit window. No consistent autumn preference or survival advantage over freezing. The larger store is a post hoc check. No LLM or default game policy change.",
     "ownerAccepted": false
   }
 }

@@ -8,6 +8,7 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| A2.3 一份粮，十个冬天 | [计划](game/a23/PLAN.md) | [经历与越冬](game/a23/PROGRESS.md) · [回放](../experiments/resident_agents/survival/README.md) · [逐岛统计](game/a23/study.json) |
 | A2.2 第二年的第一餐 | [计划](game/a22/PLAN.md) | [持续学习与冻结](game/a22/PROGRESS.md) · [回放](../experiments/resident_agents/online/README.md) · [多岛结果](game/a22/study.json) · [性能](game/a22/benchmark.json) |
 | A2.1 出发之前 | [计划](game/a2/calibration/PLAN.md) | [可行性与预测](game/a2/calibration/PROGRESS.md) · [回放](../experiments/resident_agents/calibration/README.md) · [统计](game/a2/calibration/study.json) |
 | A2 昨夜随记 | [计划](game/a2/PLAN.md) | [复盘与山茶个案](game/a2/PROGRESS.md) · [回放](../experiments/resident_agents/reflection/README.md) · [统计](game/a2/study.json) |

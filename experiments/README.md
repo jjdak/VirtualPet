@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [resident_agents/survival/](resident_agents/survival/README.md) | A2.3 一份粮，十个冬天 | 个人存粮、跨餐反馈、冻结对照和一次提醒。[结果](../docs/game/a23/PROGRESS.md) |
 | [resident_agents/online/](resident_agents/online/README.md) | A2.2 第二年的第一餐 | 个人网络、情境老虎机与随机选路，存档续学、冻结和分级计时。[结果](../docs/game/a22/PROGRESS.md) |
 | [resident_agents/calibration/](resident_agents/calibration/README.md) | A2.1 出发之前 | 可执行组合、个人预测和同一现场的复问。[结果](../docs/game/a2/calibration/PROGRESS.md) |
 | [resident_agents/reflection/](resident_agents/reflection/README.md) | A2 昨夜随记 | 分开上次打算与亲历，检验复盘及间接影响。[结果](../docs/game/a2/PROGRESS.md) |

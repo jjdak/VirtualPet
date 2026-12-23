@@ -2,6 +2,10 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 一份粮，十个冬天
+
+小岚收到一次存粮提醒，最后活下来的可能是另一个人。选一座岛、一个时刻，对照两条线每年的名单与粮食收支。[重建离线回放](experiments/resident_agents/survival/README.md) · [16 岛十年观察](docs/game/a23/PROGRESS.md)
+
 ## 第二年的第一餐 · 每人一张小网络
 
 八人靠自己的收获更新参数。把同一份年末存档分成两边，一边继续学习，一边停在年末的判断。试试把清晨的食物推迟到午后。[重建离线回放](experiments/resident_agents/online/README.md) · [16 座岛的结果](docs/game/a22/PROGRESS.md)
