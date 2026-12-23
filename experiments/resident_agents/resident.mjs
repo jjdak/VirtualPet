@@ -16,7 +16,7 @@ export function record(agent,round,event){
 }
 export function restore(json,id){
   const a=JSON.parse(json)
-  if(a?.version!==1||a.id!==id||!Array.isArray(a.traits)||a.traits.length!==axes.length||
+  if(!Number.isInteger(id)||id<0||id>=8||a?.version!==1||a.id!==id||!Array.isArray(a.traits)||a.traits.length!==axes.length||
     !a.traits.every(n=>Number.isInteger(n)&&n>=0&&n<=100)||!Array.isArray(a.episodes)||
     !a.episodes.every((e,i)=>e?.round===i+1&&['intent','transfer','act','feedback'].every(k=>typeof e[k]==='string')&&
       Array.isArray(e.gifts)&&e.gifts.every(n=>Number.isInteger(n)&&n>=1&&n<=8)&&

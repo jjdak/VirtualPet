@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八份记忆 · 微光纪元</title>
+<style>
+:root{--pine:#174840;--deep:#163832;--ink:#233e37;--dim:#5e746b;--paper:#fffdf6;--gold:#f7d795;--line:#d9ddcf;--celadon:#e7f0e5}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e8;color:var(--ink);font:15px/1.62 system-ui,"PingFang SC",sans-serif}
+main{width:min(1160px,95%);margin:28px auto 55px}
+h1,h2,h3,p{margin:0}
+h1,h2,.wish{font-family:"Songti SC",serif}
+h1{font-size:36px;line-height:1.35;letter-spacing:3px}
+h2{font-size:22px}h3{font-size:16px}
+button,select{cursor:pointer;background:var(--paper);color:var(--pine);font:inherit;border:1px solid #cdd6c7;padding:8px 13px;border-radius:9px}
+button[aria-pressed=true],button:hover{background:var(--pine);color:#fff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e9ab4e}
+button:disabled{opacity:.45;cursor:default}
+small,footer{font-size:13px;color:var(--dim)}
+.row,.controls,nav,header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row,header{justify-content:space-between}
+.eyebrow{letter-spacing:2px;font-weight:550}
+#roster{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:18px 0 12px}
+#roster button{padding:10px 3px;border-radius:12px}
+#roster i{display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#roster small{display:block;color:inherit;opacity:.84;font-size:12px}
+.strip{background:var(--pine);color:#fbfaf1;padding:16px 20px 20px;border-radius:17px}
+.strip small{color:#c2d9c8}.strip button:hover{outline:1px solid #b6d0b9}
+#light{background:var(--gold);border-color:transparent;color:#563918;font-weight:650}
+#days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+#days button{color:#e6efe8;background:#2d5b50;border-color:transparent;font-size:13px;padding:7px 0}
+#days button[aria-pressed=true]{color:var(--pine);background:#fff8df;font-weight:650}
+#days button:nth-child(5){border-color:#e9bd73}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:14px;margin:14px 0}
+.panel{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:20px}
+#traits{display:grid;gap:8px;margin:14px 0}
+.trait{display:grid;align-items:center;grid-template-columns:70px 1fr 49px;gap:8px;font-size:14px}
+.trait div{height:9px;border-radius:5px;background:#e4e9da;overflow:hidden}
+.trait i{display:block;background:#4a8b75;height:100%;border-radius:5px}
+.trait b{text-align:right;font-weight:500}
+.fact{padding:10px 12px;border-radius:9px;margin:7px 0;font-size:14px;background:#edf3e7}
+.fact strong{font-size:13px;font-weight:600;color:#276653}
+.faded{background:#f1ece3;color:#736557}.faded strong{color:#78532d}
+.shelved{background:#f1f2ed;color:var(--dim)}
+#focus{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}
+.card{padding:14px 16px;border-radius:12px;margin-top:11px;background:var(--celadon)}
+.card.glow{background:#fcf0cf}
+.wish{font-weight:600;font-size:19px;margin:6px 0}
+#impact{margin-top:12px;font-size:14px}
+#ledger{margin-top:12px}
+#records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(213px,100%),1fr));gap:7px}
+details{margin-top:10px}summary{cursor:pointer;color:#2c5c50;font-size:14px}
+#export{padding:5px 9px;font-size:13px}
+#probeList{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+#probeList article{padding:12px;border-radius:10px;background:#eff0e8;overflow-wrap:anywhere}
+#probeList article.change{background:#faedce}
+#probeList strong{display:block;font-weight:650;margin:6px 0}
+#probeList small{display:block}
+#probeList .actual{background:#deebe1}
+#past{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#trips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:9px 0}
+#trips button{padding:6px 0;font-size:13px}
+#trips span{display:block;font-size:12px}
+#trips .lost{opacity:.76;background:#ece6dd}
+#trips .remember{background:#d7e8d7}
+#trips button:hover{color:white;background:var(--pine);opacity:1}
+#trips button:disabled{background:transparent}
+footer{padding:14px 5px}
+#back{font-size:14px}
+@media(max-width:880px){
+ .grid{grid-template-columns:1fr}#roster{grid-template-columns:repeat(4,1fr)}#days{grid-template-columns:repeat(5,1fr)}
+ #probeList{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}.strip{padding:14px}
+}
+@media(max-width:450px){
+ body{font-size:14px}main{margin:16px auto}h1{font-size:29px}h2{font-size:19px}
+ button,select{font-size:14px;padding:7px 9px}#roster i{display:none}#days button{font-size:12px}
+ #roster{gap:5px}.card{padding:11px}.wish{font-size:17px}
+}
+</style>
+<main>
+<header><div><small class="eyebrow">微光纪元　/　701 号岛　·　A1</small><h1>八份记忆</h1></div>
+<div class="controls"><small>共享 Qwen3 4B　·　实测回放</small><button id="back">回到引光前</button></div></header>
+<nav id="roster" aria-label="选择居民"></nav>
+<section class="strip">
+<div class="row"><div><h2 id="when"></h2><small id="guide"></small></div>
+<div class="controls"><button id="wait">一直等待</button><button id="light"></button><button id="prev">上一餐</button><button id="next">下一餐 →</button></div></div>
+<nav id="days" aria-label="选择餐次"></nav>
+</section>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2 id="title"></h2><button id="export">导出个人档案</button></div>
+<div id="traits"></div>
+<small>出生时独立抽取。模型看到低、中、高三档。数值不直接修改行动或采集能力。</small>
+<div id="focus"></div><div id="impact"></div>
+</section>
+<section class="panel">
+<div class="row"><h2>出发前想起了什么</h2><small id="count"></small></div>
+<div id="ledger"></div>
+<details id="more"><summary id="hiddenCount"></summary><div id="records"></div></details>
+<small>时间越久，记忆越淡。漏餐、扑空和互助会延长保留时间。回看档案不会让居民重新想起往事。</small>
+<div id="past"><h3 id="caption"></h3><div id="trips"></div><small>选择一餐回看。绿色为当前想起的经历，灰褐色为已淡忘的经历。收获以实际结算为准。</small></div>
+</section>
+</div>
+<section class="panel" id="compare">
+<div class="row"><h2 id="probeTitle"></h2><small>第 5 餐 · 等待世界 · 只替换一人的指令</small></div>
+<p>同一人的身体与物资保持原样。每次只换一项信息，另外七人的行动保持不变。</p>
+<div id="probeList"></div><small id="explain"></small>
+</section>
+<footer>这是五天十餐的离线回放。文字是模型写下的打算，行动和收支以世界结算为准。导出只包含当前世界中该居民截至这餐的档案。人物名字只用于展示，模拟没有预设职业。</footer>
+</main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+const colors=['#ed8667','#87aec7','#8cbb6b','#dcbd53','#99b1ae','#ce8f8a','#8bbccc','#b09fd4']
+const {names,places,axes,agents,tracks,individual,probes,hint,stats}=data
+const when=t=>'第'+(1+Math.floor(t/2))+'日'+(t%2?'午后':'清晨')
+const who=names[hint.id]
+let t=3,id=hint.id,light=false
+const node=(tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+function button(text,click,on){
+ const b=node('button',text);b.onclick=click;b.setAttribute('aria-pressed',on);return b
+}
+const trip=e=>!e?'离世':!e.act?'未执行':e.act[0]==='采'?'采'+places[+e.act[1]-1]:e.act[0]==='木'?'运木'+e.act[1]:e.act==='建'?'扩仓':'留营'
+const action=e=>!e?.act?trip(e):(e.transfer==='存'?'存粮':e.transfer==='无'?'不分粮':'给'+names[+e.transfer[1]-1])+' · '+trip(e)
+const outcome=e=>e?e.feedback.replace(/(收到|已给)([1-8])号/g,(_,a,i)=>a+names[+i-1]):'已离世'
+const diff=(a,b)=>a?.act!==b?.act||a?.transfer!==b?.transfer
+const key=()=>light&&t>=4?'light':'wait'
+function card(title,e,glow=false){
+ const div=node('div','','card'+(glow?' glow':''))
+ div.append(node('small',title),node('p',e?.intent||'没有新打算','wish'),node('b',action(e)),node('p',outcome(e)))
+ return div
+}
+function drawProbes(){
+ $('compare').hidden=t<4
+ $('probeTitle').textContent='换一个条件，'+names[id]+'会改选吗？'
+ const base=tracks.wait[4].events[id],other=names[(id+1)%8]
+ $('probeList').replaceChildren(...Object.entries({base:'实际选择',traits:'换成'+other+'的性情',memory:'换成'+other+'的回忆与上次打算',retain:'关闭记忆衰减',reverse:'倒排性情说明'}).map(([k,title])=>{
+  const e=k==='base'?base:individual[k][id]
+  const article=node('article','',k==='base'?'actual':diff(e,base)?'change':'')
+  const changed=k!=='base'&&probes[k].affected[id]
+  article.append(node('b',title),node('strong',action(e)),node('small',outcome(e)))
+  if(k!=='base'){
+   const details=node('details','')
+   details.append(node('summary',!changed?'输入相同':diff(e,base)?'改选了':'指令相同'),node('p',probes[k].events[id]?.intent||'—'))
+   article.append(details)
+  }
+  return article
+ }))
+ const s=stats.probes
+ $('explain').textContent='八人合计，换性情有 '+s.traits.command.length+' 人改指令，换回忆 '+s.memory.command.length+' 人，倒排说明 '+s.reverse.command.length+' 人。关闭衰减后 '+s.retain.input.length+' 人看到不同内容。黄色标记指令发生变化的复问。'
+}
+function draw(){
+ const arm=key(),row=tracks[arm][t],person=agents[arm][id],mind=row.minds[id],e=row.events[id]
+ $('roster').replaceChildren(...names.map((n,i)=>{
+  const b=button('',()=>{id=i;draw()},i===id),dot=node('i','')
+  dot.style.background=colors[i];b.append(dot,node('b',n),node('small',trip(row.events[i])));return b
+ }))
+ $('days').replaceChildren(...tracks.wait.map((_,i)=>button(when(i).slice(1),()=>{t=i;draw()},i===t)))
+ $('title').textContent=names[id]+'的性情'
+ $('when').textContent=when(t)+'　·　'+(t<4?'共同经历':light?'引光之后':'一直等待')
+ $('guide').textContent=t<4?'第五餐前可提醒一位居民，也可以等着看。':'第 '+(t+1)+' 餐　/　共 10 餐。切换世界可比较同一餐。'
+ $('prev').disabled=t===0;$('next').disabled=t===9
+ $('light').textContent='✦ 提醒'+who+'去'+places[hint.site];$('light').hidden=light&&t>=4
+ $('wait').hidden=!light&&t>=4
+ $('traits').replaceChildren(...axes.map((trait,i)=>{
+  const x=person.traits[i],line=node('div','','trait'),bar=node('div',''),fill=node('i','')
+  fill.style.width=x+'%';bar.append(fill)
+  line.append(node('span',trait),bar,node('b',x+' '+(x<34?'低':x<67?'中':'高')))
+  return line
+ }))
+ $('focus').replaceChildren(card((light&&t>=4?'引光后 · ':'')+'这一餐的打算',e,light&&t>=4))
+ if(light&&t>=4)$('focus').append(card('同一餐 · 一直等待',tracks.wait[t].events[id]))
+ const missed=k=>tracks[k].slice(0,t+1).flatMap(r=>r.events).filter(x=>x?.miss).length
+ $('impact').textContent='截至本餐，全岛漏餐 '+missed(arm)+' 次。'+(arm==='light'?'一直等待时为 '+missed('wait')+' 次。':'')
+ const recalled=[],hidden=[]
+ for(const r of (mind?.ledger??[]).slice().reverse()){
+  const ev=tracks[arm][r.round-1].events[id],box=node('div','','fact '+r.state)
+  const state={recalled:'想起',shelved:'未入选',faded:'已淡忘'}[r.state]
+  box.append(node('strong',when(r.round-1)+' · '+state+' · 强度 '+Math.round(r.strength*100)+'%'),node('p',action(ev)+'。'+outcome(ev)))
+  ;(r.state==='recalled'?recalled:hidden).push(box)
+ }
+ $('count').textContent='本次想起 '+recalled.length+' / 3'
+ $('ledger').replaceChildren(node('small','上次打算　'+(mind?.goal||'暂无')),...recalled)
+ $('more').hidden=!hidden.length
+ $('more').open=false
+ $('hiddenCount').textContent='查看未送入模型的 '+hidden.length+' 条旧事'
+ $('records').replaceChildren(...hidden)
+ $('caption').textContent=names[id]+'走过的路'
+ $('trips').replaceChildren(...tracks[arm].map(({events},i)=>{
+  const x=events[id],state=mind?.ledger[i]?.state
+  const b=button(i>t?'—':trip(x),()=>{t=i;draw()},i===t)
+  const value=!x?'离世':x.act==='休'?'休息':x.act[0]==='采'?x.got+' 果':x.act[0]==='木'?x.got+' 木':x.act==='建'?x.got+' 工':'无效'
+  b.append(node('span','第 '+(i+1)+' 餐'),node('span',i>t?'未到':value))
+  b.disabled=i>t
+  if(state)b.className=state==='faded'?'lost':state==='recalled'?'remember':''
+  return b
+ }))
+ drawProbes()
+}
+$('export').onclick=()=>{
+ const a=agents[key()][id],file={...a,episodes:a.episodes.slice(0,t+1)}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}))
+ const link=document.createElement('a');link.href=url;link.download=names[id]+'-'+key()+'-'+(t+1)+'.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('back').onclick=()=>{t=3;light=false;id=hint.id;draw()}
+$('prev').onclick=()=>{t=Math.max(0,t-1);draw()}
+$('next').onclick=()=>{t=Math.min(9,t+1);draw()}
+$('light').onclick=()=>{light=true;t=Math.max(t,4);id=hint.id;draw()}
+$('wait').onclick=()=>{light=false;t=Math.max(t,4);draw()}
+draw()
+</script></html>

@@ -6,14 +6,18 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {start,observe,play,FORK,ROUNDS,control} from './world.mjs'
 
 const abilities=['采N 去第N处果地取最多2份','木N 从第N处林运1木','建 有8木后施工8点，48点扩仓','休 留营']
+export function conditions(v){
+  return '第'+v.round+'轮，'+(v.round%2?'清晨':'午后')+'。你是'+v.id+'号，随身'+v.food+'份，连续漏餐'+v.miss+'次。营地公粮'+v.store+'/'+v.capacity+
+    '，木'+v.wood+'/8，施工'+v.labor+'/48。在场同伴'+v.others.map(([id,n])=>id+'号'+n+'份').join('、')+
+    '。果地1至6单程步数依次为'+v.distances.slice(0,6).join('、')+'，林1至3为'+v.distances.slice(6,9).join('、')+
+    '。'
+}
 export function prompt(v,reverse=false){
   const system='你是岛上一名居民。每轮出行一次，返回后吃1份，缺粮会取公粮，连续漏4餐离世。背包限4份。资源每天清晨再生，可能被别人先取。你自行决定接下来想做什么，根据亲历保留或修改打算。'+
     '只写一行：自己的短期打算（20字内）|分粮指令|出行指令。先分粮再出行，各选一条，N换成实际数字。分粮：无、存（存1份公粮）、给N（给N号1份）。出行：'+
     (reverse?abilities.slice().reverse():abilities).join('、')+'。'
-  const user='第'+v.round+'轮，'+(v.round%2?'清晨':'午后')+'。你是'+v.id+'号，随身'+v.food+'份，连续漏餐'+v.miss+'次。营地公粮'+v.store+'/'+v.capacity+
-    '，木'+v.wood+'/8，施工'+v.labor+'/48。在场同伴'+v.others.map(([id,n])=>id+'号'+n+'份').join('、')+
-    '。果地1至6单程步数依次为'+v.distances.slice(0,6).join('、')+'，林1至3为'+v.distances.slice(6,9).join('、')+
-    '。本人最近经历（打算|分粮|出行|结果）：'+(v.history.map(h=>h.join('|')).join('；')||'无')+
+  const user=conditions(v)+
+    '本人最近经历（打算|分粮|出行|结果）：'+(v.history.map(h=>h.join('|')).join('；')||'无')+
     (v.light?'。收到一束微光提示：可以去看看果地'+v.light+'，收成未知。':'。')
   return [{role:'system',content:system},{role:'user',content:user}]
 }
