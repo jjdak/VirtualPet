@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二年的第一餐 · 微光纪元</title>
+<style>
+:root{--ink:#193d37;--dim:#50685f;--paper:#fffdf6;--line:#d9dfd1;--teal:#256657;--tan:#f2daab}
+*{box-sizing:border-box}
+body{background:#edf0e8;color:var(--ink);margin:0;font:15px/1.58 system-ui,"PingFang SC",sans-serif}
+main{width:min(1120px,94%);margin:25px auto 46px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Songti SC",serif}
+h1{letter-spacing:3px;font-size:34px}
+h2{font-size:22px}h3{font-size:18px}
+small,footer{color:var(--dim);font-size:13px}
+button,select{background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;max-width:100%}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c88c28;outline-offset:2px}
+button:disabled{cursor:auto;opacity:.45}
+header,.line,.tools,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+#roster,.pair,.bars,.days,.trips{display:grid;gap:8px}
+#roster{grid-template-columns:repeat(8,1fr);margin:14px 0 12px}
+#roster button{padding:7px 3px}
+#roster small{display:block;color:inherit;opacity:.85}
+.isle{position:relative;isolation:isolate;background:#194841;overflow:hidden;border-radius:17px;padding:17px 22px;color:#fff9e8}
+.isle svg{position:absolute;right:0;bottom:0;height:100%;width:48%;z-index:-1}
+.isle small{color:#f3d394;letter-spacing:1px}.isle p{max-width:64%;font-size:14px;color:#dfebe2}
+.isle h2{font-size:26px;margin:5px 0;max-width:67%}
+#slider{display:flex;align-items:center;gap:12px;margin:12px 0}
+#slider button{padding:5px 11px}
+#slider input{flex:1;min-width:0;accent-color:var(--teal);cursor:pointer}
+.pair{grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+article,section{padding:17px 20px;border:1px solid var(--line);background:var(--paper);border-radius:16px;min-width:0;overflow-wrap:anywhere}
+section{margin:12px 0}
+article:first-child{background:#e1ecdf;border-color:#c1d8c6}
+article strong{display:block;font-size:19px;margin-top:8px}
+article p{font-size:14px}
+.tag{font-size:13px;color:#426d63}
+.bars{grid-template-columns:repeat(6,1fr);margin-top:12px}
+.bars div{text-align:center;border-radius:9px;background:#e6e9de;padding:6px 2px}
+.bars .chosen{background:var(--tan)}
+.bars b{font-size:14px;display:block}.bars span{font-size:13px}
+.bars i{display:block;height:5px;border-radius:4px;margin:5px auto;background:#397869}
+.days{grid-template-columns:repeat(24,1fr);gap:4px;margin:12px 0}
+.days button{display:flex;align-items:center;gap:3px;padding:4px 2px;justify-content:center;font-size:12px;flex-direction:column;background:transparent;border-color:transparent;border-radius:6px}
+.days button[aria-pressed=true]{background:var(--ink)}
+.days i{height:10px;width:90%;border-radius:3px;background:#bfc9c1}
+.days .hit{background:#4c9782}.days .empty{background:#df9959}
+.days .lost{background:repeating-linear-gradient(135deg,#b8c3bc 0 2px,transparent 2px 4px)}
+#strip small{display:block}
+#hint{font-size:14px;margin:9px 0}
+#jump{font-size:13px}
+#timing button,#clock button{font-size:14px}
+table{font-size:14px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0}
+td,th{text-align:right;font-weight:500;border-bottom:1px solid var(--line);padding:7px 3px}
+th:first-child{text-align:left}
+#comparison{color:var(--dim);font-size:14px;margin-top:8px}
+#pairing{background:#f6eacd;border-radius:12px;margin:9px 0;padding:11px 13px}
+#pairing h3{font-size:16px}
+.trips{grid-template-columns:repeat(6,1fr);margin:8px 0}
+.trips div{font-size:14px;padding:7px;background:#ecefe5;border-radius:8px;text-align:center}
+.trips .diff{background:var(--tan)}.trips b{display:block}
+footer{padding:7px}
+@media(max-width:900px){
+ #roster{grid-template-columns:repeat(4,1fr)}.pair{grid-template-columns:1fr}
+ .days{grid-template-columns:repeat(12,1fr)}.isle h2{font-size:21px}
+}
+@media(max-width:580px){
+ main{margin-top:15px}h1{font-size:27px}h2{font-size:19px}
+ button,select{padding:7px 9px;font-size:14px}
+ .isle,article,section{padding:13px}
+ .isle p,.isle h2{max-width:100%}.isle svg{opacity:.18}
+ #roster,.bars,.trips{gap:4px}.bars,.trips{grid-template-columns:repeat(3,1fr)}
+ #slider{gap:6px}table{font-size:12px}td,th{padding:6px 1px}
+ .days{gap:2px}.days button{font-size:11px}#roster small{font-size:11px}
+}
+</style>
+<main>
+<header><div><small>微光纪元　/　2201 号岛　·　A2.2</small><h1>第二年的第一餐</h1></div>
+<div class="tools"><select id="policy" aria-label="学习方法"><option value="network">个人神经网络</option><option value="thompson">情境老虎机</option><option value="random">随机选路</option></select>
+<nav id="clock"><button id="dawn">清晨补充</button><button id="noon">改到午后</button></nav></div></header>
+<nav id="roster" aria-label="居民"></nav>
+<div class="isle">
+<svg viewBox="0 0 475 155" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#194841"/><stop offset="1" stop-color="#f0d7a3"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#194841"/><stop offset="1" stop-color="#194841" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H475V155H0Z"/><circle cx="298" cy="64" r="28" fill="#ffe4a4"/>
+<path fill="#65847a" d="M0 132L178 51 292 100 392 31 475 108V155H0Z"/>
+<path fill="#dce4d9" d="M360 53L392 31 428 64 395 49 382 55 377 47Z"/>
+<path fill="#41685b" d="M0 117L114 81 154 109 234 61 326 111 397 82 475 95V155H0Z"/>
+<path fill="#86a699" d="M0 111H475V155H0Z"/>
+<path stroke="#f2d9a3" stroke-width="2" stroke-linecap="round" d="M275 116h47m-31 6h19m-34 6h41m-31 8h38m-34 9h19"/>
+<path fill="#234b41" d="M0 94L252 135 75 155H0ZM475 97L340 142 450 155H475Z"/>
+<path fill="#163931" d="M161 131l19-57 18 59zm38-1 13-39 15 42zm174 5 16-58 19 59zm34-6 23-69 23 66z"/>
+<path fill="url(#mist)" d="M0 0H230V155H0Z"/></svg>
+<small id="when"></small><h2 id="title"></h2><p id="context"></p>
+</div>
+<div id="slider"><button id="reset">年初</button><button id="back" aria-label="上一餐">‹</button><input id="time" type="range" min="0" max="47" value="0" aria-label="第二年餐次"><button id="next" aria-label="下一餐">›</button><button id="auto">播放</button></div>
+<div class="pair" id="cards"></div>
+<section id="strip"><div class="line"><h3>第二年的 24 天</h3><button id="jump">下一处分歧 →</button></div>
+<div class="days"></div><small>上排持续学习，下排年初冻结。绿色有收获，橙色空手，斜线表示已离世。点日期看清晨，再点看午后。</small>
+<p id="hint"></p></section>
+<section>
+<div class="line"><h2>16 座岛的平均表现</h2><nav id="timing"><button id="winter">冬末分叉</button><button id="spring">春末分叉</button></nav></div>
+<small id="window"></small><div id="table"></div>
+<div id="pairing"></div><p id="comparison"></p></section>
+<section><div class="line"><h2>回到 701 号岛，只提醒小岚</h2>
+<div class="tools"><select id="short" aria-label="短测策略"><option value="network">个人神经网络</option><option value="thompson">情境老虎机</option><option value="random">随机选路</option><option value="model">4B 历史记录</option></select>
+<select id="trial" aria-label="决策种子"></select><button id="change">下一次改选 →</button></div></div>
+<p id="intro"></p><div id="routes"></div><small id="shortNote"></small>
+</section>
+<footer>离线实测回放 · 每人只用自己到过的果地更新。学习组仍会探索，估计最高的地方不一定被选中。冻结只停止更新，仍然出行。死亡后不再决策。三组都遵循同一存粮规则。</footer>
+</main>
+<script>
+const {names,places,summary,postHoc,traces,metrics,cue}=/*DATA*/
+const $=id=>document.getElementById(id)
+const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+const press=(b,on)=>b.setAttribute('aria-pressed',String(on))
+let id=0,t=0,late=false,spring=false,timer=null
+const kind=()=>$('policy').value
+const schedule=()=>late?'noon':'dawn'
+const fmt=(x,n=2)=>x==null?'—':x.toFixed(n)
+const pct=x=>Math.round(x*100)+'%'
+const label=m=>'第 '+(1+Math.floor(m/2))+' 天'+(m%2?'午后':'清晨')
+function card(rows,frozen){
+ const row=rows[t],e=row[id],a=el('article'),top=el('div','','line')
+ top.append(el('h3',kind()==='random'?'随机选路':frozen?'年初冻结':'持续学习'),
+   el('span','全岛存活 '+row.filter(o=>o?.alive).length+' 人','tag'))
+ a.append(top)
+ if(!e){a.append(el('strong','已离世'),el('p','此后没有新的选择和反馈。'));return a}
+ a.append(el('strong',places[e.site]+'　·　'+(e.got?'采回 '+e.got+' 份':'空手而归')),
+   el('p',(e.alive?(e.miss?'这餐没吃上。':'吃上了饭。'):'连续四次漏餐，离世。')+
+    (kind()==='random'?'随机组固定以 50% 计分。':'出发前估计有 '+pct(e.probability)+' 的可能采到果子。')))
+ const bars=el('div','','bars')
+ e.p.forEach((p,i)=>{
+   const b=el('div','',i===e.site?'chosen':'')
+   const bar=el('i');bar.style.width=pct(p)
+   b.append(el('span',places[i]),bar,el('b',pct(p)));bars.append(b)
+ })
+ a.append(bars)
+ return a
+}
+function draw(){
+ const m=kind(),tree=traces[m],a=tree[schedule()],b=tree[schedule()+'Frozen']??a
+ const e=a[t][id],f=b[t][id]
+ press($('dawn'),!late);press($('noon'),late)
+ $('time').value=t;$('back').disabled=!t;$('next').disabled=t===47
+ Array.from($('roster').children).forEach((btn,i)=>{
+   press(btn,i===id)
+   const event=a[t][i]
+   btn.lastChild.textContent=event?places[event.site]+' · '+event.got+' 份':'已离世'
+ })
+ $('when').textContent='第二年　/　'+label(t)+'　·　'+(late?'午后补充':'清晨补充')
+ const atStart=tree.first.at(-1).filter(x=>x?.alive).length
+ $('title').textContent=names[id]+(e?'选择了'+places[e.site]:'已经离世')
+ $('context').textContent='入春时有 '+atStart+' 人。'+(late?'食物推迟半天补充。':'食物仍在清晨补充。')+'第一餐后剩下 '+a[0].filter(x=>x?.alive).length+' 人。'
+ $('cards').replaceChildren(card(a,false),card(b,true))
+ const days=document.querySelector('.days')
+ Array.from(days.children).forEach((btn,d)=>{
+   press(btn,d===Math.floor(t/2))
+   const time=2*d+(t%2)
+   for(const [j,rows] of [a,b].entries()){
+     const o=rows[time][id]
+     btn.children[j+1].className=o?o.got?'hit':'empty':'lost'
+   }
+ })
+ const changes=a.flatMap((r,i)=>r[id]&&b[i][id]&&r[id].site!==b[i][id].site?[i]:[])
+ $('jump').hidden=!changes.length
+ $('jump').onclick=()=>go(changes.find(i=>i>t)??changes[0])
+ $('hint').textContent='色条显示每天的'+(t%2?'午后':'清晨')+'。'+(m==='random'?'随机策略没有参数更新，两边相同。':
+  (e&&f?(e.site===f.site?'这次两边选了同一地点。':'这次选了不同地点。'):'')+'第二年双方都能出发时，共 '+changes.length+' 次选了不同地点。')
+}
+function aggregate(){
+ const data=spring?postHoc:summary,arm=schedule()
+ press($('winter'),!spring);press($('spring'),spring)
+ $('window').textContent=(spring?'第 31～48 天，追加检查':'第 25～48 天，原定试验')+' · '+(late?'从分叉当天改为午后补充':'保持清晨补充')+' · 只比较本表内的同一时段'
+ const table=el('table')
+ const head=el('tr')
+ for(const x of ['策略','收获','吃上饭人次','存活','预测误差'])head.append(el('th',x))
+ table.append(head)
+ for(const [k,n] of [['random','随机'],['thompson','老虎机'],['network','神经网络']]){
+   const a=data[k][arm],tr=el('tr')
+   tr.append(el('th',n))
+   for(const s of [fmt(a.fruit,1),fmt(a.fed,1),fmt(a.alive),fmt(a.brier,3)])tr.append(el('td',s))
+   table.append(tr)
+ }
+ $('table').replaceChildren(table)
+ const m=kind()==='random'?'network':kind(),r=data[m][arm],p=r.paired.fed.frozen
+ $('pairing').replaceChildren(el('h3',(m==='network'?'神经网络':'情境老虎机')+' · 继续学习有用吗？'),
+   el('p','对比同一存档停止更新，吃上饭的人次在 '+p.more+' 座岛增加，'+p.same+' 座持平，'+p.less+' 座减少。'),
+   el('p','给持续学习者走过的同一批行程打分，年初或春末保存的参数误差为 '+fmt(r.snapshotError,3)+'，持续更新为 '+fmt(r.brier,3)+'。'))
+ $('comparison').textContent='预测误差越低越准。分叉后第一餐平均有 '+fmt(r.immediate)+' 人离世。离世后不再记漏餐，所以也要看实际吃上饭的人次。'
+}
+function routes(){
+ const k=$('short').value,isModel=k==='model'
+ const index=isModel?0:Number($('trial').value)
+ $('trial').disabled=isModel
+ const [wait,light]=cue[k][index]
+ $('intro').textContent='前四餐相同，第五餐只提醒小岚去朱樱。黄色标出改选的餐次。'
+ $('routes').replaceChildren(...[wait,light].map((rows,j)=>{
+   const block=el('div'),line=el('div','','trips')
+   block.append(el('small',j?'提醒一次':'一直等待'))
+   rows.forEach((row,i)=>{
+     const [site,got]=row[0],b=el('div','',wait[i][0][0]===light[i][0][0]?'':'diff')
+     b.append(el('small','第 '+(i+5)+' 餐'),el('b',places[site]),el('span',got+' 份'))
+     line.append(b)
+   })
+   block.append(line);return block
+ }))
+ const changes=cue[k].flatMap(([a,b],i)=>a[0][0][0]===b[0][0][0]?[]:[i])
+ $('change').hidden=isModel||!changes.length
+ $('change').onclick=()=>{$('trial').value=changes.find(i=>i>index)??changes[0];routes()}
+ const affected=names.slice(1).filter((_,i)=>wait.some((a,t)=>a[i+1][0]!==light[t][i+1][0]))
+ const r=metrics[k]
+ $('shortNote').textContent=(affected.length?'这一对世界中，'+affected.join('、')+'后来也选了不同地点。':'这一对世界中，其他人选的地点相同。')+(isModel?'4B 只重演已有的两条实测轨迹。':'64 个种子里，小岚有 '+r.changed+' 次当餐改选，'+r.others+' 对世界后来有其他人改选。')+'全岛采果'+(isModel?'':'均值')+'从 '+fmt(r.wait.fruit,1)+' 份变为 '+fmt(r.light.fruit,1)+' 份。'
+}
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='播放'}
+function go(n){stop();t=n;draw()}
+names.forEach((n,i)=>{
+ const b=el('button',n);b.append(el('small'));b.onclick=()=>{id=i;go(t)};$('roster').append(b)
+})
+for(let i=0;i<24;i++){
+ const b=el('button');b.append(el('span',i+1),el('i'),el('i'))
+ b.onclick=()=>go(i*2+(Math.floor(t/2)===i?1-t%2:0));document.querySelector('.days').append(b)
+}
+for(let i=0;i<64;i++)$('trial').add(new Option('种子 '+(i+1),i))
+$('time').oninput=e=>go(+e.target.value)
+$('auto').onclick=()=>{
+ if(timer)return stop()
+ if(t===47)go(0)
+ $('auto').textContent='暂停'
+ timer=setInterval(()=>{t++;draw();if(t===47)stop()},650)
+}
+$('reset').onclick=()=>go(0);$('back').onclick=()=>go(t-1);$('next').onclick=()=>go(t+1)
+$('policy').onchange=()=>{go(t);aggregate()}
+for(const v of ['dawn','noon'])$(v).onclick=()=>{late=v==='noon';go(t);aggregate()}
+for(const v of ['winter','spring'])$(v).onclick=()=>{spring=v==='spring';aggregate()}
+$('short').onchange=$('trial').onchange=routes
+draw();aggregate();routes()
+</script></html>

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "latestOwnerFeedback": {
-    "date": "2026-12-22",
-    "quote": "我希望有小模型参与是想增加多样性，单纯靠我们设计模型太死板复杂，当然需要我们设定最基本的世界观和能力，最后有小模型选择和使用。",
-    "interpretation": "Keep world constraints and primitive abilities in the simulator. Explore resident-owned intentions and model selection of actions, testing diversity against presentation bias."
+    "date": "2026-12-23",
+    "quote": "可以，按照你的思路继续推进 A2.3，让居民从长期生存的后果中学习，看看能不能自然形成储粮和越冬的习惯。不要预设行为，保留玩家干预和平行世界对照。先做好计划再推进，记录进展，保持目录整洁。",
+    "interpretation": "Test delayed personal survival feedback without scripted storage habits. Preserve one-time nudges, paired worlds and personal learning."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G4-model-actions",
+    "id": "A2.3-delayed-survival",
     "status": "pending_review",
-    "nextAction": "Review 4B order sensitivity. Try short resident intentions followed by repeated use of legal abilities, separate from the default game.",
+    "nextAction": "Review paired winter replay. Diagnose which single deposits actually affect personal and peer outcomes before choosing another learning rule.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1523,9 +1523,78 @@
     "progress": "docs/game/g4/model-actions/PROGRESS.md",
     "entry": "experiments/dock_choices/README.md",
     "implementation": "6d60a8af28889707ae889304ebb0bbafeb0bea11",
-    "status": "pending_review",
+    "status": "merged",
     "localChecks": "114 Node, 2 Python, previous ferry results, three crossing browser suites and offline report checks. 192 local MLX model queries.",
     "limits": "One decision at a time. Default browser unchanged. Reordering options changed more choices than masking history.",
+    "ownerAccepted": false,
+    "mergeCommit": "f5083624ba1e0709eef8b9539a14dfbc84a198e4",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/54",
+    "featureBranchCleaned": true
+  },
+  "gameG4EightIntentions": {
+    "plan": "docs/game/g4/eight-intentions/PLAN.md",
+    "progress": "docs/game/g4/eight-intentions/PROGRESS.md",
+    "entry": "experiments/eight_intentions/README.md",
+    "implementation": "f4d9ef5d9077382209f8b90dea30b75ea02ece5a",
+    "status": "pending_review",
+    "localChecks": "123 Node, 2 Python, four exact replays and Chromium at five widths. Offline local Qwen3 4B generated separate intentions and actions.",
+    "limits": "One island, ten meals. Six consecutive changed trips for Xiaolan, two for Ahe. No evidence of stable roles. Web page replays recorded decisions, default simulation unchanged.",
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55"
+  },
+  "gameA1": {
+    "plan": "docs/game/a1/PLAN.md",
+    "progress": "docs/game/a1/PROGRESS.md",
+    "entry": "experiments/resident_agents/README.md",
+    "implementation": "12da86746d6737bc03e0a04f33d906d8ff53be35",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "128 Node, 2 Python, exact replay, offline Chromium checks and personal exports. Local Qwen3 4B inference.",
+    "limits": "One island, ten meals. Swapping personal history includes the last plan. Decay changed one action without changing the focal outcome. No personality development or live browser inference.",
+    "ownerAccepted": false
+  },
+  "gameA2": {
+    "plan": "docs/game/a2/PLAN.md",
+    "progress": "docs/game/a2/PROGRESS.md",
+    "entry": "experiments/resident_agents/reflection/README.md",
+    "implementation": "615534eb6a43d1beb0090ba6d389478f09a30088",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "133 Node, 2 Python, exact replay, Chromium 151, all 16 combinations in the follow-up. Local Qwen3 4B.",
+    "limits": "One island. Reflection did not reduce repeated empty trips. Shancha was selected after observing her response. Offline replay, no default game changes.",
+    "ownerAccepted": false
+  },
+  "gameA21": {
+    "plan": "docs/game/a2/calibration/PLAN.md",
+    "progress": "docs/game/a2/calibration/PROGRESS.md",
+    "entry": "experiments/resident_agents/calibration/README.md",
+    "implementation": "2a594a463c65c85ec53a357dd31babf78895e9d6",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "139 Node, 4 Python, exact replay, Chromium 151. Shared local Qwen3 4B.",
+    "limits": "One island. Feasibility constraints did not prevent empty trips. Time-of-day estimates were evaluated after the trial, without changing actions. Offline replay only.",
+    "ownerAccepted": false
+  },
+  "gameA22": {
+    "plan": "docs/game/a22/PLAN.md",
+    "progress": "docs/game/a22/PROGRESS.md",
+    "entry": "experiments/resident_agents/online/README.md",
+    "implementation": "050aece29c4293d8ae73321240888a1716255822",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "147 Node, 4 Python, exact multi-island rerun and archive continuation, four previous reports rebuilt, new offline Chromium 151 replay.",
+    "limits": "Eight residents learning foraging sites only. Better forecasts, little survival gain over freezing. The 4B comparison replays stored answers. The scaling benchmark excludes world and graphics.",
+    "ownerAccepted": false
+  },
+  "gameA23": {
+    "plan": "docs/game/a23/PLAN.md",
+    "progress": "docs/game/a23/PROGRESS.md",
+    "entry": "experiments/resident_agents/survival/README.md",
+    "implementation": "681bc21108b65dd2a2b968da02242e49d961d831",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "153 Node, 4 Python, paired 16-island runs, five prior reports byte-identical, 311 cue branches precomputed, Chromium 151 offline controls checked at five viewport widths.",
+    "limits": "Eight residents, no births, ten years, 24-meal credit window. No consistent autumn preference or survival advantage over freezing. The larger store is a post hoc check. No LLM or default game policy change.",
     "ownerAccepted": false
   }
 }

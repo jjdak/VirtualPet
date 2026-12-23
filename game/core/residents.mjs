@@ -8,9 +8,9 @@ export const places=['绯果','青果','蜜果','野莓','山梨','朱樱']
 export const DAY=160, YEAR=DAY*24
 export const dayOf=tick=>1+Math.floor(Math.max(0,tick-1)/DAY)
 const nav=new WeakMap()
-export function route(w,from,to) {
+export function route(w,from,to,water=w.water) {
   if(!nav.has(w)) nav.set(w,navigatorFor(w.map))
-  return nav.get(w)(from,to,w.water)
+  return nav.get(w)(from,to,water)
 }
 
 // Random choices are addressed by event, never by drawing order or branch.
@@ -218,12 +218,13 @@ function harvest(w,p) {
   r.seen=w.tick;r.stock=w.stock[p.site];r.source=p.id
   home(w,p)
 }
-function meal(w,live) {
+function meal(w,live,deferMeal) {
   for(const p of live.sort((a,b)=>order(w,a,b,10))){
     const infant=p.age<5
     if(p.age<12 && w.tick%DAY!==0 && !(infant&&w.life.doubleMeals))continue
-    if(p.bag) p.bag--
-    else if(distance(p.pos,w.map.camp)<=1 && w.basket){
+    // A voluntary fast leaves personal food untouched and cannot draw public food.
+    if(p.bag && !deferMeal?.(p)) p.bag--
+    else if(!p.bag && distance(p.pos,w.map.camp)<=1 && w.basket){
       w.basket--
       if(w.winter){p.job.draws++;w.winter.draws++}
     }
@@ -249,7 +250,7 @@ export function checkFood(w) {
 }
 
 // Optional experiment offsets apply only to this tick’s donation, never to storage or work.
-export function step(w,shareBias,adjustRoute,assist) {
+export function step(w,shareBias,adjustRoute,assist,fruitOffset=0,deferMeal) {
   if(w.end)return
   w.tick++
   const live=w.residents.filter(p=>p.alive&&!p.away)
@@ -257,7 +258,6 @@ export function step(w,shareBias,adjustRoute,assist) {
     const old=w.water
     w.water=calendar(dayOf(w.tick))
     if(w.winter)dawn(w)
-    grow(w)
     if(w.water.flood!==old.flood){
       for(const p of live) if(p.goal!==null) {
         const path=navigatorFor(w.map)
@@ -269,6 +269,8 @@ export function step(w,shareBias,adjustRoute,assist) {
       }
     }
   }
+  // Only the paired foraging experiment moves fruit growth away from dawn.
+  if((w.tick-1)%DAY===fruitOffset)grow(w)
   for(const p of live){expire(w,p);observe(w,p);if(w.winter)see(w,p)}
   exchange(w,live)
   const busy=share(w,live,shareBias,assist?.(w,live))
@@ -289,7 +291,7 @@ export function step(w,shareBias,adjustRoute,assist) {
     else {walk(w,p);arrival(w,p)}
   }
   for(const p of picking.sort((a,b)=>order(w,a,b,11))) harvest(w,p)
-  if(w.tick%80===0)meal(w,live)
+  if(w.tick%80===0)meal(w,live,deferMeal)
   w.end=(!w.life&&w.tick===YEAR) || !w.residents.some(p=>p.alive)
   checkFood(w)
   if(w.winter){checkWood(w);closeDay(w)}

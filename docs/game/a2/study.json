@@ -1,0 +1,305 @@
+{
+  "probes": {
+    "plan": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "command": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "outcome": [
+        4,
+        5,
+        7
+      ]
+    },
+    "facts": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        5
+      ],
+      "command": [
+        1
+      ],
+      "outcome": []
+    },
+    "both": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "command": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "outcome": [
+        4,
+        5,
+        7
+      ]
+    },
+    "masked": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        5
+      ],
+      "command": [
+        1
+      ],
+      "outcome": []
+    },
+    "repeat": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        5,
+        6
+      ],
+      "command": [
+        1
+      ],
+      "outcome": []
+    },
+    "reflect": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        4,
+        5,
+        6,
+        8
+      ],
+      "command": [],
+      "outcome": []
+    }
+  },
+  "stats": {
+    "original": {
+      "wait": {
+        "turns": 48,
+        "valid": 48,
+        "alive": 8,
+        "fruit": 42,
+        "wood": 0,
+        "stored": 22,
+        "gifts": 0,
+        "missed": 0,
+        "trips": 42,
+        "empty": 18,
+        "following": 11,
+        "consecutive": 3,
+        "match": 24,
+        "conflict": 18,
+        "unclear": 6
+      },
+      "light": {
+        "turns": 48,
+        "valid": 48,
+        "alive": 8,
+        "fruit": 36,
+        "wood": 0,
+        "stored": 19,
+        "gifts": 0,
+        "missed": 0,
+        "trips": 42,
+        "empty": 21,
+        "following": 14,
+        "consecutive": 4,
+        "match": 26,
+        "conflict": 16,
+        "unclear": 6
+      },
+      "cueChanges": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "reflection": {
+      "wait": {
+        "turns": 48,
+        "valid": 48,
+        "alive": 8,
+        "fruit": 41,
+        "wood": 0,
+        "stored": 22,
+        "gifts": 0,
+        "missed": 0,
+        "trips": 42,
+        "empty": 19,
+        "following": 13,
+        "consecutive": 4,
+        "match": 24,
+        "conflict": 14,
+        "unclear": 10
+      },
+      "light": {
+        "turns": 48,
+        "valid": 48,
+        "alive": 8,
+        "fruit": 37,
+        "wood": 0,
+        "stored": 20,
+        "gifts": 0,
+        "missed": 0,
+        "trips": 42,
+        "empty": 21,
+        "following": 15,
+        "consecutive": 7,
+        "match": 30,
+        "conflict": 12,
+        "unclear": 6
+      },
+      "cueChanges": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    }
+  },
+  "effect": {
+    "wait": [
+      [],
+      [],
+      [
+        1,
+        8
+      ],
+      [
+        1
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ]
+    ],
+    "light": [
+      [],
+      [],
+      [
+        1,
+        8
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  }
+}

@@ -8,6 +8,12 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| A2.3 一份粮，十个冬天 | [计划](game/a23/PLAN.md) | [经历与越冬](game/a23/PROGRESS.md) · [回放](../experiments/resident_agents/survival/README.md) · [逐岛统计](game/a23/study.json) |
+| A2.2 第二年的第一餐 | [计划](game/a22/PLAN.md) | [持续学习与冻结](game/a22/PROGRESS.md) · [回放](../experiments/resident_agents/online/README.md) · [多岛结果](game/a22/study.json) · [性能](game/a22/benchmark.json) |
+| A2.1 出发之前 | [计划](game/a2/calibration/PLAN.md) | [可行性与预测](game/a2/calibration/PROGRESS.md) · [回放](../experiments/resident_agents/calibration/README.md) · [统计](game/a2/calibration/study.json) |
+| A2 昨夜随记 | [计划](game/a2/PLAN.md) | [复盘与山茶个案](game/a2/PROGRESS.md) · [回放](../experiments/resident_agents/reflection/README.md) · [统计](game/a2/study.json) |
+| A1 八份记忆 | [计划](game/a1/PLAN.md) · [研究](game/a1/RESEARCH.md) | [性情与记忆对照](game/a1/PROGRESS.md) · [回放](../experiments/resident_agents/README.md) · [统计](game/a1/study.json) |
+| G4 岛上五日 | [计划](game/g4/eight-intentions/PLAN.md) | [八人共享模型与结果](game/g4/eight-intentions/PROGRESS.md) · [试玩和复演](../experiments/eight_intentions/README.md) · [统计](game/g4/eight-intentions/study.json) |
 | G4 一班船，谁来选 | [计划](game/g4/model-actions/PLAN.md) | [本机 4B 直接选择](game/g4/model-actions/PROGRESS.md) · [重建回放](../experiments/dock_choices/README.md) |
 | G4 等一班船 | [计划](game/g4/ferry/PLAN.md) | [出发选择与分工](game/g4/ferry/PROGRESS.md) · [四组对照](game/g4/ferry/study.json) · [下一餐与共同年份](game/g4/ferry/audit.json) |
 | G4 归舟 | [计划](game/g4/homecoming/PLAN.md) | [记忆与跨岛互助](game/g4/homecoming/PROGRESS.md) · [四组对照](game/g4/homecoming/study.json) · [互赠复核](game/g4/homecoming/returns.json) |

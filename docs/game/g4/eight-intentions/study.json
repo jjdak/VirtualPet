@@ -1,0 +1,227 @@
+{
+  "wait": {
+    "turns": 80,
+    "valid": 80,
+    "alive": 8,
+    "missed": 25,
+    "sent": 0,
+    "stored": 26,
+    "calls": {
+      "采": 80,
+      "木": 0,
+      "建": 0,
+      "休": 0
+    },
+    "output": {
+      "采": 40,
+      "木": 0,
+      "建": 0
+    },
+    "failures": 51,
+    "retarget": 4,
+    "change": 0,
+    "verbs": {
+      "who": [
+        "采",
+        "采",
+        "采",
+        "采",
+        "采",
+        "采",
+        "采",
+        "采"
+      ],
+      "n": 8,
+      "mean": 8,
+      "atLeast": 1000
+    },
+    "sites": {
+      "who": [
+        "采1",
+        "采1",
+        "采1",
+        "采2",
+        "采1",
+        null,
+        "采1",
+        "采1"
+      ],
+      "n": 7,
+      "mean": 6.986,
+      "atLeast": 763
+    }
+  },
+  "light": {
+    "turns": 80,
+    "valid": 80,
+    "alive": 8,
+    "missed": 14,
+    "sent": 0,
+    "stored": 31,
+    "calls": {
+      "采": 80,
+      "木": 0,
+      "建": 0,
+      "休": 0
+    },
+    "output": {
+      "采": 51,
+      "木": 0,
+      "建": 0
+    },
+    "failures": 45,
+    "retarget": 4,
+    "change": 0,
+    "verbs": {
+      "who": [
+        "采",
+        "采",
+        "采",
+        "采",
+        "采",
+        "采",
+        "采",
+        "采"
+      ],
+      "n": 8,
+      "mean": 8,
+      "atLeast": 1000
+    },
+    "sites": {
+      "who": [
+        null,
+        "采1",
+        "采1",
+        "采2",
+        "采1",
+        null,
+        "采1",
+        "采1"
+      ],
+      "n": 6,
+      "mean": 5.563,
+      "atLeast": 547
+    }
+  },
+  "random": {
+    "turns": 80,
+    "valid": 80,
+    "alive": 8,
+    "missed": 0,
+    "sent": 47,
+    "stored": 10,
+    "calls": {
+      "采": 53,
+      "木": 10,
+      "建": 4,
+      "休": 13
+    },
+    "output": {
+      "采": 80,
+      "木": 8,
+      "建": 32
+    },
+    "failures": 7,
+    "retarget": 7,
+    "change": 4,
+    "verbs": {
+      "who": [
+        null,
+        "采",
+        "采",
+        "采",
+        "采",
+        null,
+        null,
+        "采"
+      ],
+      "n": 5,
+      "mean": 4.18,
+      "atLeast": 341
+    },
+    "sites": {
+      "who": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "n": 0,
+      "mean": 0.005,
+      "atLeast": 1000
+    }
+  },
+  "changes": {
+    "empty": {
+      "comparable": 8,
+      "all": 7,
+      "action": 7,
+      "verb": 0,
+      "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "swap": {
+      "comparable": 8,
+      "all": 2,
+      "action": 2,
+      "verb": 0,
+      "ids": [
+        3,
+        4
+      ]
+    },
+    "reverse": {
+      "comparable": 8,
+      "all": 0,
+      "action": 0,
+      "verb": 0,
+      "ids": []
+    },
+    "blind": {
+      "comparable": 8,
+      "all": 1,
+      "action": 1,
+      "verb": 0,
+      "ids": [
+        4
+      ]
+    }
+  },
+  "divergence": [
+    [],
+    [],
+    [],
+    [],
+    [
+      1
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ]
+}
