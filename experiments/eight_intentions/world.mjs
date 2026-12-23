@@ -1,11 +1,12 @@
 import {island} from '../../game/core/generations/life.mjs'
-import {step,route,roll,checkFood} from '../../game/core/residents.mjs'
+import {step,route,roll,checkFood,dayOf} from '../../game/core/residents.mjs'
+import {calendar} from '../../game/core/routes.mjs'
 import {COST,LABOR,SHED,checkWood} from '../../game/core/winter.mjs'
 
 export const ROUNDS=10, FORK=4, SPAN=80
 export const control={id:0,site:5}
-export function start(){
-  const w=island(701,false)
+export function start(seed=701){
+  const w=island(seed,false)
   for(const p of w.residents){
     p.pos=w.map.camp
     p.skill=3;p.sight=3
@@ -13,7 +14,7 @@ export function start(){
   }
   return w
 }
-const paths=w=>[...w.map.fruit,...w.map.wood,w.winter.site].map(cell=>route(w,w.map.camp,cell))
+const paths=(w,water=w.water)=>[...w.map.fruit,...w.map.wood,w.winter.site].map(cell=>route(w,w.map.camp,cell,water))
 export function observe(w,p,hint=null){
   if(!p.alive)return null
   const s=w.winter
@@ -87,8 +88,13 @@ function travel(w,p,e,path,n){
   }
 }
 export function play(w,replies){
-  if(w.end||w.tick>=ROUNDS*SPAN||replies.length!==8)throw Error('非法轮次')
-  const pathsNow=paths(w)
+  if(w.tick>=ROUNDS*SPAN)throw Error('非法轮次')
+  return playRound(w,replies)
+}
+// Routes must reflect the upcoming dawn even when the ford closes overnight.
+export function playRound(w,replies,fruitOffset=0){
+  if(w.end||w.tick%SPAN||replies.length!==8||![0,SPAN].includes(fruitOffset))throw Error('非法轮次')
+  const pathsNow=paths(w,calendar(dayOf(w.tick+1)))
   const events=w.residents.map(p=>{
     if(!p.alive)return null
     const a=parse(replies[p.id])
@@ -107,7 +113,7 @@ export function play(w,replies){
       if(e.path!==null)travel(w,p,e,pathsNow[e.path],n)
     }
     return busy
-  })
+  },fruitOffset)
   for(const p of live){
     if(p.pos!==w.map.camp||p.job.wood)throw Error('行程未闭合')
     const e=events[p.id]

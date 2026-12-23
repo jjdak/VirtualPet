@@ -8,9 +8,9 @@ export const places=['绯果','青果','蜜果','野莓','山梨','朱樱']
 export const DAY=160, YEAR=DAY*24
 export const dayOf=tick=>1+Math.floor(Math.max(0,tick-1)/DAY)
 const nav=new WeakMap()
-export function route(w,from,to) {
+export function route(w,from,to,water=w.water) {
   if(!nav.has(w)) nav.set(w,navigatorFor(w.map))
-  return nav.get(w)(from,to,w.water)
+  return nav.get(w)(from,to,water)
 }
 
 // Random choices are addressed by event, never by drawing order or branch.
@@ -249,7 +249,7 @@ export function checkFood(w) {
 }
 
 // Optional experiment offsets apply only to this tick’s donation, never to storage or work.
-export function step(w,shareBias,adjustRoute,assist) {
+export function step(w,shareBias,adjustRoute,assist,fruitOffset=0) {
   if(w.end)return
   w.tick++
   const live=w.residents.filter(p=>p.alive&&!p.away)
@@ -257,7 +257,6 @@ export function step(w,shareBias,adjustRoute,assist) {
     const old=w.water
     w.water=calendar(dayOf(w.tick))
     if(w.winter)dawn(w)
-    grow(w)
     if(w.water.flood!==old.flood){
       for(const p of live) if(p.goal!==null) {
         const path=navigatorFor(w.map)
@@ -269,6 +268,8 @@ export function step(w,shareBias,adjustRoute,assist) {
       }
     }
   }
+  // Only the paired foraging experiment moves fruit growth away from dawn.
+  if((w.tick-1)%DAY===fruitOffset)grow(w)
   for(const p of live){expire(w,p);observe(w,p);if(w.winter)see(w,p)}
   exchange(w,live)
   const busy=share(w,live,shareBias,assist?.(w,live))

@@ -1,0 +1,50 @@
+{
+  "cpu": "Apple M4",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.13.0",
+  "rows": [
+    {
+      "count": 8,
+      "stride": 1,
+      "perTick": 8,
+      "medianMs": 0.0164,
+      "sum": 5280
+    },
+    {
+      "count": 8,
+      "stride": 8,
+      "perTick": 1,
+      "medianMs": 0.00178,
+      "sum": 621
+    },
+    {
+      "count": 128,
+      "stride": 1,
+      "perTick": 128,
+      "medianMs": 0.12811,
+      "sum": 82662
+    },
+    {
+      "count": 128,
+      "stride": 8,
+      "perTick": 16,
+      "medianMs": 0.01507,
+      "sum": 10212
+    },
+    {
+      "count": 1024,
+      "stride": 1,
+      "perTick": 1024,
+      "medianMs": 0.98013,
+      "sum": 656940
+    },
+    {
+      "count": 1024,
+      "stride": 8,
+      "perTick": 128,
+      "medianMs": 0.1225,
+      "sum": 82174
+    }
+  ]
+}
