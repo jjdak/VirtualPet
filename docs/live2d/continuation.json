@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-23",
   "latestOwnerFeedback": {
     "date": "2026-12-23",
-    "quote": "按照你的思路推进吧",
-    "interpretation": "Compare direct action selection and personal forecast feedback with the existing two-stage decision process before moving to A3."
+    "quote": "是的如果能做到可以持续学习的决策模型是很好的，比复杂的agent设计要好。先按照计划探索。后面可能会根据分级安排更多的人。",
+    "interpretation": "Prioritize personal decision models that update after real outcomes. Evaluate future tiered scheduling separately from the eight-person world."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "A2.1-resident-calibration",
+    "id": "A2.2-online-decisions",
     "status": "pending_review",
-    "nextAction": "Test personal time-of-day evidence on held-out islands and varied replenishment schedules before enabling longer goals.",
+    "nextAction": "Review year two. Test personal retention versus deposits and delayed survival feedback before longer runs or scaling the population.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1573,6 +1573,17 @@
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "localChecks": "139 Node, 4 Python, exact replay, Chromium 151. Shared local Qwen3 4B.",
     "limits": "One island. Feasibility constraints did not prevent empty trips. Time-of-day estimates were evaluated after the trial, without changing actions. Offline replay only.",
+    "ownerAccepted": false
+  },
+  "gameA22": {
+    "plan": "docs/game/a22/PLAN.md",
+    "progress": "docs/game/a22/PROGRESS.md",
+    "entry": "experiments/resident_agents/online/README.md",
+    "implementation": "050aece29c4293d8ae73321240888a1716255822",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "147 Node, 4 Python, exact multi-island rerun and archive continuation, four previous reports rebuilt, new offline Chromium 151 replay.",
+    "limits": "Eight residents learning foraging sites only. Better forecasts, little survival gain over freezing. The 4B comparison replays stored answers. The scaling benchmark excludes world and graphics.",
     "ownerAccepted": false
   }
 }

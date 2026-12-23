@@ -2,6 +2,10 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 第二年的第一餐 · 每人一张小网络
+
+八人靠自己的收获更新参数。把同一份年末存档分成两边，一边继续学习，一边停在年末的判断。试试把清晨的食物推迟到午后。[重建离线回放](experiments/resident_agents/online/README.md) · [16 座岛的结果](docs/game/a22/PROGRESS.md)
+
 ## 出发之前 · 怎样判断这趟会不会扑空
 
 同一座岛上，比较先写打算、直接选行动和回看自己的预测。看看只提醒小岚一次，谁会在下一顿饭前空手回来。[重建回放](experiments/resident_agents/calibration/README.md) · [实测结果](docs/game/a2/calibration/PROGRESS.md)
