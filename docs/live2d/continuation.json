@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "latestOwnerFeedback": {
-    "date": "2026-12-22",
-    "quote": "让八个居民共享一个小模型，根据各自的经历自主产生意图、调用基础能力并根据结果调整计划，看看能不能逐渐形成不同的生活方式。不要预设行为和分工，保留玩家干预和平行世界对照。",
-    "interpretation": "Share weights across eight personal histories. Test persistent habits, outcome sensitivity and one player cue without prescribed roles."
+    "date": "2026-12-23",
+    "quote": "好的按照这个方向，搜索相关资料，开始建设。",
+    "interpretation": "Build individual agents sharing a model with distinct temperaments, private memories and forgetting. Preserve player intervention and the parallel control."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "G4-eight-intentions",
+    "id": "A1-resident-memory",
     "status": "pending_review",
-    "nextAction": "Review five-day island replay. Consider observable crowding and landmark relabeling before assigning any functions to residents.",
+    "nextAction": "Review A1. Separate recalled facts from previous intentions before testing reflection on mismatched plans and actions.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1539,6 +1539,18 @@
     "status": "pending_review",
     "localChecks": "123 Node, 2 Python, four exact replays and Chromium at five widths. Offline local Qwen3 4B generated separate intentions and actions.",
     "limits": "One island, ten meals. Six consecutive changed trips for Xiaolan, two for Ahe. No evidence of stable roles. Web page replays recorded decisions, default simulation unchanged.",
+    "ownerAccepted": false,
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55"
+  },
+  "gameA1": {
+    "plan": "docs/game/a1/PLAN.md",
+    "progress": "docs/game/a1/PROGRESS.md",
+    "entry": "experiments/resident_agents/README.md",
+    "implementation": "12da86746d6737bc03e0a04f33d906d8ff53be35",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "128 Node, 2 Python, exact replay, offline Chromium checks and personal exports. Local Qwen3 4B inference.",
+    "limits": "One island, ten meals. Swapping personal history includes the last plan. Decay changed one action without changing the focal outcome. No personality development or live browser inference.",
     "ownerAccepted": false
   }
 }

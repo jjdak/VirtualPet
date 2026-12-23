@@ -2,7 +2,7 @@
 
 2026-12-23 · [研究依据](RESEARCH.md) · [上轮](../g4/eight-intentions/PROGRESS.md)
 
-[PR #55](https://github.com/jjdak/VirtualPet/pull/55) 仍为草稿。基于 [9e8f2c1](https://github.com/jjdak/VirtualPet/commit/9e8f2c1ddedf437f93949fa99a41d4dd2a3641f6) 建立 codex/a1-resident-memory，向 #55 所在分支提交独立草稿，不合入或清理尚未合并的工作。
+[PR #55](https://github.com/jjdak/VirtualPet/pull/55) 仍为草稿。基于 [9e8f2c1](https://github.com/jjdak/VirtualPet/commit/9e8f2c1ddedf437f93949fa99a41d4dd2a3641f6) 建立 codex/a1-resident-memory，原计划单开草稿。复核[同任务流程](../../GIT_WORKFLOW.md)后，改为将本地工作快进到 #55 的分支，保留原基点，不合入 main。
 
 ## 边界
 
