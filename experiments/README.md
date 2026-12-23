@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [resident_agents/calibration/](resident_agents/calibration/README.md) | A2.1 出发之前 | 可执行组合、个人预测和同一现场的复问。[结果](../docs/game/a2/calibration/PROGRESS.md) |
 | [resident_agents/reflection/](resident_agents/reflection/README.md) | A2 昨夜随记 | 分开上次打算与亲历，检验复盘及间接影响。[结果](../docs/game/a2/PROGRESS.md) |
 | [resident_agents/](resident_agents/README.md) | A1 八份记忆 | 独立性情、个人记忆、衰减与同一餐的逐人复问。[结果](../docs/game/a1/PROGRESS.md) |
 | [eight_intentions/](eight_intentions/README.md) | G4 岛上五日 | 共享 4B、个人打算、连续行动和两种玩家干预。[结果](../docs/game/g4/eight-intentions/PROGRESS.md) |

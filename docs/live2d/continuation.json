@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-23",
   "latestOwnerFeedback": {
     "date": "2026-12-23",
-    "quote": "持续推进。",
-    "interpretation": "Continue from A1 into personal reflection and compare decisions with the same intervention and waiting baselines."
+    "quote": "按照你的思路推进吧",
+    "interpretation": "Compare direct action selection and personal forecast feedback with the existing two-stage decision process before moving to A3."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "A2-resident-reflection",
+    "id": "A2.1-resident-calibration",
     "status": "pending_review",
-    "nextAction": "Review A2. Compare intention translation with choosing an executable action directly before adding longer plans.",
+    "nextAction": "Test personal time-of-day evidence on held-out islands and varied replenishment schedules before enabling longer goals.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1562,6 +1562,17 @@
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "localChecks": "133 Node, 2 Python, exact replay, Chromium 151, all 16 combinations in the follow-up. Local Qwen3 4B.",
     "limits": "One island. Reflection did not reduce repeated empty trips. Shancha was selected after observing her response. Offline replay, no default game changes.",
+    "ownerAccepted": false
+  },
+  "gameA21": {
+    "plan": "docs/game/a2/calibration/PLAN.md",
+    "progress": "docs/game/a2/calibration/PROGRESS.md",
+    "entry": "experiments/resident_agents/calibration/README.md",
+    "implementation": "2a594a463c65c85ec53a357dd31babf78895e9d6",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "139 Node, 4 Python, exact replay, Chromium 151. Shared local Qwen3 4B.",
+    "limits": "One island. Feasibility constraints did not prevent empty trips. Time-of-day estimates were evaluated after the trial, without changing actions. Offline replay only.",
     "ownerAccepted": false
   }
 }
