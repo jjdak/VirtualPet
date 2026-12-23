@@ -23,9 +23,9 @@ export function sense(state,hint,variant){
 export function intention({v,mind}){
   const current=conditions(v)+(v.light?'收到一束微光提示：可以去看看果地'+v.light+'，收成未知。':'')
   return [{role:'system',content:'你是岛上一位居民。每轮出行前可以把一份粮存进公仓、分给一个人或自己留下。随后可以去一处果地取至多两份、从一处林带回一木、攒满八木后施工扩仓、留营。每轮吃一份，缺粮取公粮，连续四餐没吃上会离世。背包限四份，清晨资源再生，可能扑空。根据自己的性情、眼前处境和亲历，决定想实现什么和这次具体怎么办。用第一人称一句中文，25字以内，不写代码或标签。'},
-    {role:'user',content:'性情：'+mind.traits+'。'+current+'上次打算：'+(mind.goal||'无')+'。记得：'+(mind.facts.join('；')||'无')+'。'}]
+    {role:'user',content:'性情：'+mind.traits+'。'+current+'上次打算：'+(mind.goal||'无')+'。记得：'+(mind.facts.join('；')||'无')+'。'+(mind.note?'昨夜随记（仅供参考）：'+mind.note:'')}]
 }
-async function decide(ask,views){
+export async function decide(ask,views){
   const active=views.filter(Boolean)
   if(!active.length)return views.map(()=>null)
   async function batch(messages,stage){
@@ -43,7 +43,7 @@ async function decide(ask,views){
   })
 }
 
-function apply(state,orders){
+export function apply(state,orders){
   if(state.world.end)return orders.map(()=>null)
   const events=play(state.world,orders)
   events.forEach((e,i)=>{if(e)record(state.agents[i],state.world.tick/SPAN,e)})
