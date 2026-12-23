@@ -53,12 +53,36 @@ def sampler(mx, tok, actions_only):
     return pick
 
 
-def bounded(model, tok, prompts, mx, actions_only=False):
+def menu_sampler(mx, tok, options):
+    """Follow a per-resident finite menu, stopping only at a complete entry."""
+    tree = {}
+    for label in options:
+        node = tree
+        for token in tok.encode(label, add_special_tokens=False):
+            node = node.setdefault(token, {})
+        node[tok.eos_token_id] = {}
+    if not tree:
+        raise ValueError("Empty action menu")
+    current = tree
+
+    def pick(scores):
+        nonlocal current
+        allowed = sorted(current)
+        token = allowed[mx.argmax(scores[0, mx.array(allowed)]).item()] if len(allowed) > 1 else allowed[0]
+        # BatchGenerator may request one extra token while retiring a row.
+        if token != tok.eos_token_id:
+            current = current[token]
+        return mx.array([token], dtype=mx.uint32)
+    return pick
+
+
+def bounded(model, tok, prompts, mx, actions_only=False, menus=None):
     from mlx_lm.generate import BatchGenerator
     gen = BatchGenerator(model, stop_tokens=[[t] for t in tok.eos_token_ids])
     try:
-        ids = gen.insert(prompts, max_tokens=[40]*len(prompts),
-                         samplers=[sampler(mx, tok, actions_only) for _ in prompts])
+        samplers = ([menu_sampler(mx, tok, options) for options in menus] if menus is not None
+                    else [sampler(mx, tok, actions_only) for _ in prompts])
+        ids = gen.insert(prompts, max_tokens=[40]*len(prompts), samplers=samplers)
         tokens = {uid: [] for uid in ids}
         while responses := gen.next_generated():
             for r in responses:
@@ -81,10 +105,15 @@ def run():
     for line in sys.stdin:
         stage, messages = json.loads(line)
         start = perf_counter()
+        if stage == "menu":
+            menus = [row["options"] for row in messages]
+            messages = [row["messages"] for row in messages]
         prompts = [tok.apply_chat_template(m, tokenize=True, add_generation_prompt=True,
                                            enable_thinking=False) for m in messages]
         if stage == "intent":
             texts = batch_generate(model, tok, prompts, max_tokens=36).texts
+        elif stage == "menu":
+            texts = bounded(model, tok, prompts, mx, True, menus)
         elif stage == "act":
             texts = bounded(model, tok, prompts, mx, True)
         else:

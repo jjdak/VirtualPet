@@ -24,7 +24,7 @@ export function notebook(a,round){
   return [{role:'system',content:'你是岛上一位居民，天黑了。采N表示去果地N，木N表示去林N取木，建是扩仓，休是留营。对照今天两次打算、实际指令和结算。给明早的自己写一句具体反思，指出实际与打算的偏差或吻合，有什么值得调整或保留。证据不足就说不确定。别假设原因或写新经历。只写一句，30字以内。'},
     {role:'user',content:recent.map(e=>'第'+e.round+'餐，打算「'+e.intent+'」；指令「'+e.transfer+'、'+e.act+'」；结果「'+e.feedback+'」。').join('\n')}]
 }
-async function write(ask,state,round){
+export async function write(ask,state,round){
   const active=state.agents.filter(a=>state.world.residents[a.id].alive)
   const answers=active.length?await ask(active.map(a=>notebook(a,round)),'intent'):[]
   if(!Array.isArray(answers)||answers.length!==active.length||answers.some(s=>typeof s!=='string'||!s.trim()))throw Error('复盘回答异常')

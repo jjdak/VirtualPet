@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出发之前 · 微光纪元</title>
+<style>
+:root{--ink:#193c38;--muted:#506962;--white:#fffdf6;--line:#dbe0d3;--gold:#e9b965;--water:#1b6256}
+*{box-sizing:border-box}
+body{margin:0;background:#eff1e9;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+main{width:min(1120px,94%);margin:26px auto 50px}
+button{font:inherit;color:inherit;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--water)}button[aria-pressed=true]{background:var(--water);color:white;border-color:var(--water)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Songti SC",serif}h1{font-size:34px;letter-spacing:3px;line-height:1.4}h2{font-size:21px}h3{font-size:18px}
+small,footer{color:var(--muted);font-size:13px}
+header,.row,#fork{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px}
+#fork{gap:5px}#fork button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+#people,#meals,#cards,.compare,#score{display:grid;gap:9px}
+#people{grid-template-columns:repeat(8,1fr);margin:16px 0 12px}
+#people button{padding:9px 3px}
+#people i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 7px 1px 0}
+.hero{position:relative;isolation:isolate;background:#204b46;color:#fff9e9;overflow:hidden;border-radius:16px;padding:20px 24px}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;width:47%;z-index:-1}
+.hero small{color:#f5d49e;letter-spacing:1px}
+.hero h2{margin-top:6px;font-size:25px;max-width:65%}
+.hero p{color:#daede7;font-size:14px;max-width:64%;margin-top:5px}
+#meals{grid-template-columns:repeat(6,1fr);margin:10px 0}
+#meals button{font-size:14px;padding:7px 3px}
+#meals span{display:block;font-size:12px;opacity:.8}
+#cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,section{border-radius:16px;background:var(--white);border:1px solid var(--line);padding:17px 19px;overflow-wrap:anywhere;min-width:0}
+article{display:flex;flex-direction:column}
+article:last-child{background:#e1ece0;border-color:#c3d6c6}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:#e6e9dc;color:var(--muted)}
+.warn{background:#fae5c5;color:#783e1e}
+article .plan{font-size:15px;margin:10px 0;min-height:3.2em}
+article strong{font-size:21px;display:block;margin-top:auto}
+article .result{margin-top:7px;padding-top:9px;border-top:1px solid #ccd7c9;font-size:14px}
+article details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:#276453}
+details p{margin-top:7px}
+#isolate{padding:15px 18px;border-radius:12px;background:#f6e9cc;margin:12px 0}
+#isolate p{font-size:14px;margin-top:4px}
+#isolate button{font-size:13px;padding:5px 9px}
+section{margin-top:12px}
+.compare{grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:6px 3px;border-bottom:1px solid var(--line);font-weight:500}
+th:first-child{text-align:left;font-weight:400}
+#score{grid-template-columns:1fr 1fr;margin:12px 0}
+#score div{padding:12px;border-radius:10px;background:#eff2e9}
+#score strong{font-size:20px;display:block}
+#score small{display:block}#score b{font-size:13px}
+#paired{font-size:14px}
+#clock{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+#clock div{padding:12px;background:#eff2e9;border-radius:10px}
+#clock b,#clock small{display:block}
+#clock progress{display:block;accent-color:var(--water);width:100%;height:10px;margin:6px 0}
+#clock progress:nth-of-type(2){accent-color:#ab712e}
+#clockNote{font-size:14px}
+footer{margin:14px 3px}
+@media(max-width:840px){
+ #people{grid-template-columns:repeat(4,1fr)}#meals{grid-template-columns:repeat(3,1fr)}
+ #cards,.compare,#clock{grid-template-columns:1fr}.hero h2{font-size:21px}
+ article .plan{min-height:0}article,section{padding:14px}
+}
+@media(max-width:560px){
+ main{margin-top:15px}h1{font-size:30px}h2{font-size:19px}button{font-size:14px;padding:8px}
+ #people i{display:none}#people,#meals,#score{gap:5px}.hero{padding:15px}.hero svg{opacity:.21;width:65%}.hero p,.hero h2{max-width:100%}
+ table{font-size:13px}#score div{padding:9px}#score strong{font-size:17px}
+}
+</style>
+<main>
+<header><div><small>微光纪元　/　701 号岛　·　A2.1</small><h1>出发之前</h1></div>
+<div id="fork"><button id="wait">一直等待</button><button id="light">✦ 第五餐提醒小岚去朱樱</button></div>
+</header>
+<nav id="people" aria-label="居民"></nav>
+<div class="hero">
+<svg viewBox="0 0 480 170" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#204b46"/><stop offset=".87" stop-color="#efbd80"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#204b46"/><stop offset="1" stop-color="#204b46" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H480V170H0Z"/><circle cx="322" cy="83" r="32" fill="#ffe7ae"/>
+<path fill="#678478" d="M0 93L190 42 319 107 412 54 480 82V170H0Z"/>
+<path fill="#426c60" d="M0 123L142 94 213 59 296 117 362 94 438 113 480 89V170H0Z"/>
+<path fill="#84a799" d="M0 122H480V170H0Z"/>
+<path stroke="#ffe1a5" stroke-width="2" stroke-linecap="round" d="M300 125h40m-25 7h35m-59 7h30m-17 7h35m-22 9h15"/>
+<path fill="#214d47" d="M0 111Q179 100 284 146L208 170H0ZM480 110L352 151 453 170H480Z"/>
+<path fill="#163b36" d="M149 126l16-43 18 47zm37 3 10-29 16 34zm197 14 20-58 23 55zm35-7 22-72 24 67z"/>
+<path stroke="#293f39" fill="none" stroke-width="2" d="M227 32q8 0 12 5 3-7 11-8m16 19q5-1 9 4 2-5 8-6"/>
+<path fill="url(#mist)" d="M0 0H240V170H0Z"/>
+</svg>
+<small id="when"></small><h2 id="headline"></h2><p id="sub"></p>
+</div>
+<nav id="meals" aria-label="选择餐次"></nav>
+<div id="cards" aria-live="polite"></div>
+<div id="isolate"><div class="row"><h3 id="test"></h3><button id="find">找一次改选 →</button></div><p id="difference"></p><p id="evidence"></p></div>
+<section><div class="row"><h2>这六餐，全岛过得如何？</h2><small>当前干预下第 5 至 10 餐的合计</small></div>
+<div class="compare"><div id="totals"></div><div><h3>预测与实际收获</h3><div id="score"></div><p id="paired"></p></div></div>
+<small>数字越小，概率预测越接近实际结果。每趟都猜 50% 的均方误差是 0.25。估计按低 25%、中 50%、高 75% 计，留营免评。各组的选择不同，请结合同一现场的复问看。</small>
+</section>
+<section><div class="row"><h2>只看自己上个清晨或午后的经历</h2><small>事后比较 · 没有改变居民的选择</small></div>
+<div id="clock"></div><p id="clockNote"></p>
+<small>取本人最近两次出行，筛出相同时段。有收获就估 75%，扑空估 25%，无记录估 50%。这是给这批出行打分的简单参照。</small>
+</section>
+<footer>本机 4B 模型的离线回放。原版先写打算再翻译成指令，后两组直接选行动，只有最后一组额外看自己的预测记录。果地存量和同伴尚未执行的指令始终不可见。类别核对使用关键词，无法辨明时保留意见。</footer>
+</main>
+<script>
+const {groups,study,names,places}=/*DATA*/
+const $=id=>document.getElementById(id)
+const el=(tag,text='',cls='')=>{const z=document.createElement(tag);z.textContent=text;z.className=cls;return z}
+const modes=['original','direct','review'],labels=['先写打算','直接选择','回看判断']
+const prob={高:'75%',中:'50%',低:'25%',免:'留营免评'}
+const {stats}=study
+const trip=a=>a==='休'?'留营':a==='建'?'施工':a[0]==='木'?'林'+a[1]+'取木':'采'+places[Number(a[1])-1]
+const act=e=>e?(e.transfer==='无'?'留粮':e.transfer==='存'?'存粮':'给'+names[Number(e.transfer[1])-1])+' · '+trip(e.act):'已离世'
+const pct=r=>r?'预计有收获的可能性为 '+prob[r.estimate]:'本餐没有出行预测'
+const num=x=>x==null?'—':x.toFixed(3)
+let id=0,t=0,k='wait'
+function card(kind,j){
+ const row=groups[kind][k][t],e=row.events[id],d=row.details[id],r=row.records?.[id]
+ const box=el('article'),top=el('div','','row')
+ top.append(el('h3',labels[j]))
+ box.append(top)
+ if(!e){box.append(el('p','已离世'));return box}
+ const title=d.impossible?'出发前已不可行':d.blocked?'分粮受阻':d.outcome
+ top.append(el('span',title,'tag '+(d.impossible||d.blocked||['受阻','扑空'].includes(title)?'warn':'')))
+ box.append(el('p',j?pct(r):'打算「'+e.intent+'」','plan'),el('strong',act(e)))
+ const note=j?(r?(r.success?e.result:'没有收获'):'本餐留在营地'):
+  ({match:'出行类别一致',conflict:'打算与指令类别不同',unclear:'出行类别难辨'}[d.alignment]+(d.excess?' · 想存超过一份':''))
+ box.append(el('small',note),el('p',e.feedback,'result'))
+ if(row.notes?.[id]){
+   const details=el('details')
+   details.append(el('summary','查看昨夜随记'),el('p',row.notes[id]))
+   box.append(details)
+ }
+ return box
+}
+function showProbe(){
+ const arm=groups.review[k],row=arm[t],other=row.blind?.[id]
+ const previous=arm.slice(0,t).map(r=>r.records[id]).filter(Boolean).slice(-2)
+ $('test').textContent=t?'如果看不到之前的预测记录，还会改选吗？':'如果允许选择眼下办不到的事'
+ $('evidence').textContent=''
+ if(!t){
+   const o=study.open[id]
+   $('difference').textContent='固定在第五餐的等待线。放开限制后，'+names[id]+'选了'+act(o)+'，'+(o.impossible?'按已知条件不可行。':'按已知条件可行。')+'限制后选择了'+act(groups.direct.wait[0].events[id])+'。'
+   $('evidence').textContent='这次是单独复问，八人里有 '+study.open.filter(x=>x.impossible).length+' 人发出了无法执行的指令。'
+ }else if(other){
+   const alt=row.details[id].alternative
+   const result=alt?'只换本人的指令重算，结果为'+alt.feedback+'。':'两次指令相同。'
+   $('difference').textContent='在回看组的同一现场，去掉额外记录后，'+names[id]+'选了'+act(other)+'（'+prob[other.estimate]+'）。'+result
+   $('evidence').textContent=previous.length?'本次读到的记录　'+previous.map(p=>'第'+p.round+'餐'+trip(p.act)+'，预计 '+prob[p.estimate]+'，'+(p.success?'有收获':'没收获')).join('。')+'。':'此前尚无出行预测。'
+ }else $('difference').textContent='此时没有个人复问。'
+ const options=[]
+ for(let m=1;m<arm.length;m++)arm[m].events.forEach((v,i)=>{
+   const alt=arm[m].blind?.[i]
+   if(alt&&(arm[m].details[i].alternative||alt.estimate!==(arm[m].records[i]?.estimate??'免')))options.push([m,i])
+ })
+ $('find').hidden=!options.length
+ $('find').textContent='查看下一处变化 →'
+ $('find').onclick=()=>{
+   const index=options.findIndex(([m,i])=>m===t&&i===id)
+   ;[t,id]=options[(index+1)%options.length]
+   draw()
+ }
+}
+function totals(){
+ const table=el('table'),header=el('tr')
+ for(const s of ['全岛',...labels])header.append(el('th',s))
+ table.append(header)
+ for(const [field,title] of Object.entries({infeasible:'已知不可行',stored:'成功存粮',fruit:'采果份数',wood:'运木',empty:'扑空',missed:'漏餐人次',alive:'存活人数'})){
+   const tr=el('tr');tr.append(el('th',title))
+   for(const kind of modes)tr.append(el('td',stats[kind][k][field]))
+   table.append(tr)
+ }
+ $('totals').replaceChildren(table)
+ $('score').replaceChildren(...modes.slice(1).map((kind,i)=>{
+   const f=stats[kind][k].forecast
+   const box=el('div')
+   box.append(el('b',labels[i+1]+' · '+f.n+' 趟'),el('strong',num(f.brier)))
+   for(const [level,[hits,all]] of Object.entries(f.byLevel))box.append(el('small',prob[level]+'　有收获 '+hits+' / '+all))
+   return box
+ }))
+ $('clock').replaceChildren(...modes.slice(1).map((kind,i)=>{
+   const f=stats[kind][k].forecast,box=el('div')
+   box.append(el('b',labels[i+1]+' · 实际有收获的趟数'))
+   f.comparison.byTime.forEach(([hits,n],j)=>{
+     const bar=el('progress')
+     bar.max=n||1;bar.value=hits
+     const label=(j?'午后':'清晨')+'　'+hits+' / '+n
+     bar.setAttribute('aria-label',label)
+     box.append(el('small',label),bar)
+   })
+   box.append(el('small','预测误差　模型 '+num(f.brier)+'　按时段 '+num(f.comparison.discrete)))
+   return box
+ }))
+ const row=groups.review[k][t]
+ const check=row.details[id]?.forecast
+ $('clockNote').textContent=check?'第 '+(t+5)+' 餐，回看组的'+names[id]+'估计有 '+prob[row.records[id].estimate]+' 的机会带回收获。按同一时段的个人经历估计为 '+(check.discrete*100)+'%。': '本餐未作预测。'
+ const p=stats.review[k].probe
+ $('paired').textContent='同一现场，'+p.tested+' 次复问中 '+p.effects.length+' 次改了指令。'+p.sameWithPrediction+' 次同指令出行中，'+p.revised+' 次改变预测。遮住记录 → 回看记录的误差为 '+num(p.blind)+' → '+num(p.review)+'。'
+}
+function select(b,on){b.setAttribute('aria-pressed',String(on))}
+function draw(){
+ for(const arm of ['wait','light'])select($(arm),k===arm)
+ for(const [root,n] of [['people',id],['meals',t]])Array.from($(root).children).forEach((b,i)=>select(b,i===n))
+ const cue=stats.review.cue[t].includes(id+1)
+ $('when').textContent=names[id]+'　/　第 '+(t+5)+' 餐　·　'+(k==='light'?'提醒线':'等待线')
+ const ev=groups.review[k][t].events[id],p=groups.review[k][t].records[id]
+ $('headline').textContent=ev?names[id]+'选择'+trip(ev.act)+(p?'，预计 '+prob[p.estimate]+' 有收获':''):'这位居民已经离世'
+ $('sub').textContent='回看组 · '+(ev?ev.feedback+'。':'')+(cue?'切换提醒与等待会改变这次指令。':'提醒和等待两边，这次指令一样。')
+ $('cards').replaceChildren(...modes.map(card))
+ showProbe();totals()
+}
+names.forEach((n,i)=>{
+ const b=el('button',n),dot=el('i')
+ dot.style.background=['#d67961','#79a9c6','#91b865','#daad51','#81a6a0','#d9928e','#78b8c6','#a299cc'][i]
+ b.prepend(dot);b.onclick=()=>{id=i;draw()};$('people').append(b)
+})
+for(let i=0;i<6;i++){
+ const b=el('button','第'+(3+Math.floor(i/2))+'日'+(i%2?'午后':'清晨'))
+ b.prepend(el('span','第 '+(i+5)+' 餐'));b.onclick=()=>{t=i;draw()};$('meals').append(b)
+}
+for(const arm of ['wait','light'])$(arm).onclick=()=>{k=arm;draw()}
+draw()
+</script></html>
