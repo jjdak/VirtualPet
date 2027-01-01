@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112f32">
+<title>八盏灯 · 微光纪元</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="web/lanterns/play.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#ffc867" d="M22 1 27 16 43 22 27 27 22 43 16 27 1 22 16 16Z"/><path fill="#193936" d="m22 12 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg>微光纪元 <em>八盏灯</em></div>
+  <nav><span id="saved"></span><button id="help">玩法</button><button id="isles">换岛</button><button id="menu">存档</button></nav>
+</header>
+<main>
+  <div class="scene">
+    <div class="map">
+      <canvas id="map" aria-label="岛屿。点居民查看行囊，点果林选中地点。也可使用旁边的名单和果林列表。"></canvas>
+      <div id="date"><span id="day"></span><small id="weather"></small></div>
+      <div class="camera"><button id="home">营地</button><button id="follow">跟随</button><button id="wide">全岛</button></div>
+      <div id="message" role="status"></div>
+    </div>
+    <div class="time">
+      <div id="seasons"></div>
+      <div class="bar">
+        <button id="play" class="sun"></button>
+        <button id="step">走一餐</button>
+        <button id="skip">到季末</button>
+        <button id="speed" aria-label="切换速度">1×</button>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div class="line"><h1>守住八盏灯</h1><span id="number"></span></div>
+    <p class="goal" id="goal">让八个人一起迎来第二个春天。</p>
+    <div class="line stock"><b id="alive"></b><span id="basket"></span><span id="carried"></span></div>
+    <div id="roster" aria-label="八位居民"></div>
+    <div class="resident">
+      <div class="line"><h2 id="who"></h2><button id="detail">经历 ›</button></div>
+      <p id="thought"></p>
+    </div>
+    <div id="power">
+      <div class="line"><h2 id="spark">✦ 本季微光</h2><span id="charge"></span></div>
+      <label class="forest">果林 <select aria-label="选择果林" id="site"></select></label>
+      <div id="spells"><button id="guide">引路</button><button id="rain">落雨</button><button id="store">劝存粮</button></div>
+      <p id="hint"></p>
+    </div>
+  </aside>
+  <section class="journal">
+    <div><div class="line"><h2>营火手记</h2><button id="book">全部记录 ›</button></div><div id="notes"></div></div>
+    <div><div class="line"><h2>如果那时一直等</h2><button id="compare">看对照 ›</button></div>
+      <p id="pair"></p><button id="undo">↶ 回到用光前</button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+  <div class="line"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="content"></div><div id="buttons"></div>
+</dialog>
+<input type="file" id="file" hidden accept=".json,application/json">
+<script type="module" src="web/lanterns/play.mjs"></script>
+</body>
+</html>

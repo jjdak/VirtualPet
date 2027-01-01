@@ -1,0 +1,136 @@
+import {start,advance,year,seasons} from './learning/world.mjs'
+import {choose} from './learning/route-policy.mjs'
+import {checkFood} from './residents.mjs'
+import {calendar} from './routes.mjs'
+
+export const version='lanterns-1'
+export const starter=2606
+export const clock=t=>({...calendar(1+Math.floor(t/2)),year:1+Math.floor(t/year),slot:t%2})
+export const lives=s=>s.sim.w.residents.filter(p=>p.alive).length
+export const finished=g=>g.main.sim.w.end||g.review
+export const ready=g=>!finished(g)&&(!g.commands.length||Math.floor(g.commands.at(-1).t/seasons)<Math.floor(g.t/seasons))
+export function openIsland(seed=starter){
+  const main=start(seed)
+  return {seed,main,t:0,commands:[],log:[],other:null,review:false}
+}
+export function intention(g,id){
+  const {models,seed,w}=g.main.sim
+  if(w.end||!w.residents[id]?.alive)return null
+  return choose(models[id],seed,g.t)
+}
+export function preview(g,action){
+  if(!ready(g))throw Error('本季的微光已经用过了')
+  const {kind,id,site}=action,w=g.main.sim.w
+  if(!['rain','guide','store'].includes(kind))throw Error('未知行动')
+  if(kind!=='rain'&&(!Number.isInteger(id)||!w.residents[id]?.alive))throw Error('请先选一位在岛上的居民')
+  if(kind!=='store'&&(!Number.isInteger(site)||site<0||site>=6))throw Error('请先选一处果林')
+  if(kind==='rain'){
+    const added=Math.min(4,10-w.stock[site])
+    if(!added)throw Error('果林已满，换一处落雨吧')
+    return {kind,site,added}
+  }
+  if(kind==='store'){
+    if(!w.residents[id].bag||w.basket>=w.winter.capacity)throw Error('随身无粮或粮仓已满，暂时无法存粮')
+    return {kind,id}
+  }
+  return {kind,id,site}
+}
+export function differences(a,b){
+  const out=[]
+  for(let i=0;i<8;i++){
+    const x=a?.residents[i],y=b?.residents[i]
+    if(!x||!y)continue
+    if(x.alive!==y.alive)out.push({id:i,type:'life',better:x.alive})
+    if(!!x.miss!==!!y.miss)out.push({id:i,type:'meal',better:!x.miss})
+    if(x.site!==y.site)out.push({id:i,type:'route',to:x.site,from:y.site})
+    if(x.paid!==y.paid)out.push({id:i,type:'store',did:x.paid})
+    if(x.got!==y.got)out.push({id:i,type:'fruit',delta:x.got-y.got})
+  }
+  return out
+}
+
+// Only the most recent intervention is removed in the paired timeline.
+// Earlier interventions stay part of the common history until the player rewinds.
+export function turn(g,action=null){
+  if(finished(g))throw Error('这一年已结束')
+  const t=g.t,w=g.main.sim.w
+  const light=action?preview(g,action):null
+  if(light){
+    g.other=structuredClone(g.main)
+    g.commands.push({t,...light})
+    if(light.kind==='rain'){
+      w.stock[light.site]+=light.added
+      w.grown+=light.added
+      checkFood(w)
+    }
+  }
+  const main=advance(g.main,{light})
+  const other=g.other?advance(g.other):null
+  const changes=other?differences(main,other):[]
+  const row={t,light,main,other,changes}
+  g.log.push(row)
+  g.t++
+  g.review=g.t%year===0||w.end
+  return row
+}
+export function resume(g){
+  if(!g.review||g.main.sim.w.end)throw Error('现在不能开启新年')
+  g.review=false
+}
+export function replay(seed,t,commands,review=false){
+  if(!Number.isSafeInteger(t)||t<0||!Array.isArray(commands))throw Error('存档时刻无效')
+  const g=openIsland(seed)
+  let i=0
+  while(g.t<t){
+    if(g.review)resume(g)
+    const c=commands[i]
+    turn(g,c&&c.t===g.t?commands[i++]:null)
+  }
+  if(commands.length!==i)throw Error('指令顺序错误')
+  if(!review&&g.review&&!g.main.sim.w.end)resume(g)
+  return g
+}
+export function undo(g){
+  const last=g.commands.at(-1)
+  if(!last)throw Error('还没有用过微光')
+  return replay(g.seed,last.t,g.commands.slice(0,-1))
+}
+export function restartSeason(g){
+  if(!g.t)throw Error('尚未出发')
+  const t=Math.floor((g.t-1)/seasons)*seasons
+  return replay(g.seed,t,g.commands.filter(c=>c.t<t))
+}
+export function saveGame(g){
+  return JSON.stringify({version,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
+}
+export function loadGame(text){
+  const a=JSON.parse(text)
+  if(a.version!==version||!Number.isInteger(a.seed)||typeof a.review!=='boolean'||a.t>48000)
+    throw Error('存档版本或时刻无效')
+  const g=replay(a.seed,a.t,a.commands,a.review)
+  if(g.review!==a.review)throw Error('结算时刻错误')
+  return g
+}
+export function seasonEnd(g){
+  const until=(Math.floor(g.t/seasons)+1)*seasons
+  while(!finished(g)&&g.t<until)turn(g)
+}
+export function review(g){
+  const from=Math.floor(Math.max(g.t-1,0)/year)*year
+  const rows=g.log.slice(from)
+  const people=g.main.sim.w.residents.map((p,id)=>{
+    const events=rows.map(r=>r.main.residents[id]).filter(Boolean)
+    return {id,alive:p.alive,meals:events.filter(e=>!e.miss).length,missed:events.filter(e=>e.miss).length,
+      gathered:events.reduce((s,e)=>s+e.got,0),stored:events.filter(e=>e.paid).length}
+  })
+  return {year:clock(from).year,people,alive:lives(g.main),lights:rows.filter(r=>r.light).length,
+    fed:people.reduce((n,p)=>n+p.meals,0)}
+}
+export function contrast(g){
+  if(!g.other)return null
+  const cmd=g.commands.at(-1),a=g.main.sim.w,b=g.other.sim.w
+  const changes=g.log.slice(cmd.t).flatMap(r=>r.changes.map(c=>({...c,t:r.t})))
+  const example=['life','meal','route','store','fruit'].map(type=>changes.find(c=>c.type===type)).find(Boolean)
+  return {cmd,example,changes,people:a.residents.map((p,i)=>({id:i,here:p.alive,there:b.residents[i].alive,
+    meals:p.meals-b.residents[i].meals})),fed:a.eaten-b.eaten,alive:lives(g.main)-lives(g.other)}
+}

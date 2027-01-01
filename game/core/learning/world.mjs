@@ -48,16 +48,17 @@ function action(policy,p,w,t,seed,channel,boost=0){
   const x=features({slot:t%2,season:Math.floor(t%year/seasons),bag:p.bag,stock:w.basket,miss:p.miss})
   return {x,...decide(policy,x,seed,p.id,t,channel,boost)}
 }
-export function advance(s,{freeze=false,reminder=null,flip=null}={}){
+export function advance(s,{freeze=false,reminder=null,flip=null,light=null}={}){
   const {sim:{w,seed,models},people,mode}=s
   if(w.end)return null
   const t=w.tick/SPAN
   const cue=reminder?.t===t?reminder.kind:null
   const requests=w.residents.map((p,i)=>{
     if(!p.alive)return null
-    const {site}=choose(models[i],seed,t,i===0&&cue==='route'&&t===FORK?5:null)
+    const hint=light?.kind==='guide'&&light.id===i?light.site:i===0&&cue==='route'&&t===FORK?5:null
+    const {site}=choose(models[i],seed,t,hint)
     const opportunity=p.bag>0&&w.basket<w.winter.capacity
-    const store=opportunity?action(people[i].store,p,w,t,seed,930,i===0&&cue==='store'?1:0):null
+    const store=opportunity?action(people[i].store,p,w,t,seed,930,(i===0&&cue==='store'||light?.kind==='store'&&light.id===i)?1:0):null
     if(store&&mode==='always'){store.p=1;store.yes=true}
     return {site,store,draws:p.job.draws,hungry:p.miss>0}
   })
