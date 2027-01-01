@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岔路上的一份粮 · 微光纪元</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e9;color:#233f39;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:26px}
+header,section{border-radius:18px;overflow:hidden}
+header{background:#173f39;position:relative;padding:28px 30px;color:#fff5df}
+header div{position:relative}
+header svg{width:45%;position:absolute;right:0;bottom:0;max-height:100%}
+header small{letter-spacing:.21em;color:#f6cf8c}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(26px,4vw,40px)/1.6 Georgia,"Songti SC",serif;letter-spacing:.08em}
+h2{font-size:19px}
+h3{font-size:16px}
+section{background:#fffef9;margin-top:15px;border:1px solid #dce3d8;padding:22px 25px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.split{justify-content:space-between}
+button,select{font:inherit;font-weight:550;color:inherit;padding:8px 13px;border:1px solid #c1cec3;border-radius:9px;background:#fffef9;max-width:100%;cursor:pointer}
+button:hover,select:hover{background:#f0f4ee}
+button[aria-pressed=true]{background:#215c50;color:white;border-color:#215c50}
+button:focus-visible,select:focus-visible{outline:3px solid #c98841;outline-offset:2px}
+#samples button{font-size:13px;color:#805022;padding:5px 9px;background:#fff6e4;border:1px solid #f0dcb7}
+#pick{margin:16px 0 10px}
+small,footer{font-size:13px;color:#506861}
+#scene{margin-top:12px;font-weight:550}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.card{background:#e6f0e9;border-radius:14px;padding:15px 18px;color:#144f45;border-top:4px solid #4c8a74}
+.card+.card{background:#f9edd7;color:#77461d;border-color:#d99d4c}
+.card small{color:inherit}
+.card b{font-size:24px;font-weight:600}
+.folk{display:grid;grid-template-columns:repeat(8,1fr);margin:10px 0 4px;gap:4px}
+.folk span{font-size:13px;text-align:center;white-space:nowrap}
+.folk svg{display:block;margin:0 auto 4px;width:28px;height:36px}
+.away{color:#7a776e}
+#story{font-size:16px;font-weight:600}
+#path{margin-top:5px}
+#readout{margin:12px 0 2px;padding:13px 16px;background:#f4f2e9;border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:12px auto;line-height:1.4}
+th,td{padding:8px;border-bottom:1px solid #e6e8df}
+th{font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+tr.focus{background:#f2f3e8}
+tr.diff td:first-child{font-weight:700}
+.plus{color:#126557;font-weight:650}
+.minus{color:#9d4829;font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.metrics div{border-left:3px solid #daae69;padding:2px 14px}
+.metrics b{display:block;font-size:24px}
+footer{margin:18px 2px}
+[hidden]{display:none!important}
+@media(max-width:730px){
+main{padding:10px}header,section{padding:15px}
+header svg{opacity:.22;width:75%}
+body,select,button{font-size:14px}
+button,select{padding:7px 9px}
+.twins{grid-template-columns:1fr;gap:8px}
+.card{padding:10px 12px}
+.folk span{font-size:12px}.folk svg{width:23px;height:28px}
+#scene{font-size:14px}
+td,th{font-size:12px;padding:8px 2px}
+th:first-child{width:15%}
+.metrics{grid-template-columns:1fr;gap:7px}
+.metrics b{font-size:18px;display:inline-block;min-width:104px}
+}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 460 175" aria-hidden="true">
+<defs>
+<path id="tree" d="M-13 0 0-50 13 0Z"/>
+<g id="house"><path fill="#b96943" d="M0 0v-28l20-14 18 13v29Z"/><path fill="#724639" d="M38 0v-30h32V0Z"/><path fill="#f9d895" d="M12-20h9v20h-9zm34 1h12v9H46Z"/><path fill="#efc082" d="M-6-26 20-49h38l18 23H37L19-42 2-26Z"/></g>
+</defs>
+<circle cx="290" cy="60" r="39" fill="#f4c580"/>
+<path fill="#51776b" d="M8 166 132 60l38 18 61-46 87 66 72-66 70 43v101Z"/>
+<path fill="#aec1a8" d="m185 66 46-34 54 41-35-13-21-11-23 17 5-11Zm159 7 46-41 60 37-39-13-19-9-15 15-4-6Z"/>
+<path fill="#2d5b51" d="M0 167Q113 69 230 99T460 85v91H0Z"/>
+<path fill="#749681" d="M0 175q161-87 281-58t179-4v63Z"/>
+<path d="M185 180Q300 144 153 117M216 170Q258 144 375 124" fill="none" stroke="#f3d6a3" stroke-width="12"/>
+<use href="#house" transform="translate(120 120) scale(.85)"/><use href="#house" transform="translate(348 128)"/>
+<g fill="#1e4b42"><use href="#tree" x="75" y="143"/><use href="#tree" x="99" y="136"/><use href="#tree" x="328" y="131"/><use href="#tree" x="433" y="136"/></g>
+<g transform="translate(207 154)"><path d="M-7 8 0-17 8 8Z" fill="#a4442a"/><circle r="8" cy="-15" fill="#ffdfa8"/><path fill="#293d33" d="M-9-15Q-6-32 7-22L9-14Z"/></g>
+</svg>
+<div><small>微光纪元　 /　岛屿手记　 A2.4</small><h1>岔路上的一份粮</h1>
+<p>同一餐出发，八个人。只换一次选择，十年后谁还在？</p></div>
+</header>
+<section>
+<div class="row split"><h2>01　分出另一个世界</h2>
+<div class="row"><button id="direct">改一次选择</button><button id="player">只提醒小岚</button></div></div>
+<div class="row" id="pick">
+<select id="island" aria-label="岛屿"></select><select id="person" aria-label="居民"></select>
+<select id="moment" aria-label="分叉时机"></select>
+<div id="actions" class="row"><button id="wait">一直等</button><button id="store">提醒存一份</button><button id="route">第 5 餐指向朱樱</button></div>
+</div>
+<div id="samples" class="row"><small>事后选例</small><button id="peer">小岚与小苔</button><button id="swap">同人数，换了人</button><button id="wrong">学反的一餐</button><button id="right">学对的一餐</button><button id="blocked">没存成也会影响以后</button></div>
+<p id="scene"></p>
+<div class="twins" id="worlds"></div>
+<div aria-live="polite"><p id="story"></p><p id="path"></p></div>
+<small>实心小人表示第十年末仍在世，虚线表示此前已离世。干预之后，两边都由居民自己继续选择。</small>
+</section>
+<section>
+<h2>02　这一餐影响了谁</h2>
+<table id="people"></table>
+<small>从所选餐开始算到第十年末。差值为后一列餐数减前一列餐数。离世时刻按年份和当年第几餐记录。</small>
+<div id="readout"></div>
+</section>
+<section>
+<h2>03　居民能从后果中学对吗？</h2>
+<div id="metrics" class="metrics"></div>
+<p id="group"></p>
+</section>
+<footer>16 座岛 · 8 位居民 · 每年 48 餐 · 只在前两年分叉。离线回放来自同档模拟。居民只看到本人经历，无法读取另一个世界。每座岛的多次分叉共享历史。</footer>
+</main>
+<script>
+const {islands,names,places,stats}=/*DATA*/
+const $=id=>document.getElementById(id)
+const option=(v,text)=>`<option value="${v}">${text}</option>`
+const sum=a=>a.reduce((n,v)=>n+v,0)
+const count=a=>a.filter(v=>!v).length
+const stamp=t=>`第${Math.floor(t/48)+1}年 · 第${t%48+1}餐`
+const died=n=>n?`${Math.floor((n-1)/48)+1}年${(n-1)%48+1}餐`:'仍在'
+const meals=n=>n===0?'吃饭次数不变':(n>0?'多吃了':'少吃了')+Math.abs(n)+' 餐'
+const delta=n=>n>0?'+'+n:String(n)
+const pct=p=>(p*100).toFixed(2)+'%'
+const set=(id,active)=>$(id).setAttribute('aria-pressed',active)
+const nameList=ids=>ids.map(i=>names[i]).join('、')
+let island,mode='direct',kind='wait'
+$('island').innerHTML=islands.map(i=>option(i.seed,i.seed+' 岛')).join('')
+$('person').innerHTML=names.map((n,i)=>option(i,n)).join('')
+function pick(){
+  island=islands[$('island').selectedIndex]
+  const isDirect=mode==='direct'
+  $('person').hidden=$('samples').hidden=!isDirect
+  $('actions').hidden=isDirect
+  set('direct',isDirect);set('player',!isDirect)
+  const list=isDirect?island.cases.filter(c=>c.id===+$('person').value):island.cues.filter(c=>c.kind==='store')
+  $('moment').innerHTML=list.map(c=>option(c.t,stamp(c.t)+(isDirect&&!c.executed?' · 仓位被占':''))).join('')
+  kind='wait'
+  render()
+}
+function sample(seed,id,t){
+  mode='direct'
+  $('island').value=seed
+  $('person').value=id
+  pick()
+  $('moment').value=t
+  render()
+}
+function portrait(i,dead){
+  const figure=dead?'<circle cy="8" cx="15" r="6" fill="none"/><path fill="none" d="M4 33 9 17H21L26 33Z"/>':
+    '<circle cx="15" cy="8" r="7" fill="currentColor"/><path fill="currentColor" d="M3 33 9 17H21L27 33Z"/>'
+  return `<span class="${dead?'away':''}"><svg aria-hidden="true" viewBox="0 0 30 36" stroke="${dead?'currentColor':'none'}" stroke-dasharray="3 2">${figure}</svg>${names[i]}</span>`
+}
+function card(title,label,deaths){
+  return `<div class="card"><div class="row split"><h3>${title} · ${label}</h3><div><b>${count(deaths)}</b> 人</div></div>
+    <div class="folk">${deaths.map((n,i)=>portrait(i,n)).join('')}</div></div>`
+}
+function render(){
+  const direct=mode==='direct',wait=!direct&&kind==='wait',route=!direct&&kind==='route'
+  const t=route?4:+$('moment').value,id=direct?+$('person').value:0
+  $('moment').hidden=route
+  for(const k of ['wait','store','route'])set(k,kind===k)
+  const c=direct?island.cases.find(q=>q.t===t&&q.id===id):island.cues.find(q=>q.t===t&&q.kind===(route?'route':'store'))
+  const left=c.waitDeath,right=wait?left:c.altDeath
+  const food=wait?c.fed.map(()=>0):c.fed
+  const choice=stored=>stored?c.executed?'存入一份':'想存，仓位被占':'随身留着'
+  const cue=e=>route?'去'+places[e.site]:e.requested?e.paid?'存入一份':'仓位被占':'随身留着'
+  const a=direct?choice(c.stored):cue(c.before),b=direct?choice(!c.stored):cue(wait?c.before:c.after)
+  $('scene').textContent=direct?`${stamp(t)}，${names[id]}带着 ${c.bag} 份粮准备去${places[c.site]}，公仓已有 ${c.stock} / 24 份。`:
+    `${stamp(t)}，${wait?'还没有给小岚提示。':route?'只向小岚指出朱樱。':'只提醒小岚一次，存粮意愿从 '+pct(c.before.p)+' 变为 '+pct(c.after.p)+'。'}`
+  $('worlds').innerHTML=card(direct?'自主':'等待',a,left)+card(direct?'改选':wait?'等待':'提醒',b,right)
+  const from=direct?'自主':'等待',to=direct?'改选':wait?'等待':'提醒'
+  const gain=[],loss=[]
+  left.forEach((d,i)=>{if(d&&!right[i])gain.push(i);if(!d&&right[i])loss.push(i)})
+  const change=[gain.length?nameList(gain)+'只在'+to+'线活到最后':'',loss.length?nameList(loss)+'只在'+from+'线活到最后':''].filter(Boolean)
+  $('story').textContent=wait?'两个世界都在等待。试着给小岚一次提示。':
+    (change.join('，')||'两边最后在世的人相同')+'。'+to+'后，'+names[id]+meals(food[id])+'，其他七人合计'+meals(sum(food)-food[id])+'。'
+  const first=(v,what)=>v?stamp(v[0]-1)+'，'+names[v[1]]+what+'。':''
+  $('path').textContent=wait?'':(direct&&c.displaced.length?'存入这份粮会占用'+nameList(c.displaced)+'的仓位。':'')+
+    (direct&&!c.executed?'这餐没有入仓，但学习记录仍保留了尝试。'+first(c.firstMove,'在两条线做出了不同选择'):'')+
+    first(c.firstFood,'的进食结果最先出现差异')+first(c.firstDeath,'的存活状态最先出现差异')
+  $('people').innerHTML='<tr><th>居民</th><th>'+from+'线餐数</th><th>'+to+'线餐数</th><th>差值</th><th>'+from+'线离世</th><th>'+to+'线离世</th></tr>'+
+    names.map((n,i)=>`<tr class="${i===id?'focus':''} ${left[i]!==right[i]?'diff':''}"><td>${n}</td><td>${c.waitFed[i]}</td><td>${c.waitFed[i]+food[i]}</td><td class="${food[i]>0?'plus':food[i]<0?'minus':''}">${delta(food[i])}</td><td>${died(left[i])}</td><td>${died(right[i])}</td></tr>`).join('')
+  if(!direct){
+    $('readout').textContent=wait?'改一次选择可以查看每个人的学习方向。':'提示只影响小岚当时的倾向。'+(a===b?'她的实际行动没有变。':'她采纳了提示。')+' 这一组单独回放，不计入改选检验。'
+    return
+  }
+  const verdict={correct:'调整方向与本人长期收益一致',wrong:'调整方向与本人长期收益相反',tie:'本人吃上饭的总次数没变，无法判对错',flat:'存粮意愿没有变化',unavailable:'未活到复查时刻，无法判断',blocked:'请求未能入仓，单独记录'}
+  const baseline=c.stored?-food[id]:food[id]
+  const short=c.stored?-c.near[id]:c.near[id]
+  const status=c.executed?c.verdict:'blocked'
+  $('readout').innerHTML=`<h3>${names[id]} · ${verdict[status]}</h3>
+    <p>在自主线，用出发时的相同条件复查存粮意愿。${pct(c.p)} → ${c.after===null?'无读数':pct(c.after)}。${c.executed?'存入一份与自留相比，本人前 24 餐的进食次数差为 '+delta(short)+'，到第十年末为 '+delta(baseline)+'。':''}</p>
+    <small>含当餐在内，24 餐后读一次。意愿变化反映这段时间的全部经历，无法证明居民知道另一种选择的结果。</small>`
+}
+$('island').onchange=pick
+$('person').onchange=pick
+$('moment').onchange=()=>{kind='wait';render()}
+for(const m of ['direct','player'])$(m).onclick=()=>{mode=m;pick()}
+for(const k of ['wait','store','route'])$(k).onclick=()=>{kind=k;render()}
+$('peer').onclick=()=>sample(2301,0,22)
+$('swap').onclick=()=>sample(2302,0,18)
+$('wrong').onclick=()=>sample(2302,5,84)
+$('right').onclick=()=>sample(2302,0,28)
+$('blocked').onclick=()=>sample(2302,5,28)
+const s=stats,l=s.learn
+$('metrics').innerHTML=`<div><b>${s.executed}</b>次实际改变存留</div><div><b>${s.changed}</b>次改变最终名单</div><div><b>${s.switched}</b>次人数相同却换了人</div>`
+$('group').textContent=`本人吃饭总次数有差异的 ${l.different} 次里，${l.unavailable} 次未活到复查，${l.flat} 次意愿没变。剩下 ${l.correct+l.wrong} 次，调整方向正确 ${l.correct} 次，始终猜自留也能猜对 ${l.alwaysKeep} 次。仍看不出可靠优势。另有 ${s.blocked} 次想存却未能入仓，未计入上述比较。`
+sample(2301,0,22)
+</script>
+</html>

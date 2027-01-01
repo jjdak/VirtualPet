@@ -37,7 +37,7 @@ function action(policy,p,w,t,seed,channel,boost=0){
   const x=features({slot:t%2,season:Math.floor(t%year/seasons),bag:p.bag,stock:w.basket,miss:p.miss})
   return {x,...decide(policy,x,seed,p.id,t,channel,boost)}
 }
-export function advance(s,{freeze=false,reminder=null}={}){
+export function advance(s,{freeze=false,reminder=null,flip=null}={}){
   const {sim:{w,seed,models},people,mode}=s
   if(w.end)return null
   const t=w.tick/SPAN
@@ -50,6 +50,13 @@ export function advance(s,{freeze=false,reminder=null}={}){
     if(store&&mode==='always'){store.p=1;store.yes=true}
     return {site,store,draws:p.job.draws}
   })
+  // Experimental intervention after simultaneous decisions, before exchange.
+  // The natural probability stays unchanged, only the executed request differs.
+  if(flip&&flip.t===t){
+    const choice=requests[flip.id]?.store
+    if(mode!=='delayed'||reminder||!Number.isInteger(flip.id)||!choice)throw Error('不可反转存粮请求')
+    choice.yes=!choice.yes
+  }
   const orders=requests.map(r=>r&&['采果',r.store?.yes?'存':'无','采'+(r.site+1)].join('|'))
   const eat=mode==='ration'?p=>{
     const a=action(people[p.id].eat,p,w,t,seed,931)
