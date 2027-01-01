@@ -2,6 +2,10 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 岔路上的一份粮
+
+如果只改变一个人的一次选择，十年后岛上还会是同一群人吗？逐人看两条线的进食、离世时机和学习方向，也可以只提醒小岚一次。[重建离线回放](experiments/resident_agents/consequences/README.md) · [分叉结果](docs/game/a24/PROGRESS.md)
+
 ## 一份粮，十个冬天
 
 小岚收到一次存粮提醒，最后活下来的可能是另一个人。选一座岛、一个时刻，对照两条线每年的名单与粮食收支。[重建离线回放](experiments/resident_agents/survival/README.md) · [16 岛十年观察](docs/game/a23/PROGRESS.md)
