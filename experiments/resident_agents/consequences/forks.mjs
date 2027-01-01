@@ -13,8 +13,8 @@ const difference=(a,b)=>a.map((v,i)=>v-b[i])
 
 // Cache the undisturbed trajectory, including decisions that are never sampled
 // on a fork. Read each policy on the original features, after exactly 24 meals.
-function natural(seed){
-  const s=start(seed),rows=[],checks=[]
+function natural(seed,variant){
+  const s=start(seed,'delayed',false,variant),rows=[],checks=[]
   for(let t=0;t<end;t++){
     rows.push(advance(s))
     if(t>=horizon-1&&t<opportunities+horizon-1)
@@ -30,9 +30,9 @@ export function judgment(base,t,id,x){
   let feedback=0
   for(let j=0;j<horizon;j++){
     const r=base.rows[t+j].residents[id]
-    if(r.miss)feedback-=discount**j
+    feedback+=(r.signal??(r.miss?-1:0))*discount**j
   }
-  const credit=rate*(Number(e.requested)-e.p)*feedback*x.reduce((n,v)=>n+v*v,0)
+  const credit=e.allowed===false?0:rate*(Number(e.requested)-e.p)*feedback*x.reduce((n,v)=>n+v*v,0)
   return {after:probability({weights},x),credit}
 }
 export function verifyFork(a,b,id){
@@ -77,8 +77,8 @@ export function compare(rows,state,t,settings){
   }
   return {initial,result:{fed,near,waitFed,waitDeath,altDeath,firstFood,firstDeath,firstMove}}
 }
-export function inspect(seed){
-  const base=natural(seed),s=start(seed),cases=[],cues=[]
+export function inspect(seed,variant='original',fixedCues=false){
+  const base=natural(seed,variant),s=start(seed,'delayed',false,variant),cases=[],cues=[]
   for(let t=0;t<opportunities;t++){
     const row=base.rows[t]
     if(!row)break
@@ -97,6 +97,7 @@ export function inspect(seed){
         executed:e.paid||alt.paid,displaced,...judgment(base,t,id,x),...result})
     }
     if(t<year)for(const kind of ['store','route']){
+      if(fixedCues&&kind==='store'&&t!==0)continue
       if(kind==='store'?row.residents[0]?.p==null:t!==FORK)continue
       const {initial,result}=compare(base.rows,restore(snap),t,{reminder:{kind,t}})
       const action=r=>{
