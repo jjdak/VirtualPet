@@ -2,6 +2,12 @@
 
 [试玩入口](../game/README.md) · [设计时的架构方案](game/g0/ARCHITECTURE.md) · [旧版原型架构](archive/PROTOTYPE_ARCHITECTURE.md)
 
+## 八盏灯 · 首局
+
+[游戏循环](../game/core/lanterns.mjs)每餐结算一趟真实往返，八人分别用[个人选路网络](../game/core/learning/route-policy.mjs)和[存粮策略](../game/core/learning/policy.mjs)学习。共同的[行动结算](../game/core/learning/round.mjs)负责地图通路、仓位和采集顺序。保留原实验的导入路径。A2.5 的条件基线与过滤各自可复验，游戏沿用 original 组。
+
+地图按同一条路播放已完成的回合。玩家预览不推进时间，不写记忆。确认时复制当前世界为等待线，用光只进主世界。两边从下一餐恢复自主行动。存档仅存开局种子、走过的餐数、用光命令与年末暂停状态，恢复时重放两条线。参考[实际边界](game/first-light/PROGRESS.md)。
+
 ## G4 船班
 
 [出发调度](../game/core/crossing/ferry.mjs)在旧探访意愿筛选后运行，按居民身份或出发地记录已完成的行程与后续新消息。[分工统计](../game/core/crossing/routines.mjs)只读历史，不回写职业。[下一餐复核](../game/core/crossing/ferry-meal.mjs)在独立副本中改动第一次留船选择。双岛没有模型请求，玩家操作仍由种子和引光指令复演。[对照和验证](game/g4/ferry/PROGRESS.md)

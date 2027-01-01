@@ -2,7 +2,15 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
-## 岔路上的一份粮
+## 现在可以玩 · 八盏灯
+
+每季只有一粒微光。指一条路、给一片果林落雨，或等一等。小岚可以忽略你的提示，其他人也可能因为这次选择活下来。让八个人一起等到第二个春天。
+
+在访达中双击 [game/run.command](game/run.command)，打开 [本机游戏](http://127.0.0.1:4214/play.html)。[玩法与离线版](game/README.md) · [实测记录](docs/game/first-light/PROGRESS.md) · [A2.5 四组对照](docs/game/a25/PROGRESS.md)
+
+![八盏灯首局](docs/game/first-light/review/start.png)
+
+## 决策实验 · 岔路上的一份粮
 
 如果只改变一个人的一次选择，十年后岛上还会是同一群人吗？逐人看两条线的进食、离世时机和学习方向，也可以只提醒小岚一次。[重建离线回放](experiments/resident_agents/consequences/README.md) · [分叉结果](docs/game/a24/PROGRESS.md)
 

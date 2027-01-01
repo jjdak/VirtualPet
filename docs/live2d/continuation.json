@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
-    "date": "2027-01-01",
-    "quote": "可以，按照你的思路继续推进 A2.4，从同一个存档分叉，只改变一名居民的一次选择，看看对自己和其他人的长期生存有什么影响，检验居民能不能正确判断自己行为的后果。不要预设行为，保留玩家干预和平行世界对照。先做好计划再推进，记录进展，保持目录整洁。",
-    "interpretation": "Audit one choice at a time from shared saves, keeping personal learning independent of the parallel outcomes. Preserve player reminders and waiting."
+    "date": "2027-01-02",
+    "quote": "/goal 持续推进，按照计划做完实验，然后整理做成一个大概可以游玩的游戏",
+    "interpretation": "Finish A2.5, then turn resident learning into a playable first winter with personal interventions and parallel worlds."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "A2.4-single-choice-consequences",
+    "id": "first-light-eight-lanterns",
     "status": "pending_review",
-    "nextAction": "Review split-world outcomes. On fresh islands, test blocked-request exclusion and an experience-based comparison for missed meals separately.",
+    "nextAction": "Play the first winter and collect usability feedback on when to intervene, consequences and replay. Keep G5 and further learning changes separate.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1606,6 +1606,28 @@
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "localChecks": "160 Node and 4 Python tests, matching paired summaries, six prior reports byte-identical, Chromium 151 offline controls and five widths.",
     "limits": "16 islands with correlated forks. 329 of 4121 realized choices changed final rosters. Learning direction agreed with own cumulative meals 93 of 156 scorable times vs 91 for always guessing keep. No explicit causal predictor or default policy change.",
+    "ownerAccepted": false
+  },
+  "gameA25": {
+    "plan": "docs/game/a25/PLAN.md",
+    "progress": "docs/game/a25/PROGRESS.md",
+    "entry": "experiments/resident_agents/attribution/README.md",
+    "implementation": "9045d0c79520e11a78612773ae87985ef9442e4d",
+    "status": "completed",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "64 natural runs and 16675 single-request forks. Independently checked 320 forks and all natural runs.",
+    "limits": "The availability check corrected blocked histories but did not improve average survival. Retain original in game.",
+    "ownerAccepted": false
+  },
+  "firstLight": {
+    "plan": "docs/game/first-light/PLAN.md",
+    "progress": "docs/game/first-light/PROGRESS.md",
+    "entry": "game/play.html",
+    "implementation": "f398f8b4d52ef7dd6f264cef7a58ed0ece6b0236",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "172 Node, 4 Python, Chromium 151 local and offline winter playthroughs, reload, rewind, maps and 10-year deterministic save replay.",
+    "limits": "Original personal policies, eight founders, no births or construction. No online model required. Subjective playtest pending.",
     "ownerAccepted": false
   }
 }

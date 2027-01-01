@@ -8,6 +8,7 @@
 
 | 阶段 | 计划 | 记录 |
 | --- | --- | --- |
+| 八盏灯 · 首局 | [计划](game/first-light/PLAN.md) | [游玩说明](../game/README.md) · [进展和复验](game/first-light/PROGRESS.md) · [首局难度](game/first-light/PLAYTEST.md) |
 | A2.5 这次真的做错了吗 | [计划](game/a25/PLAN.md) | [四组结果](game/a25/PROGRESS.md) · [逐岛统计](game/a25/study.json) · [复核](../experiments/resident_agents/attribution/README.md) |
 | A2.4 岔路上的一份粮 | [计划](game/a24/PLAN.md) | [个人与同伴后果](game/a24/PROGRESS.md) · [回放](../experiments/resident_agents/consequences/README.md) · [逐岛统计](game/a24/study.json) |
 | A2.3 一份粮，十个冬天 | [计划](game/a23/PLAN.md) | [经历与越冬](game/a23/PROGRESS.md) · [回放](../experiments/resident_agents/survival/README.md) · [逐岛统计](game/a23/study.json) |
