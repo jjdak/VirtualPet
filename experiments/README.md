@@ -2,6 +2,7 @@
 
 | 目录 | 阶段 | 内容与边界 |
 | --- | --- | --- |
+| [resident_agents/attribution/](resident_agents/attribution/README.md) | A2.5 选择与后果 | 实际仓位与个人经验基线的四组实验。[结果](../docs/game/a25/PROGRESS.md) |
 | [resident_agents/consequences/](resident_agents/consequences/README.md) | A2.4 岔路上的一份粮 | 同档单次改选、逐人长期后果、学习方向与玩家提醒。[结果](../docs/game/a24/PROGRESS.md) |
 | [resident_agents/survival/](resident_agents/survival/README.md) | A2.3 一份粮，十个冬天 | 个人存粮、跨餐反馈、冻结对照和一次提醒。[结果](../docs/game/a23/PROGRESS.md) |
 | [resident_agents/online/](resident_agents/online/README.md) | A2.2 第二年的第一餐 | 个人网络、情境老虎机与随机选路，存档续学、冻结和分级计时。[结果](../docs/game/a22/PROGRESS.md) |

@@ -23,3 +23,5 @@ node --test ../tests/attribution.test.mjs
 ```sh
 node verify.mjs "$out/study.json" "$out/forks"
 ```
+
+用 `node trace.mjs 2507` 追查自然线第一处分歧。输出的 meal 是从 1 开始的全局餐次。首个分歧与最终在世者之间可能还有多次相互影响。
