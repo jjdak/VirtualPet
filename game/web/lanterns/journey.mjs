@@ -30,7 +30,7 @@ export function orchardPlaces(map,events){
     if(e.site==null)return [0,.65]
     const used=taken.get(e.site)??[]
     const dry=([x,y])=>{
-      const i=map.fruit[e.site]+Math.round(x)+N*Math.round(y)
+      const i=map.fruit[e.site]+Math.round(x)+(map.side??N)*Math.round(y)
       return map.tiles[i]>SEA&&map.tiles[i]<CLIFF
     }
     const choices=branches.filter(dry)

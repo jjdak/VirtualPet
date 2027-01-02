@@ -22,7 +22,7 @@ try{
     const saved=key=>p.evaluate(k=>localStorage.getItem(k),key)
     const classic='lanterns-1.auto',village='lanterns-village-1.auto'
     await p.goto(url);await click('step');await click('light');await p.selectOption('#site','4')
-    await click('guide');await btn('✦ 用光并出发')
+    await click('guide');await btn('✦ 用光并出发');await click('step')
     for(let i=0;i<5;i++)await click('step')
     const old=await saved(classic)
     await click('compare');await click('paired')
@@ -57,7 +57,8 @@ try{
     await click('close');await menu('villageBook')
     await btn('走到年末');await btn('等到冬末')
     await btn('进入下一年')
-    await click('step');await click('play');await p.waitForTimeout(4500);await capture('dusk')
+    await click('step');for(let i=0;i<5;i++)await click('speed')
+    await click('play');await p.waitForTimeout(4550);await capture('dusk')
     await click('play')
     await p.locator('#roster button').last().click()
     await click('detail');await click('close')

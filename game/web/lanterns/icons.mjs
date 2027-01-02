@@ -19,6 +19,7 @@ const strokes={
   prompt:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
 }
 const pixels={
+  moon:'<path fill="#ffdb91" d="M5 1h5v2H7v5h2v2h3v2h5v2h-2v2H6v-2H3v-3H1V5h2V3h2z"/><path fill="#fff4bc" d="M13 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/>',
   alive:'<path fill="#bd6337" d="M6 1h6v2H6zm0 12h6v2H6zm2 2h2v3H8z"/><path fill="#ffb247" d="M5 3h8v2h2v6h-2v2H5v-2H3V5h2z"/><path fill="#fff0a1" d="M7 4h4v8H7zM5 6h8v4H5z"/>',
   carried:'<path fill="#8fc768" d="M9 6V3h2V1h5v2h-2v2h-3v1z"/><path fill="#b34f38" d="M3 6h12v2h2v5h-2v3H4v-2H2V8h1z"/><path fill="#ff8060" d="M4 5h4v2h3V5h3v3h1v4h-3v2H5v-2H3V8h1z"/><path fill="#ffdd91" d="M5 7h3v3H5z"/>',
   basket:'<path fill="#ae6b40" d="M2 6h14v10H2z"/><path fill="#e8ab58" d="M3 8h12v3H3zm0 4h12v2H3z"/><path fill="#fce3a2" d="M1 5h16v3H1zm3-2h4v2H4zm5-1h4v3H9z"/><path fill="#754834" d="M5 8h2v8H5zm6 0h2v8h-2z"/>',

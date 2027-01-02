@@ -228,3 +228,45 @@ th:first-child,td:first-child{text-align:left}
 #roster.extended button{flex:0 0 35px}
 #tools{max-height:calc(100dvh - var(--top) - 82px);overflow:auto}
 #tools button[hidden]{display:none}
+
+/* Daily rhythm and the small contextual action shelf. */
+#timeline{position:absolute;bottom:0;left:0;right:0;height:4px;pointer-events:none}
+#timeline i{display:block;height:100%;background:linear-gradient(90deg,#e4ad60,#ffeb9f);width:0}
+#tools .length,#mixer label{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+#tools select{color:var(--ink);padding:5px 10px;min-width:122px}
+#mixer summary{cursor:pointer}
+#mixer input{width:70%;accent-color:#ffd882;padding:0}
+#spells{grid-template-columns:1fr 1fr}
+#duty{width:100%;margin-top:6px;background:#fff7c91c;color:#ffe3a6}
+#direct{background:#ffda8d!important;color:#183b39!important}
+#direct:before{content:'↗';font-size:19px}
+#closer,#farther{font-size:22px}
+#speed{min-width:45px}
+#speed[aria-pressed=true]{color:#ffdf88}
+#power{width:min(315px,100vw - 2 * var(--pad))}
+#power .line{gap:6px}
+#power #spark{white-space:nowrap}
+body:has(#power:not([hidden])) .camera{display:none}
+main.travelling .crew:not(:focus-within):not(:hover) #roster{display:none}
+main.travelling .crew{padding:7px 10px}
+main.travelling .crew:not(:hover):not(:focus-within) #detail:before{content:'◉';color:#ffda90}
+main.travelling #message:empty{display:none}
+main.travelling .stock{opacity:.82}
+main.travelling #light{font-size:14px;min-height:52px}
+#power #hint{line-height:1.45}
+@media(max-width:790px){
+ .camera{gap:0}
+ .camera button{min-height:36px}
+ #power{max-height:calc(100dvh - 160px);width:min(400px,100vw - 2 * var(--pad))}
+ #power #site{margin:4px 0 7px}
+ #power #hint{margin-top:5px}
+ .camera{right:9px}
+}
+@media(max-width:370px){#speed{min-width:38px}.bar{gap:0}}
+@media(max-height:510px) and (orientation:landscape){
+ .camera{top:49%;right:7px}
+ .camera button{min-height:32px}
+ #power{max-height:calc(100dvh - 80px)}
+}
+#jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+#jobs button{white-space:normal}

@@ -27,17 +27,26 @@
     <p id="goal"></p><small id="weather"></small>
     <button id="help">玩法</button><button id="isles">换岛</button><button id="menu">存档</button>
     <button id="settle">长居 · 新的生活</button><button id="villageBook" hidden>聚落足迹</button>
-    <button id="school">群岛学堂</button><button id="sound" aria-pressed="false">风与篝火 · 关</button>
+    <button id="archipelago">远岛 · 四岛相连</button>
+    <label class="length">一天<select id="pace"><option value="3">3 分钟</option><option value="6" selected>6 分钟</option><option value="10">10 分钟</option></select></label>
+    <button id="school">群岛学堂</button><button id="sound" aria-pressed="false">岛上声音 · 关</button>
+    <details id="mixer"><summary>混音</summary>
+      <label>环境<input id="air" type="range" min="0" max="100" value="55"></label>
+      <label>动作<input id="foley" type="range" min="0" max="100" value="70"></label>
+      <label>音乐<input id="music" type="range" min="0" max="100" value="40"></label>
+    </details>
     <small id="saved"></small>
   </section>
   <div class="camera glass">
     <button id="home" aria-label="营地"></button><button id="follow" aria-label="跟随"></button><button id="wide" aria-label="全岛"></button>
+    <button id="closer" aria-label="放大">＋</button><button id="farther" aria-label="缩小">−</button>
   </div>
+  <div id="timeline"><i></i></div>
   <div id="message" role="status"></div>
   <footer>
     <section class="crew glass">
       <button id="detail"><b id="who"></b><span id="thought"></span><span id="arrow"></span></button>
-      <div id="roster" aria-label="八位居民"></div>
+      <div id="roster" aria-label="居民"></div>
     </section>
     <div class="bar glass">
       <button id="play" class="sun"></button>
@@ -53,7 +62,8 @@
   <aside class="glass panel" id="power" hidden>
     <div class="line"><b id="spark"></b><span id="charge"></span><button id="dismiss" aria-label="收起微光"></button></div>
     <select aria-label="选择果林" id="site"></select>
-    <div id="spells"><button id="guide">引路</button><button id="rain">落雨</button><button id="store">劝存粮</button></div>
+    <div id="spells"><button id="guide">提醒</button><button id="direct">替选一次</button><button id="rain">落雨</button><button id="store">劝存粮</button></div>
+    <button id="duty" hidden>安排营地事务</button>
     <p id="hint"></p>
   </aside>
   <button id="reveal" class="glass" aria-label="显示界面" hidden></button>

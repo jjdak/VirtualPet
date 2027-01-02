@@ -11,7 +11,20 @@ export function calendar(day) {
   return {season, date, warning:season===1 && date===1, flood:season===1 && date>=2 && date<=4}
 }
 
+// The outer rim of every generated island is sea. Keep the original neighbour
+// order for tied routes in all legacy saves.
+const grids=new Map([[N,adjacent]])
+function neighbors(map,i){
+  const n=map.side??N
+  if(!grids.has(n))grids.set(n,Array.from({length:n*n},(_,k)=>
+    [k-n,k+1,k+n,k-1].filter(j=>j>=0&&j<n*n&&Math.abs(k%n-j%n)<=1)))
+  return grids.get(n)[i]
+}
 export function passable(map, i, {flood=false, broken=false}) {
+  if (map.side) {
+    if (map.fords.includes(i)) return !flood
+    if (map.bridges.includes(i)) return !broken
+  }
   if (i===map.ford) return !flood
   if (i===map.bridge) return !broken
   return map.tiles[i] > SEA && map.tiles[i] < CLIFF
@@ -19,14 +32,15 @@ export function passable(map, i, {flood=false, broken=false}) {
 
 // Reverse BFS. The same table answers every start for this target and water level.
 export function field(map, target, state) {
-  const d = new Int16Array(AREA).fill(-1)
+  const size=map.side??N
+  const d = new Int16Array(size*size).fill(-1)
   if (!passable(map,target,state)) return d
-  const queue = new Uint16Array(AREA)
+  const queue = new Uint16Array(d.length)
   queue[0]=target
   d[target]=0
   for (let head=0, end=1; head<end; head++) {
     const i=queue[head]
-    for (const j of adjacent[i]) if (d[j]===-1 && passable(map,j,state)) {
+    for (const j of neighbors(map,i)) if (d[j]===-1 && passable(map,j,state)) {
       d[j]=d[i]+1
       queue[end++]=j
     }
@@ -55,7 +69,7 @@ export function navigatorFor(map) {
     if (d[path.at(-1)]===undefined) return []
     while (path.at(-1)!==goal) {
       const i=path.at(-1)
-      path.push(adjacent[i].find(j=>d[j]===d[i]-1))
+      path.push(neighbors(map,i).find(j=>d[j]===d[i]-1))
     }
     return path
   }

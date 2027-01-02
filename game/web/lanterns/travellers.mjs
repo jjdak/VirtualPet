@@ -171,6 +171,16 @@ function frame(appearance,face,step,blink,carry,pose='stand',bend=0,glance=0){
 // timelines, even if their position in the population array has changed.
 export const appearance=p=>p.id<8?p.id:8+(p.uid>>>0)%56
 const portraits=[]
+export function miniature(c,i,u,v,s,selected,walk){
+  const h=Math.round(Math.max(9,Math.min(18,s*2.6))*(selected?1.2:1))
+  const w=Math.round(.8*h),x=Math.round(u-w/2),y=Math.round(v-h)
+  c.fillStyle='#1b31386e';c.fillRect(x+2,y+h-3,w-4,3)
+  if(selected){
+    c.fillStyle='#65452b';c.fillRect(x+w/2-3,y-5,7,5)
+    c.fillStyle='#ffe989';c.fillRect(x+w/2-2,y-4,5,3)
+  }
+  c.drawImage(frame(i,'down',walk?2:0,false,false),x,y,w,h)
+}
 export function portrait(i){
   if(!portraits[i]){
     const img=frame(i,'down',0,false,false)
@@ -223,6 +233,10 @@ export function person(c,i,x,y,scale,dx,dy,now,m,selected,gaze,watching){
       pose='check';bend=progress>.48?2:0
       glance=progress>.3&&progress<.65?-1:1
     }
+  }else if(action==='offer'||action==='receive'){
+    face='side';left=m.left
+    pose=(action==='offer'?progress<.67:progress>.32)?'reach':'stand'
+    bend=Math.round(3*Math.sin(Math.PI*progress))
   }else if(action==='work'){
     face='side';pose='reach';bend=Math.round(4*Math.abs(Math.sin(progress*2*Math.PI)))
   }else if(action==='unload'){
@@ -232,14 +246,18 @@ export function person(c,i,x,y,scale,dx,dy,now,m,selected,gaze,watching){
     face='side';left=action==='deposit'||gaze<0
     pose=action==='deposit'&&progress<.46?'reach':'stand'
     bend=progress>.78?1:0
+    if(m.packing&&progress>.27&&progress<.85){
+      pose='reach';bend=Math.round(3*Math.sin(Math.PI*(progress-.27)/.58))
+    }
   }else{
     // Unsynchronised pauses, with a glance at a nearby returning neighbour.
     left=gaze<0
-    if(watching||beat<.27)face='side'
+    if(watching||beat<.27||m.byFire&&beat<.63)face='side'
+    if(m.byFire&&beat>.55&&beat<.66){pose='reach';bend=Math.round(2*Math.sin((beat-.55)*28))}
     if(!watching&&beat>.09&&beat<.38)pose='sit'
     if(face==='down'&&beat>.68&&beat<.86)glance=Math.sign(gaze)
   }
-  const step=moving?steps[Math.floor(m.pos*3+i)%8]:0
+  const step=moving?steps[Math.floor(m.pos*(m.stride??3)+i)%8]:0
   const blink=t%4361<148||(pose==='sit'&&beat>.29&&beat<.34)
   const art=frame(i,face,step,blink,load>0&&moving,pose,bend,glance)
   const k=Math.max(.73,Math.min(2.5,scale/18))
@@ -263,6 +281,8 @@ export function person(c,i,x,y,scale,dx,dy,now,m,selected,gaze,watching){
       else if(f>0)apple(c,13-Math.round(5*f)+j*4,-20+Math.round(13*f-4*Math.sin(Math.PI*f)),m.colour)
     }
     basket(c,10,0,m.colour,landed)
+  }else if(m.packing&&progress>.20){
+    basket(c,8,Math.round(-4*ease((progress-.63)*3)),null,0)
   }else if(action==='return'&&load){
     basket(c,face==='side'?7:face==='up'?8:0,-4+(Math.abs(step)===2?-1:0),m.colour,load)
   }else if(action==='unload'){

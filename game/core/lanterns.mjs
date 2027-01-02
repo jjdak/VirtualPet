@@ -1,3 +1,4 @@
+import {islesVersion} from './archipelago.mjs'
 import {startVillage,advanceVillage,planVillage,villageVersion} from './village.mjs'
 import {start,advance,year,seasons} from './learning/world.mjs'
 import {initializeStore} from './learning/store-prior.mjs'
@@ -13,9 +14,9 @@ export const lives=s=>s.sim.w.residents.filter(p=>p.alive).length
 export const finished=g=>g.main.sim.w.end||g.review
 export const ready=g=>!finished(g)&&(!g.commands.length||Math.floor(g.commands.at(-1).t/seasons)<Math.floor(g.t/seasons))
 export function openIsland(seed=starter,prior,village=false){
-  const main=village?startVillage(seed,prior):start(seed)
+  const main=village?startVillage(seed,village==='isles'):start(seed)
   const g={seed,main,t:0,commands:[],log:[],other:null,review:false}
-  if(village)g.village=true
+  if(village)g.village=village
   if(prior!==undefined)g.prior=initializeStore(main,prior)
   return g
 }
@@ -24,17 +25,44 @@ export function intention(g,id){
   if(w.end||!w.residents[id]?.alive)return null
   return g.village?planVillage(g.main,id):choose(models[id],seed,g.t)
 }
+// Targets are derived from the current world. A command from a save cannot
+// supply arbitrary cells, inventory or an impossible recipient.
+export function duties(g,id){
+  const w=g.main.sim.w,p=w.residents[id],v=w.village
+  if(!p?.alive||!v||p.age<2)return []
+  const choices=[{kind:'direct',id,task:'stay',target:p.home}]
+  if(p.age>=5&&p.bag>=1)for(const q of w.residents)
+    if(q!==p&&q.alive&&p.home===q.home&&q.bag<4)choices.push({kind:'direct',id,task:'stay',target:p.home,to:q.id})
+  if(p.age>=12){
+    const h=v.houses.find(h=>h.work<4)
+    if(h&&v.timber>=2)choices.push({kind:'direct',id,task:'build',target:h.cell})
+    const wood=w.map.wood.find((a,i)=>w.winter.wood[i])
+    if(wood!=null)choices.push({kind:'direct',id,task:'wood',target:wood})
+    const plot=v.plots.find(a=>a.due===null)
+    if(plot&&p.bag)choices.push({kind:'direct',id,task:'plant',target:plot.cell})
+  }
+  return choices
+}
 export function preview(g,action){
   if(!ready(g))throw Error('本季的微光已经用过了')
   const {kind,id,site}=action,w=g.main.sim.w
-  if(!['rain','guide','store'].includes(kind))throw Error('未知行动')
+  if(!['rain','guide','store','direct'].includes(kind))throw Error('未知行动')
   if(kind!=='rain'&&(!Number.isInteger(id)||!w.residents[id]?.alive))throw Error('请先选一位在岛上的居民')
+  if(kind==='direct'&&action.task!=='forage'){
+    const available=duties(g,id).find(d=>d.task===action.task&&d.to===action.to)
+    if(!available)throw Error('此时无法安排这项行动')
+    return available
+  }
   if(kind!=='store'&&(!Number.isInteger(site)||site<0||site>=6))throw Error('请先选一处果林')
   if(kind!=='rain'&&g.village&&w.residents[id].age<2)throw Error('幼儿暂时留在营地')
   if(kind==='rain'){
     const added=Math.min(4,10-w.stock[site])
     if(!added)throw Error('果林已满，换一处落雨吧')
     return {kind,site,added}
+  }
+  if(kind==='direct'){
+    if(action.to!==undefined)throw Error('不兼容的操作')
+    return {kind,id,task:'forage',site,target:w.map.fruit[site]}
   }
   if(kind==='store'){
     if(!w.residents[id].bag||w.basket>=w.winter.capacity)throw Error('随身无粮或粮仓已满，暂时无法存粮')
@@ -114,11 +142,11 @@ export function restartSeason(g){
   return replay(g.seed,t,g.commands.filter(c=>c.t<t),false,g.prior,g.village)
 }
 export function saveGame(g){
-  return JSON.stringify({version:g.village?villageVersion:g.prior?experimentVersion:version,prior:g.prior,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
+  return JSON.stringify({version:g.village==='isles'?islesVersion:g.village?villageVersion:g.prior?experimentVersion:version,prior:g.prior,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
 }
 export function loadGame(text){
   const a=JSON.parse(text)
-  const village=a.version===villageVersion
+  const village=a.version===islesVersion?'isles':a.version===villageVersion
   if(!village&&a.version!==(a.prior===undefined?version:experimentVersion)||!Number.isInteger(a.seed)||typeof a.review!=='boolean'||a.t>48000)
     throw Error('存档版本或时刻无效')
   const g=replay(a.seed,a.t,a.commands,a.review,a.prior,village)

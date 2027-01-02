@@ -56,7 +56,7 @@ export function advance(s,{freeze=false,reminder=null,flip=null,light=null}={}){
   const requests=w.residents.map((p,i)=>{
     if(!p.alive)return null
     const hint=light?.kind==='guide'&&light.id===i?light.site:i===0&&cue==='route'&&t===FORK?5:null
-    const {site}=choose(models[i],seed,t,hint)
+    const site=light?.kind==='direct'&&i===light.id?light.site:choose(models[i],seed,t,hint).site
     const opportunity=p.bag>0&&w.basket<w.winter.capacity
     const store=opportunity?action(people[i].store,p,w,t,seed,930,(i===0&&cue==='store'||light?.kind==='store'&&light.id===i)?1:0):null
     if(store&&mode==='always'){store.p=1;store.yes=true}

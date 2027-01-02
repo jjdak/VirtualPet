@@ -39,10 +39,10 @@ function download(obj){
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 export function learningRoom(g,modal,reset){
-  const base=g.prior??initialPrior(),village=!!g.village
+  const base=g.prior??initialPrior(),village=g.village??false
   let pool,candidate
   const $=id=>document.getElementById(id)
-  modal('群岛学堂','<p>'+ (village?'长居':'经典')+' · 存粮经验 · 第 '+base.round+' 轮</p>'+
+  modal('群岛学堂','<p>'+ (village==='isles'?'远岛':village?'长居':'经典')+' · 存粮经验 · 第 '+base.round+' 轮</p>'+
     '<div class="summary" id="training">在本机并行跑 8 座岛，再用另外 8 座岛对比新旧起点。每座岛过三年。</div>'+
     '<p><button id="train" class="dark">并行试一轮</button> <button id="merge">合并本地经验</button></p>'+
     '<input id="updates" type="file" multiple accept=".json" hidden>'+

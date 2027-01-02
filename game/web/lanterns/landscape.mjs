@@ -75,6 +75,13 @@ function ground(c,map,season,flood,r){
   const cliff=mask(map,t=>t===CLIFF),sand=mask(map,t=>t===BEACH||t===MUD)
   const broad=field(r,63),medium=field(r,21),fine=field(r,6)
   const image=c.createImageData(W,W),pixels=image.data,grass=meadow[season].map(color)
+  if(!snow&&map.shore){
+    const [red,green,blue]=[[0,0,0],[20,4,-12],[-17,-1,17],[11,-7,7]][map.shore]
+    for(let i=0;i<grass.length;i++){
+      const t=grass[i]
+      grass[i]=(clamp((t>>16)+red,255)<<16)|(clamp((t>>8&255)+green,255)<<8)|clamp((t&255)+blue,255)
+    }
+  }
   const bank=snow?[0x628e9c,0x8fb4c1,0xd2e8e8]:[0x416968,0x92704e,0xc3a25e]
   const heights=new Uint8Array(W*W)
   const stone=snow?[0x5e7787,0x7995a7,0x99b6c0,0xb8d2db,0xe0eeec,0xfafbf4]:
@@ -312,7 +319,7 @@ export function paint(map,season,flood){
     const nearGrove=map.fruit.some(site=>Math.abs(u-uc(site))<28&&Math.abs(v-vc(site)-13)<39)
     const overTrail=paths.has(i-N)||paths.has(i-2*N)
     if(type===FOREST&&!trail&&!nearGrove&&nearCamp>59&&!(v>cy&&v-cy<90&&Math.abs(u-cx)<54)&&rng()<.34){
-      const species=rng()<.35?1:rng()<.10?2:0
+      const species=rng()<(map.shore===2?.7:.35)?1:rng()<(map.shore===3?.48:.10)?2:0
       const scale=overTrail?.32+rng()*.10:.53+rng()*.37
       trees.push({u:u+Math.floor(rng()*12)-6,v:v+Math.floor(rng()*10)-5,species,scale,variant:Math.floor(rng()*6)})
       continue

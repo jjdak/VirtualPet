@@ -11,6 +11,7 @@ const when=t=>{
 function note(t,text){return {t,date:when(t),text}}
 function gesture(a){
   if(a.kind==='rain')return '你让'+places[a.site]+'林下了一场雨。'
+  if(a.kind==='direct')return '你替'+names[a.id]+'选了这一趟的去处。'
   if(a.kind==='guide')return '你给'+names[a.id]+'指了去'+places[a.site]+'林的路。'
   return '你提醒'+names[a.id]+'存一份粮。'
 }

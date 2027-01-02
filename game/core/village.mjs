@@ -1,3 +1,4 @@
+import {archipelago,across} from './archipelago.mjs'
 // Optional long-stay rules. One action and one meal per resident per round.
 // Arrival, claims and learning are resolved here, before any frame is drawn.
 import {start,holdings} from './learning/world.mjs'
@@ -15,6 +16,8 @@ const change=(p,q,n)=>{p.trust[q.key]=Math.min(6,Math.max(-2,score(p,q)+n))}
 const rank=(w,people,k)=>people.slice().sort((a,b)=>unit(w,a,k)-unit(w,b,k)||a.id-b.id)
 const labels='舟栖林露岚溪石茶风渔月晚云遥芦麦松榆青芒梨阳宁蓉泉秋'
 function sitePlan(map){
+  if(map.side)return [across(1,map.islands[1].camp),across(0,map.islands[0].fruit[4]),
+    across(2,map.islands[2].camp),across(3,map.islands[3].camp)]
   const d=field(map,map.camp,{flood:true}),used=[map.camp,...map.fruit,...map.wood]
   const candidates=Array.from(d.keys()).filter(i=>d[i]>=4&&d[i]<=14&&[MEADOW,FOREST].includes(map.tiles[i]))
   const out=[]
@@ -32,8 +35,9 @@ function sitePlan(map){
 function join(p,home){
   Object.assign(p,{home,trust:{},lastTrip:null,lastGift:null,lastChild:-1000,skills:{wood:0,build:0,plant:0}})
 }
-export function startVillage(seed){
+export function startVillage(seed,large=false){
   const s=start(seed),w=s.sim.w
+  if(large){w.map=archipelago(w.map);for(const p of w.residents)p.pos=w.map.camp}
   const [cabin,plot,lodge,garden]=sitePlan(w.map)
   w.village={houses:[cabin,lodge].map(cell=>({cell,work:0})),plots:[plot,garden].map(cell=>({cell,due:null})),
     timber:0,cut:0,used:0,planted:0,harvest:0,shared:0,moves:0,births:0,lessons:0}
@@ -55,7 +59,7 @@ function routeChoice(s,p,hint){
     result.site=partner.lastTrip.site;result.follow=partner.id
   }
   const length=i=>route(w,p.home,w.map.fruit[i],calendar(1+Math.floor(t/2))).length
-  if(length(result.site)>37){
+  if(!w.map.side&&length(result.site)>37){
     result.site=best([0,1,2,3,4,5].filter(i=>length(i)<=37),i=>result.p[i])
     delete result.follow
   }
@@ -64,6 +68,7 @@ function routeChoice(s,p,hint){
 function job(s,p,hint){
   const {w}=s.sim,v=w.village,t=w.tick/80
   const season=Math.floor(t/12)%4
+  const walkTo=(a,b)=>w.map.side?route(w,a,b,calendar(1+Math.floor(t/2))).length-1:distance(a,b)
   const pick=routeChoice(s,p,hint)
   const base={...pick,target:w.map.fruit[pick.site],task:'forage'}
   const other=(task,target)=>({...pick,site:null,task,target,follow:undefined})
@@ -74,7 +79,7 @@ function job(s,p,hint){
     const peers=live(w)
     const utility=cell=>{
       const occupants=peers.filter(q=>q.home===cell&&q!==p)
-      const walk=distance(cell,w.map.fruit[pick.site])
+      const walk=walkTo(cell,w.map.fruit[pick.site])/(w.map.side?4:1)
       return -walk*.21-occupants.length*.31+occupants.reduce((n,q)=>n+Math.max(0,score(p,q))*.13,0)
         +(cell===p.home?1.1:0)
     }
@@ -88,7 +93,7 @@ function job(s,p,hint){
   const house=v.houses.find(a=>a.work<4)
   if(house&&season!==3&&unit(w,p,1225)<.13+.025*Math.min(4,p.skills.wood+p.skills.build)){
     if(v.timber>=2)return other('build',house.cell)
-    const cell=best(w.map.wood.filter((a,i)=>w.winter.wood[i]>0),a=>-distance(a,p.home))
+    const cell=best(w.map.wood.filter((a,i)=>w.winter.wood[i]>0),a=>-walkTo(a,p.home))
     if(cell!==undefined)return other('wood',cell)
   }
   return base
@@ -96,6 +101,10 @@ function job(s,p,hint){
 export function planVillage(s,id,light){
   const p=s.sim.w.residents[id]
   if(!p?.alive)return null
+  if(light?.id===id&&light.kind==='direct'){
+    const {task,site,target}=light
+    return {task,site:site??null,target,manual:true}
+  }
   return job(s,p,light?.id===id&&light.kind==='guide'?light.site:null)
 }
 function family(s,t,news){
@@ -139,13 +148,15 @@ function propose(s,p,light){
   const task=planVillage(s,p.id,light)
   const hint=light?.kind==='store'&&light.id===p.id
   const spare=p.bag-(task.task==='plant'?1:0)
+  const personal=light?.kind==='direct'&&light.id===p.id
   let gift=null,store=null
-  if(spare>=2&&p.age>=5&&!hint){
+  if(personal&&light.to!=null)gift=light.to
+  else if(!personal&&spare>=2&&p.age>=5&&!hint){
     const needy=neighbors(w,p).filter(q=>q.bag===0)
     const q=best(needy,q=>q.miss*1.2+score(p,q)+unit(w,q,1300+p.uid))
     if(q&&unit(w,p,1301)<.12+p.generosity*.005+score(p,q)*.08)gift=q.id
   }
-  if(gift===null&&spare>0&&p.age>=2&&w.basket<w.winter.capacity){
+  if(!personal&&gift===null&&spare>0&&p.age>=2&&w.basket<w.winter.capacity){
     const x=features({season:Math.floor(t/12)%4,slot:t%2,bag:p.bag,stock:w.basket,miss:p.miss})
     store={x,...decide(s.people[p.id].store,x,seed,p.uid,t,930,hint?1:0)}
   }
@@ -158,10 +169,12 @@ export function advanceVillage(s,light){
   const v=w.village,t=w.tick/80,news=[],pop=live(w)
   w.water=calendar(1+Math.floor(t/2))
   const events=w.residents.map(p=>p.alive?propose(s,p,light):null)
-  for(const p of rank(w,pop,1310)){
+  const sharing=rank(w,pop,1310)
+  if(light?.kind==='direct'&&light.to!=null)sharing.sort((a,b)=>Number(b.id===light.id)-Number(a.id===light.id))
+  for(const p of sharing){
     const e=events[p.id],other=w.residents[e.gift]
     for(const k in p.trust)p.trust[k]*=.985
-    if(other&&other.bag===0){
+    if(other&&(e.manual?other.bag<4:other.bag===0)){
       p.bag--;other.bag++;v.shared++;p.given++;other.received++
       e.give=other.id;events[other.id].from=p.id
       change(other,p,1.45);news.push({type:'gift',id:p.id,to:other.id})
@@ -182,9 +195,9 @@ export function advanceVillage(s,light){
   // estimate and may decline. A pair can make just one joint trip this meal.
   for(const p of rank(w,pop,1313)){
     const e=events[p.id],q=trusted(w,p)
-    if(!q||e.site==null||e.partner!=null||unit(w,p,1314)>.36)continue
+    if(e.manual||!q||e.site==null||e.partner!=null||unit(w,p,1314)>.36)continue
     const f=events[q.id]
-    if(f.site==null||f.partner!=null||light?.kind==='guide'&&light.id===q.id)continue
+    if(f.manual||f.site==null||f.partner!=null||light?.kind==='guide'&&light.id===q.id)continue
     const interest=f.p[e.site]-f.p[f.site]+.12*score(q,p)
     if(unit(w,q,1315)>.18+interest)continue
     e.partner=q.id;f.partner=p.id

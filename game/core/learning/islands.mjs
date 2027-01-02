@@ -4,7 +4,7 @@ import {aggregate,contribution} from './pool.mjs'
 
 // A contribution contains a model update, never a seed, player history or
 // relationship graph. It can still reveal information. Exchange by choice.
-export const cohort=village=>village?'village-store-1':'classic-store-1'
+export const cohort=village=>village==='isles'?'isles-store-1':village?'village-store-1':'classic-store-1'
 export function packet(g){
   if(g.t<12&&!g.main.sim.w.end)throw Error('至少经历一季再导出')
   // Only founders start at the published prior. Descendants have a different

@@ -146,8 +146,9 @@ export function camp(c,x,y,scale,snow,now,behind){
   c.restore()
 }
 export const fruit=['#f75343','#b2de46','#ffb534','#b486ef','#ff9045','#de3765']
-export function grove(c,i,x,y,scale,snow){
-  const img=sprite('grove'+i+snow,(r,o)=>{
+export function grove(c,i,x,y,scale,snow,stock=6){
+  const count=Math.min(6,stock)
+  const img=sprite('grove'+i+snow+count,(r,o)=>{
     o(2,2,18,5,'#173c415e')
     r(-4,-24,9,28,'#523638');r(-3,-22,4,24,'#8f5839');r(-3,-12,1,11,'#e09751')
     const layers=[[-11,-17,9],[10,-18,10],[1,-19,12],[-7,-26,9],[7,-27,10],[0,-33,8]]
@@ -155,10 +156,12 @@ export function grove(c,i,x,y,scale,snow){
       o(a,b,d+1,d-1,'#173f3f');o(a,b-2,d,d-2,'#277250')
       o(a-1,b-4,d-2,d-4,'#6aa24d');o(a-2,b-5,d-4,2,snow?'#ebfaf1':'#acd361')
     }
-    for(const [a,b] of [[-13,-19],[-6,-29],[5,-32],[12,-22],[1,-19],[-6,-13]]){
+    for(const [a,b] of [[-13,-19],[-6,-29],[5,-32],[12,-22],[1,-19],[-6,-13]].slice(0,count)){
       o(a,b,4,4,'#553635');o(a,b-1,3,3,fruit[i])
       r(a-1,b-3,2,2,'#fff5b3');r(a,b-6,3,2,'#d3e665')
     }
+    // A coloured ribbon identifies a bare tree even before tomorrow's growth.
+    r(-4,-10,9,3,'#593e35');r(-4,-10,8,2,fruit[i]);r(3,-9,3,5,fruit[i])
     for(const a of [-9,10]){o(a,2,6,3,'#356847');o(a-1,0,4,2,'#9ebe4e')}
   })
   put(c,img,x,y,scale)
