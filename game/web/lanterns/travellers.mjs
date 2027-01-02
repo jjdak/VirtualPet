@@ -1,3 +1,4 @@
+import {ease,clamp} from './journey.mjs'
 // The roster and the moving sprites use the same miniature, including its hair,
 // scarf and keepsake. The screen pivot is always between the two boots.
 const styles=[
@@ -12,8 +13,8 @@ const styles=[
 ]
 const cache=new Map()
 const steps=[0,1,2,1,0,-1,-2,-1]
-function frame(i,face,step,blink,carry){
-  const key=[i,face,step,blink,carry].join('.')
+function frame(i,face,step,blink,carry,pose='stand',bend=0,glance=0){
+  const key=[i,face,step,blink,carry,pose,bend,glance].join('.')
   if(cache.has(key))return cache.get(key)
   const img=document.createElement('canvas')
   img.width=32;img.height=40
@@ -26,13 +27,17 @@ function frame(i,face,step,blink,carry){
     r(x+2,y,w-4,h,col);r(x,y+2,w,h-4,col);r(x+1,y+1,w-2,h-2,col)
   }
   const side=face==='side',back=face==='up',s=side?2:0
-  for(const foot of [-1,1]){
+  const sitting=pose==='sit'
+  if(sitting){
+    // Coat tails spread on the ground. Both soles point toward the fire.
+    round(-8,-6,16,7,outline);r(-6,-5,12,5,shade)
+  }else for(const foot of [-1,1]){
     const a=side?foot*(1+step)-2:foot*3-2
     const b=-5-Math.max(0,foot*step)
     r(a,b-1,4,6,outline);r(a+1,b,2,3,'#4e4956')
     r(a-1,b+2,5,3,outline);r(a,b+2,3,2,boot);r(a,b+2,3,1,'#c17a4e')
   }
-  c.translate(0,Math.abs(step)===2?-1:0)
+  c.translate(side?Math.floor(bend/2):0,sitting?6:bend+(Math.abs(step)===2?-1:0))
   if(i===5||i===7){
     // Tied, trailing locks.
     for(const sign of [-1,1]){
@@ -48,9 +53,9 @@ function frame(i,face,step,blink,carry){
   r(-5,-14,11,9,shade);r(-4,-13,8,7,coat);r(-3,-13,4,6,trim)
   r(-6,-7,13,3,outline);r(-5,-7,11,2,coat);r(-4,-6,8,1,trim)
   for(const sign of [-1,1]){
-    if(side&&sign===1)continue
+    if(side&&sign===1||sitting||pose==='reach'||pose==='check')continue
     const a=side?-3-step:sign<0?-8:5
-    const h=carry?-3:sign*step
+    const h=carry?-2:sign*step
     round(a,-13+h,5,8,outline);r(a+1,-12+h,3,4,coat)
     r(a+1,-9+h,3,1,trim);r(a+1,-8+h,3,2,skin)
   }
@@ -62,10 +67,14 @@ function frame(i,face,step,blink,carry){
   }else{
     round(-6,-15,12,10,outline);r(-5,-14,10,7,'#995030');r(-4,-14,8,4,'#da9246');r(-1,-11,2,3,trim)
   }
-  if(carry&&!back){
-    r(-6+s,-11,12,6,'#603b31');r(-5+s,-10,10,4,'#d88c41');r(-5+s,-9,10,1,'#ffe08f')
-    r(-4+s,-12,4,3,'#e4573e');r(1+s,-13,4,4,'#ffb338')
+  if(sitting){
+    for(const sign of [-1,1]){
+      const x=side?(sign<0?1:6):sign*4-2
+      round(x,-11,6,6,outline);r(x+1,-10,4,3,'#806151')
+      r(x,-8,6,3,outline);r(x+1,-8,4,2,'#b57649')
+    }
   }
+  c.translate(side?Math.floor(bend/2):0,pose==='check'?1:0)
   // The hair silhouette varies independently from colour.
   if(i===0||i===2||i===7)round(-10,-27,21,14,ink)
   if(i===3||i===6)round(-8,-33,11,9,ink)
@@ -82,7 +91,8 @@ function frame(i,face,step,blink,carry){
     round(left,-24,side?12:14,10,skin)
     r(left+2,-15,side?9:10,1,skin)
     r(left-1,-21,2,4,skin)
-    for(const x of side?[5]:[-4,4]){
+    for(const eye of side?[5]:[-4,4]){
+      const x=eye+glance
       r(x,-21,2,blink?1:4,'#352439')
       if(!blink){r(x,-21,1,1,'#fff7df');r(x,-18,1,1,'#845644')}
       r(x-1,-17,3,1,blush)
@@ -135,6 +145,20 @@ function frame(i,face,step,blink,carry){
   if(i===7){
     r(-8,-29,16,2,coat);r(4,-31,6,5,shade);r(5,-30,4,4,trim);r(6,-29,2,2,cream)
   }
+  // Draw the near sleeve over the cheek as the hand reaches for a twig.
+  if(pose==='reach'){
+    const y=-19+bend*2
+    round(-3,-13,10,6,outline);r(-2,-12,8,4,coat)
+    round(4,Math.min(-12,y),6,Math.abs(y+12)+6,outline)
+    r(5,Math.min(-11,y+1),4,Math.abs(y+12)+3,trim)
+    r(6,y,5,5,outline);r(7,y+1,3,3,skin)
+  }else if(pose==='check'){
+    round(-3,-13,10,6,outline);r(-2,-12,8,4,coat)
+    r(5,-15,5,6,outline);r(6,-15,3,4,skin);r(6,-11,3,1,trim)
+  }else if(sitting){
+    round(-5,-13,side?12:10,6,outline);r(-4,-12,7,4,coat);r(-2,-11,5,2,trim)
+    r(3,-12,3,3,skin);r(6,-12,2,2,skin)
+  }
   cache.set(key,img)
   return img
 }
@@ -146,13 +170,68 @@ export function portrait(i){
   }
   return portraits[i]
 }
-export function person(c,i,x,y,scale,dx,dy,now,carry,selected){
-  const moving=Math.abs(dx)+Math.abs(dy)>.001
-  const face=!moving?'down':Math.abs(dx)>Math.abs(dy)?'side':dy<0?'up':'down'
+// The moving bundle denotes one ration. Its direction distinguishes
+// depositing from drawing, independently of what was found on this trip.
+export function parcel(c,x,y,scale){
+  const k=Math.max(.75,Math.min(scale/17,2.5))
+  c.save();c.translate(Math.round(x),Math.round(y));c.scale(k,k)
+  const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
+  r(-4,-4,8,9,'#633a29');r(-5,-2,10,6,'#633a29')
+  r(-4,-2,8,5,'#dd9349');r(-3,-3,6,5,'#ffdf8d')
+  r(-2,-6,4,3,'#694531');r(-1,-6,2,2,'#ffebad')
+  r(-3,-4,6,2,'#ad4633');r(-2,-2,1,3,'#fff3b7')
+  c.restore()
+}
+function apple(c,x,y,colour){
+  const r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(x+a,y+b,w,h)}
+  r(-3,-2,7,5,'#572d2f');r(-2,-3,5,7,'#572d2f')
+  r(-2,-2,5,5,colour);r(-1,-2,2,2,'#fff0aa')
+  r(0,-5,1,3,'#4c3930');r(1,-5,3,2,'#90bb4f')
+}
+function basket(c,x,y,colour,n){
+  const r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(x+a,y+b,w,h)}
+  r(-7,-6,15,4,'#582f30');r(-6,-4,13,5,'#582f30')
+  r(-5,-4,11,4,'#bf723c');r(-5,-2,11,1,'#f9b856')
+  for(let i=-4;i<=4;i+=4)r(i,-4,1,4,'#e9a34c')
+  if(n)apple(c,n>1?x-3:x,y-7,colour)
+  if(n>1)apple(c,x+3,y-6,colour)
+  r(-6,-6,13,2,'#ffcf70');r(-5,-4,11,1,'#864c32')
+}
+export function person(c,i,x,y,scale,dx,dy,now,m,selected,gaze,watching){
+  const {action,progress=0,load=0}=m
+  const moving=action==='walk'||action==='return'
   const t=now+i*791
-  const frameIndex=moving?steps[Math.floor(t/90)%8]:0
-  const blink=t%4361<148
-  const art=frame(i,face,frameIndex,blink,carry)
+  const beat=(t%8200)/8200
+  let face='down',pose='stand',bend=0,left=false,glance=0
+  if(moving){
+    face=Math.abs(dx)>Math.abs(dy)?'side':dy<0?'up':'down'
+    left=dx<0
+  }else if(action==='gather'||action==='look'){
+    face='side';left=m.faceLeft
+    if(action==='gather'){
+      pose='reach'
+      bend=Math.round(4*ease((progress-.32)*2))
+    }else{
+      pose='check';bend=progress>.48?2:0
+      glance=progress>.3&&progress<.65?-1:1
+    }
+  }else if(action==='unload'){
+    face='side';left=gaze<0
+    bend=Math.round(4*Math.sin(Math.PI*progress))
+  }else if(action==='deposit'||action==='ready'){
+    face='side';left=action==='deposit'||gaze<0
+    pose=action==='deposit'&&progress<.46?'reach':'stand'
+    bend=progress>.78?1:0
+  }else{
+    // Unsynchronised pauses, with a glance at a nearby returning neighbour.
+    left=gaze<0
+    if(watching||beat<.27)face='side'
+    if(!watching&&beat>.09&&beat<.38)pose='sit'
+    if(face==='down'&&beat>.68&&beat<.86)glance=Math.sign(gaze)
+  }
+  const step=moving?steps[Math.floor(m.pos*3+i)%8]:0
+  const blink=t%4361<148||(pose==='sit'&&beat>.29&&beat<.34)
+  const art=frame(i,face,step,blink,load>0&&moving,pose,bend,glance)
   const k=Math.max(.73,Math.min(2.5,scale/18))
   c.save();c.translate(Math.round(x),Math.round(y))
   c.fillStyle='#17373166'
@@ -161,9 +240,27 @@ export function person(c,i,x,y,scale,dx,dy,now,carry,selected){
     c.strokeStyle='#ffef91';c.lineWidth=2
     c.beginPath();c.ellipse(0,0,12*k,4*k,0,0,Math.PI*2);c.stroke()
   }
-  if(face==='side'&&dx<0)c.scale(-1,1)
+  if(face==='side'&&left)c.scale(-1,1)
   const breath=!moving&&Math.sin(t/640)>.54?1:0
   c.drawImage(art,Math.round(-16*k),Math.round(-38*k)+breath,Math.round(32*k),Math.round(40*k)-breath)
+  c.scale(k,k)
+  if(action==='gather'){
+    // One or two pieces detach from the bough and settle into the hamper.
+    let landed=0
+    for(let j=0;j<m.count;j++){
+      const f=ease((progress-.19-.18*j)*1.85)
+      if(f>=1)landed++
+      else if(f>0)apple(c,13-Math.round(5*f)+j*4,-20+Math.round(13*f-4*Math.sin(Math.PI*f)),m.colour)
+    }
+    basket(c,10,0,m.colour,landed)
+  }else if(action==='return'&&load){
+    basket(c,face==='side'?7:face==='up'?8:0,-4+(Math.abs(step)===2?-1:0),m.colour,load)
+  }else if(action==='unload'){
+    basket(c,7+Math.round(ease(progress*1.5)*4),-4+Math.round(ease(progress*1.5)*5),m.colour,load)
+  }else if(action==='rest'&&load&&m.elapsed<18){
+    c.globalAlpha=clamp((18-m.elapsed)/5)
+    basket(c,(face==='side'&&left)!==m.basketLeft?-11:11,1,m.colour,load)
+  }
   c.restore()
   return k
 }

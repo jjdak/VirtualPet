@@ -28,7 +28,27 @@ function panels(which){
     $(button).setAttribute('aria-expanded',which===panel)
   }
 }
+let replayTimer
+function slowReplay(){
+  // The modal has already paused the simulation. Only play the resolved log.
+  quiet(true)
+  const ms=10400
+  map(g,id,undefined,'follow',ms,false,true)
+  const tag=document.createElement('span')
+  tag.textContent='慢看 · '+names[id]
+  $('reveal').append(tag)
+  $('reveal').title='结束慢看'
+  $('reveal').setAttribute('aria-label','结束慢看')
+  replayTimer=setTimeout(()=>quiet(false),ms)
+}
 function quiet(on){
+  if(!on&&replayTimer!==undefined){
+    clearTimeout(replayTimer);replayTimer=undefined
+    $('reveal').querySelector('span').remove()
+    $('reveal').title='显示界面'
+    $('reveal').setAttribute('aria-label','显示界面')
+    paint(0)
+  }
   document.querySelector('main').classList.toggle('quiet',on)
   $('reveal').hidden=!on
   if(on){panels();paint()}
@@ -263,7 +283,9 @@ $('detail').onclick=()=>{
     const e=r.main.residents[id]
     return '<div class="entry">'+stamp(r.t)+' · '+places[e.site]+'，采到 '+e.got+' 份'+(e.paid?'，存入一份':'')+(e.drew?'，取用公粮':'')+(e.miss?'，挨饿':'，吃上饭')+'。</div>'
   }).join('')
-  modal(names[id]+'的行路记','<div class="profile">'+portrait(id)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),[['知道了']])
+  const buttons=[['知道了']]
+  if(g.log.at(-1)?.main.residents[id])buttons.push(['慢看上一趟',slowReplay,'dark'])
+  modal(names[id]+'的行路记','<div class="profile">'+portrait(id)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
 }
 $('book').onclick=()=>modal('营火手记 · 最近 96 餐',g.log.slice(-96).reverse().map(r=>'<div class="entry"><small>'+stamp(r.t)+'</small><br>'+line(r)+(r.light?'　✦':'')+'</div>').join(''),[['返回岛上']])
 function compare(){
@@ -352,11 +374,14 @@ document.addEventListener('keydown',e=>{
     else if(!$('tools').hidden||!$('power').hidden){panels();paint()}
     return
   }
+  if(replayTimer!==undefined&&['ArrowRight','Space'].includes(e.code)){
+    e.preventDefault();quiet(false);return
+  }
   if($('dialog').open||e.repeat||['SELECT','INPUT'].includes(e.target.tagName))return
   if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||e.target.id==='play')){e.preventDefault();toggle()}
   if(e.code==='ArrowRight'){e.preventDefault();$('step').click()}
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();paint(0)}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(replayTimer!==undefined)quiet(false);paint(0)}})
 let initial
 try{
   if(autoSeed!==null&&/^\d+$/.test(autoSeed)){

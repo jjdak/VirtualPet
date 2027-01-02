@@ -81,6 +81,7 @@ footer{bottom:var(--bottom);align-items:flex-end;justify-content:space-between}
 #tools p{margin-top:7px}
 #tools button{width:100%;margin:7px 0}
 #reveal{position:absolute;right:var(--pad);top:var(--top);opacity:.72}
+#reveal:has(span){width:auto;padding:7px 13px;display:flex;gap:7px;font-size:13px;opacity:.9}
 main.quiet>:not(canvas,#reveal,#message),main.quiet #message[data-danger=false]{display:none}
 @media(min-width:1100px){#message{top:calc(var(--top) + 7px);max-width:calc(100% - 890px)}}
 @media(max-width:990px){

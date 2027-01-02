@@ -3,7 +3,8 @@ import {places,route} from '../../core/residents.mjs'
 import {clock} from '../../core/lanterns.mjs'
 import {paint} from './landscape.mjs'
 import {camp,grove,fruit} from './camp.mjs'
-import {person} from './travellers.mjs'
+import {person,parcel} from './travellers.mjs'
+import {journey,orchardPlaces,timeAt,ease} from './journey.mjs'
 
 // Leave the roof and door clear. First position is beside the east fire pit.
 const resting=[[2.73,.90],[1.98,2.53],[.38,3.18],[-1.37,2.98],[-2.74,1.76],[-3.73,.15],[-1.10,.85],[3.67,-.52]]
@@ -69,7 +70,7 @@ const mix=(a,b,n)=>a+(b-a)*n
 const coord=i=>[x(i)+.5,y(i)+.5]
 export function makeMap(canvas,select){
   const c=canvas.getContext('2d')
-  let camera='home',scene,key,base,spots,hit=[],started=0,span=0,paths=[],width,height,dpr
+  let camera='home',scene,key,base,spots,hit=[],started=0,span=0,paths=[],placesAtTree=[],longest=0,width,height,dpr
   const resize=()=>{
     const box=canvas.getBoundingClientRect()
     dpr=Math.min(2,devicePixelRatio||1);width=box.width;height=box.height
@@ -77,14 +78,16 @@ export function makeMap(canvas,select){
   }
   new ResizeObserver(resize).observe(canvas)
   resize()
-  function update(g,id,site,mode,ms,choosing){
+  function update(g,id,site,mode,ms,choosing,spotlight=false){
     camera=mode
     const w=g.main.sim.w,latest=g.log.at(-1)
     if(ms!==undefined){
       span=ms;started=performance.now()
-      paths=latest?.main.residents.map(e=>e?route(w,w.map.camp,w.map.fruit[e.site],w.water):null)??[]
+      placesAtTree=ms?orchardPlaces(w.map,latest.main.residents):[]
+      paths=ms?latest.main.residents.map(e=>e?route(w,w.map.camp,w.map.fruit[e.site],w.water):null):[]
+      longest=Math.max(0,...paths.map(p=>p?p.length-1:0))
     }
-    scene={g,id,site,w,latest,choosing}
+    scene={g,id,site,w,latest,choosing,spotlight}
   }
   function render(now){
     const {g,id,site,w,latest,choosing}=scene
@@ -95,17 +98,32 @@ export function makeMap(canvas,select){
     const idKey=[map.seed,cal.season,cal.flood].join('/')
     if(key!==idKey){base=paint(map,cal.season,cal.flood);spots=campSpots(map);key=idKey}
     const focus=w.residents[id]
-    const routePos=(i,t=phase*80)=>{
+    const tick=timeAt(phase,longest)
+    const replay=phase<1&&latest
+    const motions=w.residents.map(({id:i})=>{
+      const path=paths[i],e=latest?.main.residents[i]
+      const idle={action:'idle',pos:0}
+      if(!path||!replay)return idle
+      const motion=journey(e,path.length-1,tick)
+      motion.faceLeft=placesAtTree[i][0]>0
+      motion.colour=fruit[e.site]
+      motion.count=e.got
+      motion.basketLeft=spots[i][0]>0
+      return motion
+    })
+    const routePos=(i,t=tick)=>{
       const path=paths[i],d=(path?.length??1)-1
       const [u,v]=coord(map.camp)
+      const [rx,ry]=spots[i]
+      if(!replay||!d)return [u+rx,v+ry]
       const a=Math.PI*2*i/8+.12
-      const pos=d?Math.max(0,Math.min(t,d,2*d+6-t)):0
+      const pos=t===tick?motions[i].pos:journey(latest.main.residents[i],d,t).pos
       const j=Math.floor(pos),q=pos-j
-      const [sx,sy]=coord(path?.[j]??map.camp)
-      const [ex,ey]=coord(path?.[j+1]??path?.[j]??map.camp)
-      const shift=Math.min(1,pos/2)
-      return [mix(u+spots[i][0],mix(sx,ex,q)+.33*Math.cos(a),shift),
-        mix(v+spots[i][1],mix(sy,ey,q)+.33*Math.sin(a),shift)]
+      const [sx,sy]=coord(path[j]),[ex,ey]=coord(path[j+1]??path[j])
+      const leave=ease(pos/Math.min(3.5,d)),arrive=ease(1-(d-pos)/Math.min(2.5,d))
+      const [gx,gy]=placesAtTree[i]
+      return [mix(u+rx,mix(sx,ex,q)+mix(.52*Math.cos(a),gx,arrive),leave),
+        mix(v+ry,mix(sy,ey,q)+mix(.52*Math.sin(a),gy,arrive),leave)]
     }
     const points=[map.camp,...map.fruit].map(coord)
     const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
@@ -130,7 +148,12 @@ export function makeMap(canvas,select){
     if(camera==='wide'){scale=Math.min(width,height-40)/64;cx=cy=32}
     if(camera==='follow'){
       scale=Math.max(26,Math.min(52,width/15))
-      const center=focus.alive?routePos(id):coord(map.camp)
+      const center=focus.alive||replay&&paths[id]?routePos(id):coord(map.camp)
+      // Ease into corners and stops without changing the resident's path.
+      if(replay&&paths[id]){
+        const before=routePos(id,tick-1.15),after=routePos(id,tick+1.15)
+        for(let axis=0;axis<2;axis++)center[axis]=.5*center[axis]+.25*(before[axis]+after[axis])
+      }
       cx=center[0];cy=center[1]
       cy-=1
     }
@@ -206,18 +229,31 @@ export function makeMap(canvas,select){
       const [u,v]=routePos(p.id);return {p,u:X(u),v:Y(v)}
     }).sort((a,b)=>a.p.id===id?1:b.p.id===id?-1:a.v-b.v)
     for(const {p,u,v} of people){
-      const t=phase*80,path=paths[p.id],e=latest?.main.residents[p.id]
-      const [a,b]=routePos(p.id,t+.12)
-      const collecting=e&&path&&t>=path.length+5&&t<2*path.length+4
-      const size=person(c,p.id,u,v,scale,X(a)-u,Y(b)-v,now,collecting&&e.got>0,p.id===id&&!quiet)
+      const i=p.id,m=motions[i],e=latest?.main.residents[i]
+      const [a,b]=routePos(i,tick+.12)
+      // People at the fire glance at a neighbour who is setting down a basket.
+      const nearby=people.find(o=>o.p!==p&&motions[o.p.id].action==='unload'&&
+        Math.hypot(o.u-u,o.v-v)<scale*3)
+      const gaze=nearby&&m.action!=='unload'?nearby.u-u:cxp-u
+      const size=person(c,i,u,v,scale,X(a)-u,Y(b)-v,now,m,i===id&&(!quiet||scene.spotlight),gaze,!!nearby)
       if(p.miss>0&&p.id!==id){
         c.fillStyle='#953f22';c.fillRect(u+9*size,v-31*size,5,10)
         c.fillStyle='#ffe89a';c.fillRect(u+9*size+1.5,v-31*size+1,2,5);c.fillRect(u+9*size+1.5,v-31*size+7,2,2)
       }
       if(p.id===id&&!quiet){
-        marker(c,u,v-34*size-9,e?.site,collecting?e.got:undefined,now)
+        marker(c,u,v-34*size-9,e?.site,m.action==='return'||m.action==='unload'?e.got:undefined,now)
       }
       hit.push({u,v:v-15*size,r:Math.max(13,size*14),id:p.id})
+    }
+    // Stored grain comes from the old bag before departure. A draw happens
+    // at mealtime, after everyone has returned. Never animate a refused request.
+    if(replay)for(const {p,u,v} of people){
+      const e=latest.main.residents[p.id],m=motions[p.id]
+      const draw=e?.drew&&tick>=2*longest+13
+      if(m.action!=='deposit'&&!draw)continue
+      const progress=draw?1-(tick-2*longest-13)/6:m.progress
+      const f=ease(progress),h=scale*Math.sin(Math.PI*f)
+      parcel(c,mix(u,cxp-2.7*scale,f),mix(v-.62*scale,cyp-1.42*scale,f)-h,scale)
     }
     if(cal.season<2&&scale>11){
       // Small insects stay within a few steps of their home groves.
