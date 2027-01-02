@@ -1,0 +1,275 @@
+{
+  "wait": {
+    "turns": 80,
+    "valid": 80,
+    "alive": 8,
+    "missed": 0,
+    "sent": 0,
+    "stored": 40,
+    "calls": {
+      "采": 71,
+      "木": 1,
+      "建": 0,
+      "休": 8
+    },
+    "output": {
+      "采": 71,
+      "木": 1,
+      "建": 0
+    },
+    "failures": 23,
+    "retarget": 13,
+    "change": 1,
+    "verbs": {
+      "who": [
+        "采",
+        "采",
+        "采",
+        "采",
+        "休",
+        "采",
+        "采",
+        "采"
+      ],
+      "n": 8,
+      "mean": 7.805,
+      "atLeast": 817
+    },
+    "sites": {
+      "who": [
+        null,
+        null,
+        null,
+        "采6",
+        null,
+        "采6",
+        null,
+        null
+      ],
+      "n": 2,
+      "mean": 0.226,
+      "atLeast": 10
+    },
+    "recallSlots": {
+      "recalled": 154,
+      "shelved": 0,
+      "faded": 206
+    },
+    "routes": [
+      15,
+      9,
+      13,
+      4,
+      5,
+      25
+    ]
+  },
+  "light": {
+    "turns": 80,
+    "valid": 80,
+    "alive": 8,
+    "missed": 0,
+    "sent": 0,
+    "stored": 37,
+    "calls": {
+      "采": 71,
+      "木": 1,
+      "建": 0,
+      "休": 8
+    },
+    "output": {
+      "采": 65,
+      "木": 1,
+      "建": 0
+    },
+    "failures": 26,
+    "retarget": 13,
+    "change": 1,
+    "verbs": {
+      "who": [
+        "采",
+        "采",
+        "采",
+        "采",
+        "休",
+        "采",
+        "采",
+        "采"
+      ],
+      "n": 8,
+      "mean": 7.805,
+      "atLeast": 817
+    },
+    "sites": {
+      "who": [
+        null,
+        null,
+        null,
+        "采6",
+        null,
+        "采6",
+        null,
+        null
+      ],
+      "n": 2,
+      "mean": 0.303,
+      "atLeast": 20
+    },
+    "recallSlots": {
+      "recalled": 156,
+      "shelved": 0,
+      "faded": 204
+    },
+    "routes": [
+      19,
+      5,
+      11,
+      4,
+      5,
+      27
+    ]
+  },
+  "probes": {
+    "traits": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "command": [
+        1,
+        3,
+        8
+      ],
+      "trip": [
+        1,
+        3,
+        8
+      ],
+      "verb": [],
+      "outcome": [
+        8
+      ]
+    },
+    "memory": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "command": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "trip": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "verb": [
+        4,
+        5
+      ],
+      "outcome": [
+        4,
+        5,
+        7
+      ]
+    },
+    "retain": {
+      "input": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "intent": [
+        1,
+        8
+      ],
+      "command": [
+        1
+      ],
+      "trip": [
+        1
+      ],
+      "verb": [],
+      "outcome": []
+    },
+    "reverse": {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intent": [
+        5
+      ],
+      "command": [],
+      "trip": [],
+      "verb": [],
+      "outcome": []
+    }
+  },
+  "divergence": [
+    [],
+    [],
+    [],
+    [],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ]
+}

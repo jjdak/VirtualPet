@@ -2,6 +2,52 @@
 
 从八名居民开始，观察一座四季小岛的出生、成长与离别。给一个人一束光，看看几十年后，谁还记得前人的经验。
 
+## 现在可以玩 · 八盏灯
+
+[去远岛](http://127.0.0.1:4214/play.html?isles) · [玩法、截图和实测](docs/game/slow-days/PROGRESS.md)
+
+四座小岛通过栈桥相连。默认一天六分钟，可以暂停、加速、提醒一人或替选一次。点右上菜单开启声音，跟着小岚走过桥，听听脚步和水声。
+
+![午后过桥](docs/game/slow-days/review/pier.png)
+
+每季只有一粒微光。指一条路、给一片果林落雨，或等一等。小岚可以忽略你的提示，其他人也可能因为这次选择活下来。让八个人一起等到第二个春天。
+
+在访达中双击 [game/run.command](game/run.command)，打开 [本机游戏](http://127.0.0.1:4214/play.html)。[玩法与离线版](game/README.md) · [实测记录](docs/game/first-light/PROGRESS.md) · [A2.5 四组对照](docs/game/a25/PROGRESS.md)
+
+[进入长居](http://127.0.0.1:4214/play.html?village) · [G4.1～G6 试玩记录与多岛结果](docs/game/long-stay/PROGRESS.md)
+
+跟着小岚看她把粮分给谁、愿意和谁同行。走过几个冬天，再看看新屋里住着谁，孩子有没有记住父母常去的果林。长居与经典八人局分别存档。
+
+![长居的夏天](docs/game/long-stay/review/summer.png)
+
+## 决策实验 · 岔路上的一份粮
+
+如果只改变一个人的一次选择，十年后岛上还会是同一群人吗？逐人看两条线的进食、离世时机和学习方向，也可以只提醒小岚一次。[重建离线回放](experiments/resident_agents/consequences/README.md) · [分叉结果](docs/game/a24/PROGRESS.md)
+
+## 一份粮，十个冬天
+
+小岚收到一次存粮提醒，最后活下来的可能是另一个人。选一座岛、一个时刻，对照两条线每年的名单与粮食收支。[重建离线回放](experiments/resident_agents/survival/README.md) · [16 岛十年观察](docs/game/a23/PROGRESS.md)
+
+## 第二年的第一餐 · 每人一张小网络
+
+八人靠自己的收获更新参数。把同一份年末存档分成两边，一边继续学习，一边停在年末的判断。试试把清晨的食物推迟到午后。[重建离线回放](experiments/resident_agents/online/README.md) · [16 座岛的结果](docs/game/a22/PROGRESS.md)
+
+## 出发之前 · 怎样判断这趟会不会扑空
+
+同一座岛上，比较先写打算、直接选行动和回看自己的预测。看看只提醒小岚一次，谁会在下一顿饭前空手回来。[重建回放](experiments/resident_agents/calibration/README.md) · [实测结果](docs/game/a2/calibration/PROGRESS.md)
+
+## 昨夜随记 · 一次提醒怎样影响另一个人
+
+只提醒小岚，山茶两天后也换了果地。试着切换她的上次打算、亲历、随记和公粮数，看看什么改变了她的选择。[重建交互回放](experiments/resident_agents/reflection/README.md) · [实测与反例](docs/game/a2/PROGRESS.md)
+
+## 八份记忆 · 居民的性情与经历
+
+同一餐，阿栗带回一份朱樱。若他记得冬青经历过的事，带着她上次的打算，他还会出门吗？[打开离线回放说明](experiments/resident_agents/README.md) · [查看同场对照](docs/game/a1/PROGRESS.md)
+
+## 岛上五日 · 八个人的打算
+
+八位居民共用本机 4B 模型。选择等待，或只给小岚、阿禾其中一位一条线索，看看接下来六趟采集会怎样变化。[重建离线回放](experiments/eight_intentions/README.md) · [计划、经历与结果](docs/game/g4/eight-intentions/PROGRESS.md)
+
 ## 等一班船 · 今天该谁出发
 
 运行 `./game/run.command`，打开 [509 号岛](http://127.0.0.1:4214/crossing.html?seed=509&mode=practice)，在船班手记点「留船后送达」。看暖岭为什么推迟探访，若她当时就走，秋夏的下一餐会怎样。[船班、习惯与运输分工](docs/game/g4/ferry/PROGRESS.md)

@@ -1,0 +1,26 @@
+{
+  "decoder": "intent",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "answers": {
+    "hRxp5ew8W8zNC-EaRPJAXaqV10_1cUR1QFolwMjsyaQ": "取林3木，存公仓3份，试果地6。",
+    "83vas_q3Fve9NmlK67MSMVonJKYhCT_yv0cgNC31YgQ": "取林3木，存公仓3份。",
+    "C2Al5yEhsSRDzvOjTpl2g7gRmhYc2pPWVXU7eoEZH9Q": "取林3木，存公仓3份。",
+    "RqLmChCGp0I2duvS8oolWN19L7e9Kj-cOgyjO-zLW04": "取林3木，存公仓3份，试果地6。",
+    "7JabvRHoIgX8muePHJ-hT0CEpxU8uW-Sz18k0W6l97c": "取林3木，存公仓3份，试果地6。",
+    "PzC5rELpxpgxuLkm4QzyPQ6HhMSTSuc-fHrmKnyZURw": "取林3木，存公仓3份。",
+    "eDcRL2y42_0qF5bAk-zZZzYZpV90JQ15Fvbw-MmY1_8": "取林3木，存公仓3份。",
+    "ysvoFQBfnH3km_W2oDhkJP_1x4FYlR_M8K7TlLzo_ME": "取林3木，存公仓3份，试果地6。",
+    "-dbucuX8BqNfFYFbGIJejU36KN5E6lcdqfaN6CEqPPU": "取林3木，存公仓3份，试果地6。",
+    "OaVAp61Q5JqSxyrSqXi6Kne0jLDiHW9Lb-2dQ93yXBo": "取林3木，存公仓3份。",
+    "Pu3CrPhhxj3Ok4YB08rptGMKHtOtwlQ-Os3K0vJd_2s": "取林3木，存公仓2份，试新果地。",
+    "V-e78QiE_N332RbyrzZ0SNyB7mL2AXWKtbCy6iTM9jg": "取林3木，存公仓3份，试新果地。",
+    "61WC4qzE5hOMEyGDm9TMb0ctjGSxW7HgQDSYdfDAf84": "取林3木，存公仓3份，试新果地。",
+    "01jY9YnFfKUiBmDShYQAkhhTBmxClc-qknW4sAF9M70": "取林3木，存公仓3份。",
+    "U96GYoHs5r8tciX3swMzHNfgqmKkljAD6qclFWe1Fso": "存|采6",
+    "PwsT19RRyHdUiU_ufHykWMn0gyoJ7QEDg5EJjw9hsVQ": "存|采3",
+    "DK0rRZhYM26SINaylyNXbekJCcuTdeicKCcd-iuCfpk": "存|采3",
+    "dO1eOWnaukWzqq3J8hESqcOa6kZX3kXq5FwyIPxQgVU": "存|采3",
+    "OFDTkD1L6ccQcwsfnRShnovOZ7hQMBPoh8KOwTGbK_8": "存|采3"
+  }
+}

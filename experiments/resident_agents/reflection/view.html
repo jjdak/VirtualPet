@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昨夜随记 · 微光纪元</title>
+<style>
+*{box-sizing:border-box}
+:root{--night:#183942;--teal:#23675d;--paper:#fffcf3;--rule:#dadfd2;--sand:#f8eac6;--muted:#566e70}
+body{background:#eeefe7;margin:0;font:15px/1.65 system-ui,"PingFang SC",sans-serif;color:var(--night)}
+main{width:min(1090px,94%);margin:28px auto 56px}
+h1,h2,p{margin:0}h1,h2,.quote{font-family:"Songti SC",serif}
+h1{letter-spacing:3px;font-size:36px;line-height:1.4}h2{font-size:21px}
+header,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:16px}
+small,footer{font-size:13px;color:var(--muted)}
+button{background:var(--paper);color:var(--night);border:1px solid var(--rule);border-radius:10px;font:inherit;cursor:pointer;padding:7px 13px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,summary:focus-visible{outline:3px solid #d59949;outline-offset:2px}
+#choice{display:flex;gap:5px}#choice button[aria-pressed=true]{background:var(--night)}
+#people,#time,.pair,#totals,#variants{display:grid;gap:8px}
+#people{grid-template-columns:repeat(8,1fr);margin-bottom:12px}
+#people button{padding:9px 2px}#people button span{margin-right:5px;font-size:12px;opacity:.68}
+#time{grid-template-columns:repeat(6,1fr);margin:12px 0}
+#time button{padding:7px 2px;font-size:14px}#time b{display:block;font-size:12px;font-weight:400;opacity:.84}
+.night{position:relative;background:#183942;isolation:isolate;border-radius:18px;padding:23px 26px;color:#fcfaf1;overflow:hidden}
+.night svg{position:absolute;bottom:0;right:0;height:100%;width:38%;z-index:-1}
+.night .words{max-width:66%}.night small{color:#efce8e;letter-spacing:1px}
+.quote{font-size:23px;line-height:1.5;margin:8px 0 6px;font-weight:600}
+#timing{color:#c4dcd7;font-size:14px}
+details{margin-top:12px}summary{cursor:pointer;color:#f6d798}
+#journal{font-size:14px}#journal p{margin:6px 0}
+.pair{grid-template-columns:1fr 1fr;gap:12px}
+article,section{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:18px 22px;overflow-wrap:anywhere}
+article.after{background:#e0ece1;border-color:#c9dbce}
+article strong{display:block;font-size:20px;margin-top:7px}
+article .wish{margin:10px 0 0;color:#415a57}
+article .status{font-size:12px;padding:3px 8px;background:#eceddf;border-radius:6px}
+article .conflict{background:#f8dfc8;color:#814316}
+#effect{font-size:14px;margin:9px 0 14px}
+section{margin-top:12px}
+#totals{grid-template-columns:repeat(6,1fr);margin-top:10px}
+#totals div{padding:10px 12px;border-radius:10px;background:#eff1e7}
+#totals strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#variants{grid-template-columns:repeat(auto-fit,minmax(min(133px,100%),1fr));margin-top:12px}
+#variants div{padding:10px;border-radius:9px;background:#edf0e6;font-size:14px}
+#variants .different{background:var(--sand)}#variants b,#variants small{display:block}
+#variants b{margin:5px 0}
+#summary{margin-top:10px;font-size:14px}
+#switches{margin-top:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#switches button{text-align:left;min-width:0;font-size:14px;padding:9px 12px}
+#switches span{display:block;font-size:13px;opacity:.84}
+#island{background:var(--sand);padding:11px 15px;border-radius:10px;margin-top:10px}
+#case p{margin-top:6px}
+footer{padding:14px 5px}
+@media(max-width:850px){
+ #people{grid-template-columns:repeat(4,1fr)}#time,#totals{grid-template-columns:repeat(3,1fr)}
+ #variants{grid-template-columns:repeat(3,1fr)}.night .words{max-width:76%}
+ .night svg{width:29%}.quote{font-size:20px}
+}
+@media(max-width:600px){
+ #switches{grid-template-columns:1fr}main{margin-top:16px}h1{font-size:31px}h2{font-size:19px}
+ #people button span{display:none}.pair{grid-template-columns:1fr}
+ .night,section,article{padding:14px}.night svg{opacity:.22;width:50%}.night .words{max-width:none}
+ #people,#time,#totals,#variants{gap:5px}#totals div{padding:8px}#totals strong{font-size:17px}
+ #variants{grid-template-columns:repeat(2,1fr)}button{font-size:14px;padding:7px 9px}
+}
+</style>
+<main>
+<header><div><small>微光纪元　/　701 号岛　·　A2</small><h1>昨夜随记</h1></div>
+<div id="choice"><button id="wait">一直等待</button><button id="light">✦ 第五餐提醒小岚去朱樱</button></div></header>
+<nav id="people" aria-label="选择居民"></nav>
+<div class="night">
+<svg viewBox="0 0 380 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#183942"/><stop offset="1" stop-color="#487372"/></linearGradient>
+<linearGradient id="fog"><stop stop-color="#183942"/><stop offset="1" stop-color="#183942" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H380V180H0z"/>
+<circle fill="#ffdf9e" cx="257" cy="57" r="24"/>
+<g fill="#fff1c5"><circle cx="148" cy="44" r="1.7"/><circle cx="315" cy="20" r="1"/><circle cx="339" cy="71" r="1.5"/><circle cx="198" cy="19" r="1"/><circle cx="95" cy="66" r="1"/></g>
+<path fill="#416763" d="M30 124L164 65 224 102 312 57 380 95V180H30z"/>
+<path fill="#295152" d="M10 129L114 91 170 117 254 86 324 116 380 83V180H10z"/>
+<path fill="#54827b" d="M0 135H380V180H0z"/>
+<path stroke="#e4c795" stroke-linecap="round" stroke-width="2" d="M248 138h19m-14 6h24m-36 6h21m-14 7h22m-38 9h28"/>
+<path fill="#15363b" d="M0 112Q144 124 226 158L87 180H0zM380 122Q334 126 280 151L380 168z"/>
+<path fill="#112f32" d="M99 135l21-42 20 48zm32 5 11-30 16 36zm181 0 20-45 20 44zm26-7 20-60 25 58z"/>
+<path fill="#ffc680" d="M169 144Q163 139 174 127Q172 136 180 138L174 144z"/>
+<path fill="url(#fog)" d="M0 0H145V180H0z"/>
+</svg>
+<div class="words"><small id="author"></small><p id="note" class="quote"></p><p id="timing"></p>
+<details id="source"><summary>核对这一天的两次亲历</summary><div id="journal"></div></details></div>
+</div>
+<nav id="time" aria-label="选择出发时刻"></nav>
+<div class="pair" id="cards" aria-live="polite"></div>
+<p id="effect"></p>
+<section><div class="bar"><h2>全岛后六餐</h2><small>无复盘 → 有复盘　·　所选世界第 5 至 10 餐合计</small></div><div id="totals"></div></section>
+<section><h2 id="lab"></h2>
+<small>固定在等待世界第五餐。每次只替换一人的指令，其他七人照旧。黄色表示指令不同。</small>
+<div id="variants"></div><p id="summary"></p></section>
+<section id="case">
+<div class="bar"><h2>只提醒小岚，山茶为什么也改道了？</h2><button id="jump">回看山茶第九餐 ↑</button></div>
+<p id="path"></p>
+<p>试着切换山茶出发前读到的四项信息，观察她选哪处果地。这里固定在有复盘的第九餐，独立于上方的时间线。</p>
+<div id="switches"></div><div class="row" id="island"><strong id="decision" aria-live="polite"></strong><button id="reset">恢复等待线</button></div>
+<small>十六种组合都由同一个模型作答。混合两边的信息仅用于复问，无法据此认定山茶知道小岚收到了提醒。</small>
+</section>
+<footer>本机 4B 的离线实测回放。随记是居民自己的看法，可能记错。出行类别用关键词粗略核对，不检查数量、地点或分粮。数值来自小岛实际结算。全岛同时行动时的争抢可能让同一条指令得到不同结果。</footer>
+</main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+const {worlds,stats,probes,names,places}=data
+const node=(tag,text,cls='')=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;return el}
+let id=0,t=0,branch='wait'
+const date=i=>'第'+(3+Math.floor(i/2))+'日'+(i%2?'午后':'清晨')
+const action=e=>!e?'已离世':!e.act?'无效':(e.transfer==='存'?'存粮':e.transfer==='无'?'留粮':'赠'+names[+e.transfer[1]-1])+' · '+
+ (e.act[0]==='采'?'采'+places[+e.act[1]-1]:e.act[0]==='木'?'林'+e.act[1]+'取木':e.act==='建'?'扩仓':'留营')
+function select(btn,on){btn.setAttribute('aria-pressed',String(on))}
+function panel(label,e,after){
+ const box=node('article','',after?'after':'')
+ const row=node('div','','row')
+ row.append(node('h2',label))
+ if(e){
+   row.append(node('span',({match:'类别一致',conflict:'类别有偏差',unclear:'类别待辨'})[e.alignment],'status '+e.alignment))
+   box.append(row,node('p','打算　'+e.intent,'wish'),node('strong',action(e)),node('p',e.feedback))
+ }else box.append(row,node('p','已离世'))
+ return box
+}
+function diagnostic(){
+ $('lab').textContent='换个条件，'+names[id]+'还会这样选吗？'
+ const labels={base:'原样',plan:'借上次打算',facts:'借亲历',both:'两者都借',masked:'遮住结算',repeat:'重读上餐',reflect:'读自己的复盘'}
+ const base=worlds.original.wait[0].events[id]
+ $('variants').replaceChildren(...Object.entries(labels).map(([key,title])=>{
+   const alt=probes[key]?.[id],e=alt?.event??base
+   const box=node('div','',alt?.command?'different':'')
+   box.append(node('small',title),node('b',action(e)),node('small',e.feedback))
+   return box
+ }))
+ $('summary').textContent='借用的是'+names[(id+1)%8]+'的记录，仅用于这次比较。八人中，单换打算有 '+probes.plan.filter(p=>p.command).length+' 人改指令，单换亲历有 '+probes.facts.filter(p=>p.command).length+' 人改指令。'
+}
+function draw(){
+ const orig=worlds.original[branch],after=worlds.reflection[branch],am=t-t%2
+ const a=orig[t].events[id],b=after[t].events[id]
+ for(const k of ['wait','light'])select($(k),branch===k)
+ Array.from($('people').children).forEach((el,i)=>select(el,i===id))
+ Array.from($('time').children).forEach((el,i)=>select(el,i===t))
+ $('author').textContent=names[id]+'　/　第 '+(2+am/2)+' 夜的随记'
+ $('note').textContent=after[am].notes[id]||'没有留下随记'
+ $('timing').textContent=t%2?'午后没有再读随记，只有早晨的经历留下来。':am===0?'这份随记写在玩家决定是否提醒之前。':'这份随记仅在今天清晨交给本人。'
+ const past=am===0?data.first:after.slice(am-2,am).map(r=>r.events)
+ $('journal').replaceChildren(...past.map((row,i)=>{
+   const e=row[id]
+   return node('p',(i?'午后':'清晨')+'　'+(e?'打算「'+e.intent+'」　'+action(e)+'（'+e.act+'）　'+e.feedback:'已离世'))
+ }))
+ $('cards').replaceChildren(panel('无复盘',a,false),panel('有复盘',b,true))
+ $('effect').textContent=date(t)+' · '+names[id]+'　'+(action(a)===action(b)?'两边指令相同。':'两边指令不同。')+
+   (t===0?'这是从同一起点出发的第一餐。':'两边已经积累了各自的经历和物资。')
+ $('totals').replaceChildren(...Object.entries({fruit:'采果份数',stored:'成功存粮',wood:'运回木材',empty:'采果扑空',missed:'漏餐人次',conflict:'类别偏差'}).map(([k,label])=>{
+   const box=node('div','')
+   box.append(node('small',label),node('strong',stats.original[branch][k]+' → '+stats.reflection[branch][k]))
+   return box
+ }))
+ diagnostic()
+}
+names.forEach((name,i)=>{
+ const b=node('button',name);b.prepend(node('span','0'+(1+i)))
+ b.onclick=()=>{id=i;draw()};$('people').append(b)
+})
+for(let i=0;i<6;i++){
+ const b=node('button',date(i));b.prepend(node('b','第 '+(i+5)+' 餐'))
+ b.onclick=()=>{t=i;draw()};$('time').append(b)
+}
+for(const k of ['wait','light'])$(k).onclick=()=>{branch=k;draw()}
+const study=data.caseStudy
+let mask=0
+$('path').textContent='在等待线副本里，单换小岚第七或第八餐的指令，山茶第八餐仍扑空。两餐都换成引光线的指令，她在蜜果采到 '+study.harvest[3][1]+' 份。'
+const fields=['公粮','上次打算','上餐亲历','随记']
+function drawCase(){
+ Array.from($('switches').children).forEach((b,i)=>{
+   const side=(mask>>i)&1
+   select(b,Boolean(side))
+   b.replaceChildren(node('span',fields[i]+'　·　'+(side?'引光':'等待')),node('b',study.inputs[side][i]))
+ })
+ const [transfer,act]=study.commands[mask].split('|')
+ $('decision').textContent=(mask===0?'等待线':mask===15?'引光线':'混合复问')+'　山茶选择了'+action({act,transfer})
+}
+fields.forEach((_,i)=>{
+ const b=node('button','')
+ b.onclick=()=>{mask^=1<<i;drawCase()}
+ $('switches').append(b)
+})
+$('reset').onclick=()=>{mask=0;drawCase()}
+$('jump').onclick=()=>{id=7;t=4;branch=mask===15?'light':'wait';draw();window.scrollTo(0,0)}
+drawCase()
+draw()
+</script></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岛上五日 · 八个人的打算</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183e36;--green:#206554;--paper:#fffdf6;--dim:#64756a;--line:#daddce;--honey:#f4d487}
+body{margin:0;color:var(--ink);background:#f0efe5;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+main{width:min(1190px,95%);margin:25px auto 50px}
+header,nav,.row,.controls,.strip,.label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row,.label{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC",serif}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.3;letter-spacing:2px}
+h2{font-size:22px}
+small,footer{font-size:13px;color:var(--dim)}
+header small{letter-spacing:2px}
+button,select{color:var(--ink);border-radius:10px;border:1px solid #cbd2c4;padding:9px 14px;background:var(--paper);font:inherit;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #cc9445}
+#hint{background:var(--honey);color:#533911;border-color:transparent;font-weight:650}
+.deck{background:#16463e;padding:17px 22px;border-radius:17px;color:#fffdf2;margin:18px 0 14px}
+.deck small{color:#c7dccb}
+.deck .controls button{padding:7px 14px}
+.deck .controls button:hover{box-shadow:0 0 0 1px #fff}
+#notice{margin:5px 0;color:#f8de9e}
+.strip{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}
+.strip button{color:#d0e1d7;background:#29574e;border:1px solid transparent;padding:6px 0;border-radius:7px;font-size:13px}
+.strip button[aria-pressed=true]{color:var(--ink);background:#fcf9e8;font-weight:bold}
+.strip button:nth-child(5){border-color:#f8de9e}
+.strip button:hover{border-color:#fff}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:14px}
+#names{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0 0 14px}
+#names button{border:1px solid #d6dacd;border-radius:11px;padding:9px 1px;line-height:1.5}
+#names i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#names span{display:block;font-size:12px;opacity:.85}
+#names b{font-size:16px}
+#map{display:block;margin:10px 0;width:100%;height:auto;border-radius:11px;background:#d2e4bc}
+.card{padding:15px;margin-top:11px;background:#edf3e8;border-radius:11px}
+.card.fork{background:#fff2cf}
+.card h3{font-size:15px}
+.card p{margin-top:6px}
+.intent{font:600 19px/1.56 "Songti SC",serif}
+.action{color:#26594e;font-weight:600}
+#past{border-top:1px solid var(--line);margin:16px 0 0;padding-top:11px;font-size:14px}
+#past p{margin:4px 0}
+#summary{margin-top:14px}
+#timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+#timeline button{font-size:14px;padding:6px 1px;border-radius:7px}
+#timeline span{font-size:12px;display:block}
+#contrast{margin-top:12px;color:#5f5234}
+footer{padding:14px 4px}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:1fr}#names{grid-template-columns:repeat(4,1fr)}.strip,#timeline{grid-template-columns:repeat(5,1fr)}.panel{padding:13px}.deck{padding:14px}.who{grid-row:1}nav{gap:5px}#names b{font-size:14px}}
+@media(max-width:420px){body{font-size:14px}.strip button{font-size:12px}.deck .controls button,button,select{padding:7px 9px}.intent{font-size:17px}#names i{display:none}}
+</style>
+<main>
+<header><div><small>微光纪元　·　701 号岛　 /　共享 Qwen3 4B</small><h1>岛上五日</h1></div>
+<nav><select id="version" aria-label="实验版本"></select><button id="reset">回到引光前</button></nav></header>
+<section class="deck">
+<div class="row"><div><small id="round"></small><h2 id="question"></h2></div>
+<div class="controls"><button id="wait">先等一等</button><button id="hint"></button><button id="prev">上一餐</button><button id="next">下一餐 →</button></div></div>
+<p id="notice"></p><div class="strip" id="rounds"></div>
+</section>
+<nav id="names" aria-label="选择居民"></nav>
+<div class="grid">
+<section class="panel"><div class="row"><h2>这一趟去哪里</h2><small id="mapTitle"></small></div><canvas id="map" width="1060" height="772" aria-label="营地、周围果地及选中居民的路线"></canvas>
+<small>深绿实线为当前路线，棕色虚线为等待世界的不同路线。圆点代表果地，方块代表林地。位置和路径来自岛上真实地形。</small></section>
+<section class="panel who"><div class="row"><h2 id="name"></h2><small id="before"></small></div>
+<div id="cards"></div><div id="past"></div></section>
+</div>
+<section class="panel" id="summary"><div class="row"><h2 id="chart"></h2><small>选择一餐，查看当时的打算与收获</small></div>
+<div id="timeline"></div><p id="contrast"></p></section>
+<footer>真实模型回答的离线回放。每餐间隔 80 步。打算是居民写下的目标，行动与结果由指令和模拟结算。选择引光会切到已实测的平行世界，不会现场请求模型或覆盖游戏存档。</footer>
+</main>
+<script>
+const data=/*RECORD*/
+const $=id=>document.getElementById(id)
+const colors=['#d98054','#94b4d8','#80bb6b','#dcbd53','#99b1ae','#ce8f8a','#8bbccc','#b09fd4']
+const time=t=>'第'+(1+Math.floor(t/2))+'日'+(t%2?'午后':'清晨')
+const label=e=>!e?'离世':!e.act?'未执行':e.act[0]==='采'?'采'+data.places[+e.act[1]-1]:e.act[0]==='木'?'运木'+e.act[1]:e.act==='建'?'扩仓':'留营'
+const pay=e=>e.transfer==='无'?'不分粮':e.transfer==='存'?'存一份':'给'+data.people[+e.transfer[1]-1]+'一份'
+const node=(tag,str)=>{const el=document.createElement(tag);el.textContent=str;return el}
+function button(str,fn,on){
+ const el=node('button',str);el.onclick=fn
+ if(on!==undefined)el.setAttribute('aria-pressed',on)
+ return el
+}
+let run,person,t,mode
+function reset(){
+ run=data.runs[+$('version').value];person=run.hint.id;t=3;mode=null;draw()
+}
+function jump(n){
+ t=Math.max(0,Math.min(9,n))
+ if(t>=4&&!mode)mode='wait'
+ draw()
+}
+function choose(x){
+ if(!mode||t<4){person=run.hint.id;t=4}
+ mode=x;draw()
+}
+function card(title,e,light){
+ const div=document.createElement('article');div.className='card'+(light?' fork':'')
+ div.append(node('h3',title))
+ if(!e){div.append(node('p','已离世，没有新行动。'));return div}
+ const intent=node('p',e.intent||'缺少有效打算');intent.className='intent'
+ const action=node('p',e.act?'实际指令　'+pay(e)+'　→　'+label(e):'指令未执行');action.className='action'
+ div.append(intent,action,node('p',e.feedback.replace(/(收到|已给)([1-8])号/g,(_,a,n)=>a+data.people[+n-1])))
+ return div
+}
+function draw(){
+ const active=mode==='light'&&t>=4
+ const track=active?run.tracks.light:run.tracks.wait
+ const row=track[t]??[],e=row[person],alt=run.tracks.wait[t]?.[person]
+ const who=data.people[run.hint.id],fruit=data.places[run.hint.site],name=data.people[person]
+ $('round').textContent=time(t)+'　·　第 '+(t+1)+' / 10 餐'
+ $('question').textContent=!mode?'要在第 5 餐前提醒'+who+'吗？':t<4?'两个世界共同的过去':active?'一束微光之后':'一直等待'
+ $('hint').textContent='✦ 提醒'+who+'去'+fruit
+ $('wait').textContent=mode?'看等待世界':'先等一等'
+ $('hint').hidden=active;$('wait').hidden=mode==='wait'&&t>=4
+ $('prev').disabled=t===0;$('next').disabled=t===9
+ $('notice').textContent=!mode?'可在上方切换提醒对象和实验方式。只有'+who+'会看到线索，去不去由本人决定。':
+   t<4?'此时还没有人收到提示。':active?'第 5 餐前只提醒过一次。'+(t===4?'这一次看她自己怎么选。':'此后没有追加提示。'):'本线没有引光。'
+ $('rounds').replaceChildren(...Array.from({length:10},(_,i)=>button((1+Math.floor(i/2))+'日'+(i%2?'午后':'清晨'),()=>jump(i),i===t)))
+ $('names').replaceChildren(...data.people.map((n,i)=>{
+   const b=button('',()=>{person=i;draw()},i===person),dot=node('i','');dot.style.background=colors[i]
+   b.append(dot,node('b',n),node('span',label(row[i])));return b
+ }))
+ $('name').textContent=name+'的打算'
+ $('before').textContent=e?'出发前有 '+e.before+' 份粮':''
+ $('cards').replaceChildren(card(active?'引光后':t<4?'共同经历':'一直等待',e,active))
+ if(active)$('cards').append(card('同一餐 · 一直等待',alt,false))
+ $('past').replaceChildren(node('strong','做决定前，'+name+'记得什么'))
+ if(!t)$('past').append(node('p','刚到营地，尚无往事。'))
+ for(let i=Math.max(0,t-3);i<t;i++){
+  const old=track[i]?.[person]
+  if(old)$('past').append(node('p',time(i)+' · '+label(old)+'，'+old.feedback.replace(/(收到|已给)([1-8])号/g,(_,a,n)=>a+data.people[+n-1])))
+ }
+ $('chart').textContent=name+'的每一趟'
+ $('timeline').replaceChildren(...Array.from({length:10},(_,i)=>{
+  const x=track[i]?.[person],hide=!mode&&i>3
+  const b=button(hide?'待选':label(x),()=>jump(i),i===t)
+  b.append(node('span',hide?'—':x?(x.miss?'漏餐':'余粮 '+x.food):'—'));return b
+ }))
+ const stat=a=>a.slice(0,t+1).flat().filter(x=>x&&x.miss).length
+ const diff=data.people.filter((_,i)=>{const a=row[i],b=run.tracks.wait[t]?.[i];return a?.act!==b?.act||a?.transfer!==b?.transfer})
+ $('contrast').textContent='截至此刻，全岛共漏餐 '+stat(track)+' 次。'+(active?'等待世界为 '+stat(run.tracks.wait)+' 次。'+(diff.length?'本餐指令不同的有'+diff.join('、')+'。':'本餐指令相同。'):'')
+ $('mapTitle').textContent=name+' · '+label(e)
+ paint(e,active?alt:null)
+}
+function paint(e,alt){
+ const c=$('map').getContext('2d')
+ c.setTransform(2,0,0,2,0,0)
+ const pos=i=>[(i%64-20)*13+6,((i>>6)-19)*13+6]
+ const palette=['#97c6c0','#ecd9a4','#c6dba5','#80ad78','#c6b886','#a9ad90','#79b4b1']
+ const circle=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ for(let y=19;y<=48;y++)for(let x=20;x<=61;x++){
+  const i=x+y*64,[a,b]=pos(i),k=+data.tiles[i],salt=(x*57+y*11)%7
+  c.fillStyle=palette[k];c.fillRect(a-6,b-6,13,13)
+  if(k===3&&salt%2===0){circle(a,b,5,'#588d65');circle(a-1,b-2,3.7,'#6c9e69')}
+  if(k===2&&salt<2){circle(a,b,1.4,'#acc98a');circle(a+3,b+1,1,'#acc98a')}
+  if((k===0||k===6)&&salt===1){c.fillStyle='#c6ddd3';c.fillRect(a-3,b,6,1)}
+  if(i===data.bridge||i===data.ford){c.fillStyle='#b58d5f';c.fillRect(a-6,b-6,13,13)}
+ }
+ function path(row,color,dash){
+   const route=data.routes[row?.path]
+   if(!route)return
+   c.beginPath()
+   for(const [i,cell] of route.entries()){const [x,y]=pos(cell);if(i)c.lineTo(x,y);else c.moveTo(x,y)}
+   c.lineJoin='round';c.lineCap='round';c.setLineDash(dash)
+   c.lineWidth=6;c.strokeStyle='#fff8dd';c.stroke();c.lineWidth=3;c.strokeStyle=color;c.stroke()
+   c.setLineDash([])
+ }
+ path(e,'#16483c',[])
+ if(alt?.path!==e?.path)path(alt,'#ae641f',[4,6])
+ function badge(cell,label,dx,dy,bg){
+   const [x,y]=pos(cell)
+   c.font='600 12px system-ui';c.textAlign='center';c.textBaseline='middle'
+   const width=c.measureText(label).width+12
+   c.fillStyle=bg;c.beginPath();c.roundRect(x+dx-width/2,y+dy-10,width,20,6);c.fill()
+   c.fillStyle='#fffef0';c.fillText(label,x+dx,y+dy)
+ }
+ for(const [i,cell] of data.wood.entries()){
+   const [x,y]=pos(cell)
+   c.fillStyle='#734c31';c.fillRect(x-7,y-7,14,14)
+   c.fillStyle='white';c.font='11px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,x,y)
+ }
+ for(const [i,cell] of data.fruit.entries()){
+   const [x,y]=pos(cell)
+   if(i===e?.path)circle(x,y,13,'#fff1ac')
+   circle(x,y,7,'#fdf7dd');circle(x,y,5,'#c85940')
+   const [dx,dy]=[[34,0],[-31,-5],[33,0],[-33,0],[33,0],[-33,0]][i]
+   badge(cell,(i+1)+' '+data.places[i],dx,dy,e?.path===i?'#104237':'#416550')
+ }
+ const [x,y]=pos(data.camp)
+ c.fillStyle='#f7e5bc';c.fillRect(x-8,y-4,16,13)
+ c.fillStyle='#a85534';c.beginPath();c.moveTo(x-12,y-4);c.lineTo(x,y-15);c.lineTo(x+12,y-4);c.fill()
+ c.fillStyle='#785431';c.fillRect(x-2,y+2,5,7)
+ badge(data.camp,'营地',0,22,'#784f32')
+}
+data.runs.forEach((r,i)=>{
+ const mode=r.type==='intent'?'先想再做':'一次选择'
+ $('version').add(new Option(mode+' · 提醒'+data.people[r.hint.id]+'去'+data.places[r.hint.site],i))
+})
+$('version').onchange=reset;$('reset').onclick=reset
+$('wait').onclick=()=>choose('wait');$('hint').onclick=()=>choose('light')
+$('next').onclick=()=>jump(t+1);$('prev').onclick=()=>jump(t-1)
+reset()
+</script></html>

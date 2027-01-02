@@ -1,0 +1,2470 @@
+{
+  "original": {
+    "fed": 44982,
+    "alive": 90,
+    "pairedFed": {
+      "better": 0,
+      "equal": 16,
+      "worse": 0,
+      "difference": 0
+    },
+    "pairedAlive": {
+      "better": 0,
+      "equal": 16,
+      "worse": 0,
+      "difference": 0
+    },
+    "attempts": 4152,
+    "executed": 3814,
+    "blocked": 338,
+    "blockedIdentityChanges": 6,
+    "blockedMoves": 139,
+    "changed": 261,
+    "learn": {
+      "different": 199,
+      "unavailable": 5,
+      "flat": 103,
+      "correct": 58,
+      "wrong": 33,
+      "alwaysStore": 35,
+      "alwaysKeep": 56,
+      "movedOnTie": 677
+    },
+    "lifeLearn": {
+      "different": 64,
+      "unavailable": 3,
+      "flat": 47,
+      "correct": 4,
+      "wrong": 10,
+      "alwaysStore": 7,
+      "alwaysKeep": 7,
+      "movedOnTie": 754
+    },
+    "peerLearn": {
+      "different": 438,
+      "unavailable": 22,
+      "flat": 222,
+      "correct": 87,
+      "wrong": 107,
+      "alwaysStore": 100,
+      "alwaysKeep": 94,
+      "movedOnTie": 574
+    },
+    "margin": 2,
+    "leaveOneOut": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "islands": [
+      {
+        "seed": 2501,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 250,
+        "executed": 231,
+        "blocked": 19,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 4,
+        "learn": {
+          "different": 5,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 0,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 46
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2502,
+        "fed": 2518,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 192,
+        "blocked": 6,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 2,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 30
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2503,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 277,
+        "executed": 265,
+        "blocked": 12,
+        "blockedIdentityChanges": 0,
+        "changed": 11,
+        "blockedMoves": 7,
+        "learn": {
+          "different": 10,
+          "unavailable": 1,
+          "flat": 2,
+          "correct": 6,
+          "wrong": 1,
+          "alwaysStore": 4,
+          "alwaysKeep": 3,
+          "movedOnTie": 44
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2504,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 243,
+        "executed": 227,
+        "blocked": 16,
+        "blockedIdentityChanges": 0,
+        "changed": 17,
+        "blockedMoves": 8,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 0,
+          "correct": 1,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 1,
+          "movedOnTie": 34
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2505,
+        "fed": 3027,
+        "alive": 6,
+        "attempts": 319,
+        "executed": 293,
+        "blocked": 26,
+        "blockedIdentityChanges": 1,
+        "changed": 36,
+        "blockedMoves": 15,
+        "learn": {
+          "different": 32,
+          "unavailable": 0,
+          "flat": 18,
+          "correct": 8,
+          "wrong": 6,
+          "alwaysStore": 7,
+          "alwaysKeep": 7,
+          "movedOnTie": 71
+        },
+        "margin": 1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2506,
+        "fed": 2643,
+        "alive": 5,
+        "attempts": 310,
+        "executed": 276,
+        "blocked": 34,
+        "blockedIdentityChanges": 1,
+        "changed": 47,
+        "blockedMoves": 15,
+        "learn": {
+          "different": 44,
+          "unavailable": 1,
+          "flat": 27,
+          "correct": 11,
+          "wrong": 5,
+          "alwaysStore": 4,
+          "alwaysKeep": 12,
+          "movedOnTie": 52
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": -392,
+            "alive": -1
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2507,
+        "fed": 2251,
+        "alive": 4,
+        "attempts": 328,
+        "executed": 295,
+        "blocked": 33,
+        "blockedIdentityChanges": 4,
+        "changed": 33,
+        "blockedMoves": 23,
+        "learn": {
+          "different": 29,
+          "unavailable": 0,
+          "flat": 13,
+          "correct": 9,
+          "wrong": 7,
+          "alwaysStore": 7,
+          "alwaysKeep": 9,
+          "movedOnTie": 75
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2508,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 244,
+        "executed": 200,
+        "blocked": 44,
+        "blockedIdentityChanges": 0,
+        "changed": 18,
+        "blockedMoves": 10,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 2,
+          "wrong": 2,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 16
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2509,
+        "fed": 2954,
+        "alive": 6,
+        "attempts": 233,
+        "executed": 222,
+        "blocked": 11,
+        "blockedIdentityChanges": 0,
+        "changed": 3,
+        "blockedMoves": 3,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 1,
+          "correct": 1,
+          "wrong": 0,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 29
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2510,
+        "fed": 2945,
+        "alive": 6,
+        "attempts": 279,
+        "executed": 258,
+        "blocked": 21,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 12,
+        "learn": {
+          "different": 14,
+          "unavailable": 0,
+          "flat": 11,
+          "correct": 1,
+          "wrong": 2,
+          "alwaysStore": 0,
+          "alwaysKeep": 3,
+          "movedOnTie": 61
+        },
+        "margin": -2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2511,
+        "fed": 2949,
+        "alive": 6,
+        "attempts": 254,
+        "executed": 229,
+        "blocked": 25,
+        "blockedIdentityChanges": 0,
+        "changed": 12,
+        "blockedMoves": 3,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 4,
+          "wrong": 1,
+          "alwaysStore": 0,
+          "alwaysKeep": 5,
+          "movedOnTie": 51
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -431,
+            "alive": -1
+          }
+        ]
+      },
+      {
+        "seed": 2512,
+        "fed": 2520,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 197,
+        "blocked": 1,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 3,
+          "correct": 3,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 27
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2513,
+        "fed": 3381,
+        "alive": 7,
+        "attempts": 274,
+        "executed": 251,
+        "blocked": 23,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 12,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 6,
+          "correct": 2,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 2,
+          "movedOnTie": 28
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -760,
+            "alive": -2
+          }
+        ]
+      },
+      {
+        "seed": 2514,
+        "fed": 2088,
+        "alive": 4,
+        "attempts": 211,
+        "executed": 201,
+        "blocked": 10,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 1,
+        "learn": {
+          "different": 6,
+          "unavailable": 1,
+          "flat": 5,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 29
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2515,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 297,
+        "executed": 264,
+        "blocked": 33,
+        "blockedIdentityChanges": 0,
+        "changed": 6,
+        "blockedMoves": 19,
+        "learn": {
+          "different": 21,
+          "unavailable": 0,
+          "flat": 5,
+          "correct": 10,
+          "wrong": 6,
+          "alwaysStore": 8,
+          "alwaysKeep": 8,
+          "movedOnTie": 44
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2516,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 237,
+        "executed": 213,
+        "blocked": 24,
+        "blockedIdentityChanges": 0,
+        "changed": 8,
+        "blockedMoves": 7,
+        "learn": {
+          "different": 0,
+          "unavailable": 0,
+          "flat": 0,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 40
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      }
+    ]
+  },
+  "available": {
+    "fed": 44597,
+    "alive": 89,
+    "pairedFed": {
+      "better": 0,
+      "equal": 15,
+      "worse": 1,
+      "difference": -385
+    },
+    "pairedAlive": {
+      "better": 0,
+      "equal": 15,
+      "worse": 1,
+      "difference": -1
+    },
+    "attempts": 4190,
+    "executed": 3841,
+    "blocked": 349,
+    "blockedIdentityChanges": 0,
+    "blockedMoves": 0,
+    "changed": 280,
+    "learn": {
+      "different": 209,
+      "unavailable": 7,
+      "flat": 101,
+      "correct": 68,
+      "wrong": 33,
+      "alwaysStore": 40,
+      "alwaysKeep": 61,
+      "movedOnTie": 676
+    },
+    "lifeLearn": {
+      "different": 62,
+      "unavailable": 5,
+      "flat": 43,
+      "correct": 5,
+      "wrong": 9,
+      "alwaysStore": 6,
+      "alwaysKeep": 8,
+      "movedOnTie": 763
+    },
+    "peerLearn": {
+      "different": 466,
+      "unavailable": 31,
+      "flat": 220,
+      "correct": 99,
+      "wrong": 116,
+      "alwaysStore": 117,
+      "alwaysKeep": 98,
+      "movedOnTie": 562
+    },
+    "margin": 7,
+    "leaveOneOut": [
+      5,
+      5,
+      5,
+      5,
+      2,
+      6,
+      3,
+      6,
+      5,
+      3,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "islands": [
+      {
+        "seed": 2501,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 250,
+        "executed": 229,
+        "blocked": 21,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 5,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 0,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 46
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2502,
+        "fed": 2518,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 192,
+        "blocked": 6,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 2,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 30
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2503,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 277,
+        "executed": 265,
+        "blocked": 12,
+        "blockedIdentityChanges": 0,
+        "changed": 11,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 10,
+          "unavailable": 1,
+          "flat": 2,
+          "correct": 6,
+          "wrong": 1,
+          "alwaysStore": 4,
+          "alwaysKeep": 3,
+          "movedOnTie": 44
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2504,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 243,
+        "executed": 225,
+        "blocked": 18,
+        "blockedIdentityChanges": 0,
+        "changed": 17,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 0,
+          "correct": 1,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 1,
+          "movedOnTie": 34
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2505,
+        "fed": 3027,
+        "alive": 6,
+        "attempts": 322,
+        "executed": 298,
+        "blocked": 24,
+        "blockedIdentityChanges": 0,
+        "changed": 54,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 40,
+          "unavailable": 2,
+          "flat": 20,
+          "correct": 13,
+          "wrong": 5,
+          "alwaysStore": 9,
+          "alwaysKeep": 9,
+          "movedOnTie": 72
+        },
+        "margin": 4,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2506,
+        "fed": 2643,
+        "alive": 5,
+        "attempts": 314,
+        "executed": 285,
+        "blocked": 29,
+        "blockedIdentityChanges": 0,
+        "changed": 41,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 45,
+          "unavailable": 1,
+          "flat": 27,
+          "correct": 10,
+          "wrong": 7,
+          "alwaysStore": 5,
+          "alwaysKeep": 12,
+          "movedOnTie": 56
+        },
+        "margin": -2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": -6,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2507,
+        "fed": 1866,
+        "alive": 3,
+        "attempts": 348,
+        "executed": 306,
+        "blocked": 42,
+        "blockedIdentityChanges": 0,
+        "changed": 40,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 32,
+          "unavailable": 0,
+          "flat": 9,
+          "correct": 15,
+          "wrong": 8,
+          "alwaysStore": 10,
+          "alwaysKeep": 13,
+          "movedOnTie": 67
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2508,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 243,
+        "executed": 198,
+        "blocked": 45,
+        "blockedIdentityChanges": 0,
+        "changed": 18,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 1,
+          "wrong": 3,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 16
+        },
+        "margin": -2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2509,
+        "fed": 2954,
+        "alive": 6,
+        "attempts": 233,
+        "executed": 222,
+        "blocked": 11,
+        "blockedIdentityChanges": 0,
+        "changed": 3,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 1,
+          "correct": 1,
+          "wrong": 0,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 29
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2510,
+        "fed": 2945,
+        "alive": 6,
+        "attempts": 279,
+        "executed": 258,
+        "blocked": 21,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 14,
+          "unavailable": 0,
+          "flat": 11,
+          "correct": 3,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 3,
+          "movedOnTie": 61
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2511,
+        "fed": 2949,
+        "alive": 6,
+        "attempts": 254,
+        "executed": 229,
+        "blocked": 25,
+        "blockedIdentityChanges": 0,
+        "changed": 12,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 4,
+          "wrong": 1,
+          "alwaysStore": 0,
+          "alwaysKeep": 5,
+          "movedOnTie": 51
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -431,
+            "alive": -1
+          }
+        ]
+      },
+      {
+        "seed": 2512,
+        "fed": 2520,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 197,
+        "blocked": 1,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 3,
+          "correct": 3,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 27
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2513,
+        "fed": 3381,
+        "alive": 7,
+        "attempts": 286,
+        "executed": 259,
+        "blocked": 27,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 6,
+          "correct": 2,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 2,
+          "movedOnTie": 28
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -760,
+            "alive": -2
+          }
+        ]
+      },
+      {
+        "seed": 2514,
+        "fed": 2088,
+        "alive": 4,
+        "attempts": 211,
+        "executed": 201,
+        "blocked": 10,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 6,
+          "unavailable": 1,
+          "flat": 5,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 29
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2515,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 297,
+        "executed": 264,
+        "blocked": 33,
+        "blockedIdentityChanges": 0,
+        "changed": 6,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 19,
+          "unavailable": 0,
+          "flat": 5,
+          "correct": 9,
+          "wrong": 5,
+          "alwaysStore": 7,
+          "alwaysKeep": 7,
+          "movedOnTie": 46
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2516,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 237,
+        "executed": 213,
+        "blocked": 24,
+        "blockedIdentityChanges": 0,
+        "changed": 8,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 0,
+          "unavailable": 0,
+          "flat": 0,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 40
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      }
+    ]
+  },
+  "relative": {
+    "fed": 44597,
+    "alive": 89,
+    "pairedFed": {
+      "better": 0,
+      "equal": 15,
+      "worse": 1,
+      "difference": -385
+    },
+    "pairedAlive": {
+      "better": 0,
+      "equal": 15,
+      "worse": 1,
+      "difference": -1
+    },
+    "attempts": 4158,
+    "executed": 3820,
+    "blocked": 338,
+    "blockedIdentityChanges": 2,
+    "blockedMoves": 140,
+    "changed": 251,
+    "learn": {
+      "different": 206,
+      "unavailable": 5,
+      "flat": 101,
+      "correct": 58,
+      "wrong": 42,
+      "alwaysStore": 37,
+      "alwaysKeep": 63,
+      "movedOnTie": 1177
+    },
+    "lifeLearn": {
+      "different": 60,
+      "unavailable": 3,
+      "flat": 41,
+      "correct": 4,
+      "wrong": 12,
+      "alwaysStore": 6,
+      "alwaysKeep": 10,
+      "movedOnTie": 1261
+    },
+    "peerLearn": {
+      "different": 443,
+      "unavailable": 28,
+      "flat": 196,
+      "correct": 106,
+      "wrong": 113,
+      "alwaysStore": 113,
+      "alwaysKeep": 106,
+      "movedOnTie": 1058
+    },
+    "margin": -5,
+    "leaveOneOut": [
+      -7,
+      -7,
+      -6,
+      -7,
+      -7,
+      -2,
+      -6,
+      -7,
+      -7,
+      -7,
+      -7,
+      -7,
+      -7,
+      -7,
+      -7,
+      -7
+    ],
+    "islands": [
+      {
+        "seed": 2501,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 250,
+        "executed": 231,
+        "blocked": 19,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 4,
+        "learn": {
+          "different": 5,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 0,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 57
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2502,
+        "fed": 2518,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 192,
+        "blocked": 6,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 2,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 30
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2503,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 277,
+        "executed": 265,
+        "blocked": 12,
+        "blockedIdentityChanges": 0,
+        "changed": 11,
+        "blockedMoves": 10,
+        "learn": {
+          "different": 21,
+          "unavailable": 1,
+          "flat": 9,
+          "correct": 6,
+          "wrong": 5,
+          "alwaysStore": 7,
+          "alwaysKeep": 4,
+          "movedOnTie": 111
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2504,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 243,
+        "executed": 227,
+        "blocked": 16,
+        "blockedIdentityChanges": 0,
+        "changed": 17,
+        "blockedMoves": 8,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 0,
+          "correct": 1,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 1,
+          "movedOnTie": 57
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2505,
+        "fed": 3027,
+        "alive": 6,
+        "attempts": 319,
+        "executed": 293,
+        "blocked": 26,
+        "blockedIdentityChanges": 0,
+        "changed": 32,
+        "blockedMoves": 13,
+        "learn": {
+          "different": 32,
+          "unavailable": 0,
+          "flat": 18,
+          "correct": 8,
+          "wrong": 6,
+          "alwaysStore": 7,
+          "alwaysKeep": 7,
+          "movedOnTie": 122
+        },
+        "margin": 1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2506,
+        "fed": 2643,
+        "alive": 5,
+        "attempts": 310,
+        "executed": 276,
+        "blocked": 34,
+        "blockedIdentityChanges": 0,
+        "changed": 45,
+        "blockedMoves": 11,
+        "learn": {
+          "different": 42,
+          "unavailable": 1,
+          "flat": 23,
+          "correct": 9,
+          "wrong": 9,
+          "alwaysStore": 3,
+          "alwaysKeep": 15,
+          "movedOnTie": 99
+        },
+        "margin": -6,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": -392,
+            "alive": -1
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2507,
+        "fed": 1866,
+        "alive": 3,
+        "attempts": 334,
+        "executed": 301,
+        "blocked": 33,
+        "blockedIdentityChanges": 2,
+        "changed": 29,
+        "blockedMoves": 21,
+        "learn": {
+          "different": 27,
+          "unavailable": 0,
+          "flat": 8,
+          "correct": 11,
+          "wrong": 8,
+          "alwaysStore": 7,
+          "alwaysKeep": 12,
+          "movedOnTie": 111
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2508,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 244,
+        "executed": 200,
+        "blocked": 44,
+        "blockedIdentityChanges": 0,
+        "changed": 18,
+        "blockedMoves": 9,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 2,
+          "wrong": 2,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 20
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2509,
+        "fed": 2954,
+        "alive": 6,
+        "attempts": 233,
+        "executed": 222,
+        "blocked": 11,
+        "blockedIdentityChanges": 0,
+        "changed": 3,
+        "blockedMoves": 2,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 1,
+          "correct": 1,
+          "wrong": 0,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 56
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2510,
+        "fed": 2945,
+        "alive": 6,
+        "attempts": 279,
+        "executed": 258,
+        "blocked": 21,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 12,
+        "learn": {
+          "different": 14,
+          "unavailable": 0,
+          "flat": 11,
+          "correct": 1,
+          "wrong": 2,
+          "alwaysStore": 0,
+          "alwaysKeep": 3,
+          "movedOnTie": 97
+        },
+        "margin": -2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2511,
+        "fed": 2949,
+        "alive": 6,
+        "attempts": 254,
+        "executed": 229,
+        "blocked": 25,
+        "blockedIdentityChanges": 0,
+        "changed": 12,
+        "blockedMoves": 3,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 4,
+          "wrong": 1,
+          "alwaysStore": 0,
+          "alwaysKeep": 5,
+          "movedOnTie": 83
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -431,
+            "alive": -1
+          }
+        ]
+      },
+      {
+        "seed": 2512,
+        "fed": 2520,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 197,
+        "blocked": 1,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 3,
+          "correct": 3,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 32
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2513,
+        "fed": 3381,
+        "alive": 7,
+        "attempts": 274,
+        "executed": 251,
+        "blocked": 23,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 16,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 6,
+          "correct": 2,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 2,
+          "movedOnTie": 97
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -760,
+            "alive": -2
+          }
+        ]
+      },
+      {
+        "seed": 2514,
+        "fed": 2088,
+        "alive": 4,
+        "attempts": 211,
+        "executed": 201,
+        "blocked": 10,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 2,
+        "learn": {
+          "different": 6,
+          "unavailable": 1,
+          "flat": 5,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 38
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2515,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 297,
+        "executed": 264,
+        "blocked": 33,
+        "blockedIdentityChanges": 0,
+        "changed": 6,
+        "blockedMoves": 22,
+        "learn": {
+          "different": 21,
+          "unavailable": 0,
+          "flat": 5,
+          "correct": 10,
+          "wrong": 6,
+          "alwaysStore": 8,
+          "alwaysKeep": 8,
+          "movedOnTie": 102
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2516,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 237,
+        "executed": 213,
+        "blocked": 24,
+        "blockedIdentityChanges": 0,
+        "changed": 8,
+        "blockedMoves": 7,
+        "learn": {
+          "different": 0,
+          "unavailable": 0,
+          "flat": 0,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 65
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      }
+    ]
+  },
+  "both": {
+    "fed": 44597,
+    "alive": 89,
+    "pairedFed": {
+      "better": 0,
+      "equal": 15,
+      "worse": 1,
+      "difference": -385
+    },
+    "pairedAlive": {
+      "better": 0,
+      "equal": 15,
+      "worse": 1,
+      "difference": -1
+    },
+    "attempts": 4175,
+    "executed": 3834,
+    "blocked": 341,
+    "blockedIdentityChanges": 0,
+    "blockedMoves": 0,
+    "changed": 252,
+    "learn": {
+      "different": 198,
+      "unavailable": 5,
+      "flat": 94,
+      "correct": 63,
+      "wrong": 36,
+      "alwaysStore": 35,
+      "alwaysKeep": 64,
+      "movedOnTie": 1186
+    },
+    "lifeLearn": {
+      "different": 54,
+      "unavailable": 3,
+      "flat": 38,
+      "correct": 2,
+      "wrong": 11,
+      "alwaysStore": 4,
+      "alwaysKeep": 9,
+      "movedOnTie": 1272
+    },
+    "peerLearn": {
+      "different": 447,
+      "unavailable": 28,
+      "flat": 192,
+      "correct": 100,
+      "wrong": 127,
+      "alwaysStore": 115,
+      "alwaysKeep": 112,
+      "movedOnTie": 1058
+    },
+    "margin": -1,
+    "leaveOneOut": [
+      -3,
+      -3,
+      -2,
+      -3,
+      -5,
+      2,
+      -3,
+      -2,
+      -3,
+      -5,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3
+    ],
+    "islands": [
+      {
+        "seed": 2501,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 250,
+        "executed": 229,
+        "blocked": 21,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 5,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 0,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 55
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2502,
+        "fed": 2518,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 192,
+        "blocked": 6,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 2,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 30
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2503,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 277,
+        "executed": 265,
+        "blocked": 12,
+        "blockedIdentityChanges": 0,
+        "changed": 11,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 10,
+          "unavailable": 1,
+          "flat": 2,
+          "correct": 5,
+          "wrong": 2,
+          "alwaysStore": 4,
+          "alwaysKeep": 3,
+          "movedOnTie": 110
+        },
+        "margin": 1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2504,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 243,
+        "executed": 225,
+        "blocked": 18,
+        "blockedIdentityChanges": 0,
+        "changed": 17,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 0,
+          "correct": 1,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 1,
+          "movedOnTie": 57
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2505,
+        "fed": 3027,
+        "alive": 6,
+        "attempts": 320,
+        "executed": 294,
+        "blocked": 26,
+        "blockedIdentityChanges": 0,
+        "changed": 30,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 33,
+          "unavailable": 0,
+          "flat": 17,
+          "correct": 12,
+          "wrong": 4,
+          "alwaysStore": 7,
+          "alwaysKeep": 9,
+          "movedOnTie": 121
+        },
+        "margin": 3,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2506,
+        "fed": 2643,
+        "alive": 5,
+        "attempts": 314,
+        "executed": 285,
+        "blocked": 29,
+        "blockedIdentityChanges": 0,
+        "changed": 42,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 45,
+          "unavailable": 1,
+          "flat": 24,
+          "correct": 9,
+          "wrong": 11,
+          "alwaysStore": 5,
+          "alwaysKeep": 15,
+          "movedOnTie": 104
+        },
+        "margin": -6,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": -6,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2507,
+        "fed": 1866,
+        "alive": 3,
+        "attempts": 334,
+        "executed": 302,
+        "blocked": 32,
+        "blockedIdentityChanges": 0,
+        "changed": 35,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 28,
+          "unavailable": 0,
+          "flat": 8,
+          "correct": 13,
+          "wrong": 7,
+          "alwaysStore": 7,
+          "alwaysKeep": 13,
+          "movedOnTie": 110
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2508,
+        "fed": 2951,
+        "alive": 6,
+        "attempts": 243,
+        "executed": 198,
+        "blocked": 45,
+        "blockedIdentityChanges": 0,
+        "changed": 18,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 4,
+          "correct": 1,
+          "wrong": 3,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 19
+        },
+        "margin": -2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2509,
+        "fed": 2954,
+        "alive": 6,
+        "attempts": 233,
+        "executed": 222,
+        "blocked": 11,
+        "blockedIdentityChanges": 0,
+        "changed": 3,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 3,
+          "unavailable": 1,
+          "flat": 1,
+          "correct": 1,
+          "wrong": 0,
+          "alwaysStore": 1,
+          "alwaysKeep": 0,
+          "movedOnTie": 56
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2510,
+        "fed": 2945,
+        "alive": 6,
+        "attempts": 279,
+        "executed": 258,
+        "blocked": 21,
+        "blockedIdentityChanges": 0,
+        "changed": 10,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 14,
+          "unavailable": 0,
+          "flat": 11,
+          "correct": 3,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 3,
+          "movedOnTie": 97
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2511,
+        "fed": 2949,
+        "alive": 6,
+        "attempts": 255,
+        "executed": 230,
+        "blocked": 25,
+        "blockedIdentityChanges": 0,
+        "changed": 12,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 2,
+          "correct": 4,
+          "wrong": 1,
+          "alwaysStore": 0,
+          "alwaysKeep": 5,
+          "movedOnTie": 83
+        },
+        "margin": -1,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -431,
+            "alive": -1
+          }
+        ]
+      },
+      {
+        "seed": 2512,
+        "fed": 2520,
+        "alive": 5,
+        "attempts": 198,
+        "executed": 197,
+        "blocked": 1,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 7,
+          "unavailable": 0,
+          "flat": 3,
+          "correct": 3,
+          "wrong": 1,
+          "alwaysStore": 1,
+          "alwaysKeep": 3,
+          "movedOnTie": 32
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2513,
+        "fed": 3381,
+        "alive": 7,
+        "attempts": 286,
+        "executed": 259,
+        "blocked": 27,
+        "blockedIdentityChanges": 0,
+        "changed": 5,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 8,
+          "unavailable": 0,
+          "flat": 6,
+          "correct": 2,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 2,
+          "movedOnTie": 105
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": -760,
+            "alive": -2
+          }
+        ]
+      },
+      {
+        "seed": 2514,
+        "fed": 2088,
+        "alive": 4,
+        "attempts": 211,
+        "executed": 201,
+        "blocked": 10,
+        "blockedIdentityChanges": 0,
+        "changed": 20,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 6,
+          "unavailable": 1,
+          "flat": 5,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 38
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2515,
+        "fed": 3383,
+        "alive": 7,
+        "attempts": 297,
+        "executed": 264,
+        "blocked": 33,
+        "blockedIdentityChanges": 0,
+        "changed": 6,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 19,
+          "unavailable": 0,
+          "flat": 5,
+          "correct": 9,
+          "wrong": 5,
+          "alwaysStore": 7,
+          "alwaysKeep": 7,
+          "movedOnTie": 104
+        },
+        "margin": 2,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      },
+      {
+        "seed": 2516,
+        "fed": 2519,
+        "alive": 5,
+        "attempts": 237,
+        "executed": 213,
+        "blocked": 24,
+        "blockedIdentityChanges": 0,
+        "changed": 8,
+        "blockedMoves": 0,
+        "learn": {
+          "different": 0,
+          "unavailable": 0,
+          "flat": 0,
+          "correct": 0,
+          "wrong": 0,
+          "alwaysStore": 0,
+          "alwaysKeep": 0,
+          "movedOnTie": 65
+        },
+        "margin": 0,
+        "cues": [
+          {
+            "kind": "store",
+            "fed": 0,
+            "alive": 0
+          },
+          {
+            "kind": "route",
+            "fed": 0,
+            "alive": 0
+          }
+        ]
+      }
+    ]
+  }
+}
