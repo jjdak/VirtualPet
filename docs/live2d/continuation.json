@@ -3,8 +3,8 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "/goal 持续推进，按照计划做完实验，然后整理做成一个大概可以游玩的游戏",
-    "interpretation": "Finish A2.5, then turn resident learning into a playable first winter with personal interventions and parallel worlds."
+    "quote": "/goal 学习游戏设计美学，比如界面语言、剧情、含义等等",
+    "interpretation": "Study interface, story and meaning through a playable reading of the first winter. Keep real player impressions separate from local tests."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -1621,12 +1621,14 @@
   },
   "firstLight": {
     "plan": "docs/game/first-light/PLAN.md",
+    "designStudy": "docs/game/first-light/AESTHETICS.md",
+    "yearbookImplementation": "fab2de02233f50498e4fe6a7cfa667119b2cd1b8",
     "progress": "docs/game/first-light/PROGRESS.md",
     "entry": "game/play.html",
     "implementation": "f398f8b4d52ef7dd6f264cef7a58ed0ece6b0236",
     "status": "pending_review",
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
-    "localChecks": "172 Node, 4 Python, Chromium 151 local and offline winter playthroughs, reload, rewind, maps and 10-year deterministic save replay.",
+    "localChecks": "177 Node, 4 Python, Chromium 151 local and offline endings, individual lamps, ledger, reload and rewind. Local no-change and adverse advice examples verified.",
     "limits": "Original personal policies, eight founders, no births or construction. No online model required. Subjective playtest pending.",
     "ownerAccepted": false
   }
