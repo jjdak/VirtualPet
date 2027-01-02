@@ -1,3 +1,4 @@
+import {startVillage,advanceVillage,planVillage,villageVersion} from './village.mjs'
 import {start,advance,year,seasons} from './learning/world.mjs'
 import {initializeStore} from './learning/store-prior.mjs'
 import {choose} from './learning/route-policy.mjs'
@@ -11,16 +12,17 @@ export const clock=t=>({...calendar(1+Math.floor(t/2)),year:1+Math.floor(t/year)
 export const lives=s=>s.sim.w.residents.filter(p=>p.alive).length
 export const finished=g=>g.main.sim.w.end||g.review
 export const ready=g=>!finished(g)&&(!g.commands.length||Math.floor(g.commands.at(-1).t/seasons)<Math.floor(g.t/seasons))
-export function openIsland(seed=starter,prior){
-  const main=start(seed)
+export function openIsland(seed=starter,prior,village=false){
+  const main=village?startVillage(seed,prior):start(seed)
   const g={seed,main,t:0,commands:[],log:[],other:null,review:false}
+  if(village)g.village=true
   if(prior!==undefined)g.prior=initializeStore(main,prior)
   return g
 }
 export function intention(g,id){
   const {models,seed,w}=g.main.sim
   if(w.end||!w.residents[id]?.alive)return null
-  return choose(models[id],seed,g.t)
+  return g.village?planVillage(g.main,id):choose(models[id],seed,g.t)
 }
 export function preview(g,action){
   if(!ready(g))throw Error('本季的微光已经用过了')
@@ -28,6 +30,7 @@ export function preview(g,action){
   if(!['rain','guide','store'].includes(kind))throw Error('未知行动')
   if(kind!=='rain'&&(!Number.isInteger(id)||!w.residents[id]?.alive))throw Error('请先选一位在岛上的居民')
   if(kind!=='store'&&(!Number.isInteger(site)||site<0||site>=6))throw Error('请先选一处果林')
+  if(kind!=='rain'&&g.village&&w.residents[id].age<2)throw Error('幼儿暂时留在营地')
   if(kind==='rain'){
     const added=Math.min(4,10-w.stock[site])
     if(!added)throw Error('果林已满，换一处落雨吧')
@@ -41,12 +44,18 @@ export function preview(g,action){
 }
 export function differences(a,b){
   const out=[]
-  for(let i=0;i<8;i++){
-    const x=a?.residents[i],y=b?.residents[i]
+  for(let i=0;i<(a?.residents.length??0);i++){
+    const x=a.residents[i],y=x?.key?b?.residents.find(e=>e?.key===x.key):b?.residents[i]
     if(!x||!y)continue
     if(x.alive!==y.alive)out.push({id:i,type:'life',better:x.alive})
     if(!!x.miss!==!!y.miss)out.push({id:i,type:'meal',better:!x.miss})
-    if(x.site!==y.site)out.push({id:i,type:'route',to:x.site,from:y.site})
+    if(x.task!==y.task||x.task&&x.task!=='forage'&&x.target!==y.target)out.push({id:i,type:'work',here:x.task,there:y.task})
+    else if(x.site!==y.site)out.push({id:i,type:'route',to:x.site,from:y.site})
+    if(x.give!=null||y.give!=null){
+      const here=a.residents[x.give]?.key,there=b.residents[y.give]?.key
+      if(here!==there)out.push({id:i,type:'gift',here,there})
+    }
+    if(a.residents[x.partner]?.key!==b.residents[y.partner]?.key)out.push({id:i,type:'partner'})
     if(x.paid!==y.paid)out.push({id:i,type:'store',did:x.paid})
     if(x.got!==y.got)out.push({id:i,type:'fruit',delta:x.got-y.got})
   }
@@ -68,8 +77,8 @@ export function turn(g,action=null){
       checkFood(w)
     }
   }
-  const main=advance(g.main,{light})
-  const other=g.other?advance(g.other):null
+  const main=g.village?advanceVillage(g.main,light):advance(g.main,{light})
+  const other=g.other?(g.village?advanceVillage(g.other):advance(g.other)):null
   const changes=other?differences(main,other):[]
   const row={t,light,main,other,changes}
   g.log.push(row)
@@ -81,9 +90,9 @@ export function resume(g){
   if(!g.review||g.main.sim.w.end)throw Error('现在不能开启新年')
   g.review=false
 }
-export function replay(seed,t,commands,review=false,prior){
+export function replay(seed,t,commands,review=false,prior,village=false){
   if(!Number.isSafeInteger(t)||t<0||!Array.isArray(commands))throw Error('存档时刻无效')
-  const g=openIsland(seed,prior)
+  const g=openIsland(seed,prior,village)
   let i=0
   while(g.t<t){
     if(g.review)resume(g)
@@ -97,21 +106,22 @@ export function replay(seed,t,commands,review=false,prior){
 export function undo(g){
   const last=g.commands.at(-1)
   if(!last)throw Error('还没有用过微光')
-  return replay(g.seed,last.t,g.commands.slice(0,-1),false,g.prior)
+  return replay(g.seed,last.t,g.commands.slice(0,-1),false,g.prior,g.village)
 }
 export function restartSeason(g){
   if(!g.t)throw Error('尚未出发')
   const t=Math.floor((g.t-1)/seasons)*seasons
-  return replay(g.seed,t,g.commands.filter(c=>c.t<t),false,g.prior)
+  return replay(g.seed,t,g.commands.filter(c=>c.t<t),false,g.prior,g.village)
 }
 export function saveGame(g){
-  return JSON.stringify({version:g.prior?experimentVersion:version,prior:g.prior,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
+  return JSON.stringify({version:g.village?villageVersion:g.prior?experimentVersion:version,prior:g.prior,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
 }
 export function loadGame(text){
   const a=JSON.parse(text)
-  if(a.version!==(a.prior===undefined?version:experimentVersion)||!Number.isInteger(a.seed)||typeof a.review!=='boolean'||a.t>48000)
+  const village=a.version===villageVersion
+  if(!village&&a.version!==(a.prior===undefined?version:experimentVersion)||!Number.isInteger(a.seed)||typeof a.review!=='boolean'||a.t>48000)
     throw Error('存档版本或时刻无效')
-  const g=replay(a.seed,a.t,a.commands,a.review,a.prior)
+  const g=replay(a.seed,a.t,a.commands,a.review,a.prior,village)
   if(g.review!==a.review)throw Error('结算时刻错误')
   return g
 }
@@ -134,7 +144,9 @@ export function contrast(g){
   if(!g.other)return null
   const cmd=g.commands.at(-1),a=g.main.sim.w,b=g.other.sim.w
   const changes=g.log.slice(cmd.t).flatMap(r=>r.changes.map(c=>({...c,t:r.t})))
-  const example=['life','meal','route','store','fruit'].map(type=>changes.find(c=>c.type===type)).find(Boolean)
-  return {cmd,example,changes,people:a.residents.map((p,i)=>({id:i,here:p.alive,there:b.residents[i].alive,
-    meals:p.meals-b.residents[i].meals})),fed:a.eaten-b.eaten,alive:lives(g.main)-lives(g.other)}
+  const example=['life','meal','route','store','fruit','work','gift','partner'].map(type=>changes.find(c=>c.type===type)).find(Boolean)
+  return {cmd,example,changes,people:a.residents.map((p,i)=>{
+    const q=g.village?b.residents.find(r=>r.key===p.key):b.residents[i]
+    return {id:i,here:p.alive,there:q?.alive,meals:p.meals-(q?.meals??0)}
+  }).concat(g.village?b.residents.filter(q=>!a.residents.some(p=>q.key===p.key)).map(q=>({name:q.name,there:q.alive,meals:-q.meals})):[]),fed:a.eaten-b.eaten,alive:lives(g.main)-lives(g.other)}
 }

@@ -163,3 +163,48 @@ export function grove(c,i,x,y,scale,snow){
   })
   put(c,img,x,y,scale)
 }
+
+// A plot keeps its sowing date. The second season's harvest goes to the store.
+export function settlement(c,v,at,scale,snow,t){
+  const k=Math.max(.42,scale/16)
+  for(const plot of v.plots){
+    const stage=plot.due==null?0:Math.max(1,Math.min(3,1+Math.floor((12+t-plot.due)/4)))
+    const img=sprite('plot'+stage+snow,(r,o)=>{
+      o(2,2,24,13,'#26433255')
+      r(-20,-12,41,24,'#633e32');r(-19,-11,39,22,snow?'#cadada':'#d08a53')
+      for(let j=-8;j<=8;j+=8){
+        r(-18,j,37,4,'#905737');r(-18,j,37,1,'#694134')
+        for(let x=-15;x<=15;x+=6){
+          if(stage){
+            const h=2+stage*2
+            r(x,j-h,2,h+2,'#425637');r(x-2,j-h+2,2,3,'#80963a')
+            r(x+2,j-h,3,2,'#bddd52')
+            if(stage===3){r(x-1,j-h-3,3,6,'#ffd55d');r(x,j-h-3,2,2,'#ffefaa')}
+          }
+        }
+      }
+      for(const x of [-20,18]){r(x,-16,3,28,'#6f4535');r(x,-16,2,25,'#f0c278')}
+    })
+    put(c,img,...at(plot.cell),k)
+  }
+  for(const [i,h] of v.houses.entries()){
+    const [x,y]=at(h.cell)
+    if(h.work===4){
+      const img=sprite('cabin'+i+snow,(r,o)=>{
+        cottage(r,o,snow)
+        r(-27,-36,7,9,i?'#336474':'#82354a');r(-25,-35,3,5,'#ffdc84')
+      })
+      put(c,img,x,y,k*.62)
+    }else if(h.work||v.timber){
+      put(c,sprite('frame'+h.work,(r,o)=>{
+        o(0,1,22,7,'#263c3866')
+        for(const x of [-18,15]){
+          r(x,-6-h.work*6,4,9+h.work*6,'#633826');r(x,-6-h.work*6,2,8+h.work*6,'#df9853')
+        }
+        for(let j=0;j<=h.work;j++){
+          r(-18,-j*6,37,6,'#703728');r(-17,-j*6,35,4,'#c87d44');r(-17,-j*6,33,1,'#ffcb83')
+        }
+      }),x,y,k)
+    }
+  }
+}

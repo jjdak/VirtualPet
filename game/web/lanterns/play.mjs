@@ -1,8 +1,9 @@
+import {villageBook,profile,report} from './village.mjs'
 import {watch,habit,label,where} from './memories.mjs'
 import {ambience} from './atmosphere.mjs'
 import {openIsland,turn,seasonEnd,clock,ready,review,finished,resume,intention,lives,
   undo,restartSeason,saveGame,loadGame,preview,contrast,starter,version} from '../../core/lanterns.mjs'
-import {names,places} from '../../core/residents.mjs'
+import {names as founders,places} from '../../core/residents.mjs'
 import {islandStory,personalStory} from './yearbook.mjs'
 import {icon} from './icons.mjs'
 import {makeMap} from './map.mjs'
@@ -10,7 +11,9 @@ import {portrait} from './travellers.mjs'
 
 const $=id=>document.getElementById(id)
 const updateSound=ambience($('sound'))
-const storage=version+'.auto',slotKey=version+'.manual'
+let storage,slotKey,names=founders
+const archiveKey=village=>(village?'lanterns-village-1':version)+'.auto'
+const modeKey='lanterns-mode'
 const seasons=['春','夏','秋','冬']
 const speeds=[1,2,4,8]
 const stamp=t=>{const d=clock(t);return '第'+d.year+'年 · '+seasons[d.season]+d.date+'日 '+(d.slot?'午后':'清晨')}
@@ -68,7 +71,7 @@ $('dismiss').onclick=()=>{panels();$('light').focus();paint(0)}
 $('quiet').onclick=()=>{quiet(true);$('reveal').focus()}
 $('reveal').onclick=()=>{quiet(false);$('quiet').focus()}
 $('stock').onclick=()=>modal('营地 · '+lives(g.main)+' 盏灯',
-  '<p>随身粮 '+$('carried').textContent+' 份 · 公仓 '+$('basket').textContent+' / 24 份</p>'+
+  '<p>随身粮 '+$('carried').textContent+' 份 · 公仓 '+$('basket').textContent+' / '+g.main.sim.w.winter.capacity+' 份</p>'+
   '<p>头像下每格一份粮。连续四餐没吃会离世。</p>'+
   g.main.sim.w.residents.map(p=>'<div class="entry line"><b>'+names[p.id]+'</b><span>'+(!p.alive?'已离世':p.miss?'连续缺 '+p.miss+' 餐':p.bag+' / 4 份')+'</span></div>').join(''),[['返回']])
 const map=makeMap($('map'),hit=>{
@@ -111,7 +114,9 @@ function pause(){
   playLabel()
 }
 function reset(state,save=true){
-  g=state;panels();quiet(false);pause();id=Math.max(0,g.main.sim.w.residents.findIndex(p=>p.alive))
+  g=state;storage=archiveKey(g.village);slotKey=storage.replace('.auto','.manual')
+  try{localStorage.setItem(modeKey,g.village?'village':'classic')}catch{}
+  panels();quiet(false);pause();id=Math.max(0,g.main.sim.w.residents.findIndex(p=>p.alive))
   site=0;camera='home';alertText=''
   if(save)persist()
   paint(0)
@@ -130,6 +135,11 @@ function message(){
     return [lost.length?lost.join('、')+'的灯熄灭了':'',urgent.length?urgent.join('、')+' · 连缺4餐会离世':''].filter(Boolean).join('　')
   }
   if(row?.light)return outcome(row)
+  if(g.village){
+    const event=row?.main.news.find(e=>['birth','house','move','crop'].includes(e.type))??row?.main.news[0]
+    if(event)return report(g.main.sim.w,event)
+    if(!row)return '长居 · 看第一座新屋在哪里亮灯'
+  }
   const d=clock(g.t)
   if(!g.t)return '一起过冬，守住八盏灯'
   if(d.warning)return '明天涨水 · 浅滩将封闭'
@@ -144,11 +154,15 @@ function outcome(r){
   }
   const other=r.other?.residents[a.id]
   if(a.kind==='store')return names[a.id]+(e.paid?other?.paid?'原本也会存一份。':'改为存入一份。':e.requested?'想存，但仓位被占了。':'这次选择留在身上。')
+  if(e.site==null)return names[a.id]+'还是决定'+where(e)+'。'
   return names[a.id]+(e.site===a.site?other?.site===a.site?'原本也会去':'改道去了':'仍选择了')+places[e.site]+'，采到 '+e.got+' 份。'
 }
 function change(c){
   const subject=names[c.id]
   switch(c.type){
+    case 'partner':return subject+'的同行者不同。'
+    case 'work':return subject+'在两个世界做了不同的事。'
+    case 'gift':return subject+'的分粮选择发生变化。'
     case 'life':return subject+(c.better?'的灯仍亮着，若当时等待，这一刻就会熄灭。':'的灯熄灭了，等待的那座岛上还亮着。')
     case 'meal':return subject+(c.better?'用光后吃上了原本错过的一餐。':'等着反而能吃上这一餐。')
     case 'route':return subject+'从'+places[c.from]+'改去'+places[c.to]+'。'
@@ -158,7 +172,7 @@ function change(c){
 }
 function pairText(diff){
   const example=diff.example
-  if(!example)return '两边尚无选路、存粮、收获、进食或存活差异。'
+  if(!example)return g.village?'可配对居民的行程暂未发现差异。':'两边尚无选路、存粮、收获、进食或存活差异。'
   return stamp(example.t)+'，'+change(example)
 }
 function line(r){
@@ -177,6 +191,10 @@ function line(r){
 }
 function paint(animation){
   const w=g.main.sim.w,p=w.residents[id],d=clock(g.review?g.t-1:g.t)
+  names=w.residents.map(p=>p.name)
+  $('settle').textContent=g.village?'返回经典八人局':'长居 · 新的生活'
+  $('villageBook').hidden=!g.village
+  $('roster').classList.toggle('extended',w.residents.length>8)
   const plan=intention(g,id)
   updateSound(d)
   $('sun').innerHTML=icon(d.slot?'dusk':'dawn')
@@ -184,32 +202,37 @@ function paint(animation){
   $('weather').textContent=g.review?'灯下年记':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
   $('number').textContent='岛屿 '+g.seed+(g.prior?' · 试验 '+g.prior.round:'')
   $('goal').textContent=d.year===1?'让八个人一起迎来第二个春天。':'第 '+d.year+' 年，守护还亮着的灯。'
-  if(g.t>=48&&g.log[47].main.alive===8)$('goal').textContent='八盏灯已点亮 · 营地挂上了庆春灯笼。'
+  if(g.village)$('goal').textContent='长居 · '+w.village.houses.filter(h=>h.work===4).length+' 座新屋 · '+w.village.births+' 位新生'
+  if(!g.village&&g.t>=48&&g.log[47].main.alive===8)$('goal').textContent='八盏灯已点亮 · 营地挂上了庆春灯笼。'
   for(const [key,text,n] of [['alive','在世',lives(g.main)],['carried','随身粮',w.residents.reduce((n,r)=>n+(r.alive?r.bag:0),0)],['basket','公仓',w.basket]]){
     $(key).innerHTML=icon(key)+n
     $(key).title=text+' '+n
   }
   $('stock').setAttribute('aria-label',['alive','carried','basket'].map(key=>$(key).title).join('，'))
   $('roster').innerHTML=w.residents.map((r,i)=>{
+    if(g.village&&!r.alive&&i!==id)return ''
     const title=names[i]+' · '+(!r.alive?'已离世':r.miss?'缺 '+r.miss+' 餐':r.bag+' 份粮')
     const food=[0,1,2,3].map(n=>'<span class="'+(r.alive&&r.bag>n?'full':'')+'"></span>').join('')
-    return '<button data-id="'+i+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(id===i)+'" class="'+(!r.alive?'gone':r.miss?'risk':'')+'">'+portrait(i)+'<i>'+food+'</i></button>'
+    return '<button data-id="'+i+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(id===i)+'" class="'+(!r.alive?'gone':r.miss?'risk':'')+'">'+portrait(i%8)+'<i>'+food+'</i></button>'
   }).join('')
   $('who').textContent=names[id]
-  $('thought').textContent=!p.alive?'已离世':g.review?'这一年':(p.miss?'缺 '+p.miss+' 餐　':'')+'下一趟 → '+places[plan.site]+'林'
+  $('thought').textContent=!p.alive?'已离世':g.review?'这一年':(p.miss?'缺 '+p.miss+' 餐　':'')+'下一趟 → '+where(plan)+(plan.site!=null?'林':'')
   $('detail').title=names[id]+'的行路记'
   $('spark').textContent=names[id]+' · 微光'
   $('light').classList.toggle('spent',!ready(g))
   $('light').title=ready(g)?'本季微光可用':'查看果林和微光'
   $('charge').textContent=finished(g)?'已结算':ready(g)?'✦ 1 / 1':'已用完'
   const traffic=places.map(()=>0)
-  for(const r of w.residents)if(r.alive&&!g.review)traffic[intention(g,r.id).site]++
+  for(const r of w.residents)if(r.alive&&!g.review){
+    const goal=intention(g,r.id).site
+    if(goal!=null)traffic[goal]++
+  }
   $('site').innerHTML=places.map((place,i)=>'<option value="'+i+'">'+place+'林 · '+w.stock[i]+' 份 · '+traffic[i]+' 人想去'+(plan?.site===i?' ★':'')+'</option>').join('')
   $('site').value=site
-  $('guide').disabled=!ready(g)||!p.alive
+  $('guide').disabled=!ready(g)||!p.alive||!!g.village&&p.age<2
   $('rain').disabled=!ready(g)||w.stock[site]>=10
-  $('store').disabled=!ready(g)||!p.alive||!p.bag||w.basket>=w.winter.capacity
-  $('hint').textContent=g.review?'这一年已结束':!ready(g)?'换季后恢复微光':!p.alive?'请选在世居民引路或存粮':!p.bag?'行囊已空，暂不能存粮':w.basket>=w.winter.capacity?'公仓已满':'每季一次 · 确认前可取消'
+  $('store').disabled=$('guide').disabled||!p.bag||w.basket>=w.winter.capacity
+  $('hint').textContent=g.review?'这一年已结束':!ready(g)?'换季后恢复微光':!p.alive?'请选在世居民引路或存粮':g.village&&p.age<2?'幼儿暂时留营':!p.bag?'行囊已空，暂不能存粮':w.basket>=w.winter.capacity?'公仓已满':'每季一次 · 确认前可取消'
   $('seasons').innerHTML=seasons.map((_,i)=>{
     const pos=g.review&&g.t%48===0?48:g.t%48
     return '<i class="'+(d.season===i?'current':'')+'"><b style="width:'+Math.min(100,Math.max(0,(pos-i*12)*100/12))+'%"></b></i>'
@@ -223,7 +246,7 @@ function paint(animation){
   $('message').dataset.danger=String(w.residents.some(p=>p.alive&&p.miss>=2)||g.log.at(-1)?.main.residents.some(e=>e&&!e.alive)||false)
   $('message').textContent=alertText||message()
   for(const k of ['home','follow','wide'])select(k,camera===k)
-  map(g,id,$('power').hidden?plan?.site:site,camera,animation,!$('power').hidden)
+  map(g,id,$('power').hidden?plan?.site:site,camera,animation,!$('power').hidden,false,undefined,plan?.target)
 }
 function duration(){return 5200/speed}
 function afterTurn(ms){
@@ -285,18 +308,19 @@ $('detail').onclick=()=>{
   }).join('')
   const recent=rows.slice(0,6).map(r=>{
     const e=r.main.residents[id]
-    return '<div class="entry"><button class="trip" data-trip="'+r.t+'">回看</button>'+stamp(r.t)+' · '+where(e)+(e.site!=null?'，采到 '+e.got+' 份':'')+(e.paid?'，存入一份':'')+(e.drew?'，取用公粮':'')+(e.miss?'，挨饿':'，吃上饭')+'。</div>'
+    return '<div class="entry"><button class="trip" data-trip="'+r.t+'">回看</button>'+stamp(r.t)+' · '+where(e)+(e.site!=null?'，采到 '+e.got+' 份':'')+(e.give!=null?'，分给'+names[e.give]+'一份':'')+(e.from!=null?'，收到'+names[e.from]+'的粮':'')+(e.partner!=null?'，和'+names[e.partner]+'结伴':'')+(e.follow!=null?'，参考了'+names[e.follow]+'上次的收获':'')+(e.paid?'，存入一份':'')+(e.drew?'，取用公粮':'')+(e.miss?'，挨饿':'，吃上饭')+'。</div>'
   }).join('')
   const buttons=[['知道了']]
   if(g.log.at(-1)?.main.residents[id])buttons.push(['慢看上一趟',slowReplay,'dark'])
-  modal(names[id]+'的行路记','<div class="profile">'+portrait(id)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div><p class="summary">'+habit(rows.slice().reverse().map(r=>r.main.residents[id]))+'</p><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
+  modal(names[id]+'的行路记','<div class="profile">'+portrait(id%8)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div>'+profile(g.main.sim.w,g.main.sim.w.residents[id])+'<p class="summary">'+habit(rows.slice().reverse().map(r=>r.main.residents[id]))+'</p><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
   for(const b of $('content').querySelectorAll('[data-trip]'))b.onclick=()=>watch(g,+b.dataset.trip,id,false)
 }
 $('book').onclick=()=>modal('营火手记 · 最近 96 餐',g.log.slice(-96).reverse().map(r=>'<div class="entry"><small>'+stamp(r.t)+'</small><br>'+line(r)+(r.light?'　✦':'')+'</div>').join(''),[['返回岛上']])
 function compare(){
   const d=contrast(g),m=g.main.sim.w,o=g.other.sim.w
   const r=g.log[d.cmd.t]
-  const rows=d.people.map(p=>'<tr><td>'+names[p.id]+'</td><td>'+(p.here?'在世':'离世')+'</td><td>'+(p.there?'在世':'离世')+'</td><td>'+sign(p.meals)+'</td></tr>').join('')
+  const cell=b=>b==null?'未出生':b?'在世':'离世'
+  const rows=d.people.map(p=>'<tr><td>'+(p.name??names[p.id])+'</td><td>'+cell(p.here)+'</td><td>'+cell(p.there)+'</td><td>'+sign(p.meals)+'</td></tr>').join('')
   const notes=d.changes.filter(c=>['life','meal','route'].includes(c.type)).slice(0,8)
   modal('另一条路','<button id="paired" class="dark">两边一起看</button><p>'+stamp(d.cmd.t)+' · '+outcome(r)+'</p><div class="summary">'+pairText(d)+'<br>公仓 '+m.basket+' / 等待 '+o.basket+' 份，吃上饭合计 '+sign(d.fed)+' 人次。</div><table><tr><th>居民</th><th>用光</th><th>等待</th><th>进食差</th></tr>'+rows+'</table><p><small>仅撤掉最近一次微光，同一存档、同一天气。差值为用光减等待。</small></p>'+notes.map(c=>'<div class="entry">'+stamp(c.t)+' · '+change(c)+'</div>').join(''),[['返回'],['回到用光前',rewind,'dark']])
   $('paired').onclick=()=>watch(g,d.cmd.t,d.cmd.id??id,true)
@@ -306,10 +330,14 @@ function ending(){
   const r=review(g),d=contrast(g)
   const title=r.alive===8?'八盏灯，亮到了春天':!r.alive?'最后一盏灯熄灭了':r.alive+' 盏灯，亮到了春天'
   const people=r.people.map(p=>'<tr><td>'+names[p.id]+'</td><td>'+(p.alive?'在世':'离世')+'</td><td>'+p.gathered+'</td><td>'+p.stored+'</td><td>'+p.missed+'</td></tr>').join('')
-  const buttons=[['同岛再试',()=>reset(openIsland(g.seed,g.prior))],['换岛',()=>{isles();return false}]]
-  if(r.alive<8)buttons.push(['重走本季',()=>reset(restartSeason(g))])
+  const buttons=[['同岛再试',()=>reset(openIsland(g.seed,g.prior,g.village))],['换岛',()=>{isles();return false}]]
+  if(g.village||r.alive<8)buttons.push(['重走本季',()=>reset(restartSeason(g))])
   if(d)buttons.push(['看对照',()=>{compare();return false}],['回到用光前',rewind])
   if(r.alive)buttons.push(['进入下一年',()=>{resume(g);persist();paint(0)},'dark'])
+  if(g.village){
+    modal('第 '+r.year+' 年 · '+(r.alive?'岛上还有 '+r.alive+' 人':'最后一盏灯熄灭了'),villageBook(g,(r.year-1)*48),buttons)
+    return
+  }
   const lanterns=r.people.map(p=>lamp(p.id,p.alive)).join('')
   const stats='<details class="ledger"><summary>第 '+r.year+' 年账簿</summary><p>用光 '+r.lights+' 次，吃上 '+r.fed+' 餐</p>'+
     '<table><tr><th>居民</th><th>年末</th><th>采回</th><th>存粮</th><th>缺餐</th></tr>'+people+'</table>'+
@@ -347,7 +375,7 @@ function isles(){
   modal('启程去另一座岛','<p>当前岛屿 '+g.seed+'。开新局会替换自动存档，手动存档不会改变。</p><label>岛号<input id="seed" inputmode="numeric" maxlength="10" value="'+g.seed+'"></label><div class="line"><button id="easy">2606 · 初冬</button><button id="hard">2614 · 寒潮</button><button id="random">随机岛屿</button></div><p id="invalid" class="warning"></p>',[['取消'],['开始新局',()=>{
     const value=$('seed').value
     if(!/^\d+$/.test(value)||Number(value)>4294967295){$('invalid').textContent='请填入 0 至 4294967295 之间的整数。';return false}
-    reset(openIsland(Number(value)))
+    reset(openIsland(Number(value),undefined,g.village))
     if(location.protocol!=='file:')history.replaceState(null,'',location.pathname)
   },'dark']])
   $('easy').onclick=()=>$('seed').value=starter
@@ -355,6 +383,16 @@ function isles(){
   $('random').onclick=()=>$('seed').value=1+Math.floor(Math.random()*999999)
 }
 $('isles').onclick=isles
+$('villageBook').onclick=()=>modal('聚落足迹',villageBook(g),[['返回']])
+$('settle').onclick=()=>{
+  const village=!g.village
+  let other
+  try{const saved=localStorage.getItem(archiveKey(village));if(saved)other=loadGame(saved)}catch{notice('另一份自动档读取失败，保留当前进度。');return}
+  modal(village?'从一处营火出发':'回到八盏灯',
+    '<p>两种玩法分别自动保存。'+(other?'将继续 '+other.seed+' 岛的进度。':'将从 '+g.seed+' 岛第一天开始。')+'</p>'+
+    (village?'<p>居民会分粮、记住同伴，自己决定取木建屋、播种或迁居。种下一份粮，下一季才收成。两份木料能推进一段屋架，四段完工。</p><p>住在一起的成年人有机会养育孩子。孩子两岁起出门，跟随上一代的经验学习。点菜单里的「聚落足迹」看谁搬了家。</p>':''),
+    [['取消'],[other?'继续这座岛':'启程',()=>{reset(other??openIsland(g.seed,undefined,village));if(g.review){ending();return false}},'dark']])
+}
 $('help').onclick=()=>modal('让八个人一起过冬','<p>每年四季，每季六天，每天出发两次。每趟可以采两份，背包最多四份。吃饭先用随身粮，没有再去公仓。连续四餐缺粮就会离世。</p><p>春夏秋积攒余粮。冬天每天最多长四份，八个人每天要吃十六份。注意有谁已经饿了两餐。</p><p>每季只有一粒微光。点头像，再点微光或果林，选择引路、落雨或劝存粮。头像下每格是一份粮。居民可以忽略提醒。果林最多十份，金线标出打算走的路线，打开微光时预览目标路线。</p><p>可以一直等。换季和有人连续挨饿时会暂停。到季末会直接结算剩余餐次。用光后，微光旁的双箭头能看对照，弯箭头可退回。</p><small>空格开始或暂停，右方向键走一餐。每餐结算后播放行程，暂停会回到餐后营地。</small>',[['回到小岛',null,'dark']])
 $('menu').onclick=()=>{
   let save
@@ -389,13 +427,15 @@ document.addEventListener('keydown',e=>{
   if(e.code==='ArrowRight'){e.preventDefault();$('step').click()}
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(replayTimer!==undefined)quiet(false);paint(0)}})
-let initial
+let initial,villageMode=false
 try{
+  villageMode=new URLSearchParams(location.search).has('village')||autoSeed===null&&localStorage.getItem(modeKey)==='village'
+  storage=archiveKey(villageMode)
   if(autoSeed!==null&&/^\d+$/.test(autoSeed)){
-    initial=openIsland(Number(autoSeed))
+    initial=openIsland(Number(autoSeed),undefined,villageMode)
     if(location.protocol!=='file:')history.replaceState(null,'',location.pathname)
   }
   else if(localStorage.getItem(storage))initial=loadGame(localStorage.getItem(storage))
 }catch{alertText='无法恢复历史记录。'}
-reset(initial??openIsland(),autoSeed!==null&&!!initial)
+reset(initial??openIsland(starter,undefined,villageMode),autoSeed!==null&&!!initial)
 if(g.review)ending()

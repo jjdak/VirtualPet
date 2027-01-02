@@ -215,6 +215,8 @@ export function person(c,i,x,y,scale,dx,dy,now,m,selected,gaze,watching){
       pose='check';bend=progress>.48?2:0
       glance=progress>.3&&progress<.65?-1:1
     }
+  }else if(action==='work'){
+    face='side';pose='reach';bend=Math.round(4*Math.abs(Math.sin(progress*2*Math.PI)))
   }else if(action==='unload'){
     face='side';left=gaze<0
     bend=Math.round(4*Math.sin(Math.PI*progress))

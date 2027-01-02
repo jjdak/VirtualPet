@@ -3,7 +3,7 @@ import {x,y,N,SEA,CLIFF} from '../../core/routes.mjs'
 import {places,route} from '../../core/residents.mjs'
 import {clock} from '../../core/lanterns.mjs'
 import {paint} from './landscape.mjs'
-import {camp,grove,fruit} from './camp.mjs'
+import {camp,grove,fruit,settlement} from './camp.mjs'
 import {person,parcel} from './travellers.mjs'
 import {journey,orchardPlaces,timeAt,ease} from './journey.mjs'
 
@@ -80,16 +80,16 @@ export function makeMap(canvas,select){
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
   resize()
-  function update(g,id,site,mode,ms,choosing,spotlight=false,sync){
+  function update(g,id,site,mode,ms,choosing,spotlight=false,sync,goal){
     camera=mode
     const w=g.main.sim.w,latest=g.log.at(-1)
     if(ms!==undefined){
       span=ms;started=sync?.start??performance.now()
       placesAtTree=ms?orchardPlaces(w.map,latest.main.residents):[]
-      paths=ms?latest.main.residents.map(e=>e?route(w,w.map.camp,w.map.fruit[e.site],w.water):null):[]
+      paths=ms?latest.main.residents.map(e=>e?route(w,e.home??w.map.camp,e.target??w.map.fruit[e.site],w.water):null):[]
       longest=Math.max(sync?.longest??0,...paths.map(p=>p?p.length-1:0))
     }
-    scene={g,id,site,w,latest,choosing,spotlight}
+    scene={g,id,site,w,latest,choosing,spotlight,goal}
   }
   function render(now){
     const {g,id,site,w,latest,choosing}=scene
@@ -102,24 +102,35 @@ export function makeMap(canvas,select){
     const focus=w.residents[id]
     const tick=timeAt(phase,longest)
     const replay=phase<1&&latest
+    const origin=i=>(replay&&latest.main.residents[i]?.home)||w.residents[i].home||map.camp
+    const rest=i=>{
+      const home=origin(i)
+      if(home===map.camp&&i<8)return spots[i]
+      const j=w.residents.filter(p=>p.id<i&&p.alive&&origin(p.id)===home&&(home!==map.camp||p.id>=8)).length
+      return [(j%3-1)*1.42,(home===map.camp?4.4:1.2)+Math.floor(j/3)*1.6]
+    }
     const motions=w.residents.map(({id:i})=>{
       const path=paths[i],e=latest?.main.residents[i]
       const idle={action:'idle',pos:0}
       if(!path||!replay)return idle
       const motion=journey(e,path.length-1,tick)
+      if(e.task==='stay')return idle
+      if(motion.action==='look'&&e.task&&e.task!=='forage')motion.action='work'
+      if(e.task==='move'&&tick>=e.distance)motion.action='rest'
       motion.faceLeft=placesAtTree[i][0]>0
       motion.colour=fruit[e.site]
       motion.count=e.got
-      motion.basketLeft=spots[i][0]>0
+      motion.basketLeft=rest(i)[0]>0
       return motion
     })
     const routePos=(i,t=tick)=>{
       const path=paths[i],d=(path?.length??1)-1
-      const [u,v]=coord(map.camp)
-      const [rx,ry]=spots[i]
+      const [u,v]=coord(origin(i))
+      const [rx,ry]=rest(i)
       if(!replay||!d)return [u+rx,v+ry]
       const a=Math.PI*2*i/8+.12
-      const pos=t===tick?motions[i].pos:journey(latest.main.residents[i],d,t).pos
+      const e=latest.main.residents[i]
+      const pos=e.task==='move'?Math.max(0,Math.min(d,t)):t===tick?motions[i].pos:journey(latest.main.residents[i],d,t).pos
       const j=Math.floor(pos),q=pos-j
       const [sx,sy]=coord(path[j]),[ex,ey]=coord(path[j+1]??path[j])
       const leave=ease(pos/Math.min(3.5,d)),arrive=ease(1-(d-pos)/Math.min(2.5,d))
@@ -127,7 +138,7 @@ export function makeMap(canvas,select){
       return [mix(u+rx,mix(sx,ex,q)+mix(.52*Math.cos(a),gx,arrive),leave),
         mix(v+ry,mix(sy,ey,q)+mix(.52*Math.sin(a),gy,arrive),leave)]
     }
-    const points=[map.camp,...map.fruit].map(coord)
+    const points=[map.camp,...map.fruit,...(w.village?[...w.village.houses,...w.village.plots].map(h=>h.cell):[])].map(coord)
     const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
     const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys)
     let scale=Math.min((width-58)/(maxX-minX+4),(height-129)/(maxY-minY+5),28)
@@ -191,8 +202,9 @@ export function makeMap(canvas,select){
     }
     const [cxp,cyp]=at(map.camp)
     const k=Math.max(.56,Math.min(2.1,scale/19))
+    if(w.village)settlement(c,w.village,at,scale,cal.season===3,g.t-1)
     const target=quiet?undefined:phase<1&&paths[id]?latest.main.residents[id].site:site
-    const track=target===undefined?[]:phase<1&&paths[id]?paths[id]:route(w,map.camp,map.fruit[target],cal)
+    const track=quiet?[]:phase<1&&paths[id]?paths[id]:target!=null?route(w,origin(id),map.fruit[target],cal):scene.goal!=null?route(w,origin(id),scene.goal,cal):[]
     c.beginPath();c.strokeStyle='#3b3d3099';c.lineWidth=4.5;c.lineJoin='round'
     for(const i of track)c.lineTo(...at(i))
     c.stroke();c.lineWidth=2.6;c.strokeStyle='#ffefa4';c.setLineDash([4,6]);c.lineDashOffset=-now/135;c.stroke();c.setLineDash([])
@@ -213,7 +225,7 @@ export function makeMap(canvas,select){
       return Math.abs(X(u)-cxp)<2.3*scale&&Y(v)<cyp-.6*scale&&Y(v)>cyp-4.8*scale
     })
     camp(c,cxp,cyp,scale,cal.season===3,now,behind)
-    if(g.t>=48&&g.log[47]?.main.alive===8&&scale>=10){
+    if(!w.village&&g.t>=48&&g.log[47]?.main.alive===8&&scale>=10){
       c.beginPath()
       for(let j=0;j<8;j++){
         const u=cxp+(j-3.5)*scale*.82,v=cyp-5.6*scale+.65*scale*Math.sin(j*Math.PI/7)
@@ -227,7 +239,7 @@ export function makeMap(canvas,select){
         c.fillStyle='#ffe795';c.fillRect(u-2,v+2,4,6)
       }
     }
-    const people=w.residents.filter(p=>p.alive||phase<1&&latest?.main.residents[p.id]).map(p=>{
+    const people=w.residents.filter(p=>replay?latest.main.residents[p.id]:p.alive).map(p=>{
       const [u,v]=routePos(p.id);return {p,u:X(u),v:Y(v)}
     }).sort((a,b)=>a.p.id===id?1:b.p.id===id?-1:a.v-b.v)
     for(const {p,u,v} of people){
@@ -237,13 +249,19 @@ export function makeMap(canvas,select){
       const nearby=people.find(o=>o.p!==p&&motions[o.p.id].action==='unload'&&
         Math.hypot(o.u-u,o.v-v)<scale*3)
       const gaze=nearby&&m.action!=='unload'?nearby.u-u:cxp-u
-      const size=person(c,i,u,v,scale,X(a)-u,Y(b)-v,now,m,i===id&&(!quiet||scene.spotlight),gaze,!!nearby)
+      const child=replay?e?.child:p.child||p.age<12
+      const size=person(c,i%8,u,v,child?scale*.62:scale,X(a)-u,Y(b)-v,now,m,i===id&&(!quiet||scene.spotlight),gaze,!!nearby)
+      if(m.action==='work'){
+        c.fillStyle='#503228';c.fillRect(u-9,v-39*size,18,13)
+        c.fillStyle='#ffe690';c.textAlign='center';c.font='bold 11px system-ui'
+        c.fillText(({plant:'苗',wood:'木',build:'建'})[e.task]??'',u,v-39*size+11)
+      }
       if(p.miss>0&&p.id!==id){
         c.fillStyle='#953f22';c.fillRect(u+9*size,v-31*size,5,10)
         c.fillStyle='#ffe89a';c.fillRect(u+9*size+1.5,v-31*size+1,2,5);c.fillRect(u+9*size+1.5,v-31*size+7,2,2)
       }
       if(p.id===id&&!quiet){
-        marker(c,u,v-34*size-9,e?.site,m.action==='return'||m.action==='unload'?e.got:undefined,now)
+        marker(c,u,v-34*size-9,e?.site,e?.site!=null&&(m.action==='return'||m.action==='unload')?e.got:undefined,now)
       }
       hit.push({u,v:v-15*size,r:Math.max(13,size*14),id:p.id})
     }
@@ -251,6 +269,11 @@ export function makeMap(canvas,select){
     // at mealtime, after everyone has returned. Never animate a refused request.
     if(replay)for(const {p,u,v} of people){
       const e=latest.main.residents[p.id],m=motions[p.id]
+      if(e?.give!=null&&tick<0){
+        const other=people.find(o=>o.p.id===e.give)
+        const f=ease(1+tick/6)
+        if(other)parcel(c,mix(u,other.u,f),mix(v,other.v,f)-scale*(.6+Math.sin(Math.PI*f)),scale)
+      }
       const draw=e?.drew&&tick>=2*longest+13
       if(m.action!=='deposit'&&!draw)continue
       const progress=draw?1-(tick-2*longest-13)/6:m.progress
@@ -282,7 +305,7 @@ export function makeMap(canvas,select){
         c.fillStyle='#d6f6ff';c.fillRect(a-27+i*31%57,b-62+(now/6+i*15.1)%65,2,8)
       }
     }
-    atmosphere(c,width,height,cal,phase,!!replay,now,scale,[[cxp,cyp+.64*scale],[cxp,cyp-1.9*scale]])
+    atmosphere(c,width,height,cal,phase,!!replay,now,scale,[[cxp,cyp+.64*scale],[cxp,cyp-1.9*scale],...(w.village?.houses.filter(h=>h.work===4).map(h=>at(h.cell))??[])])
     const dusk=c.createRadialGradient(width*.49,height*.49,Math.min(width,height)*.25,width*.5,height*.5,Math.hypot(width,height)*.56)
     dusk.addColorStop(0,'#0b2e3600');dusk.addColorStop(1,cal.slot?'#2d1d3b85':'#082b3869')
     c.fillStyle=dusk;c.fillRect(0,0,width,height)

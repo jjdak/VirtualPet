@@ -27,6 +27,7 @@ export function orchardPlaces(map,events){
   const taken=new Map()
   return events.map(e=>{
     if(!e)return null
+    if(e.site==null)return [0,.65]
     const used=taken.get(e.site)??[]
     const dry=([x,y])=>{
       const i=map.fruit[e.site]+Math.round(x)+N*Math.round(y)

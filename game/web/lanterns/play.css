@@ -224,3 +224,7 @@ th:first-child,td:first-child{text-align:left}
   .cinema select{padding:4px}
   .cinema .controls button{padding:5px 8px}
 }
+#roster.extended{display:flex;overflow-x:auto;max-width:min(328px,100%);scrollbar-width:thin}
+#roster.extended button{flex:0 0 35px}
+#tools{max-height:calc(100dvh - var(--top) - 82px);overflow:auto}
+#tools button[hidden]{display:none}
