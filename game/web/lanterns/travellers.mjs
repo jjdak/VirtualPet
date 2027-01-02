@@ -13,14 +13,16 @@ const styles=[
 ]
 const cache=new Map()
 const steps=[0,1,2,1,0,-1,-2,-1]
-function frame(i,face,step,blink,carry,pose='stand',bend=0,glance=0){
-  const key=[i,face,step,blink,carry,pose,bend,glance].join('.')
+function frame(appearance,face,step,blink,carry,pose='stand',bend=0,glance=0){
+  const i=appearance%8
+  const key=[appearance,face,step,blink,carry,pose,bend,glance].join('.')
   if(cache.has(key))return cache.get(key)
   const img=document.createElement('canvas')
   img.width=32;img.height=40
   const c=img.getContext('2d')
   c.translate(16,38)
-  const [ink,hair,shine,shade,coat,trim,skin]=styles[i]
+  const [ink,hair,shine,,,,skin]=styles[i]
+  const [,,,shade,coat,trim]=styles[(i+Math.floor(appearance/8))%8]
   const outline='#362638',boot='#603c38',cream='#fff0c2',blush='#e78565'
   const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
   const round=(x,y,w,h,col)=>{
@@ -159,9 +161,15 @@ function frame(i,face,step,blink,carry,pose='stand',bend=0,glance=0){
     round(-5,-13,side?12:10,6,outline);r(-4,-12,7,4,coat);r(-2,-11,5,2,trim)
     r(3,-12,3,3,skin);r(6,-12,2,2,skin)
   }
+  if(appearance>=8){
+    r(-7,-29,6,3,shade);r(-6,-30,2,5,trim);r(-6,-29,2,2,cream)
+  }
   cache.set(key,img)
   return img
 }
+// Family members keep their own silhouette and contrasting coat across both
+// timelines, even if their position in the population array has changed.
+export const appearance=p=>p.id<8?p.id:8+(p.uid>>>0)%56
 const portraits=[]
 export function portrait(i){
   if(!portraits[i]){

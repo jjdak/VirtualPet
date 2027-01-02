@@ -78,3 +78,43 @@ test('harvest, labour, trust, child care and succession use individual records a
   for(const kind of ['gift','pair','move','house','birth','lesson','crop','hunger'])assert(events.includes(kind),kind)
   assert(found.size>0)
 })
+
+import {packet,mergePackets,runIsland} from '../core/learning/islands.mjs'
+import {initialPrior} from '../core/learning/store-prior.mjs'
+
+test('learning updates are opt-in, bounded, cohort-specific, and independent of completion order',()=>{
+  const base=initialPrior(),g=openIsland(2606,base,true)
+  assert.throws(()=>packet(g))
+  for(let i=0;i<48;i++)turn(g)
+  const before=structuredClone(g)
+  const a=packet(g),b=runIsland({seed:2614,base,village:true,years:1}).update
+  assert.deepEqual(Object.keys(a),['cohort','base','delta'])
+  assert.deepEqual(a,runIsland({seed:2606,base,village:true,years:1}).update)
+  const candidate=mergePackets(base,true,[a,b])
+  assert.equal(candidate.round,1)
+  assert.deepEqual(mergePackets(base,true,[b,a]),candidate)
+  assert.throws(()=>mergePackets(base,true,[b,b]))
+  assert.throws(()=>mergePackets(base,false,[a,b]))
+  assert.throws(()=>mergePackets(candidate,true,[a,b]))
+  for(const delta of [[1],Array(9).fill(NaN),Array(9).fill(2),Array(9).fill('1')])
+    assert.throws(()=>mergePackets(base,true,[a,{...b,delta}]))
+  assert.deepEqual(g,before)
+  const next=openIsland(2606,candidate,true)
+  assert.deepEqual(next.main.people[0].store.weights,candidate.weights)
+  assert.notEqual(next.main.people[0].store.weights,next.main.people[1].store.weights)
+  turn(next,{kind:'rain',site:0})
+  assert.deepEqual(loadGame(saveGame(next)),next)
+  assert.deepEqual(undo(next),openIsland(2606,candidate,true))
+})
+
+test('annual village chronicles reproduce both branches over three winters',()=>{
+  const g=openIsland(2614,undefined,true)
+  turn(g,{kind:'guide',id:0,site:2})
+  for(let i=0;i<12&&!g.main.sim.w.end;i++){
+    if(g.review)resume(g)
+    seasonEnd(g)
+    checkFood(g.main.sim.w);checkFood(g.other.sim.w)
+  }
+  assert.equal(contrast(g).fed,g.main.sim.w.eaten-g.other.sim.w.eaten)
+  assert.deepEqual(loadGame(saveGame(g)),g)
+})

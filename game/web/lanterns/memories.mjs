@@ -22,7 +22,7 @@ export function habit(rows){
 }
 function view(g,row,side){
   const data=row[side],src=g[side].sim.w
-  const residents=data.residents.map((e,i)=>({id:i,alive:!!e?.alive,miss:e?.miss??0,home:e?.home,child:e?.child}))
+  const residents=data.residents.map((e,i)=>({id:i,alive:!!e?.alive,miss:e?.miss??0,home:e?.task==='move'?e.target:e?.home,child:e?.child,uid:src.residents[i].uid}))
   const w={map:src.map,water:clock(row.t),residents,village:data.village}
   return {t:row.t+1,main:{sim:{w}},log:[{main:data,light:side==='main'?row.light:null}],review:false}
 }

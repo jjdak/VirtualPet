@@ -4,7 +4,7 @@ import {places,route} from '../../core/residents.mjs'
 import {clock} from '../../core/lanterns.mjs'
 import {paint} from './landscape.mjs'
 import {camp,grove,fruit,settlement} from './camp.mjs'
-import {person,parcel} from './travellers.mjs'
+import {person,parcel,appearance} from './travellers.mjs'
 import {journey,orchardPlaces,timeAt,ease} from './journey.mjs'
 
 // Leave the roof and door clear. First position is beside the east fire pit.
@@ -103,10 +103,10 @@ export function makeMap(canvas,select){
     const tick=timeAt(phase,longest)
     const replay=phase<1&&latest
     const origin=i=>(replay&&latest.main.residents[i]?.home)||w.residents[i].home||map.camp
-    const rest=i=>{
-      const home=origin(i)
+    const rest=(i,arrived=false)=>{
+      const home=arrived?w.residents[i].home:origin(i)
       if(home===map.camp&&i<8)return spots[i]
-      const j=w.residents.filter(p=>p.id<i&&p.alive&&origin(p.id)===home&&(home!==map.camp||p.id>=8)).length
+      const j=w.residents.filter(p=>p.id<i&&p.alive&&(arrived?p.home:origin(p.id))===home&&(home!==map.camp||p.id>=8)).length
       return [(j%3-1)*1.42,(home===map.camp?4.4:1.2)+Math.floor(j/3)*1.6]
     }
     const motions=w.residents.map(({id:i})=>{
@@ -134,7 +134,7 @@ export function makeMap(canvas,select){
       const j=Math.floor(pos),q=pos-j
       const [sx,sy]=coord(path[j]),[ex,ey]=coord(path[j+1]??path[j])
       const leave=ease(pos/Math.min(3.5,d)),arrive=ease(1-(d-pos)/Math.min(2.5,d))
-      const [gx,gy]=placesAtTree[i]
+      const [gx,gy]=e.task==='move'?rest(i,true):placesAtTree[i]
       return [mix(u+rx,mix(sx,ex,q)+mix(.52*Math.cos(a),gx,arrive),leave),
         mix(v+ry,mix(sy,ey,q)+mix(.52*Math.sin(a),gy,arrive),leave)]
     }
@@ -250,7 +250,7 @@ export function makeMap(canvas,select){
         Math.hypot(o.u-u,o.v-v)<scale*3)
       const gaze=nearby&&m.action!=='unload'?nearby.u-u:cxp-u
       const child=replay?e?.child:p.child||p.age<12
-      const size=person(c,i%8,u,v,child?scale*.62:scale,X(a)-u,Y(b)-v,now,m,i===id&&(!quiet||scene.spotlight),gaze,!!nearby)
+      const size=person(c,appearance(p),u,v,child?scale*.62:scale,X(a)-u,Y(b)-v,now,m,i===id&&(!quiet||scene.spotlight),gaze,!!nearby)
       if(m.action==='work'){
         c.fillStyle='#503228';c.fillRect(u-9,v-39*size,18,13)
         c.fillStyle='#ffe690';c.textAlign='center';c.font='bold 11px system-ui'

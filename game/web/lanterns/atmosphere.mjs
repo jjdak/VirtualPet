@@ -21,9 +21,10 @@ export function atmosphere(c,width,height,cal,phase,active,now,scale,camps){
   c.globalAlpha=.24*Math.sin(Math.PI*dusk)
   c.fillStyle='#e77838';c.fillRect(0,0,width,height)
   if(dusk>0){
-    c.globalAlpha=.66*dusk;c.fillStyle='#10254e';c.fillRect(0,0,width,height)
+    c.globalAlpha=.57*dusk;c.fillStyle='#10254e';c.fillRect(0,0,width,height)
     c.globalCompositeOperation='screen'
     for(const [x,y] of camps){
+      c.globalAlpha=.65*dusk
       const radius=scale*(3.6+Math.sin(now/140)*.09)
       const g=c.createRadialGradient(x,y,0,x,y,radius)
       g.addColorStop(0,'#ffb138');g.addColorStop(.38,'#e97a2e86');g.addColorStop(1,'#f7943200')
@@ -69,6 +70,6 @@ export function ambience(button){
   return cal=>{
     if(!ctx||!wind)return
     wind.filter.frequency.setTargetAtTime(cal.flood?960:cal.slot?280:450,ctx.currentTime,.5)
-    fire.volume.gain.setTargetAtTime(cal.slot?.26:.12,ctx.currentTime,.5)
+    fire.volume.gain.setTargetAtTime(cal.slot ? .26 : .12,ctx.currentTime,.5)
   }
 }

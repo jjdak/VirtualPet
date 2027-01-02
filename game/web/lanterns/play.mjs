@@ -1,3 +1,4 @@
+import {learningRoom} from './learning.mjs'
 import {villageBook,profile,report} from './village.mjs'
 import {watch,habit,label,where} from './memories.mjs'
 import {ambience} from './atmosphere.mjs'
@@ -7,7 +8,7 @@ import {names as founders,places} from '../../core/residents.mjs'
 import {islandStory,personalStory} from './yearbook.mjs'
 import {icon} from './icons.mjs'
 import {makeMap} from './map.mjs'
-import {portrait} from './travellers.mjs'
+import {portrait,appearance} from './travellers.mjs'
 
 const $=id=>document.getElementById(id)
 const updateSound=ambience($('sound'))
@@ -110,13 +111,15 @@ function modal(title,html,buttons=[]){
 }
 $('close').onclick=()=>$('dialog').close()
 function pause(){
-  clearTimeout(timer);playing=false
-  playLabel()
+  clearTimeout(timer);const wasPlaying=playing;playing=false
+  if(wasPlaying&&g&&g.main.sim.w.residents[id])paint(0)
+  else playLabel()
 }
 function reset(state,save=true){
+  if(g)pause()
   g=state;storage=archiveKey(g.village);slotKey=storage.replace('.auto','.manual')
   try{localStorage.setItem(modeKey,g.village?'village':'classic')}catch{}
-  panels();quiet(false);pause();id=Math.max(0,g.main.sim.w.residents.findIndex(p=>p.alive))
+  panels();quiet(false);id=Math.max(0,g.main.sim.w.residents.findIndex(p=>p.alive))
   site=0;camera='home';alertText=''
   if(save)persist()
   paint(0)
@@ -190,7 +193,8 @@ function line(r){
   return '采回 '+gathered+' 份，存入 '+stored+' 份。大家都吃上了饭。'
 }
 function paint(animation){
-  const w=g.main.sim.w,p=w.residents[id],d=clock(g.review?g.t-1:g.t)
+  const displayed=(playing||g.review)&&g.t?g.t-1:g.t
+  const w=g.main.sim.w,p=w.residents[id],d=clock(displayed)
   names=w.residents.map(p=>p.name)
   $('settle').textContent=g.village?'返回经典八人局':'长居 · 新的生活'
   $('villageBook').hidden=!g.village
@@ -198,7 +202,7 @@ function paint(animation){
   const plan=intention(g,id)
   updateSound(d)
   $('sun').innerHTML=icon(d.slot?'dusk':'dawn')
-  $('day').textContent=stamp(g.review?g.t-1:g.t)
+  $('day').textContent=stamp(displayed)
   $('weather').textContent=g.review?'灯下年记':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
   $('number').textContent='岛屿 '+g.seed+(g.prior?' · 试验 '+g.prior.round:'')
   $('goal').textContent=d.year===1?'让八个人一起迎来第二个春天。':'第 '+d.year+' 年，守护还亮着的灯。'
@@ -213,10 +217,11 @@ function paint(animation){
     if(g.village&&!r.alive&&i!==id)return ''
     const title=names[i]+' · '+(!r.alive?'已离世':r.miss?'缺 '+r.miss+' 餐':r.bag+' 份粮')
     const food=[0,1,2,3].map(n=>'<span class="'+(r.alive&&r.bag>n?'full':'')+'"></span>').join('')
-    return '<button data-id="'+i+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(id===i)+'" class="'+(!r.alive?'gone':r.miss?'risk':'')+'">'+portrait(i%8)+'<i>'+food+'</i></button>'
+    return '<button data-id="'+i+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(id===i)+'" class="'+(!r.alive?'gone':r.miss?'risk':'')+'">'+portrait(appearance(r))+'<i>'+food+'</i></button>'
   }).join('')
   $('who').textContent=names[id]
-  $('thought').textContent=!p.alive?'已离世':g.review?'这一年':(p.miss?'缺 '+p.miss+' 餐　':'')+'下一趟 → '+where(plan)+(plan.site!=null?'林':'')
+  const last=g.log.at(-1)?.main.residents[id]
+  $('thought').textContent=playing&&last?'这趟 → '+where(last):!p.alive?'已离世':g.review?'这一年':(p.miss?'缺 '+p.miss+' 餐　':'')+'下一趟 → '+where(plan)+(plan.site!=null?'林':'')
   $('detail').title=names[id]+'的行路记'
   $('spark').textContent=names[id]+' · 微光'
   $('light').classList.toggle('spent',!ready(g))
@@ -234,7 +239,7 @@ function paint(animation){
   $('store').disabled=$('guide').disabled||!p.bag||w.basket>=w.winter.capacity
   $('hint').textContent=g.review?'这一年已结束':!ready(g)?'换季后恢复微光':!p.alive?'请选在世居民引路或存粮':g.village&&p.age<2?'幼儿暂时留营':!p.bag?'行囊已空，暂不能存粮':w.basket>=w.winter.capacity?'公仓已满':'每季一次 · 确认前可取消'
   $('seasons').innerHTML=seasons.map((_,i)=>{
-    const pos=g.review&&g.t%48===0?48:g.t%48
+    const pos=g.review&&g.t%48===0?48:displayed%48
     return '<i class="'+(d.season===i?'current':'')+'"><b style="width:'+Math.min(100,Math.max(0,(pos-i*12)*100/12))+'%"></b></i>'
   }).join('')
   $('date').title=$('day').textContent+' · '+$('weather').textContent
@@ -280,7 +285,7 @@ $('speed').onclick=()=>{
 }
 $('roster').onclick=e=>{
   const b=e.target.closest('button')
-  if(b){pause();id=+b.dataset.id;paint(0);$('roster').children[id].focus({preventScroll:true})}
+  if(b){pause();id=+b.dataset.id;paint(0);$('roster').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
 }
 $('site').onchange=()=>{pause();site=+$('site').value;camera='home';paint(0)}
 for(const mode of ['home','follow','wide'])$(mode).onclick=()=>{panels();camera=mode;paint()}
@@ -300,6 +305,7 @@ for(const k of ['guide','rain','store'])$(k).onclick=()=>power(k)
 function rewind(){reset(undo(g));notice('已回到这次用光前，可以重新选择。')}
 $('undo').onclick=()=>modal('回到用光前？','<p>退回到'+stamp(g.commands.at(-1).t)+'。后续经历会重来，本季微光恢复。</p>',[['取消'],['回到那一餐',rewind,'dark']])
 $('detail').onclick=()=>{
+  pause()
   const plan=intention(g,id)
   const rows=g.log.filter(r=>r.main.residents[id]).reverse()
   const records=places.map((v,i)=>{
@@ -312,7 +318,7 @@ $('detail').onclick=()=>{
   }).join('')
   const buttons=[['知道了']]
   if(g.log.at(-1)?.main.residents[id])buttons.push(['慢看上一趟',slowReplay,'dark'])
-  modal(names[id]+'的行路记','<div class="profile">'+portrait(id%8)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div>'+profile(g.main.sim.w,g.main.sim.w.residents[id])+'<p class="summary">'+habit(rows.slice().reverse().map(r=>r.main.residents[id]))+'</p><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
+  modal(names[id]+'的行路记','<div class="profile">'+portrait(appearance(g.main.sim.w.residents[id]))+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div>'+profile(g.main.sim.w,g.main.sim.w.residents[id])+'<p class="summary">'+habit(rows.slice().reverse().map(r=>r.main.residents[id]))+'</p><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
   for(const b of $('content').querySelectorAll('[data-trip]'))b.onclick=()=>watch(g,+b.dataset.trip,id,false)
 }
 $('book').onclick=()=>modal('营火手记 · 最近 96 餐',g.log.slice(-96).reverse().map(r=>'<div class="entry"><small>'+stamp(r.t)+'</small><br>'+line(r)+(r.light?'　✦':'')+'</div>').join(''),[['返回岛上']])
@@ -321,7 +327,7 @@ function compare(){
   const r=g.log[d.cmd.t]
   const cell=b=>b==null?'未出生':b?'在世':'离世'
   const rows=d.people.map(p=>'<tr><td>'+(p.name??names[p.id])+'</td><td>'+cell(p.here)+'</td><td>'+cell(p.there)+'</td><td>'+sign(p.meals)+'</td></tr>').join('')
-  const notes=d.changes.filter(c=>['life','meal','route'].includes(c.type)).slice(0,8)
+  const notes=d.changes.filter(c=>['life','meal','route','gift','partner','work'].includes(c.type)).slice(0,8)
   modal('另一条路','<button id="paired" class="dark">两边一起看</button><p>'+stamp(d.cmd.t)+' · '+outcome(r)+'</p><div class="summary">'+pairText(d)+'<br>公仓 '+m.basket+' / 等待 '+o.basket+' 份，吃上饭合计 '+sign(d.fed)+' 人次。</div><table><tr><th>居民</th><th>用光</th><th>等待</th><th>进食差</th></tr>'+rows+'</table><p><small>仅撤掉最近一次微光，同一存档、同一天气。差值为用光减等待。</small></p>'+notes.map(c=>'<div class="entry">'+stamp(c.t)+' · '+change(c)+'</div>').join(''),[['返回'],['回到用光前',rewind,'dark']])
   $('paired').onclick=()=>watch(g,d.cmd.t,d.cmd.id??id,true)
 }
@@ -383,7 +389,19 @@ function isles(){
   $('random').onclick=()=>$('seed').value=1+Math.floor(Math.random()*999999)
 }
 $('isles').onclick=isles
-$('villageBook').onclick=()=>modal('聚落足迹',villageBook(g),[['返回']])
+$('school').onclick=()=>learningRoom(g,modal,reset)
+$('villageBook').onclick=()=>{
+  const buttons=[['返回']]
+  if(!finished(g))buttons.push(['走到年末',()=>{
+    modal('等到冬末？','<p>居民自行度过余下的季节。本年剩下的微光将不再使用，自动档随之推进。</p>',
+      [['取消'],['等到冬末',()=>{
+        while(!finished(g))seasonEnd(g)
+        afterTurn(0);return false
+      },'dark']])
+    return false
+  },'dark'])
+  modal('聚落足迹',villageBook(g),buttons)
+}
 $('settle').onclick=()=>{
   const village=!g.village
   let other
