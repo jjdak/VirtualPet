@@ -1,17 +1,21 @@
 import {start,advance,year,seasons} from './learning/world.mjs'
+import {initializeStore} from './learning/store-prior.mjs'
 import {choose} from './learning/route-policy.mjs'
 import {checkFood} from './residents.mjs'
 import {calendar} from './routes.mjs'
 
 export const version='lanterns-1'
+const experimentVersion='lanterns-prior-1'
 export const starter=2606
 export const clock=t=>({...calendar(1+Math.floor(t/2)),year:1+Math.floor(t/year),slot:t%2})
 export const lives=s=>s.sim.w.residents.filter(p=>p.alive).length
 export const finished=g=>g.main.sim.w.end||g.review
 export const ready=g=>!finished(g)&&(!g.commands.length||Math.floor(g.commands.at(-1).t/seasons)<Math.floor(g.t/seasons))
-export function openIsland(seed=starter){
+export function openIsland(seed=starter,prior){
   const main=start(seed)
-  return {seed,main,t:0,commands:[],log:[],other:null,review:false}
+  const g={seed,main,t:0,commands:[],log:[],other:null,review:false}
+  if(prior!==undefined)g.prior=initializeStore(main,prior)
+  return g
 }
 export function intention(g,id){
   const {models,seed,w}=g.main.sim
@@ -77,9 +81,9 @@ export function resume(g){
   if(!g.review||g.main.sim.w.end)throw Error('现在不能开启新年')
   g.review=false
 }
-export function replay(seed,t,commands,review=false){
+export function replay(seed,t,commands,review=false,prior){
   if(!Number.isSafeInteger(t)||t<0||!Array.isArray(commands))throw Error('存档时刻无效')
-  const g=openIsland(seed)
+  const g=openIsland(seed,prior)
   let i=0
   while(g.t<t){
     if(g.review)resume(g)
@@ -93,21 +97,21 @@ export function replay(seed,t,commands,review=false){
 export function undo(g){
   const last=g.commands.at(-1)
   if(!last)throw Error('还没有用过微光')
-  return replay(g.seed,last.t,g.commands.slice(0,-1))
+  return replay(g.seed,last.t,g.commands.slice(0,-1),false,g.prior)
 }
 export function restartSeason(g){
   if(!g.t)throw Error('尚未出发')
   const t=Math.floor((g.t-1)/seasons)*seasons
-  return replay(g.seed,t,g.commands.filter(c=>c.t<t))
+  return replay(g.seed,t,g.commands.filter(c=>c.t<t),false,g.prior)
 }
 export function saveGame(g){
-  return JSON.stringify({version,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
+  return JSON.stringify({version:g.prior?experimentVersion:version,prior:g.prior,seed:g.seed,t:g.t,commands:g.commands,review:g.review})
 }
 export function loadGame(text){
   const a=JSON.parse(text)
-  if(a.version!==version||!Number.isInteger(a.seed)||typeof a.review!=='boolean'||a.t>48000)
+  if(a.version!==(a.prior===undefined?version:experimentVersion)||!Number.isInteger(a.seed)||typeof a.review!=='boolean'||a.t>48000)
     throw Error('存档版本或时刻无效')
-  const g=replay(a.seed,a.t,a.commands,a.review)
+  const g=replay(a.seed,a.t,a.commands,a.review,a.prior)
   if(g.review!==a.review)throw Error('结算时刻错误')
   return g
 }

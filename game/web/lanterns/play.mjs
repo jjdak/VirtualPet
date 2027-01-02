@@ -157,7 +157,7 @@ function paint(animation){
   $('sun').innerHTML=icon(d.slot?'dusk':'dawn')
   $('day').textContent=stamp(g.review?g.t-1:g.t)
   $('weather').textContent=g.review?'灯下年记':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
-  $('number').textContent='岛屿 '+g.seed
+  $('number').textContent='岛屿 '+g.seed+(g.prior?' · 试验 '+g.prior.round:'')
   $('goal').textContent=d.year===1?'让八个人一起迎来第二个春天。':'第 '+d.year+' 年，守护还亮着的灯。'
   if(g.t>=48&&g.log[47].main.alive===8)$('goal').textContent='八盏灯已点亮 · 营地挂上了庆春灯笼。'
   for(const [key,text,n] of [['alive','在世',lives(g.main)],['carried','随身粮',w.residents.reduce((n,r)=>n+(r.alive?r.bag:0),0)],['basket','公仓',w.basket]]){
@@ -277,7 +277,7 @@ function ending(){
   const r=review(g),d=contrast(g)
   const title=r.alive===8?'八盏灯，亮到了春天':!r.alive?'最后一盏灯熄灭了':r.alive+' 盏灯，亮到了春天'
   const people=r.people.map(p=>'<tr><td>'+names[p.id]+'</td><td>'+(p.alive?'在世':'离世')+'</td><td>'+p.gathered+'</td><td>'+p.stored+'</td><td>'+p.missed+'</td></tr>').join('')
-  const buttons=[['同岛再试',()=>reset(openIsland(g.seed))],['换岛',()=>{isles();return false}]]
+  const buttons=[['同岛再试',()=>reset(openIsland(g.seed,g.prior))],['换岛',()=>{isles();return false}]]
   if(r.alive<8)buttons.push(['重走本季',()=>reset(restartSeason(g))])
   if(d)buttons.push(['看对照',()=>{compare();return false}],['回到用光前',rewind])
   if(r.alive)buttons.push(['进入下一年',()=>{resume(g);persist();paint(0)},'dark'])
@@ -334,7 +334,7 @@ $('menu').onclick=()=>{
     ['导出',()=>{const url=URL.createObjectURL(new Blob([saveGame(g)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='八盏灯-'+g.seed+'-'+g.t+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}],
     ['导入',()=>$('file').click()]]
   if(save)buttons.push(['读手动档',()=>{try{reset(loadGame(save))}catch{notice('读档失败，保留当前进度。')}},'dark'])
-  modal('留下这座岛','<p>每餐自动保存。手动存档单独保留一份，重新保存会覆盖。换浏览器或换设备前可以导出文件。</p><small>保存岛号、餐次与用光记录。读档将重新推演同一段经历，恢复两条线和个人记忆。</small>',buttons)
+  modal('留下这座岛',(g.prior?'<p>试验策略 · 第 '+g.prior.round+' 轮。换岛恢复原版。</p>':'')+'<p>每餐自动保存。手动存档单独保留一份，重新保存会覆盖。换浏览器或换设备前可以导出文件。</p><small>保存岛号、餐次与用光记录。读档将重新推演同一段经历，恢复两条线和个人记忆。</small>',buttons)
 }
 $('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return
