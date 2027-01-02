@@ -3,8 +3,8 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "/goal 持续推进，目前的画面文字太多。",
-    "interpretation": "Reduce text in the game. Follow-up proposes parallel maps and continual, adjustable local policies, with possible opt-in sharing later."
+    "quote": "/goal 现在的地图和人物比较简陋，可以去相关社区搜索ai设计游戏的经验，做的精美一些。",
+    "interpretation": "Improve the island and eight residents through original in-game pixel art informed by community research. Keep the compact interface and simulation."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -1626,6 +1626,8 @@
     "ownerAccepted": false
   },
   "firstLight": {
+    "artImplementation": "16ff20fb12344ab6d9a5152231f65afa39385b67",
+    "artStudy": "docs/game/first-light/ART.md",
     "quietImplementation": "e86e72f395a05d97727ae53fd6048f091cedffe3",
     "plan": "docs/game/first-light/PLAN.md",
     "designStudy": "docs/game/first-light/AESTHETICS.md",
@@ -1635,7 +1637,7 @@
     "implementation": "f398f8b4d52ef7dd6f264cef7a58ed0ece6b0236",
     "status": "pending_review",
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
-    "localChecks": "181 Node, 4 Python. Chromium 151 local and offline compact controls, warnings, endings, opt-in policy saves, reload and rewind.",
+    "localChecks": "182 Node, 4 Python. Camp layout checks on 128 seeds. Chromium 151 local and offline portraits, selection, warnings, endings, opt-in policy saves, reload and rewind.",
     "limits": "Original personal policies, eight founders, no births or construction. No online model required. Subjective playtest pending.",
     "ownerAccepted": false
   }
