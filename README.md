@@ -4,6 +4,12 @@
 
 ## 现在可以玩 · 八盏灯
 
+[去远岛](http://127.0.0.1:4214/play.html?isles) · [玩法、截图和实测](docs/game/slow-days/PROGRESS.md)
+
+四座小岛通过栈桥相连。默认一天六分钟，可以暂停、加速、提醒一人或替选一次。点右上菜单开启声音，跟着小岚走过桥，听听脚步和水声。
+
+![午后过桥](docs/game/slow-days/review/pier.png)
+
 每季只有一粒微光。指一条路、给一片果林落雨，或等一等。小岚可以忽略你的提示，其他人也可能因为这次选择活下来。让八个人一起等到第二个春天。
 
 在访达中双击 [game/run.command](game/run.command)，打开 [本机游戏](http://127.0.0.1:4214/play.html)。[玩法与离线版](game/README.md) · [实测记录](docs/game/first-light/PROGRESS.md) · [A2.5 四组对照](docs/game/a25/PROGRESS.md)

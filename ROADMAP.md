@@ -4,6 +4,8 @@
 
 ## 当前可玩版本
 
+[岛上的一天 · P1～P6](docs/game/slow-days/PROGRESS.md) 已加入六分钟一天、途中存档、一次行动、四岛地图、环境音与原创配乐。远岛是独立玩法。下一步先观察玩家是否愿意跟随一人走完全程，再评估分仓、运输时间与跨夜出行。
+
 [全屏小岛与操作](game/README.md) · [A2.6 跨岛持续学习](docs/game/a26/PROGRESS.md)。默认个人学习保留，共享存粮起点仅供试验。
 
 [经典八人局](docs/game/first-light/PROGRESS.md)保留第一年越冬、微光与原版存档。[长居 · G4.1～G6](docs/game/long-stay/PROGRESS.md)沿[本轮可玩路线](docs/game/long-stay/PLAN.md)加入双世界同步回看、行路记、昼夜环境音、互助和信任、生产建房、迁居与传承。G6 试验并行训练和本地经验合并。

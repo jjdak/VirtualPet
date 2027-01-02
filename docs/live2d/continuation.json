@@ -3,10 +3,10 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "/goal 按照建议推进到g6",
-    "interpretation": "Extend Eight Lanterns through the playable G6 route, preserve classic saves and comparisons, and make local experience aggregation optional."
+    "quote": "一天36s还是太快了，建议1天默认有几分钟到十分钟左右。目前的地图很小，也可以考虑扩建地图，毕竟是像素风，对性能要求也不会很高，所以可以放手去做。按照刚才的计划全力推进。",
+    "interpretation": "Proceed with P1 through P6. Slow the day, expand the playable map and improve character control, lighting and sound."
   },
-  "activeTrack": "game-g6",
+  "activeTrack": "game-slow-days",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "long-stay-g6",
+    "id": "slow-days-p6",
     "status": "pending_review",
-    "nextAction": "Playtest long stay and paired replays. Investigate population loss and poor transfer before adopting a shared starting policy.",
+    "nextAction": "Playtest crossing, pace and mix. Assess long journeys and shared food before adding more islands. Keep learning opt-in.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1623,6 +1623,19 @@
     "progress": "docs/game/a26/PROGRESS.md",
     "implementation": "f7e72572c319068244485bf76e95edb7b436f011",
     "status": "Local trial only. 48 training islands, 32 held out. Final year-three survivors 160 vs 165 baseline. Ordinary play unchanged. No uploads.",
+    "ownerAccepted": false
+  },
+  "slowDays": {
+    "entry": "game/play.html?isles",
+    "plan": "docs/game/slow-days/PLAN.md",
+    "progress": "docs/game/slow-days/PROGRESS.md",
+    "study": "docs/game/slow-days/results.json",
+    "implementation": "c7de9026b2ef993410229531fd00e84eccff0d0b",
+    "localReview": "PrivateAssets/AgentLab/play/slow-days.mp4",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "status": "pending_review",
+    "localChecks": "196 Node, 4 Python. Chromium 151, HTTP and standalone. 512 archipelagos, 32 ten-year runs. Timed 65 seconds at 1x.",
+    "limits": "One action per meal, common storage, fixed daily windows. Four islands share six groves. No overnight routes. No real mobile or Safari test.",
     "ownerAccepted": false
   },
   "longStay": {
