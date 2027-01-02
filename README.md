@@ -8,7 +8,11 @@
 
 在访达中双击 [game/run.command](game/run.command)，打开 [本机游戏](http://127.0.0.1:4214/play.html)。[玩法与离线版](game/README.md) · [实测记录](docs/game/first-light/PROGRESS.md) · [A2.5 四组对照](docs/game/a25/PROGRESS.md)
 
-![八盏灯首局](docs/game/first-light/review/start.png)
+[进入长居](http://127.0.0.1:4214/play.html?village) · [G4.1～G6 试玩记录与多岛结果](docs/game/long-stay/PROGRESS.md)
+
+跟着小岚看她把粮分给谁、愿意和谁同行。走过几个冬天，再看看新屋里住着谁，孩子有没有记住父母常去的果林。长居与经典八人局分别存档。
+
+![长居的夏天](docs/game/long-stay/review/summer.png)
 
 ## 决策实验 · 岔路上的一份粮
 

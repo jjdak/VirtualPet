@@ -3,10 +3,10 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "不错，这个方向是对的，继续",
-    "interpretation": "Owner likes the island art direction. Continue with everyday gestures, outcome-based acting and a read-only close-up replay. The new movement pass awaits feedback."
+    "quote": "/goal 按照建议推进到g6",
+    "interpretation": "Extend Eight Lanterns through the playable G6 route, preserve classic saves and comparisons, and make local experience aggregation optional."
   },
-  "activeTrack": "game-g4",
+  "activeTrack": "game-g6",
   "decision": {
     "live2dStatus": "paused",
     "customCubismAutomationStatus": "stopped",
@@ -20,15 +20,15 @@
     "productDirection": "微光纪元 · Observe a living island across generations and compare one intervention against waiting.",
     "legacyAppStatus": "preserved; physical acceptance and cross-device expansion deferred",
     "courtyardRenderer": "Three.js 0.185.1 + three-vrm 3.5.5; independent fixed-camera browser prototype",
-    "learningStatus": "G4 uses personal experience and fading lessons. Optional bounded host-side proposals can come from a local function or compatible HTTP service.",
+    "learningStatus": "Personal foraging and storage learning by default. G6 can compare and combine local storage updates for new games. No automatic upload or online model.",
     "authoringDirection": "Original Blender art source unchanged. Godot S2 uses Quaternius Idle/Walk, CMU turn/stop recordings with collision-resolved root motion and bounded foot contact correction.",
     "courtyardAuthoringSoftware": "Blender 5.2.1 LTS, macOS arm64",
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "first-light-eight-lanterns",
+    "id": "long-stay-g6",
     "status": "pending_review",
-    "nextAction": "Play the first winter and collect usability feedback on when to intervene, consequences and replay. Keep G5 and further learning changes separate.",
+    "nextAction": "Playtest long stay and paired replays. Investigate population loss and poor transfer before adopting a shared starting policy.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1625,6 +1625,19 @@
     "status": "Local trial only. 48 training islands, 32 held out. Final year-three survivors 160 vs 165 baseline. Ordinary play unchanged. No uploads.",
     "ownerAccepted": false
   },
+  "longStay": {
+    "plan": "docs/game/long-stay/PLAN.md",
+    "progress": "docs/game/long-stay/PROGRESS.md",
+    "study": "docs/game/long-stay/results.json",
+    "implementation": "87d6531d257e409b858f9ff1974be98bd9581cdc",
+    "entry": "game/play.html?village",
+    "localReview": "PrivateAssets/AgentLab/play/g6-long-stay.mp4",
+    "status": "pending_review",
+    "pr": "https://github.com/jjdak/VirtualPet/pull/55",
+    "localChecks": "190 Node, 4 Python. Chromium 151 HTTP and offline. Paired rollback on 128 islands. Exact repeat of 24 long runs and three rounds of training with 32 evaluation islands.",
+    "limits": "Shared island storage, two house sites, up to 14 residents. Population shrank. No survival gain from pooled storage updates.",
+    "ownerAccepted": false
+  },
   "firstLight": {
     "journeyImplementation": "7058aaf32cbe90fe88312b2ea358ba469e622d6b",
     "journeyReview": "PrivateAssets/AgentLab/play/xiaolan-two-trips.mp4",
@@ -1640,7 +1653,7 @@
     "status": "pending_review",
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "localChecks": "185 Node, 4 Python. Camp and orchard checks on 128 seeds. Chromium 151 local and offline replay exits, interventions, saves and endings. Two full slow replays preserved time, light and autosave.",
-    "limits": "Original personal policies, eight founders, no births or construction. No online model required. Subjective playtest pending.",
+    "limits": "Classic mode only. Original personal policies, eight founders, no births or construction. No online model required. Subjective playtest pending.",
     "ownerAccepted": false
   }
 }
