@@ -1,6 +1,7 @@
 import {openIsland,turn,seasonEnd,clock,ready,review,finished,resume,intention,lives,
   undo,restartSeason,saveGame,loadGame,preview,contrast,starter,version} from '../../core/lanterns.mjs'
 import {names,places} from '../../core/residents.mjs'
+import {islandStory,personalStory} from './yearbook.mjs'
 import {makeMap,portrait} from './map.mjs'
 
 const $=id=>document.getElementById(id)
@@ -54,8 +55,8 @@ function reset(state,save=true){
   paint(0)
 }
 function message(){
-  if(g.review)return lives(g.main)?'这一年的脚印已留在年鉴里。':'岛上的最后一盏灯熄灭了。'
-  if(!g.t)return '点果林选地点，或按开始，看大家去哪里觅食。'
+  if(g.review)return lives(g.main)?'点「查看结局」，再看看每个人的这一年。':'岛上的最后一盏灯熄灭了。'
+  if(!g.t)return '按「开始这一年」，看看'+names[id]+'第一趟去哪儿。'
   const risks=g.main.sim.w.residents.filter(p=>p.alive&&p.miss>=2)
   if(risks.length)return risks.map(p=>names[p.id]).join('、')+' 已连续挨饿，连续四餐没吃就会离世。'
   if(g.t%12===0){
@@ -65,7 +66,7 @@ function message(){
   const r=g.log.at(-1),e=r.main.residents[id]
   if(r.light)return outcome(r)
   if(!e)return '点击在世居民继续跟随。'
-  return names[id]+'去了'+places[e.site]+'，'+(e.got?'采到 '+e.got+' 份':'空手而归')+'。'+
+  return names[id]+'去了'+places[e.site]+'，'+(e.got?'采到 '+e.got+' 份':'没采到果子')+'。'+
     (e.drew?'从公仓取了一份。':e.miss?'没能吃上这一餐。':e.paid?'出发前存了一份。':'')
 }
 function outcome(r){
@@ -81,7 +82,7 @@ function outcome(r){
 function change(c){
   const subject=names[c.id]
   switch(c.type){
-    case 'life':return subject+(c.better?'在用光后活了下来。':'只在等待时活了下来。')
+    case 'life':return subject+(c.better?'的灯仍亮着，若当时等待，这一刻就会熄灭。':'的灯熄灭了，等待的那座岛上还亮着。')
     case 'meal':return subject+(c.better?'用光后吃上了原本错过的一餐。':'等着反而能吃上这一餐。')
     case 'route':return subject+'从'+places[c.from]+'改去'+places[c.to]+'。'
     case 'store':return subject+(c.did?'多存了一份。':'少存了一份。')
@@ -89,7 +90,7 @@ function change(c){
   }
 }
 function pairText(diff){
-  if(!diff)return '第一次用光时，会留下一条什么都没做的路，陪你一起走下去。'
+  if(!diff)return '每次用光，都会留下另一座岛。那里的一切从同一刻继续，唯独这次你没有出手。'
   const example=diff.example
   if(!example)return '两边尚无选路、存粮、收获、进食或存活差异。'
   return stamp(example.t)+'，'+change(example)
@@ -112,7 +113,7 @@ function paint(animation){
   const w=g.main.sim.w,p=w.residents[id],d=clock(g.review?g.t-1:g.t)
   const diff=contrast(g),plan=intention(g,id)
   $('day').textContent=stamp(g.review?g.t-1:g.t)
-  $('weather').textContent=g.review?'年末结算':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
+  $('weather').textContent=g.review?'灯下年记':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
   $('number').textContent='岛屿 '+g.seed
   $('goal').textContent=d.year===1?'让八个人一起迎来第二个春天。':'第 '+d.year+' 年，守护还亮着的灯。'
   if(g.t>=48&&g.log[47].main.alive===8)$('goal').textContent='八盏灯已点亮 · 营地挂上了庆春灯笼。'
@@ -191,7 +192,7 @@ function power(kind){
   const going=g.main.sim.w.residents.filter(r=>r.alive&&intention(g,r.id).site===site).map(r=>names[r.id])
   const plan=kind==='store'?'':(going.length?going.join('、')+'打算去这里。':'这趟还没人打算去这里。')
   const text=kind==='rain'?'现在有 '+g.main.sim.w.stock[site]+' 份果子，立即增加 '+act.added+' 份。没人经过时果子会留下，也会占用明天的生长空间。':
-    kind==='guide'?'只让'+names[id]+'在下一趟更愿意去'+places[site]+'。这片林子也可能被别人先采空。对方仍可自己选。':
+    kind==='guide'?'只让'+names[id]+'在下一趟更愿意去'+places[site]+'。这片林子也可能被别人先采空。最后由'+names[id]+'自己选。':
       '只影响这一次出发。'+names[id]+'可能把随身的一份交给公仓，也可能自己留下。'
   modal(title,'<p>'+plan+text+'</p><p class="summary">消耗本季唯一一粒微光并走一餐。留下同一时刻的等待世界，随时可撤回。</p>',
     [['再等等'],['✦ 用光并出发',()=>{alertText='';turn(g,act);afterTurn(2200);return !finished(g)},'dark']])
@@ -229,7 +230,33 @@ function ending(){
   if(r.alive<8)buttons.push(['重走本季',()=>reset(restartSeason(g))])
   if(d)buttons.push(['看对照',()=>{compare();return false}],['回到用光前',rewind])
   if(r.alive)buttons.push(['进入下一年',()=>{resume(g);persist();paint(0)},'dark'])
-  modal(title,'<div class="lanterns">'+'✦'.repeat(r.alive)+'·'.repeat(8-r.alive)+'</div><p>第 '+r.year+' 年 · 使用微光 '+r.lights+' 次，岛上共吃了 '+r.fed+' 餐。</p><table><tr><th>居民</th><th>年末</th><th>采回</th><th>存粮</th><th>缺餐</th></tr>'+people+'</table><p class="summary">'+(d?pairText(d)+' 相对最近一次不干预，存活 '+sign(d.alive)+' 人，吃饭 '+sign(d.fed)+' 人次。':'这一年没有用光。可以同岛再试，看看一次提醒或一场雨能改变什么。')+'</p>'+(r.alive===8?'<p>八盏灯都亮着。下一年，营地会挂上庆春灯笼。</p>':''),buttons)
+  const lanterns=r.people.map(p=>lamp(p.id,p.alive)).join('')
+  const stats='<details class="ledger"><summary>第 '+r.year+' 年账簿 · 用光 '+r.lights+' 次，吃上 '+r.fed+' 餐</summary>'+
+    '<table><tr><th>居民</th><th>年末</th><th>采回</th><th>存粮</th><th>缺餐</th></tr>'+people+'</table>'+
+    (d?'<p>从'+stamp(d.cmd.t)+'起，与当时选择等待相比，存活 '+sign(d.alive)+' 人，吃饭 '+sign(d.fed)+' 人次。</p>':'')+'</details>'
+  modal(title,'<div class="lanterns" role="group" aria-label="点一盏灯，看一位居民的经历">'+lanterns+'</div>'+
+    '<div class="line lamp-help"><small>点一盏灯，看看那个人的这一年</small><button id="allLamps">全岛</button></div>'+
+    '<section id="story" aria-live="polite"></section>'+stats,buttons)
+  const lights=[...document.querySelectorAll('.lanterns button')]
+  function readLamp(person){
+    const story=person===undefined?islandStory(g):personalStory(g,person)
+    lights.forEach((b,i)=>b.setAttribute('aria-pressed',person===i))
+    $('allLamps').setAttribute('aria-pressed',person===undefined)
+    $('story').innerHTML='<h3>'+story.caption+'</h3>'+story.notes.map(n=>'<div><small>'+n.date+'</small><span>'+n.text+'</span></div>').join('')
+  }
+  lights.forEach((b,i)=>b.onclick=()=>readLamp(i))
+  $('allLamps').onclick=()=>readLamp()
+  readLamp()
+}
+function lamp(i,alive){
+  const drop=[3,8,11,13,13,11,8,3][i]
+  const shade=alive?'<path fill="#ed853f" d="M8 2h16v3h3v18h-3v3H8v-3H5V5h3z"/>'+
+    '<path fill="#ffca5b" d="M9 4h14v20H9zM6 8h20v12H6z"/><path fill="#fff6b1" d="M14 5h4v18h-4zM11 9h10v10H11z"/>':
+    '<path fill="#233e46" stroke="#9bb2b0" stroke-width="2" d="M9 3h14v3h3v16h-3v3H9v-3H6V6h3z"/><path stroke="#a0b7b2" stroke-width="2" d="M12 14h8"/>'
+  return '<button class="'+(alive?'lit':'out')+'" aria-label="'+names[i]+(alive?'，灯亮着':'，灯已熄灭')+'" aria-controls="story">'+
+    '<svg aria-hidden="true" viewBox="0 0 32 52" shape-rendering="crispEdges"><path stroke="#b7a475" d="M16 0v'+(drop+3)+'"/>'+
+    '<g transform="translate(0 '+drop+')">'+shade+'<path fill="'+(alive?'#b76137':'#8ca6a1')+'" d="M10 0h12v4H10zM10 24h12v3H10zM15 27h2v4h-2zM14 31h4v4h-4z"/></g></svg>'+
+    names[i]+'</button>'
 }
 function isles(){
   modal('启程去另一座岛','<p>当前岛屿 '+g.seed+'。开新局会替换自动存档，手动存档不会改变。</p><label>岛号<input id="seed" inputmode="numeric" maxlength="10" value="'+g.seed+'"></label><div class="line"><button id="easy">2606 · 初冬</button><button id="hard">2614 · 寒潮</button><button id="random">随机岛屿</button></div><p id="invalid" class="warning"></p>',[['取消'],['开始新局',()=>{
