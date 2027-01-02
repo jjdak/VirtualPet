@@ -3,8 +3,8 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "一天36s还是太快了，建议1天默认有几分钟到十分钟左右。目前的地图很小，也可以考虑扩建地图，毕竟是像素风，对性能要求也不会很高，所以可以放手去做。按照刚才的计划全力推进。",
-    "interpretation": "Proceed with P1 through P6. Slow the day, expand the playable map and improve character control, lighting and sound."
+    "quote": "本地部署的这个试玩有bug，请你修复。画面可以再精美一些。这里的寻路是不是有问题？",
+    "interpretation": "Fix the repeated lines across the strait. Keep the original local save origin and improve the bridge, route and water."
   },
   "activeTrack": "game-slow-days",
   "decision": {
@@ -26,7 +26,7 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "slow-days-p6",
+    "id": "slow-days-p7",
     "status": "pending_review",
     "nextAction": "Playtest crossing, pace and mix. Assess long journeys and shared food before adding more islands. Keep learning opt-in.",
     "cubismActionRequired": false
@@ -1631,10 +1631,11 @@
     "progress": "docs/game/slow-days/PROGRESS.md",
     "study": "docs/game/slow-days/results.json",
     "implementation": "c7de9026b2ef993410229531fd00e84eccff0d0b",
+    "crossingFix": "1692e9f3b0bee4a66a37e5679e09cf9417c6ee32",
     "localReview": "PrivateAssets/AgentLab/play/slow-days.mp4",
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "status": "pending_review",
-    "localChecks": "196 Node, 4 Python. Chromium 151, HTTP and standalone. 512 archipelagos, 32 ten-year runs. Timed 65 seconds at 1x.",
+    "localChecks": "P7: 198 Node, 4 Python. 2688 routes, HTTP and standalone in Chromium 151. P6: 512 archipelagos, 32 ten-year runs, timed 65 seconds at 1x.",
     "limits": "One action per meal, common storage, fixed daily windows. Four islands share six groves. No overnight routes. No real mobile or Safari test.",
     "ownerAccepted": false
   },
