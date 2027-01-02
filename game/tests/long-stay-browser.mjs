@@ -18,6 +18,7 @@ try{
     const click=id=>p.locator('#'+id).click()
     const menu=async id=>{if(await p.locator('#tools').isHidden())await click('more');await click(id)}
     const btn=name=>p.locator('#dialog').getByRole('button',{name,exact:true}).click()
+    const skip=async()=>{await click('more');await click('skip');await btn('确认跳到季末')}
     const capture=async name=>{await p.waitForTimeout(230);await p.screenshot({path:resolve(out,kind+'-'+name+'.png')})}
     const saved=key=>p.evaluate(k=>localStorage.getItem(k),key)
     const classic='lanterns-1.auto',village='lanterns-village-1.auto'
@@ -39,7 +40,7 @@ try{
     assert.equal(await saved(classic),old)
     await menu('sound');assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'true')
     await click('sound');await menu('settle');await btn('启程')
-    await click('skip');await capture('summer-mobile')
+    await skip();await capture('summer-mobile')
     await p.setViewportSize({width:1320,height:820})
     await capture('summer')
     await menu('villageBook');assert.match(await p.locator('#content').innerText(),/座新屋/)

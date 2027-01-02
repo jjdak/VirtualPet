@@ -1,8 +1,11 @@
+import {terrain} from './shores.mjs'
+import {grove} from './camp.mjs'
 import {learningRoom} from './learning.mjs'
 import {villageBook,profile,report} from './village.mjs'
 import {watch,habit,label,where} from './memories.mjs'
-import {ambience} from './sound.mjs'
-import {depart,arrive,advanceTime,checkpoint,restoreSession} from './day.mjs'
+import {situation,supply,resultOf,returnToSpring} from './decisions.mjs'
+import {ambience,controls} from './sound.mjs'
+import {depart,arrive,advanceTime,advanceScene,checkpoint,restoreSession} from './day.mjs'
 import {openIsland,turn,seasonEnd,clock,ready,review,finished,resume,intention,lives,
   undo,restartSeason,duties,preview,contrast,starter,version} from '../../core/lanterns.mjs'
 import {names as founders,places} from '../../core/residents.mjs'
@@ -36,6 +39,81 @@ for(const [key,glyph] of Object.entries({book:'book',quiet:'hide',reveal:'reveal
   const el=$(key)
   el.insertAdjacentHTML('afterbegin',icon(glyph))
   if(el.hasAttribute('aria-label'))el.title=el.getAttribute('aria-label')
+}
+const cue=controls($('clicks'),icon)
+updateSound.frame.onGather=got=>cue(got?'place':'back')
+let currentIssue,replyTimer
+function feedback(text,sound,ms=3600){
+  const el=$('answer')
+  clearTimeout(replyTimer)
+  el.hidden=!text
+  if(!text)return
+  el.textContent=text
+  if(sound)cue(sound)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    el.animate([{opacity:.1,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:210})
+  replyTimer=setTimeout(()=>{el.hidden=true},ms)
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,summary')
+  if(!b||b.disabled)return
+  if(b.id!=='clicks'&&!b.dataset.choice)
+    cue(b.closest('#roster')?'person':b.id==='close'||b.id==='dismiss'?'back':'tap')
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    b.animate([{filter:'brightness(1.45)'},{filter:'brightness(1)'}],{duration:220})
+},true)
+function issueCard(){
+  currentIssue=trip?null:situation(g)
+  const card=$('issue'),s=currentIssue
+  card.hidden=!s
+  if(!s)return
+  const person=g.main.sim.w.residents[s.id]
+  const where=places[s.site]+'林'
+  const topic=s.ids.length>1?s.ids.length+' 人同去'+where:names[s.id]+'要去'+where
+  card.innerHTML=portrait(appearance(person))+'<span><b>'+topic+'</b><small>出发时 '+s.stock[s.site]+' 份 · '+(s.options.length?'做决定':'看一趟')+'</small></span>'+icon('chevron')
+}
+$('issue').onclick=()=>{
+  if(!currentIssue||trip)return
+  const s=currentIssue,w=g.main.sim.w,here=places[s.site]+'林'
+  const faces=s.ids.map(i=>'<span>'+portrait(appearance(w.residents[i]))+names[i]+'</span>').join('')
+  modal(here+' · '+s.stock[s.site]+' 份果子',
+    '<div class="faces"><canvas id="scene" width="256" height="68" aria-hidden="true"></canvas>'+faces+'</div><p>每人最多采两份，先到先采。'+(s.stock[s.site]<s.ids.length*2?'有人可能采不满。':'')+'</p>'+
+    '<section id="options"></section><small>只看这一餐，约 9 秒后停下。'+(s.options.length?'干预消耗本季微光，回营可对照。':ready(g)?'也可以从微光菜单另作安排。':'本季微光已用完。')+'</small>')
+  const tile=w.map.fruit[s.site],side=w.map.side??64,cal=clock(g.t)
+  const ctx=$('scene').getContext('2d')
+  ctx.imageSmoothingEnabled=false
+  ctx.drawImage(terrain(w.map,cal.season,cal.flood),195-(tile%side*16+8),55-(Math.floor(tile/side)*16+8))
+  grove(ctx,s.site,195,55,1,cal.season===3,s.stock[s.site])
+  for(const a of [...s.options,null]){
+    const b=document.createElement('button')
+    const kind=a?.kind??'wait'
+    b.dataset.choice=kind
+    const [title,detail]=kind==='guide'?['提醒'+names[s.id]+'去'+places[a.site]+'林',s.stock[a.site]+' 份 · '+s.counts[a.site]+' 人想去 · 可能不听']:
+      kind==='rain'?['给'+here+'落雨','出发时 '+s.stock[s.site]+' → '+(s.stock[s.site]+a.gain)+' 份 · 谁都能采']:
+        ['等他们回来','这趟由居民自己决定']
+    b.innerHTML=icon(a?kind:'step')+'<span><b>'+title+'</b><small>'+detail+'</small></span><em>'+(a?'✦ 1':ready(g)?'保留微光':'观望')+'</em>'
+    b.onclick=()=>{
+      $('dialog').close()
+      id=s.id;camera='follow';map.resetCamera()
+      begin(a,true)
+    }
+    $('options').append(b)
+  }
+}
+function firstReply(){
+  const a=trip.action
+  if(!a)return names[id]+' · 看这一趟，回营即停'
+  if(a.kind==='rain')return places[a.site]+'林 · 落雨后出发时有 '+supply(g,a)[a.site]+' 份'
+  const e=trip.row.main.residents[a.id]
+  if(a.kind==='store')return names[a.id]+(e.paid?'存了 1 份粮':e.requested?'没等到空仓位':'决定自己留下')
+  if(a.kind==='direct')return names[a.id]+' · '+dutyName(a)
+  const said=e.site!==a.site?'有自己的打算，去':trip.row.other.residents[a.id].site===a.site?'原本就想去':'听了提醒，改去'
+  return names[a.id]+said+where(e)+(e.site!=null?'林':'')
+}
+function pace(value){
+  if(trip)trip.quick=false
+  speed=value;$('speed').textContent=speed+'×';paint()
+  feedback(speed+'× · 一天 '+(minutes*60/speed).toFixed(1)+' 秒',null,1700)
 }
 function panels(which){
   document.querySelector('main').classList.toggle('choosing',which==='power')
@@ -88,9 +166,10 @@ $('stock').onclick=()=>modal('营地 · '+lives(g.main)+' 盏灯',
 const map=makeMap($('map'),hit=>{
   if(!$('reveal').hidden){quiet(false);return}
   panels()
-  if(!hit){paint();return}
+  if(!hit){cue();paint();return}
+  cue(hit.site!=null?'place':'person')
   pause()
-  if(hit.id!==undefined){id=hit.id;camera='follow';map.resetCamera()}
+  if(hit.id!==undefined){id=hit.id;camera='follow';map.resetCamera();map.signal(id,names[id]);feedback(names[id]+' · '+(trip?'这趟去':'打算去')+where(trip?.row.main.residents[id]??intention(g,id)))}
   if(hit.site!==undefined){site=hit.site;if(trip)return stopForChoice(site);camera='home';panels('power')}
   paint(0)
 },updateSound.frame)
@@ -129,6 +208,7 @@ function pause(){
 }
 function reset(state,save=true){
   if(g)pause()
+  feedback()
   const pending=state.pending;delete state.pending
   trip=pending?.trip;g=state;storage=archiveKey(g.village);slotKey=storage.replace('.auto','.manual')
   try{localStorage.setItem(modeKey,g.village==='isles'?'isles':g.village?'village':'classic')}catch{}
@@ -220,8 +300,13 @@ function paint(animation){
   $('light').lastChild.textContent=trip&&(trip.action||trip.phase>=.07)?'下趟':'微光'
   $('light').setAttribute('aria-label',trip?'下一趟的安排':'微光')
   $('step').title=trip?'结束当前行程':'走一餐'
-  $('speed').title='每个游戏日 '+(minutes*60/speed).toFixed(1)+' 秒 · 点按调速'
-  $('speed').setAttribute('aria-pressed',speed>1)
+  $('step').setAttribute('aria-label',$('step').title)
+  $('step').lastChild.textContent=trip?'回营':'一餐'
+  $('speed').textContent=trip?.quick?'9 秒':speed+'×'
+  $('backTime').hidden=!priorJump()
+  $('spring').hidden=!g.t
+  $('speed').title=trip?.quick?'这趟 9 秒 · 点按恢复原速':'每个游戏日 '+(minutes*60/speed).toFixed(1)+' 秒 · 点按调速'
+  $('speed').setAttribute('aria-pressed',!!trip?.quick||speed>1)
   $('timeline').firstElementChild.style.width=((trip?.phase??0)*100)+'%'
   document.querySelector('main').classList.toggle('travelling',playing&&!!trip)
   $('villageBook').hidden=!g.village
@@ -261,7 +346,8 @@ function paint(animation){
     const goal=intention(g,r.id).site
     if(goal!=null)traffic[goal]++
   }
-  $('site').innerHTML=places.map((place,i)=>'<option value="'+i+'">'+place+'林 · '+w.stock[i]+' 份 · '+traffic[i]+' 人想去'+(plan?.site===i?' ★':'')+'</option>').join('')
+  const fruitNow=supply(g)
+  $('site').innerHTML=places.map((place,i)=>'<option value="'+i+'">'+place+'林 · 出发时 '+fruitNow[i]+' 份 · '+traffic[i]+' 人想去'+(plan?.site===i?' ★':'')+'</option>').join('')
   $('site').value=site
   $('guide').disabled=!ready(g)||!p.alive||!!g.village&&p.age<2
   $('direct').disabled=$('guide').disabled
@@ -276,6 +362,7 @@ function paint(animation){
   $('date').setAttribute('aria-label',$('date').title)
   $('step').disabled=$('skip').disabled=finished(g)
   playLabel()
+  issueCard()
   $('book').disabled=!g.t
   $('fork').hidden=!g.other&&!trip?.action
   $('compare').disabled=!!trip?.action
@@ -290,7 +377,7 @@ function paint(animation){
   map(g,id,$('power').hidden?plan?.site:site,camera,animation,!$('power').hidden,false,undefined,plan?.target)
 }
 function finishTrip(){
-  const manual=trip.action
+  const manual=trip.action||trip.single
   arrive(g,trip);trip=null
   if(manual)playing=false
 }
@@ -303,11 +390,26 @@ function afterTurn(ms){
   const important=latest.main.news?.some(e=>e.type==='birth'||e.type==='house')
   if(finished(g)||danger||boundary||important){playing=false;quiet(false)}
   paint(ms)
+  if(!playing&&!finished(g)&&ms!==null){
+    const who=latest.light?.id??id
+    const item=latest.main.residents[who]
+    if(item?.alive)map.signal(who,item.site!=null?(item.got?'+'+item.got+' 份':'扑空'):item.give!=null?'送出 1 份':'回营')
+    feedback(resultOf(latest,who,names),item?.miss?'warn':'arrive',latest.light?8500:3800)
+    if(latest.light&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('compare').animate([{background:'#f5cd7099'},{background:'transparent'}],{duration:1300})
+  }
   if(finished(g))ending()
 }
-function begin(act=null){
+function begin(act=null,quick=false){
   panels();clearTimeout(timerNote);alertText=''
-  if(!trip)trip=depart(g,act)
+  if(!trip){
+    trip=depart(g,act)
+    trip.quick=trip.single=quick
+    if(act||quick){
+      map.signal(id,act?.kind==='rain'?'落雨':names[id])
+      feedback(firstReply(),act?'confirm':'person',quick?3500:5400)
+    }
+    else feedback()
+  }
   playing=true;trip.running=true;previous=performance.now()
   paint();persist()
 }
@@ -325,7 +427,7 @@ function animate(now){
   if(playing&&trip){
     const elapsed=Math.max(0,now-previous)
     previous=now
-    if(advanceTime(trip,elapsed,minutes,speed)){
+    if(trip.quick?advanceScene(trip,elapsed,id):advanceTime(trip,elapsed,minutes,speed)){
       finishTrip();afterTurn(0)
       if(playing)begin()
     }else{
@@ -351,19 +453,51 @@ $('step').onclick=()=>{
   if(trip){finishTrip();afterTurn(0)}
   else{turn(g);afterTurn(1300)}
 }
-function skipSeason(){
-  pause();alertText=''
-  const boundary=g.t+12-g.t%12
-  if(trip)finishTrip()
-  if(g.t<boundary&&!finished(g))seasonEnd(g)
-  afterTurn(0)
+function jumpTo(yearEnd=false){
+  pause()
+  const span=yearEnd?48:12,remaining=span-g.t%span
+  const label=yearEnd?'年末':'季末'
+  const last=stamp(g.t+remaining-1)
+  modal('跳到'+label+'？','<p>'+stamp(g.t)+'　→　'+last+'结束</p>'+
+    '<div class="summary">将结算 '+remaining+' 餐'+(trip?'，包括途中这一餐':'')+'。居民自行行动，遇到缺粮也不会暂停。</div>'+
+    '<p>保留最近一次快进前的进度。手动存档不变。</p>',
+    [['取消'],[yearEnd?'等到冬末':'确认跳到季末',()=>{
+      const saved=checkpoint(g,trip,id)
+      try{localStorage.setItem(storage+'.beforeJump',saved)}
+      catch{notice('无法保留进度，已取消快进。');return}
+      alertText='';clearTimeout(timerNote)
+      const until=g.t+remaining
+      if(trip)finishTrip()
+      while(!finished(g)&&g.t<until)seasonEnd(g)
+      afterTurn(null)
+      if(finished(g))return false
+      notice('已到'+stamp(g.t)+' · 菜单可撤销快进')
+    },'dark']])
 }
-$('skip').onclick=skipSeason
-$('speed').onclick=()=>{
-  speed=speeds[(speeds.indexOf(speed)+1)%speeds.length]
-  $('speed').textContent=speed+'×'
-  paint()
+function priorJump(){
+  try{
+    const saved=localStorage.getItem(storage+'.beforeJump')
+    if(saved&&JSON.parse(saved).seed===g.seed)return saved
+  }catch{}
 }
+function rewindTime(spring){
+  const saved=priorJump()
+  if(!spring&&!saved)return
+  const target=spring?Math.floor(Math.max(0,g.t-1)/48)*48:JSON.parse(saved).t
+  modal(spring?'回到年初？':'撤销最近一次快进？','<p>回到'+stamp(target)+(spring?'':'快进前的进度')+'，此后的经历会重来。手动存档不变。</p>',
+    [['取消'],['确认回退',()=>{
+      try{
+        const state=spring?returnToSpring(g):restoreSession(saved)
+        reset(state)
+        if(!spring){localStorage.removeItem(storage+'.beforeJump');$('backTime').hidden=true}
+        notice('已回到'+stamp(g.t))
+      }catch{notice('未能恢复进度。')}
+    },'dark']])
+}
+$('skip').onclick=()=>jumpTo()
+$('spring').onclick=()=>rewindTime(true)
+$('backTime').onclick=()=>rewindTime(false)
+$('speed').onclick=()=>pace(trip?.quick?speed:speeds[(speeds.indexOf(speed)+1)%speeds.length])
 $('closer').onclick=()=>map.zoom(1.4)
 $('farther').onclick=()=>map.zoom(1/1.4)
 function stopForChoice(target){
@@ -379,9 +513,9 @@ function stopForChoice(target){
 }
 $('roster').onclick=e=>{
   const b=e.target.closest('button')
-  if(b){pause();id=+b.dataset.id;map.resetCamera();paint(0);$('roster').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  if(b){pause();id=+b.dataset.id;map.resetCamera();paint(0);map.signal(id,names[id]);feedback(names[id]+' · '+$('thought').textContent,null,1900);$('roster').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
 }
-$('site').onchange=()=>{pause();site=+$('site').value;camera='home';paint(0)}
+$('site').onchange=()=>{pause();site=+$('site').value;camera='home';paint(0);cue('place')}
 for(const mode of ['home','follow','wide'])$(mode).onclick=()=>{panels();camera=mode;map.resetCamera();paint()}
 function power(kind,choice){
   pause();paint(0)
@@ -448,6 +582,8 @@ function ending(){
   const title=r.alive===8?'八盏灯，亮到了春天':!r.alive?'最后一盏灯熄灭了':r.alive+' 盏灯，亮到了春天'
   const people=r.people.map(p=>'<tr><td>'+names[p.id]+'</td><td>'+(p.alive?'在世':'离世')+'</td><td>'+p.gathered+'</td><td>'+p.stored+'</td><td>'+p.missed+'</td></tr>').join('')
   const buttons=[['同岛再试',()=>reset(openIsland(g.seed,g.prior,g.village))],['换岛',()=>{isles();return false}]]
+  if(priorJump())buttons.push(['撤销快进',()=>{rewindTime(false);return false}])
+  if(g.t)buttons.push(['回到年初',()=>{rewindTime(true);return false}])
   if(g.village||r.alive<8)buttons.push(['重走本季',()=>reset(restartSeason(g))])
   if(d)buttons.push(['看对照',()=>{compare();return false}],['回到用光前',rewind])
   if(r.alive)buttons.push(['进入下一年',()=>{resume(g);persist();paint(0)},'dark'])
@@ -503,15 +639,7 @@ $('isles').onclick=isles
 $('school').onclick=()=>learningRoom(g,modal,reset)
 $('villageBook').onclick=()=>{
   const buttons=[['返回']]
-  if(!finished(g))buttons.push(['走到年末',()=>{
-    modal('等到冬末？','<p>居民自行度过余下的季节。本年剩下的微光将不再使用，自动档随之推进。</p>',
-      [['取消'],['等到冬末',()=>{
-        if(trip)finishTrip()
-        while(!finished(g))seasonEnd(g)
-        afterTurn(0);return false
-      },'dark']])
-    return false
-  },'dark'])
+  if(!finished(g))buttons.push(['走到年末',()=>{jumpTo(true);return false}])
   modal('聚落足迹',villageBook(g),buttons)
 }
 $('settle').onclick=()=>switchMode(g.village!==true)
@@ -524,7 +652,7 @@ function switchMode(village){
     (village?'<p>居民会分粮、记住同伴，自己决定取木建屋、播种或迁居。种下一份粮，下一季才收成。两份木料能推进一段屋架，四段完工。</p><p>住在一起的成年人有机会养育孩子。孩子两岁起出门，跟随上一代的经验学习。点菜单里的「聚落足迹」看谁搬了家。</p>':''),
     [['取消'],[other?'继续这座岛':'启程',()=>{reset(other??openIsland(g.seed,undefined,village));if(g.review){ending();return false}},'dark']])
 }
-$('help').onclick=()=>modal('让八个人一起过冬','<p>每年四季，每季六天，每天出发两次。每趟可以采两份，背包最多四份。吃饭先用随身粮，没有再去公仓。连续四餐缺粮就会离世。</p><p>春夏秋积攒余粮。冬天每天最多长四份，八个人每天要吃十六份。注意有谁已经饿了两餐。</p><p>每季只有一粒微光。点头像，再点微光或果林，选择提醒、替选一次、落雨或劝存粮。长居和远岛还可安排限一次的营地事务。头像下每格是一份粮。居民可以忽略提醒。果林最多十份，金线标出打算走的路线，打开微光时预览目标路线。</p><p>可以一直等。换季和有人连续挨饿时会暂停。到季末会直接结算剩余餐次。用光后，微光旁的双箭头能看对照，弯箭头可退回。</p><small>空格开始或暂停，右方向键走一餐。默认一天六分钟，可在菜单调整。点倍速可加速至 64×，数字键 1 至 7 直接选档。暂停保留位置，右方向键可结算当前一餐。点击下趟可在回营后安排。拖动画面，滚轮缩放。</small>',[['回到小岛',null,'dark']])
+$('help').onclick=()=>modal('让八个人一起过冬','<p>每年四季，每季六天，每天出发两次。每趟可以采两份，背包最多四份。吃饭先用随身粮，没有再去公仓。连续四餐缺粮就会离世。</p><p>春夏秋积攒余粮。冬天每天最多长四份，八个人每天要吃十六份。注意有谁已经饿了两餐。</p><p>每季只有一粒微光。点头像，再点微光或果林，选择提醒、替选一次、落雨或劝存粮。长居和远岛还可安排限一次的营地事务。头像下每格是一份粮。居民可以忽略提醒。果林最多十份，金线标出打算走的路线，打开微光时预览目标路线。</p><p>可以一直等。换季和有人连续挨饿时会暂停。菜单里可跳到季末，确认前显示餐数，之后可撤销。点左上角的居民小卡，可用九秒看一趟。用光后，微光旁的双箭头能看对照，弯箭头可退回。</p><small>空格开始或暂停，右方向键走一餐。默认一天六分钟，可在菜单调整。点倍速可加速至 64×，数字键 1 至 7 直接选档。暂停保留位置，右方向键可结算当前一餐。点击下趟可在回营后安排。拖动画面，滚轮缩放。</small>',[['回到小岛',null,'dark']])
 $('menu').onclick=()=>{
   let save
   try{save=localStorage.getItem(slotKey)}catch{}
@@ -556,7 +684,7 @@ document.addEventListener('keydown',e=>{
   if($('dialog').open||e.repeat||['SELECT','INPUT'].includes(e.target.tagName))return
   if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||e.target.id==='play')){e.preventDefault();toggle()}
   if(/^Digit[1-7]$/.test(e.code)){
-    speed=speeds[Number(e.code.at(-1))-1];$('speed').textContent=speed+'×';paint()
+    pace(speeds[Number(e.code.at(-1))-1]);cue()
   }
   if(e.code==='ArrowRight'){e.preventDefault();$('step').click()}
 })

@@ -1,5 +1,7 @@
 // Local UI ink and pixel tokens. The surrounding button carries its name.
 const strokes={
+  audible:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+  muted:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6',
   home:'M3 20h18L12 4 3 20m5 0 4-7 4 7M9 3l9 15M15 3 6 18',
   follow:'M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0m-2 7q5-6 10 0',
   wide:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6m6-3v15m6-12v15',

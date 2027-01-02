@@ -188,3 +188,46 @@ export function ambience(button){
   frame.enabled=()=>enabled&&!document.hidden
   return {frame,touch:()=>{if(enabled)scene.touch()}}
 }
+
+// Short interaction effects are independent of the optional island soundtrack.
+// Create only on a gesture. A silent browser must never block the action.
+export function controls(button,icon){
+  let ctx,active=true
+  try{active=localStorage.getItem('lanterns-clicks')!=='off'}catch{}
+  const show=()=>{
+    button.setAttribute('aria-pressed',active)
+    button.title='操作音 · '+(active?'开':'关')
+    button.innerHTML=icon(active?'audible':'muted')
+  }
+  function cue(key='tap'){
+    const level=document.getElementById('foley').valueAsNumber/100
+    if(!active||document.hidden||!level)return
+    try{
+      ctx??=new AudioContext()
+      if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+      const [hz,tail,volume]=({
+        tap:[420,.075,.075],person:[680,.14,.085],place:[840,.16,.075],
+        confirm:[1170,.42,.097],back:[265,.12,.07],arrive:[525,.35,.096],warn:[186,.23,.092]
+      })[key]
+      const at=ctx.currentTime
+      for(const ratio of [1,2.63]){
+        const o=ctx.createOscillator(),g=ctx.createGain()
+        o.frequency.setValueAtTime(hz*ratio,at)
+        o.frequency.exponentialRampToValueAtTime(hz*ratio*.81,at+tail)
+        g.gain.setValueAtTime(0,at)
+        g.gain.linearRampToValueAtTime(volume*level/ratio,at+.003)
+        g.gain.exponentialRampToValueAtTime(.00001,at+tail)
+        o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+tail+.01)
+      }
+    }catch{active=false;show()}
+  }
+  button.onclick=()=>{
+    active=!active;show()
+    try{localStorage.setItem('lanterns-clicks',active?'on':'off')}catch{}
+    if(active)cue('confirm')
+    else ctx?.suspend().catch(()=>{})
+  }
+  show()
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend().catch(()=>{})})
+  return cue
+}

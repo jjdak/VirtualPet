@@ -21,6 +21,7 @@ try{
       await page.locator('#'+id).click()
     }
     const btn=name=>page.locator('#dialog').getByRole('button',{name,exact:true}).click()
+    const skip=async()=>{await click('more');await click('skip');await btn('确认跳到季末')}
     const read=id=>page.locator('#'+id).innerText()
     const soon=()=>page.waitForTimeout(180)
     const shot=async name=>{await soon();await page.screenshot({path:resolve(out,kind+'-'+name+'.png'),fullPage:true})}
@@ -101,7 +102,7 @@ try{
     await click('store');await btn('✦ 用光并出发');await click('step')
     assert.match(await read('message'),/冬青改为存入/)
     await click('undo');await btn('回到那一餐')
-    for(let i=0;i<3;i++)await click('skip')
+    for(let i=0;i<3;i++)await skip()
     assert.match(await read('day'),/冬1日/)
     await shot('winter')
     await click('menu');await btn('手动保存')
@@ -111,7 +112,7 @@ try{
     assert(await page.locator('#play').isVisible())
     assert.match(await read('message'),/冬青缺2餐/)
     await shot('risk')
-    await click('skip')
+    await skip()
     assert.match(await read('heading'),/6 盏灯/)
     assert.equal(await page.locator('.lanterns .out').count(),2)
     assert(await page.locator('#story').isHidden())
@@ -137,7 +138,7 @@ try{
     await btn('导出')
     const file=resolve(out,kind+'-save.json')
     await (await download).saveAs(file)
-    await click('skip')
+    await skip()
     assert.match(await read('heading'),/八盏灯/)
     assert.equal(await page.locator('.lanterns .lit').count(),8)
     assert(await page.locator('#story').isHidden())
@@ -178,7 +179,7 @@ try{
     await page.setInputFiles('#file',file)
     await page.waitForFunction(()=>document.querySelector('#number').textContent.includes('2606'))
     assert.equal(await read('day'),saved)
-    await click('skip');await btn('同岛再试')
+    await skip();await btn('同岛再试')
     assert.match(await read('day'),/春1日/)
     for(const [width,height] of [[320,568],[390,850],[568,320],[667,375],[734,820],[768,820],[800,650],[1024,768],[1280,820]]){
       await page.setViewportSize({width,height})

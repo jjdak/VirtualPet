@@ -270,3 +270,60 @@ main.travelling #light{font-size:14px;min-height:52px}
 }
 #jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
 #jobs button{white-space:normal}
+
+/* One local decision. Keep it out of the map's centre and of the time controls. */
+#issue[hidden],#answer[hidden],main.choosing #issue,main.choosing #answer,main:has(#tools:not([hidden])) #issue,main:has(#tools:not([hidden])) #answer{display:none}
+#issue{position:absolute;top:calc(var(--top) + 64px);left:var(--pad);padding:9px 12px 10px 8px;gap:10px;border-radius:15px;text-align:left;box-shadow:0 5px 16px #071f2644,inset 3px 0 #ecbd63}
+#issue img,.faces img{width:34px;height:43px;image-rendering:pixelated}
+#issue b,#issue small,#options b,#options small{display:block}
+#issue b{font-size:14px;color:#fff4d2}
+#issue small{font-size:12px;color:#f6d391;font-weight:500;margin-top:1px}
+#issue svg{width:15px;color:var(--gold)}
+#answer{position:absolute;pointer-events:none;bottom:calc(var(--bottom) + 114px);left:50%;transform:translateX(-50%);text-align:center;max-width:90%;width:max-content;color:#ffe8ac;border-color:#ffd48387;font-size:15px;font-weight:600;line-height:1.5;padding:10px 17px;border-radius:14px}
+#clicks[aria-pressed=false]{opacity:.65}
+#step{font-size:14px;gap:4px;padding:0 9px}
+#step svg{width:17px}
+#skip{color:#ffe0a0}
+#options{display:grid;gap:9px;margin:14px 0}
+#options button{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;white-space:normal}
+#options button:hover{background:#ecf1df;border-color:#649078}
+#options svg{width:22px;height:22px;color:#427361;flex:none}
+#options em{margin-left:auto;font-style:normal;font-size:13px;color:#8d5920;white-space:nowrap}
+#options small{margin-top:2px;font-size:13px;font-weight:400}
+.faces{display:flex;gap:12px;flex-wrap:wrap;background:linear-gradient(125deg,#dce7cf,#eff1d9);border-radius:13px;padding:12px 15px}
+.faces span{display:flex;gap:6px;align-items:center;font-weight:600}
+@media(max-width:1099px){
+ #issue{top:calc(var(--top) + 115px)}
+}
+@media(max-width:790px){
+ #answer{bottom:calc(var(--bottom) + 196px);font-size:13px}
+ #issue{top:calc(var(--top) + 100px);font-size:13px;gap:6px;padding:6px 8px}
+ #issue img{width:27px;height:34px}
+ #issue b{font-size:13px}
+ #message{top:calc(var(--top) + 163px);padding:6px 10px}
+ main:has(#issue[hidden]) #message{top:calc(var(--top) + 105px)}
+ nav button{min-width:33px}
+ #step{padding:0 5px}
+ #options button{padding:10px}
+}
+@media(max-width:380px){
+ #step svg{display:none}
+ #date{font-size:11px;padding-inline:7px}
+ nav button{min-width:30px}
+ nav{gap:0}
+ #date #sun svg{width:20px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #issue{top:64px}
+ #answer{bottom:82px}
+ #message{top:65px;max-width:34vw}
+ #step svg{display:none}
+}
+.faces{position:relative;isolation:isolate;overflow:hidden;min-height:103px;padding:12px 29% 12px 15px;background:#264e40}
+.faces canvas{image-rendering:pixelated;z-index:-2;object-fit:cover;object-position:78% 50%;opacity:.98}
+.faces:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#103122ee,#142e2487 45%,transparent 72%);z-index:-1}
+.faces span{color:#fff4ce;text-shadow:0 1px 3px #173026;flex-direction:column;gap:1px;font-size:13px}
+.faces img{height:49px;width:40px;filter:drop-shadow(0 3px 1px #17291c77)}
+.map-tap{position:fixed;pointer-events:none;border:2px solid #ffecb3;width:26px;height:26px;border-radius:50%;margin:-13px;animation:ripple .48s ease-out forwards}
+@keyframes ripple{from{transform:scale(.45)}to{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.map-tap{animation:none}}

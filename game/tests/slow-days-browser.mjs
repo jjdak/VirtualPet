@@ -47,9 +47,9 @@ try{
             return Math.max(...a.map(Math.abs))
           }
           window.audio=this
-          const connect=AudioNode.prototype.connect
+          const context=this,connect=AudioNode.prototype.connect
           AudioNode.prototype.connect=function(out,...args){
-            if(out===window.audio.destination)connect.call(this,meter)
+            if(out===context.destination)connect.call(this,meter)
             return connect.call(this,out,...args)
           }
         }
@@ -57,6 +57,7 @@ try{
     })
     const click=id=>p.locator('#'+id).click()
     const btn=name=>p.locator('#dialog').getByRole('button',{name,exact:true}).click()
+    const skip=async()=>{await click('more');await click('skip');await btn('确认跳到季末')}
     const shot=async name=>{await p.waitForTimeout(450);await p.screenshot({path:resolve(out,kind+'-'+name+'.png')})}
     const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('lanterns-isles-1.auto')))
     const progress=()=>p.evaluate(()=>parseFloat(document.querySelector('#timeline i').style.width))
@@ -115,7 +116,7 @@ try{
     assert.equal((await state()).t,0)
     await click('light');await click('duty');await btn('送粮给阿禾');await btn('✦ 用光并出发');await click('step')
     assert.match(await p.locator('#message').innerText(),/阿禾/)
-    await click('skip');await click('wide');await shot('summer')
+    await skip();await click('wide');await shot('summer')
     await p.setViewportSize({width:390,height:844});await click('light');await p.selectOption('#site','5')
     await shot('narrow')
     await click('dismiss');await click('more');await click('school');await click('train')

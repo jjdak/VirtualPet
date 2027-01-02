@@ -17,6 +17,7 @@
     </button>
     <button class="stock glass" id="stock" aria-label="居民和粮食"><span id="alive"></span><span id="carried"></span><span id="basket"></span></button>
     <nav class="glass">
+      <button id="clicks" aria-pressed="true" aria-label="操作音"></button>
       <button id="book" aria-label="营火手记"></button>
       <button id="quiet" aria-label="隐藏界面"></button>
       <button id="more" aria-expanded="false" aria-controls="tools" aria-label="菜单"></button>
@@ -29,6 +30,9 @@
     <button id="settle">长居 · 新的生活</button><button id="villageBook" hidden>聚落足迹</button>
     <button id="archipelago">远岛 · 四岛相连</button>
     <label class="length">一天<select id="pace"><option value="3">3 分钟</option><option value="6" selected>6 分钟</option><option value="10">10 分钟</option></select></label>
+    <button id="skip" aria-label="到季末">跳到季末…</button>
+    <button id="backTime" hidden>撤销快进</button>
+    <button id="spring" hidden>回到年初…</button>
     <button id="school">群岛学堂</button><button id="sound" aria-pressed="false">岛上声音 · 关</button>
     <details id="mixer"><summary>混音</summary>
       <label>环境<input id="air" type="range" min="0" max="100" value="55"></label>
@@ -41,6 +45,8 @@
     <button id="home" aria-label="营地"></button><button id="follow" aria-label="跟随"></button><button id="wide" aria-label="全岛"></button>
     <button id="closer" aria-label="放大">＋</button><button id="farther" aria-label="缩小">−</button>
   </div>
+  <button id="issue" class="glass" hidden></button>
+  <div id="answer" class="glass" role="status" hidden></div>
   <div id="timeline"><i></i></div>
   <div id="message" role="status"></div>
   <footer>
@@ -50,8 +56,7 @@
     </section>
     <div class="bar glass">
       <button id="play" class="sun"></button>
-      <button id="step" aria-label="走一餐"></button>
-      <button id="skip" aria-label="到季末"></button>
+      <button id="step" aria-label="走一餐">一餐</button>
       <button id="speed" aria-label="切换速度">1×</button>
     </div>
     <div class="journal">

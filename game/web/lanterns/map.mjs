@@ -331,6 +331,10 @@ export function makeMap(canvas,select,onSound){
         m.action=event.give!=null?'offer':'receive';m.progress=ease(1+tick/6);m.left=routePos(other)[0]<routePos(i)[0]
       }
     }
+    if(travel?.running&&onSound&&!onSound.enabled()&&['gather','look'].includes(motions[id].action)&&!travel.gathered){
+      travel.gathered=true
+      onSound.onGather?.(motions[id].count)
+    }
     if(onSound?.enabled()){
       const focus=routePos(id),listener=[cx,cy]
       const dist=i=>Math.hypot(...coord(i).map((v,j)=>v-listener[j]))
@@ -385,6 +389,28 @@ export function makeMap(canvas,select,onSound){
       }
       hit.push({u,v:v-15*size,r:Math.max(13,size*14),id:p.id})
     }
+    if(signal&&!quiet){
+      const age=Math.max(0,(now-signal.start)/1600)
+      const point=people.find(o=>o.p.id===signal.id)
+      if(age>=1)signal=null
+      else if(point){
+        const {u,v}=point
+        const t=matchMedia('(prefers-reduced-motion: reduce)').matches?0:ease(age)
+        c.save()
+        c.globalAlpha=Math.min(1,(1-age)*4)
+        c.strokeStyle='#ffdd84';c.lineWidth=2
+        const r= Math.min(36,scale*.63)+t*14
+        c.beginPath();c.ellipse(u,v,r,r*.42,0,0,Math.PI*2);c.stroke()
+        if(signal.text){
+          const top=v-Math.min(104,scale*2.1)-17-t*10
+          c.font='bold 14px system-ui';c.textAlign='center'
+          const w=c.measureText(signal.text).width+20
+          c.fillStyle='#183b36';c.beginPath();c.roundRect(u-w/2,top-17,w,25,10);c.fill()
+          c.fillStyle='#ffe298';c.fillText(signal.text,u,top)
+        }
+        c.restore()
+      }
+    }
     // Stored grain comes from the old bag before departure. A draw happens
     // at mealtime, after everyone has returned. Never animate a refused request.
     if(replay&&!(map.side&&scale<8))for(const {p,u,v} of people){
@@ -437,12 +463,13 @@ export function makeMap(canvas,select,onSound){
     shade.addColorStop(0,'#102e3557');shade.addColorStop(.21,'#102e3100');shade.addColorStop(.78,'#102e3100');shade.addColorStop(1,'#102e3545')
     c.fillStyle=shade;c.fillRect(0,0,width,height)
   }
-  let prev=0,animation
+  let prev=0,animation,signal
   function frame(now){
     if(scene&&!document.hidden&&now-prev>=(travel||soft||span&&now-started<span?15:40)){render(now);prev=now}
     animation=requestAnimationFrame(frame)
   }
   animation=requestAnimationFrame(frame)
+  update.signal=(id,text)=>{signal={id,text,start:performance.now()}}
   update.clear=()=>{scene=null}
   update.dispose=()=>{cancelAnimationFrame(animation);observer.disconnect();scene=null}
   update.resetCamera=()=>{zoom=1;offset=[0,0];soft=true}
@@ -468,6 +495,12 @@ export function makeMap(canvas,select,onSound){
     const b=canvas.getBoundingClientRect()
     const distance=h=>Math.hypot(e.clientX-b.left-h.u,e.clientY-b.top-h.v)
     const result=hit.filter(h=>distance(h)<=h.r).sort((a,b)=>distance(a)-distance(b))[0]
+    if(onSound&&!result){
+      const ring=document.createElement('i')
+      ring.className='map-tap';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'
+      canvas.parentElement.append(ring)
+      setTimeout(()=>ring.remove(),480)
+    }
     select(result)
   })
   return update
