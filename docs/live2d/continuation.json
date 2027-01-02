@@ -3,8 +3,8 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "/goal 学习游戏设计美学，比如界面语言、剧情、含义等等",
-    "interpretation": "Study interface, story and meaning through a playable reading of the first winter. Keep real player impressions separate from local tests."
+    "quote": "/goal 持续推进，目前的画面文字太多。",
+    "interpretation": "Reduce text in the game. Follow-up proposes parallel maps and continual, adjustable local policies, with possible opt-in sharing later."
   },
   "activeTrack": "game-g4",
   "decision": {
@@ -1619,7 +1619,14 @@
     "limits": "The availability check corrected blocked histories but did not improve average survival. Retain original in game.",
     "ownerAccepted": false
   },
+  "a26": {
+    "progress": "docs/game/a26/PROGRESS.md",
+    "implementation": "f7e72572c319068244485bf76e95edb7b436f011",
+    "status": "Local trial only. 48 training islands, 32 held out. Final year-three survivors 160 vs 165 baseline. Ordinary play unchanged. No uploads.",
+    "ownerAccepted": false
+  },
   "firstLight": {
+    "quietImplementation": "e86e72f395a05d97727ae53fd6048f091cedffe3",
     "plan": "docs/game/first-light/PLAN.md",
     "designStudy": "docs/game/first-light/AESTHETICS.md",
     "yearbookImplementation": "fab2de02233f50498e4fe6a7cfa667119b2cd1b8",
@@ -1628,7 +1635,7 @@
     "implementation": "f398f8b4d52ef7dd6f264cef7a58ed0ece6b0236",
     "status": "pending_review",
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
-    "localChecks": "177 Node, 4 Python, Chromium 151 local and offline endings, individual lamps, ledger, reload and rewind. Local no-change and adverse advice examples verified.",
+    "localChecks": "181 Node, 4 Python. Chromium 151 local and offline compact controls, warnings, endings, opt-in policy saves, reload and rewind.",
     "limits": "Original personal policies, eight founders, no births or construction. No online model required. Subjective playtest pending.",
     "ownerAccepted": false
   }
