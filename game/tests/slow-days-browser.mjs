@@ -14,7 +14,28 @@ try{
     p.setDefaultTimeout(6000)
     p.on('pageerror',e=>errors.push(e.message))
     p.on('request',r=>{if(kind==='offline'&&r.url().startsWith('http'))errors.push(r.url())})
+    if(kind==='local'){
+      // Any request for the former single-grid module could hit a stale cache.
+      await p.route(new URL('/core/routes.mjs',url).href,r=>r.fulfill({
+        contentType:'text/javascript',body:'throw Error("stale single-island grid")'
+      }))
+      p.on('response',r=>{
+        if(r.url().endsWith('/core/routes.mjs')&&r.headers()['cache-control']!=='no-store')
+          errors.push('cacheable navigation module')
+      })
+    }
     await p.addInitScript(()=>{
+      // Inspect the actual dashed guide, including the HTTP and packed builds.
+      // On 2606 the opening route goes six cells north, then two cells east.
+      const proto=CanvasRenderingContext2D.prototype
+      const {beginPath,lineTo,stroke}=proto
+      let line=[]
+      proto.beginPath=function(...args){line=[];return beginPath.apply(this,args)}
+      proto.lineTo=function(x,y){line.push([x,y]);return lineTo.call(this,x,y)}
+      proto.stroke=function(...args){
+        if(this.canvas.id==='map'&&this.getLineDash().length)window.guidePath=line
+        return stroke.apply(this,args)
+      }
       const Context=AudioContext
       window.AudioContext=class extends Context{
         constructor(){
@@ -41,6 +62,13 @@ try{
     const progress=()=>p.evaluate(()=>parseFloat(document.querySelector('#timeline i').style.width))
     await p.goto(url+'?isles')
     await shot('wide')
+    const path=await p.evaluate(()=>window.guidePath)
+    assert.equal(path.length,9)
+    const cell=(820-90)/128
+    for(let j=1;j<path.length;j++){
+      const dx=path[j][0]-path[j-1][0],dy=path[j][1]-path[j-1][1]
+      assert(Math.abs(dx-(j>6?cell:0))<.001&&Math.abs(dy-(j<=6?-cell:0))<.001)
+    }
     assert.equal(await p.locator('#wide').getAttribute('aria-pressed'),'true')
     assert.equal(await p.locator('#pace').inputValue(),'6')
     await click('home');await shot('home')

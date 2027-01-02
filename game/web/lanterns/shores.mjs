@@ -25,23 +25,60 @@ function islands(map,season,flood){
     c.drawImage(tile,(q%2)*1024,(q>>1)*1024)
     tile.width=tile.height=0
   })
-  for(const {cells,vertical} of map.piers){
-    for(const [j,i] of cells.entries()){
-      c.save();c.translate((i%map.side)*16+8,Math.floor(i/map.side)*16+8)
-      if(vertical)c.rotate(Math.PI/2)
-      c.fillStyle='#163635aa';c.fillRect(-8,-6,16,17)
-      c.fillStyle='#523933';c.fillRect(-8,-8,16,16)
-      for(let k=-8;k<8;k+=4){
-        c.fillStyle=(k/4+j)%2?'#bf8051':'#b27649';c.fillRect(k,-7,3,14)
-        c.fillStyle='#efbe78';c.fillRect(k,-7,1,13)
+  for(const pier of map.piers)boardwalk(c,pier,map.side,season===3)
+  return surface
+}
+
+// Draw the whole span in its own pixel coordinates. The walking centreline
+// comes straight from the navigation grid, including vertical crossings.
+function boardwalk(c,{cells,vertical},side,snow){
+  const first=cells[0],len=cells.length*16
+  c.save()
+  c.translate(first%side*16+8,Math.floor(first/side)*16+8)
+  if(vertical)c.transform(0,1,1,0,0,0)
+  c.translate(-8,0)
+  const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
+  r(2,-5,len,21,'#10385255')
+  r(3,11,len-4,2,'#0e385653')
+  r(0,-8,len,18,'#4d3130')
+  r(0,8,len,1,'#99523a')
+  for(let x=0;x<len;x+=4){
+    const j=x/4,grain=(j*13+first)%7
+    r(x,-7,4,15,['#a9603e','#b97145','#a75a3b','#bc7549'][j%4])
+    r(x,-7,3,13,grain<3?'#db9350':'#cd8048')
+    r(x,-7,1,12,grain===1?'#f8c16a':'#edaf63')
+    r(x+2,-5+grain,1,4,'#af623c')
+    r(x+3,-7,1,14,'#623835')
+    for(const y of [-5,5])r(x+1,y,1,1,'#734437')
+  }
+  // The rear rope hangs between the capped posts. Leave the foreground low
+  // enough to see travellers' feet even with three people on the bridge.
+  const posts=[]
+  for(let x=6;x<len-16;x+=32)posts.push(x)
+  posts.push(len-6)
+  for(const y of [-12,6]){
+    for(let j=1;j<posts.length;j++){
+      const a=posts[j-1],span=posts[j]-a
+      for(let k=0;k<span;k++){
+        const b=y+Math.round(Math.sin(Math.PI*k/span)*2)
+        r(a+k,b,1,2,'#543333')
+        r(a+k,b,1,1,k%3?'#f7ca7b':'#ca8e57')
       }
-      if(j%2===0||j===cells.length-1)for(const y of [-9,5]){
-        c.fillStyle='#432e2c';c.fillRect(-3,y,6,7);c.fillStyle='#ffcc81';c.fillRect(-2,y,4,3)
+    }
+    for(const x of posts){
+      const bottom=y<0?-6:13
+      r(x-3,y-3,6,bottom-y+3,'#462e30');r(x-2,y,4,bottom-y-1,'#875035')
+      r(x-2,y,1,bottom-y-1,'#d58947')
+      r(x-2,y-2,4,3,snow?'#f3ffff':'#edac60')
+      r(x-2,y-2,4,1,'#ffdf90');r(x-1,y-1,2,1,'#b56940')
+      r(x-3,y+2,6,1,'#f4cd81');r(x-3,y+3,6,1,'#774132')
+      if(y>0){
+        r(x-3,13,7,3,'#14384e62');r(x-2,17,5,1,'#13385177')
+        r(x-5,14,4,1,'#b4eee4ad');r(x+2,13,3,1,'#91deddb0')
       }
-      c.restore()
     }
   }
-  return surface
+  c.restore()
 }
 
 // Last two seasons. Count actual journeys, not whichever path is highlighted.
@@ -101,6 +138,7 @@ export function beacon(c,x,y,scale,time,dark,flip){
 }
 export function ripples(c,map,at,scale,now,rain,dark){
   c.save()
+  if(map.piers)channel(c,map,at,scale,now,dark)
   const sea=map.side??64
   // Slow, wind-driven whitecaps at sea and concentric drops on the wet grass.
   for(let j=0;j<(rain?140:52);j++){
@@ -124,4 +162,57 @@ export function ripples(c,map,at,scale,now,rain,dark){
     }
   }
   c.restore()
+}
+
+// A little wave train catches the light beside the pilings. All positions
+// are tied to the crossing, so the water stays put as the camera pans.
+function channel(c,map,at,scale,now,dark){
+  if(scale<7)return
+  const unit=Math.max(1,Math.round(scale/16))
+  const dab=(x,y,w,h,color)=>{
+    c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w*unit)),h*unit)
+  }
+  for(const {cells,vertical} of map.piers){
+    const [x,y]=at(cells[Math.floor(cells.length/2)])
+    const extent=scale*(cells.length/2+5)
+    if(x< -extent||y< -extent||x>c.canvas.clientWidth+extent||y>c.canvas.clientHeight+extent)continue
+    for(const [j,i] of cells.entries()){
+      const [a,b]=at(i)
+      for(const side of [-1,1])for(let k=0;k<4;k++){
+        const seed=Math.imul(i*41+k*193+side*13,0x45d9f3b)>>>0
+        if(seed%7<2)continue
+        const phase=now/1080+seed%97
+        const glint=.5+.5*Math.sin(phase)
+        const across=side*(1.2+k*.95+.09*((seed>>8)%5)+.12*Math.sin(phase*.56))
+        const along=.38*Math.cos(phase*.49+j)
+        const u=a+scale*(vertical?across:along),v=b+scale*(vertical?along:across)
+        const cell=i+Math.round(across)*(vertical?1:map.side)
+        if(map.tiles[cell]!==0)continue
+        c.globalAlpha=(.15+.55*glint)*(1-dark*.55)
+        dab(u,v,2+5*glint,1,'#91e0d6')
+        dab(u+3*unit,v+2*unit,2+2*glint,1,'#b1f0da')
+        if(glint>.97&&k>0){
+          dab(u+unit,v-unit,1,3,'#fff5be')
+          dab(u,v,3,1,'#ffffdd')
+        }
+      }
+    }
+    // A few small fish in deeper water, with a staggered turn and tail beat.
+    if(cells.length<6)continue
+    for(let j=0;j<5;j++){
+      const phase=now/4900+j*.08
+      const dx=Math.sin(phase)*1.5+(j%3-1)*.54,dy=2.2+j*.29+.24*Math.sin(phase*1.9+j)
+      const u=x+scale*(vertical?dy:dx),v=y+scale*(vertical?dx:dy)
+      const i=cells[Math.floor(cells.length/2)]+Math.round(dx)*(vertical?map.side:1)+Math.round(dy)*(vertical?1:map.side)
+      if(map.tiles[i]!==0)continue
+      c.globalAlpha=.52*(1-dark)
+      c.save();c.translate(Math.round(u),Math.round(v));if(vertical)c.rotate(Math.PI/2)
+      c.scale(Math.cos(phase)>0?1:-1,1)
+      dab(-2*unit,0,5,1,'#103959');dab(-unit,-unit,3,1,'#194861')
+      dab(-3*unit,Math.round(Math.sin(now/155+j))*unit,1,2,'#124569')
+      dab(0,-unit,2,1,'#69b3ad')
+      c.restore()
+    }
+  }
+  c.globalAlpha=1
 }

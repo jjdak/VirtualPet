@@ -230,7 +230,9 @@ export function makeMap(canvas,select,onSound){
     const X=x=>(x-cx)*scale+width/2,Y=y=>(y-cy)*scale+height/2
     const at=i=>coord(i).map((v,j)=>j?Y(v):X(v))
     c.setTransform(dpr,0,0,dpr,0,0);c.imageSmoothingEnabled=false
-    c.fillStyle='#226f82';c.fillRect(0,0,width,height)
+    const ocean=c.createLinearGradient(0,0,width*.35,height)
+    ocean.addColorStop(0,'#247e8b');ocean.addColorStop(.58,'#1b6d81');ocean.addColorStop(1,'#135570')
+    c.fillStyle=ocean;c.fillRect(0,0,width,height)
     for(let i=0;i<240;i++){
       const u=(i*103.13+4*Math.sin(now/1600+i))%width,v=(i*i*1.73)%height
       c.fillStyle=i%2?'#bcebc33b':'#92d7ca30';c.fillRect(u,v,3+i%12,1.7)
@@ -272,9 +274,21 @@ export function makeMap(canvas,select,onSound){
     if(village)settlement(c,village,at,scale,cal.season===3,g.t-1)
     const target=quiet?undefined:phase<1&&paths[id]?latest.main.residents[id].site:site
     const track=quiet||travel&&phase>.075?[]:phase<1&&paths[id]?paths[id]:target!=null?route(w,origin(id),map.fruit[target],cal):scene.goal!=null?route(w,origin(id),scene.goal,cal):[]
-    c.beginPath();c.strokeStyle='#3b3d3099';c.lineWidth=4.5;c.lineJoin='round'
-    for(const i of track)c.lineTo(...at(i))
-    c.stroke();c.lineWidth=2.6;c.strokeStyle='#ffefa4';c.setLineDash([4,6]);c.lineDashOffset=-now/135;c.stroke();c.setLineDash([])
+    if(track.length>1){
+      const weight=Math.max(1.6,Math.min(2.8,scale*.19))
+      c.save();c.beginPath();c.lineJoin=c.lineCap='round'
+      for(const i of track)c.lineTo(...at(i))
+      c.strokeStyle='#43332785';c.lineWidth=weight+2;c.stroke()
+      c.lineWidth=weight;c.strokeStyle='#ffeb94';c.setLineDash([weight,weight*3])
+      c.lineDashOffset=-now/125;c.stroke()
+      // A travelling spark follows the very same edges as the residents.
+      const pos=now/1050*Math.max(2,(track.length-1)/6)%(track.length-1)
+      const j=Math.floor(pos),[a,b]=at(track[j]),[u,v]=at(track[j+1])
+      const sx=Math.round(mix(a,u,pos-j)),sy=Math.round(mix(b,v,pos-j))
+      c.translate(sx,sy);c.fillStyle='#ffbc4399';c.fillRect(-4,-4,8,8)
+      c.fillStyle='#fffbc6';c.fillRect(-1,-5,2,10);c.fillRect(-5,-1,10,2)
+      c.restore()
+    }
     hit=[]
     for(const [i,cell] of map.fruit.entries()){
       const [u,v]=at(cell)

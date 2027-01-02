@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {field} from '../core/routes.mjs'
+import {field,passable} from '../core/routes.mjs'
 import {openIsland,intention,turn,saveGame,loadGame,duties,preview,undo,seasonEnd,resume} from '../core/lanterns.mjs'
 import {advanceTime,arrive,depart,restoreSession,checkpoint} from '../web/lanterns/day.mjs'
-import {checkFood} from '../core/residents.mjs'
+import {checkFood,route} from '../core/residents.mjs'
 import {packet,mergePackets} from '../core/learning/islands.mjs'
 import {initialPrior} from '../core/learning/store-prior.mjs'
 
@@ -87,6 +87,43 @@ test('four shores stay connected at both water levels, including the far groves'
     }
   }
 })
+test('a warm single-island navigator cannot teleport residents on a wider map',()=>{
+  const w=openIsland(2606).main.sim.w
+  route(w,w.map.camp,w.map.fruit[0])
+  w.map=openIsland(2606,undefined,'isles').main.sim.w.map
+  const {map}=w
+  const path=route(w,map.camp,map.fruit[0])
+  assert.deepEqual(path,[3357,3229,3101,2973,2845,2717,2589,2590,2591])
+  assert(!path.some(i=>i%128>=64))
+})
+
+test('every route from every home stays on adjacent legal cells and crosses on a pier',()=>{
+  for(let seed=2600;seed<2632;seed++){
+    const w=openIsland(seed,undefined,'isles').main.sim.w
+    const {map:m,village:v}=w,n=m.side
+    const homes=[m.camp,...v.houses.map(h=>h.cell)]
+    const targets=[...m.fruit,...m.wood,...homes,...v.plots.map(h=>h.cell)]
+    const island=i=>Number(i%n>=n/2)+2*Number(i>=n*n/2)
+    const deck=new Set(m.piers.flatMap(p=>p.cells))
+    for(const flood of [false,true])for(const home of homes){
+      const d=field(m,home,{flood})
+      for(const target of targets){
+        const path=route(w,home,target,{flood})
+        assert.equal(path[0],home)
+        assert.equal(path.at(-1),target)
+        assert.equal(path.length-1,d[target])
+        for(const [j,i] of path.entries()){
+          assert(passable(m,i,{flood}))
+          if(!j)continue
+          const a=path[j-1]
+          assert.equal(Math.abs(a%n-i%n)+Math.abs(Math.floor(a/n)-Math.floor(i/n)),1)
+          if(island(a)!==island(i))assert(deck.has(i)||deck.has(a))
+        }
+      }
+    }
+  }
+})
+
 test('multi-year crossings retain fork identity and cannot contaminate village training',()=>{
   const g=openIsland(2606,undefined,'isles')
   for(let year=0;year<4&&!g.main.sim.w.end;year++){

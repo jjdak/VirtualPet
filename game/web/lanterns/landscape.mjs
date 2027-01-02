@@ -93,7 +93,7 @@ function ground(c,map,season,flood,r){
     const a=clamp(i+Math.round((m-.5)*6+(f-.5)*3),W-1)
     const h=clamp(j+Math.round((medium(j,i)-.5)*6+(fine(j,i)-.5)*3),W-1)
     const q=h*W+a
-    let rgb
+    let rgb,alpha=255
     const water=river[q],coast=land[q]
     if(water>.34){
       rgb=water<.44?bank[1]:water<.5?bank[0]:water<.62?0x9ce4cf:
@@ -104,11 +104,17 @@ function ground(c,map,season,flood,r){
       else if(coast>.01)rgb=0x70d3bd
       else{
         // Sample in eight directions for distance bands farther from shore.
-        if(i<52||i>=W-52||j<52||j>=W-52)continue
-        const near=d=>land[q+d]+land[q-d]+land[q+d*W]+land[q-d*W]+
-          land[q+d*W+d]+land[q-d*W-d]+land[q-d*W+d]+land[q+d*W-d]>.5
+        // Clamp each direction separately. Dropping the entire outer strip
+        // cut a straight seam through the shallows beside short crossings.
+        const near=d=>{
+          const l=Math.min(a,d),r=Math.min(W-1-a,d)
+          const up=Math.min(h,d)*W,down=Math.min(W-1-h,d)*W
+          return land[q+r]+land[q-l]+land[q+down]+land[q-up]+
+            land[q+down+r]+land[q-up-l]+land[q-up+r]+land[q+down-l]>.5
+        }
         rgb=near(11)?0x54c1b5:near(23)?0x3ca8ab:near(38)?0x2d929e:near(49)?0x287e8b:0
         if(!rgb)continue
+        alpha=Math.min(255,Math.min(i,j,W-1-i,W-1-j)*12)
       }
     }else if(cliff[q]>.42){
       heights[k]=1
@@ -122,7 +128,7 @@ function ground(c,map,season,flood,r){
       const t=b*.54+m*.28+f*.16
       rgb=grass[clamp(Math.floor(t*6.4),5)]
     }
-    pixels[k*4]=rgb>>16;pixels[k*4+1]=rgb>>8&255;pixels[k*4+2]=rgb&255;pixels[k*4+3]=255
+    pixels[k*4]=rgb>>16;pixels[k*4+1]=rgb>>8&255;pixels[k*4+2]=rgb&255;pixels[k*4+3]=alpha
   }
   // A continuous cap and one exposed face, with faults and mossy ledges.
   for(let i=1;i<W-1;i++){
@@ -312,6 +318,18 @@ export function paint(map,season,flood){
     if(type===BEACH||type===MUD){
       for(let j=0;j<4;j++)rect(u+rng()*14-7,v+rng()*14-7,2,1,j%2?'#ad71494a':'#fef7cb88')
       if(rng()<.07)oval(c,u,v,3,2,'#aa9078')
+      if(type===BEACH&&!snow&&land[v*W+u]>.8&&rng()<.15){
+        // Tiny scallops, pebbles and washed-up blades of eelgrass.
+        rect(u-2,v+1,5,1,'#ae744d7a')
+        if(rng()<.55){
+          rect(u-2,v-1,5,2,'#d48460');rect(u-1,v-2,3,3,'#ffb588')
+          rect(u-1,v-2,3,1,'#fff1ca');rect(u-2,v-1,1,1,'#ffe3af');rect(u,v-1,1,2,'#fff1d6')
+          rect(u+3,v+2,2,1,'#bb8763');rect(u+3,v+1,2,1,'#ffe7ae')
+        }else{
+          rect(u-2,v,6,1,'#7f8953');rect(u-3,v-1,3,1,'#92a75c')
+          rect(u-1,v-2,1,2,'#608856');rect(u+1,v-1,2,1,'#bec965')
+        }
+      }
       continue
     }
     const nearCamp=Math.hypot((u-cx)*.88,v-cy)

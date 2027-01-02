@@ -9,8 +9,10 @@ export const DAY=160, YEAR=DAY*24
 export const dayOf=tick=>1+Math.floor(Math.max(0,tick-1)/DAY)
 const nav=new WeakMap()
 export function route(w,from,to,water=w.water) {
-  if(!nav.has(w)) nav.set(w,navigatorFor(w.map))
-  return nav.get(w)(from,to,water)
+  // The same world can be expanded from a single island into four.
+  const {map}=w
+  if(!nav.has(map)) nav.set(map,navigatorFor(map))
+  return nav.get(map)(from,to,water)
 }
 
 // Random choices are addressed by event, never by drawing order or branch.

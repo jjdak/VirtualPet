@@ -16,4 +16,4 @@ if [[ "$port" != 0 ]]; then
   echo "G2 八人小岛 · http://127.0.0.1:$port/g2.html?seed=20"
   echo "G1 地图探路 · http://127.0.0.1:$port/?seed=87"
 fi
-exec python3 -u -m http.server "$port" --bind 127.0.0.1
+exec python3 -u tools/serve.py "$port"
