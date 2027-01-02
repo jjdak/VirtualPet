@@ -3,8 +3,8 @@
   "updatedAt": "2027-01-02",
   "latestOwnerFeedback": {
     "date": "2027-01-02",
-    "quote": "本地部署的这个试玩有bug，请你修复。画面可以再精美一些。这里的寻路是不是有问题？",
-    "interpretation": "Fix the repeated lines across the strait. Keep the original local save origin and improve the bridge, route and water."
+    "quote": "我点进去玩了一下，干净很无聊，交互逻辑有问题，不小心快进一年。我玩过无悔华夏那种风格还不错，现在每次点击和决策没有反馈，不论是画面还是音效上，还需要去搜索市面上的优秀案例。",
+    "interpretation": "Make accidental time jumps reversible. Bring one real decision into view and show what changed, with visual and audio feedback."
   },
   "activeTrack": "game-slow-days",
   "decision": {
@@ -26,9 +26,9 @@
     "simRuntime": "Godot 4.7.2 stable, macOS Apple M4, GL Compatibility; no VRM plugin or LLM integration."
   },
   "milestone": {
-    "id": "slow-days-p7",
+    "id": "slow-days-p8",
     "status": "pending_review",
-    "nextAction": "Playtest crossing, pace and mix. Assess long journeys and shared food before adding more islands. Keep learning opt-in.",
+    "nextAction": "Playtest the single-trip decision and time recovery. Evaluate whether to expand beyond food competition before adding event types.",
     "cubismActionRequired": false
   },
   "lastVerified": [
@@ -1632,10 +1632,11 @@
     "study": "docs/game/slow-days/results.json",
     "implementation": "c7de9026b2ef993410229531fd00e84eccff0d0b",
     "crossingFix": "1692e9f3b0bee4a66a37e5679e09cf9417c6ee32",
-    "localReview": "PrivateAssets/AgentLab/play/slow-days.mp4",
+    "decisions": "1084eb24e8b48ac0e6d603759f7fbf9833661b64",
+    "localReview": "PrivateAssets/AgentLab/play/island-choice.mp4",
     "pr": "https://github.com/jjdak/VirtualPet/pull/55",
     "status": "pending_review",
-    "localChecks": "P7: 198 Node, 4 Python. 2688 routes, HTTP and standalone in Chromium 151. P6: 512 archipelagos, 32 ten-year runs, timed 65 seconds at 1x.",
+    "localChecks": "P8: 202 Node, 4 Python, four Chromium suites on HTTP and offline. P7: 198 Node, 4 Python. 2688 routes, HTTP and standalone in Chromium 151. P6: 512 archipelagos, 32 ten-year runs, timed 65 seconds at 1x.",
     "limits": "One action per meal, common storage, fixed daily windows. Four islands share six groves. No overnight routes. No real mobile or Safari test.",
     "ownerAccepted": false
   },
