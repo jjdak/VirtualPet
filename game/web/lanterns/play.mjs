@@ -2,6 +2,7 @@ import {openIsland,turn,seasonEnd,clock,ready,review,finished,resume,intention,l
   undo,restartSeason,saveGame,loadGame,preview,contrast,starter,version} from '../../core/lanterns.mjs'
 import {names,places} from '../../core/residents.mjs'
 import {islandStory,personalStory} from './yearbook.mjs'
+import {icon} from './icons.mjs'
 import {makeMap,portrait} from './map.mjs'
 
 const $=id=>document.getElementById(id)
@@ -14,11 +15,46 @@ const pct=x=>Math.round(x*100)+'%'
 const select=(id,value)=>$(id).setAttribute('aria-pressed',value)
 const autoSeed=new URLSearchParams(location.search).get('seed')
 let g,id=0,site=0,camera='home',playing=false,speed=1,timer,alertText='',timerNote
+for(const [key,glyph] of Object.entries({book:'book',quiet:'hide',reveal:'reveal',more:'menu',home:'home',follow:'follow',wide:'wide',step:'step',skip:'skip',compare:'compare',undo:'undo',star:'prompt',arrow:'chevron',dismiss:'cross',guide:'guide',rain:'rain',store:'store'})){
+  const el=$(key)
+  el.insertAdjacentHTML('afterbegin',icon(glyph))
+  if(el.hasAttribute('aria-label'))el.title=el.getAttribute('aria-label')
+}
+function panels(which){
+  document.querySelector('main').classList.toggle('choosing',which==='power')
+  for(const [panel,button] of [['tools','more'],['power','light']]){
+    $(panel).hidden=panel!==which
+    $(button).setAttribute('aria-expanded',which===panel)
+  }
+}
+function quiet(on){
+  document.querySelector('main').classList.toggle('quiet',on)
+  $('reveal').hidden=!on
+  if(on){panels();paint()}
+}
+function togglePanel(which){
+  pause()
+  if(which==='power'&&$('power').hidden){site=intention(g,id)?.site??site;camera='home'}
+  panels($(which).hidden?which:null)
+  paint(0)
+}
+$('date').onclick=$('more').onclick=()=>togglePanel('tools')
+$('light').onclick=()=>togglePanel('power')
+$('dismiss').onclick=()=>{panels();$('light').focus();paint(0)}
+$('quiet').onclick=()=>{quiet(true);$('reveal').focus()}
+$('reveal').onclick=()=>{quiet(false);$('quiet').focus()}
+$('stock').onclick=()=>modal('营地 · '+lives(g.main)+' 盏灯',
+  '<p>随身粮 '+$('carried').textContent+' 份 · 公仓 '+$('basket').textContent+' / 24 份</p>'+
+  '<p>头像下每格一份粮。连续四餐没吃会离世。</p>'+
+  g.main.sim.w.residents.map(p=>'<div class="entry line"><b>'+names[p.id]+'</b><span>'+(!p.alive?'已离世':p.miss?'连续缺 '+p.miss+' 餐':p.bag+' / 4 份')+'</span></div>').join(''),[['返回']])
 const map=makeMap($('map'),hit=>{
+  if(!$('reveal').hidden){quiet(false);return}
+  panels()
+  if(!hit){paint();return}
   pause()
   if(hit.id!==undefined){id=hit.id;camera='follow'}
-  if(hit.site!==undefined){site=hit.site;camera='home'}
-  paint()
+  if(hit.site!==undefined){site=hit.site;camera='home';panels('power')}
+  paint(0)
 })
 function notice(text){
   alertText=text;clearTimeout(timerNote)
@@ -31,6 +67,8 @@ function persist(){
 }
 function modal(title,html,buttons=[]){
   pause()
+  quiet(false)
+  if(!$('tools').hidden)panels()
   $('heading').textContent=title
   $('content').innerHTML=html
   $('buttons').replaceChildren()
@@ -46,28 +84,33 @@ function modal(title,html,buttons=[]){
 $('close').onclick=()=>$('dialog').close()
 function pause(){
   clearTimeout(timer);playing=false
-  $('play').textContent=finished(g)?'查看结局':g.t?'▶ 继续':'▶ 开始这一年'
+  playLabel()
 }
 function reset(state,save=true){
-  g=state;pause();id=Math.max(0,g.main.sim.w.residents.findIndex(p=>p.alive))
+  g=state;panels();quiet(false);pause();id=Math.max(0,g.main.sim.w.residents.findIndex(p=>p.alive))
   site=0;camera='home';alertText=''
   if(save)persist()
   paint(0)
 }
+function playLabel(){
+  $('play').textContent=finished(g)?'看灯':playing?'Ⅱ 暂停':g.t?'▶ 继续':'▶ 启程'
+  $('play').title=finished(g)?'查看结局':playing?'暂停':g.t?'继续':'开始这一年'
+}
 function message(){
-  if(g.review)return lives(g.main)?'点「查看结局」，再看看每个人的这一年。':'岛上的最后一盏灯熄灭了。'
-  if(!g.t)return '按「开始这一年」，看看'+names[id]+'第一趟去哪儿。'
+  if(g.review)return ''
+  const row=g.log.at(-1)
+  const lost=names.filter((_,i)=>row?.main.residents[i]?.alive===false)
   const risks=g.main.sim.w.residents.filter(p=>p.alive&&p.miss>=2)
-  if(risks.length)return risks.map(p=>names[p.id]).join('、')+' 已连续挨饿，连续四餐没吃就会离世。'
-  if(g.t%12===0){
-    if(g.t%48===36)return '第一场雪来了。果子每天最多长 4 份，八个人要吃 16 份。'
-    return seasons[clock(g.t).season]+'季到了。微光已经恢复。'
+  if(lost.length||risks.length){
+    const urgent=risks.map(p=>names[p.id]+'缺'+p.miss+'餐')
+    return [lost.length?lost.join('、')+'的灯熄灭了':'',urgent.length?urgent.join('、')+' · 连缺4餐会离世':''].filter(Boolean).join('　')
   }
-  const r=g.log.at(-1),e=r.main.residents[id]
-  if(r.light)return outcome(r)
-  if(!e)return '点击在世居民继续跟随。'
-  return names[id]+'去了'+places[e.site]+'，'+(e.got?'采到 '+e.got+' 份':'没采到果子')+'。'+
-    (e.drew?'从公仓取了一份。':e.miss?'没能吃上这一餐。':e.paid?'出发前存了一份。':'')
+  if(row?.light)return outcome(row)
+  const d=clock(g.t)
+  if(!g.t)return '一起过冬，守住八盏灯'
+  if(d.warning)return '明天涨水 · 浅滩将封闭'
+  if(g.t%12===0)return d.season===3?'初雪 · 每天最多长 4 份果':seasons[d.season]+'季 · 微光已恢复'
+  return ''
 }
 function outcome(r){
   const a=r.light,e=r.main.residents[a.id]
@@ -90,7 +133,6 @@ function change(c){
   }
 }
 function pairText(diff){
-  if(!diff)return '每次用光，都会留下另一座岛。那里的一切从同一刻继续，唯独这次你没有出手。'
   const example=diff.example
   if(!example)return '两边尚无选路、存粮、收获、进食或存活差异。'
   return stamp(example.t)+'，'+change(example)
@@ -111,20 +153,29 @@ function line(r){
 }
 function paint(animation){
   const w=g.main.sim.w,p=w.residents[id],d=clock(g.review?g.t-1:g.t)
-  const diff=contrast(g),plan=intention(g,id)
+  const plan=intention(g,id)
+  $('sun').innerHTML=icon(d.slot?'dusk':'dawn')
   $('day').textContent=stamp(g.review?g.t-1:g.t)
   $('weather').textContent=g.review?'灯下年记':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
   $('number').textContent='岛屿 '+g.seed
   $('goal').textContent=d.year===1?'让八个人一起迎来第二个春天。':'第 '+d.year+' 年，守护还亮着的灯。'
   if(g.t>=48&&g.log[47].main.alive===8)$('goal').textContent='八盏灯已点亮 · 营地挂上了庆春灯笼。'
-  $('alive').textContent='在世 '+lives(g.main)+' / 8'
-  $('basket').textContent='公仓 '+w.basket+' / 24'
-  $('carried').textContent='随身 '+w.residents.reduce((n,r)=>n+(r.alive?r.bag:0),0)+' 份'
-  $('roster').innerHTML=w.residents.map((r,i)=>'<button data-id="'+i+'" aria-pressed="'+(id===i)+'" class="'+(!r.alive?'gone':r.miss?'risk':'')+'">'+portrait(i)+'<b>'+names[i]+'</b><small>'+(!r.alive?'已离世':r.miss?'缺 '+r.miss+' 餐':r.bag+' 份粮')+'</small></button>').join('')
-  $('who').textContent=names[id]+(p.alive?' · 行囊 '+p.bag+'/4':' · 留在记忆里')
-  $('thought').textContent=!p.alive?'曾经采回 '+p.picked+' 份粮。点经历回看最后一趟。':g.review?'这一年已结束，下一年会保留各自的经验。':
-    '下一趟想去'+places[plan.site]+'。'+(p.miss?'已连续 '+p.miss+' 餐没吃上饭。':'')+
-    (g.t?'上次'+(g.log.at(-1).main.residents[id].got?'采到 '+g.log.at(-1).main.residents[id].got+' 份。':'没采到果子。'):'还没有采集经验，先出去探探路。')
+  for(const [key,text,n] of [['alive','在世',lives(g.main)],['carried','随身粮',w.residents.reduce((n,r)=>n+(r.alive?r.bag:0),0)],['basket','公仓',w.basket]]){
+    $(key).innerHTML=icon(key)+n
+    $(key).title=text+' '+n
+  }
+  $('stock').setAttribute('aria-label',['alive','carried','basket'].map(key=>$(key).title).join('，'))
+  $('roster').innerHTML=w.residents.map((r,i)=>{
+    const title=names[i]+' · '+(!r.alive?'已离世':r.miss?'缺 '+r.miss+' 餐':r.bag+' 份粮')
+    const food=[0,1,2,3].map(n=>'<span class="'+(r.alive&&r.bag>n?'full':'')+'"></span>').join('')
+    return '<button data-id="'+i+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(id===i)+'" class="'+(!r.alive?'gone':r.miss?'risk':'')+'">'+portrait(i)+'<i>'+food+'</i></button>'
+  }).join('')
+  $('who').textContent=names[id]
+  $('thought').textContent=!p.alive?'已离世':g.review?'这一年':(p.miss?'缺 '+p.miss+' 餐　':'')+'下一趟 → '+places[plan.site]+'林'
+  $('detail').title=names[id]+'的行路记'
+  $('spark').textContent=names[id]+' · 微光'
+  $('light').classList.toggle('spent',!ready(g))
+  $('light').title=ready(g)?'本季微光可用':'查看果林和微光'
   $('charge').textContent=finished(g)?'已结算':ready(g)?'✦ 1 / 1':'已用完'
   const traffic=places.map(()=>0)
   for(const r of w.residents)if(r.alive&&!g.review)traffic[intention(g,r.id).site]++
@@ -133,30 +184,30 @@ function paint(animation){
   $('guide').disabled=!ready(g)||!p.alive
   $('rain').disabled=!ready(g)||w.stock[site]>=10
   $('store').disabled=!ready(g)||!p.alive||!p.bag||w.basket>=w.winter.capacity
-  const crowd=traffic[site]?traffic[site]+' 人打算去'+places[site]+'。':'这趟暂时没人去'+places[site]+'。'
-  $('hint').textContent=g.review?'点「查看结局」翻阅这一年。':!ready(g)?'换季会恢复一粒微光。下方可以回到这次用光前。':
-    !g.t?'清晨果林会自然生长。每季只能用光一次，可以先等。':crowd+(d.season===3?'落雨补果，引路可被忽略。':'点果林选地点，使用前可预览。')
-  $('seasons').innerHTML=seasons.map((s,i)=>{
+  $('hint').textContent=g.review?'这一年已结束':!ready(g)?'换季后恢复微光':!p.alive?'请选在世居民引路或存粮':!p.bag?'行囊已空，暂不能存粮':w.basket>=w.winter.capacity?'公仓已满':'每季一次 · 确认前可取消'
+  $('seasons').innerHTML=seasons.map((_,i)=>{
     const pos=g.review&&g.t%48===0?48:g.t%48
-    return '<span class="'+(i===d.season?'now':'')+'">'+s+'<i><b style="width:'+Math.min(100,Math.max(0,(pos-i*12)*100/12))+'%"></b></i></span>'
+    return '<i class="'+(d.season===i?'current':'')+'"><b style="width:'+Math.min(100,Math.max(0,(pos-i*12)*100/12))+'%"></b></i>'
   }).join('')
+  $('date').title=$('day').textContent+' · '+$('weather').textContent
+  $('date').setAttribute('aria-label',$('date').title)
   $('step').disabled=$('skip').disabled=finished(g)
-  $('play').textContent=finished(g)?'查看结局':playing?'Ⅱ 暂停':g.t?'▶ 继续':'▶ 开始这一年'
-  $('notes').innerHTML=g.log.slice(-2).reverse().map(r=>'<div><small>'+stamp(r.t)+'</small>　'+line(r)+'</div>').join('')||'营火刚升起。每人随身带了两份粮。'
+  playLabel()
   $('book').disabled=!g.t
-  $('pair').textContent=pairText(diff)
-  $('compare').disabled=$('undo').disabled=!diff
+  $('fork').hidden=!g.other
+  $('message').dataset.danger=String(w.residents.some(p=>p.alive&&p.miss>=2)||g.log.at(-1)?.main.residents.some(e=>e&&!e.alive)||false)
   $('message').textContent=alertText||message()
   for(const k of ['home','follow','wide'])select(k,camera===k)
-  map(g,id,site,camera,animation)
+  map(g,id,$('power').hidden?plan?.site:site,camera,animation,!$('power').hidden)
 }
 function duration(){return 5200/speed}
 function afterTurn(ms){
+  panels()
   persist()
   const latest=g.log.at(-1)
   const danger=latest.main.residents.some(e=>e&&(!e.alive||e.miss===2))
   const boundary=g.t%12===0
-  if(finished(g)||danger||boundary)pause()
+  if(finished(g)||danger||boundary){pause();quiet(false)}
   paint(ms)
   if(finished(g)){ending();return}
   if(playing)timer=setTimeout(tick,ms)
@@ -181,10 +232,10 @@ $('speed').onclick=()=>{
 }
 $('roster').onclick=e=>{
   const b=e.target.closest('button')
-  if(b){id=+b.dataset.id;paint()}
+  if(b){pause();id=+b.dataset.id;paint(0);$('roster').children[id].focus({preventScroll:true})}
 }
 $('site').onchange=()=>{pause();site=+$('site').value;camera='home';paint(0)}
-for(const mode of ['home','follow','wide'])$(mode).onclick=()=>{camera=mode;paint()}
+for(const mode of ['home','follow','wide'])$(mode).onclick=()=>{panels();camera=mode;paint()}
 function power(kind){
   pause();paint(0)
   const act=preview(g,{kind,id,site})
@@ -231,22 +282,27 @@ function ending(){
   if(d)buttons.push(['看对照',()=>{compare();return false}],['回到用光前',rewind])
   if(r.alive)buttons.push(['进入下一年',()=>{resume(g);persist();paint(0)},'dark'])
   const lanterns=r.people.map(p=>lamp(p.id,p.alive)).join('')
-  const stats='<details class="ledger"><summary>第 '+r.year+' 年账簿 · 用光 '+r.lights+' 次，吃上 '+r.fed+' 餐</summary>'+
+  const stats='<details class="ledger"><summary>第 '+r.year+' 年账簿</summary><p>用光 '+r.lights+' 次，吃上 '+r.fed+' 餐</p>'+
     '<table><tr><th>居民</th><th>年末</th><th>采回</th><th>存粮</th><th>缺餐</th></tr>'+people+'</table>'+
     (d?'<p>从'+stamp(d.cmd.t)+'起，与当时选择等待相比，存活 '+sign(d.alive)+' 人，吃饭 '+sign(d.fed)+' 人次。</p>':'')+'</details>'
   modal(title,'<div class="lanterns" role="group" aria-label="点一盏灯，看一位居民的经历">'+lanterns+'</div>'+
-    '<div class="line lamp-help"><small>点一盏灯，看看那个人的这一年</small><button id="allLamps">全岛</button></div>'+
-    '<section id="story" aria-live="polite"></section>'+stats,buttons)
+    '<div class="line lamp-help"><small>点灯回看</small><button id="allLamps">全岛手记</button></div>'+
+    '<section id="story" aria-live="polite" hidden></section>'+stats,buttons)
   const lights=[...document.querySelectorAll('.lanterns button')]
   function readLamp(person){
+    $('story').hidden=false
     const story=person===undefined?islandStory(g):personalStory(g,person)
     lights.forEach((b,i)=>b.setAttribute('aria-pressed',person===i))
     $('allLamps').setAttribute('aria-pressed',person===undefined)
     $('story').innerHTML='<h3>'+story.caption+'</h3>'+story.notes.map(n=>'<div><small>'+n.date+'</small><span>'+n.text+'</span></div>').join('')
   }
   lights.forEach((b,i)=>b.onclick=()=>readLamp(i))
-  $('allLamps').onclick=()=>readLamp()
-  readLamp()
+  $('allLamps').onclick=()=>{
+    if($('allLamps').getAttribute('aria-pressed')==='true'){
+      $('story').hidden=true
+      $('allLamps').setAttribute('aria-pressed',false)
+    }else readLamp()
+  }
 }
 function lamp(i,alive){
   const drop=[3,8,11,13,13,11,8,3][i]
@@ -270,7 +326,7 @@ function isles(){
   $('random').onclick=()=>$('seed').value=1+Math.floor(Math.random()*999999)
 }
 $('isles').onclick=isles
-$('help').onclick=()=>modal('让八个人一起过冬','<p>每年四季，每季六天，每天出发两次。每趟可以采两份，背包最多四份。吃饭先用随身粮，没有再去公仓。连续四餐缺粮就会离世。</p><p>春夏秋积攒余粮。冬天每天最多长四份，八个人每天要吃十六份。注意有谁已经饿了两餐。</p><p>每季只有一粒微光。点人、点果林，再选择引路、落雨或劝存粮。居民可以忽略提醒。果林最多十份，地上的金线标出选中路线。</p><p>可以一直等。换季和有人连续挨饿时会暂停。到季末会直接结算剩余餐次。用光后点「看对照」查看另一条路。</p><small>空格开始或暂停，右方向键走一餐。每餐结算后播放行程，暂停会回到餐后营地。</small>',[['回到小岛',null,'dark']])
+$('help').onclick=()=>modal('让八个人一起过冬','<p>每年四季，每季六天，每天出发两次。每趟可以采两份，背包最多四份。吃饭先用随身粮，没有再去公仓。连续四餐缺粮就会离世。</p><p>春夏秋积攒余粮。冬天每天最多长四份，八个人每天要吃十六份。注意有谁已经饿了两餐。</p><p>每季只有一粒微光。点头像，再点微光或果林，选择引路、落雨或劝存粮。头像下每格是一份粮。居民可以忽略提醒。果林最多十份，金线标出打算走的路线，打开微光时预览目标路线。</p><p>可以一直等。换季和有人连续挨饿时会暂停。到季末会直接结算剩余餐次。用光后，微光旁的双箭头能看对照，弯箭头可退回。</p><small>空格开始或暂停，右方向键走一餐。每餐结算后播放行程，暂停会回到餐后营地。</small>',[['回到小岛',null,'dark']])
 $('menu').onclick=()=>{
   let save
   try{save=localStorage.getItem(slotKey)}catch{}
@@ -290,6 +346,11 @@ $('file').onchange=async e=>{
   }catch{notice('无法读取这个存档，当前进度没有改变。')}
 }
 document.addEventListener('keydown',e=>{
+  if(e.code==='Escape'&&!$('dialog').open){
+    if(!$('reveal').hidden)quiet(false)
+    else if(!$('tools').hidden||!$('power').hidden){panels();paint()}
+    return
+  }
   if($('dialog').open||e.repeat||['SELECT','INPUT'].includes(e.target.tagName))return
   if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||e.target.id==='play')){e.preventDefault();toggle()}
   if(e.code==='ArrowRight'){e.preventDefault();$('step').click()}

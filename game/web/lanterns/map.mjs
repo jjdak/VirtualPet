@@ -44,13 +44,34 @@ function berry(c,i,x,y,k){
   }
   c.restore()
 }
-function label(c,text,u,v,selected=false){
+// A small marker above the selected traveller leaves room for the other seven.
+// The travelling fruit count comes from the resolved route, not the next plan.
+function marker(c,u,v,site,n,now){
+  const top=Math.round(v+1.5*Math.sin(now/360))
+  c.save()
+  c.translate(Math.round(u),top)
+  if(n===undefined){
+    for(const [y,w] of [[0,6],[2,4],[4,2]]){
+      c.fillStyle='#704729';c.fillRect(-w-1,y-1,w*2+2,5)
+      c.fillStyle='#ffdf7b';c.fillRect(-w,y,w*2,2)
+    }
+  }else{
+    c.fillStyle='#173b37'
+    c.beginPath();c.roundRect(-15,-12,30,18,7);c.fill()
+    if(n===0){c.fillStyle='#fff0be';c.fillRect(-4,-4,8,2)}
+    for(let i=0;i<n;i++){
+      const a=i*12-(n-1)*6
+      c.fillStyle=fruit[site];c.fillRect(a-4,-6,8,8)
+      c.fillStyle='#fff6b6';c.fillRect(a-2,-5,2,2)
+      c.fillStyle='#bed767';c.fillRect(a,-9,4,3)
+    }
+  }
+  c.restore()
+}
+function groveLabel(c,name,u,v){
   c.font='600 12px system-ui'
-  const w=c.measureText(text).width+15
-  c.fillStyle=selected?'#ffe09a':'#173f38ed'
-  c.beginPath();c.roundRect(u-w/2,v-11,w,22,7);c.fill()
-  c.fillStyle=selected?'#4b3422':'#fff8da'
-  c.textAlign='center';c.textBaseline='middle';c.fillText(text,u,v)
+  c.fillStyle='#ffe09a';c.beginPath();c.roundRect(u-20,v-11,40,22,7);c.fill()
+  c.fillStyle='#4b3422';c.textAlign='center';c.textBaseline='middle';c.fillText(name,u,v)
 }
 // Rock faces vary by cell, without changing the underlying travel grid.
 function rocks(surface,map,snow){
@@ -82,17 +103,18 @@ export function makeMap(canvas,select){
   }
   new ResizeObserver(resize).observe(canvas)
   resize()
-  function update(g,id,site,mode,ms){
+  function update(g,id,site,mode,ms,choosing){
     camera=mode
     const w=g.main.sim.w,latest=g.log.at(-1)
     if(ms!==undefined){
       span=ms;started=performance.now()
       paths=latest?.main.residents.map(e=>e?route(w,w.map.camp,w.map.fruit[e.site],w.water):null)??[]
     }
-    scene={g,id,site,w,latest}
+    scene={g,id,site,w,latest,choosing}
   }
   function render(now){
-    const {g,id,site,w,latest}=scene
+    const {g,id,site,w,latest,choosing}=scene
+    const quiet=canvas.parentElement.classList.contains("quiet")
     const phase=span?Math.min(1,(now-started)/span):1
     const cal=clock(phase<1||g.review?Math.max(0,g.t-1):g.t)
     const {map}=w
@@ -117,6 +139,16 @@ export function makeMap(canvas,select){
     const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys)
     let scale=Math.min((width-58)/(maxX-minX+4),(height-129)/(maxY-minY+5),28)
     let cx=(minX+maxX)/2,cy=(minY+maxY)/2-1.2
+    // Keep the groves inside the clear part of the screen during a preview.
+    if(choosing&&camera==='home'){
+      const narrow=width<=790&&height>510
+      const right=narrow?width:width-Math.min(352,width*.57)
+      const bottom=narrow?height-(height<=660?290:325):height-65
+      const top=narrow?70:65
+      scale=Math.min(scale,(right-44)/(maxX-minX+3),Math.max(70,bottom-top-42)/(maxY-minY+2))
+      cx=(minX+maxX)/2+(width-right)/2/scale
+      cy=(minY+maxY)/2+(height-top-bottom-28)/2/scale
+    }
     if(camera==='wide'){scale=Math.min(width,height-40)/64;cx=cy=32}
     if(camera==='follow'){
       scale=Math.max(22,Math.min(37,width/18))
@@ -133,11 +165,21 @@ export function makeMap(canvas,select){
       c.fillStyle=i%2?'#bcebc33b':'#92d7ca30';c.fillRect(u,v,3+i%12,1.7)
     }
     c.drawImage(base,X(0),Y(0),64*scale,64*scale)
-    if(cal.slot){c.fillStyle='#a8602520';c.fillRect(0,0,width,height)}
+    // Broad drifting patches of shade cross the ground, beneath the sprites.
+    const radius=Math.min(width,height)*.45
+    for(let i=0;i<4;i++){
+      const a=((i*.29+now/130000)%1)*(width+radius*2)-radius
+      const b=(.26+.61*(i%2)+Math.sin(i*7+now/19000)*.14)*height
+      const shade=c.createRadialGradient(a,b,0,a,b,radius)
+      shade.addColorStop(0,'#153d5490');shade.addColorStop(.54,'#17445950');shade.addColorStop(1,'#15404f00')
+      c.globalAlpha=.45;c.fillStyle=shade;c.fillRect(a-radius,b-radius,2*radius,2*radius)
+    }
+    c.globalAlpha=1
+    if(cal.slot){c.fillStyle='#d26a2428';c.fillRect(0,0,width,height)}
     const [cxp,cyp]=at(map.camp)
     const k=Math.max(.83,Math.min(1.65,scale/14))
-    const target=site
-    const track=phase<1&&paths[id]?paths[id]:route(w,map.camp,map.fruit[target],cal)
+    const target=quiet?undefined:phase<1&&paths[id]?latest.main.residents[id].site:site
+    const track=target===undefined?[]:phase<1&&paths[id]?paths[id]:route(w,map.camp,map.fruit[target],cal)
     c.beginPath();c.strokeStyle='#3b3d3099';c.lineWidth=4.5;c.lineJoin='round'
     for(const i of track)c.lineTo(...at(i))
     c.stroke();c.lineWidth=2.6;c.strokeStyle='#ffefa4';c.setLineDash([4,6]);c.lineDashOffset=-now/135;c.stroke();c.setLineDash([])
@@ -149,8 +191,9 @@ export function makeMap(canvas,select){
         c.beginPath();c.arc(u,v-6,17*k+Math.sin(now/360)*2,0,Math.PI*2);c.stroke()
       }
       berry(c,i,u,v,k)
-      if(camera!=='wide'||i===target)label(c,places[i],u,v-20*k-11,i===target)
-      hit.push({u,v:v-8*k,r:Math.max(18,k*17),site:i},{u,v:v-20*k-11,r:19,site:i})
+      if(choosing&&i===target)groveLabel(c,places[i],u,v-20*k-11)
+      hit.push({u,v:v-8*k,r:Math.max(18,k*17),site:i})
+      if(choosing&&i===target)hit.push({u,v:v-20*k-11,r:19,site:i})
     }
     if(scale>12){
       icon(c,'camp',cxp-1.3*scale,cyp-.55*scale,k*.8)
@@ -189,15 +232,15 @@ export function makeMap(canvas,select){
     for(const {p,u,v} of people){
       const walking=paths[p.id]&&phase*80<2*paths[p.id].length+5
       const size=Math.max(.75,Math.min(1.65,scale/14))
-      person(c,p.id,u,v,size,walking?Math.sign(Math.sin(now/85)):0,p.id===id)
+      person(c,p.id,u,v,size,walking?Math.sign(Math.sin(now/85)):0,p.id===id&&!quiet)
       if(p.miss>0&&p.id!==id){
         c.fillStyle='#953f22';c.fillRect(u+5*size,v-21*size,5,10)
         c.fillStyle='#ffe89a';c.fillRect(u+5*size+1.5,v-21*size+1,2,5);c.fillRect(u+5*size+1.5,v-21*size+7,2,2)
       }
-      if(p.id===id){
+      if(p.id===id&&!quiet){
         const e=latest?.main.residents[id]
-        const text=phase<1&&e?names[id]+' · '+(phase*80<paths[id].length+5?'去'+places[e.site]:e.got?'带回 '+e.got+' 份':'空手回来'):names[id]
-        label(c,text,u,v-23*size-9,true)
+        const collected=phase<1&&e&&phase*80>=paths[id].length+5&&walking
+        marker(c,u,v-22*size-10,e?.site,collected?e.got:undefined,now)
       }
       hit.push({u,v:v-9*size,r:Math.max(11,size*10),id:p.id})
     }
@@ -214,6 +257,9 @@ export function makeMap(canvas,select){
         c.fillStyle='#d6f6ff';c.fillRect(a-27+i*31%57,b-62+(now/6+i*15.1)%65,2,8)
       }
     }
+    const dusk=c.createRadialGradient(width*.49,height*.49,Math.min(width,height)*.25,width*.5,height*.5,Math.hypot(width,height)*.56)
+    dusk.addColorStop(0,'#0b2e3600');dusk.addColorStop(1,cal.slot?'#2d1d3b85':'#082b3869')
+    c.fillStyle=dusk;c.fillRect(0,0,width,height)
     const shade=c.createLinearGradient(0,0,0,height)
     shade.addColorStop(0,'#102e3557');shade.addColorStop(.21,'#102e3100');shade.addColorStop(.78,'#102e3100');shade.addColorStop(1,'#102e3545')
     c.fillStyle=shade;c.fillRect(0,0,width,height)
@@ -228,7 +274,7 @@ export function makeMap(canvas,select){
     const b=canvas.getBoundingClientRect()
     const distance=h=>Math.hypot(e.clientX-b.left-h.u,e.clientY-b.top-h.v)
     const result=hit.filter(h=>distance(h)<=h.r).sort((a,b)=>distance(a)-distance(b))[0]
-    if(result)select(result)
+    select(result)
   })
   return update
 }
