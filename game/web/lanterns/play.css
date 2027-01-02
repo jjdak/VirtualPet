@@ -52,8 +52,8 @@ footer{bottom:var(--bottom);align-items:flex-end;justify-content:space-between}
 #roster{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
 #roster button{min-width:0;padding:4px;position:relative;border-radius:10px;flex-direction:column;gap:4px}
 #roster button[aria-pressed=true]{background:#ffdb8e29;box-shadow:inset 0 0 0 1.5px var(--gold)}
-#roster svg{width:28px;height:30px;filter:drop-shadow(0 2px 0 #071f23)}
-#roster .gone svg{filter:grayscale(1);opacity:.5}
+#roster img{width:30px;height:36px;filter:drop-shadow(0 2px 0 #071f23)}
+#roster .gone img{filter:grayscale(1);opacity:.5}
 #roster .risk:after{content:'!';position:absolute;top:-2px;right:-1px;padding:0 4px;border-radius:9px;background:#ff8052;color:#492418;font:800 13px/16px system-ui}
 #roster i{display:flex;gap:2px}
 #roster i span{width:4px;height:4px;border-radius:1px;background:#edf4cd33}
@@ -88,7 +88,7 @@ main.quiet>:not(canvas,#reveal,#message),main.quiet #message[data-danger=false]{
  footer{gap:8px}
  .journal{margin-left:0}
  #light{padding:0 12px;min-height:54px}
- #roster svg{width:24px;height:26px}
+ #roster img{width:24px;height:26px}
  #roster{gap:1px}
 }
 @media(max-width:790px){
@@ -104,7 +104,7 @@ main.quiet>:not(canvas,#reveal,#message),main.quiet #message[data-danger=false]{
  footer{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:480px;margin:auto}
  .crew{grid-column:1/-1;padding:3px 8px 8px}
  #roster button{padding:3px 0}
- #roster svg{width:25px;height:27px}
+ #roster img{width:25px;height:27px}
  #message{top:calc(var(--top) + 106px);left:var(--pad);transform:none;font-size:13px;max-width:calc(100% - 80px)}
  #power{bottom:calc(var(--bottom) + 65px);width:calc(100% - 2 * var(--pad));max-width:400px}
  .bar{justify-self:start;padding:4px}
@@ -128,7 +128,7 @@ main.quiet>:not(canvas,#reveal,#message),main.quiet #message[data-danger=false]{
  .camera{top:50%;transform:translateY(-50%)}
  footer{display:flex;max-width:none;margin:0}
  .crew{padding:0 4px 4px}
- #roster svg{height:21px;width:21px}
+ #roster img{height:21px;width:21px}
  #roster button{min-height:30px;padding:2px}
  #fork{bottom:65px}
  #light{padding:0 9px}
@@ -140,7 +140,7 @@ main.quiet>:not(canvas,#reveal,#message),main.quiet #message[data-danger=false]{
 @media(max-width:630px) and (max-height:510px) and (orientation:landscape){
  .stock{gap:5px;padding:5px}
  #light{font-size:0;gap:0}
- #roster svg{width:19px}
+ #roster img{width:19px}
  #roster i{gap:1px}
  .bar button{min-width:33px}
  #roster i span{width:3px}
@@ -197,3 +197,7 @@ th:first-child,td:first-child{text-align:left}
 }
 [hidden]{display:none!important}
 @media(max-width:790px){dialog{padding:17px}#content{font-size:14px}#buttons button{padding:7px 10px}}
+
+#roster img,.profile img{image-rendering:pixelated;object-fit:contain;pointer-events:none}
+.profile{display:flex;align-items:center;gap:14px;background:#eeefd7;padding:8px 18px;margin-bottom:10px;border-radius:14px}
+.profile img{width:64px;height:80px}

@@ -3,7 +3,8 @@ import {openIsland,turn,seasonEnd,clock,ready,review,finished,resume,intention,l
 import {names,places} from '../../core/residents.mjs'
 import {islandStory,personalStory} from './yearbook.mjs'
 import {icon} from './icons.mjs'
-import {makeMap,portrait} from './map.mjs'
+import {makeMap} from './map.mjs'
+import {portrait} from './travellers.mjs'
 
 const $=id=>document.getElementById(id)
 const storage=version+'.auto',slotKey=version+'.manual'
@@ -262,7 +263,7 @@ $('detail').onclick=()=>{
     const e=r.main.residents[id]
     return '<div class="entry">'+stamp(r.t)+' · '+places[e.site]+'，采到 '+e.got+' 份'+(e.paid?'，存入一份':'')+(e.drew?'，取用公粮':'')+(e.miss?'，挨饿':'，吃上饭')+'。</div>'
   }).join('')
-  modal(names[id]+'的行路记','<p>出发前凭以往收获估计这趟能否采到果子，也会尝试不熟的地方。</p><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),[['知道了']])
+  modal(names[id]+'的行路记','<div class="profile">'+portrait(id)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),[['知道了']])
 }
 $('book').onclick=()=>modal('营火手记 · 最近 96 餐',g.log.slice(-96).reverse().map(r=>'<div class="entry"><small>'+stamp(r.t)+'</small><br>'+line(r)+(r.light?'　✦':'')+'</div>').join(''),[['返回岛上']])
 function compare(){
