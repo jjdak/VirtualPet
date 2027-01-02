@@ -1,3 +1,4 @@
+import {atmosphere} from './atmosphere.mjs'
 import {x,y,N,SEA,CLIFF} from '../../core/routes.mjs'
 import {places,route} from '../../core/residents.mjs'
 import {clock} from '../../core/lanterns.mjs'
@@ -76,22 +77,23 @@ export function makeMap(canvas,select){
     dpr=Math.min(2,devicePixelRatio||1);width=box.width;height=box.height
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)
   }
-  new ResizeObserver(resize).observe(canvas)
+  const observer=new ResizeObserver(resize)
+  observer.observe(canvas)
   resize()
-  function update(g,id,site,mode,ms,choosing,spotlight=false){
+  function update(g,id,site,mode,ms,choosing,spotlight=false,sync){
     camera=mode
     const w=g.main.sim.w,latest=g.log.at(-1)
     if(ms!==undefined){
-      span=ms;started=performance.now()
+      span=ms;started=sync?.start??performance.now()
       placesAtTree=ms?orchardPlaces(w.map,latest.main.residents):[]
       paths=ms?latest.main.residents.map(e=>e?route(w,w.map.camp,w.map.fruit[e.site],w.water):null):[]
-      longest=Math.max(0,...paths.map(p=>p?p.length-1:0))
+      longest=Math.max(sync?.longest??0,...paths.map(p=>p?p.length-1:0))
     }
     scene={g,id,site,w,latest,choosing,spotlight}
   }
   function render(now){
     const {g,id,site,w,latest,choosing}=scene
-    const quiet=canvas.parentElement.classList.contains("quiet")
+    const quiet=scene.spotlight||canvas.parentElement.classList.contains("quiet")
     const phase=span?Math.min(1,(now-started)/span):1
     const cal=clock(phase<1||g.review?Math.max(0,g.t-1):g.t)
     const {map}=w
@@ -211,7 +213,7 @@ export function makeMap(canvas,select){
       return Math.abs(X(u)-cxp)<2.3*scale&&Y(v)<cyp-.6*scale&&Y(v)>cyp-4.8*scale
     })
     camp(c,cxp,cyp,scale,cal.season===3,now,behind)
-    if(g.t>=48&&g.log[47].main.alive===8&&scale>=10){
+    if(g.t>=48&&g.log[47]?.main.alive===8&&scale>=10){
       c.beginPath()
       for(let j=0;j<8;j++){
         const u=cxp+(j-3.5)*scale*.82,v=cyp-5.6*scale+.65*scale*Math.sin(j*Math.PI/7)
@@ -280,6 +282,7 @@ export function makeMap(canvas,select){
         c.fillStyle='#d6f6ff';c.fillRect(a-27+i*31%57,b-62+(now/6+i*15.1)%65,2,8)
       }
     }
+    atmosphere(c,width,height,cal,phase,!!replay,now,scale,[[cxp,cyp+.64*scale],[cxp,cyp-1.9*scale]])
     const dusk=c.createRadialGradient(width*.49,height*.49,Math.min(width,height)*.25,width*.5,height*.5,Math.hypot(width,height)*.56)
     dusk.addColorStop(0,'#0b2e3600');dusk.addColorStop(1,cal.slot?'#2d1d3b85':'#082b3869')
     c.fillStyle=dusk;c.fillRect(0,0,width,height)
@@ -287,12 +290,14 @@ export function makeMap(canvas,select){
     shade.addColorStop(0,'#102e3557');shade.addColorStop(.21,'#102e3100');shade.addColorStop(.78,'#102e3100');shade.addColorStop(1,'#102e3545')
     c.fillStyle=shade;c.fillRect(0,0,width,height)
   }
-  let prev=0
+  let prev=0,animation
   function frame(now){
     if(scene&&!document.hidden&&now-prev>=(span&&now-started<span?15:40)){render(now);prev=now}
-    requestAnimationFrame(frame)
+    animation=requestAnimationFrame(frame)
   }
-  requestAnimationFrame(frame)
+  animation=requestAnimationFrame(frame)
+  update.clear=()=>{scene=null}
+  update.dispose=()=>{cancelAnimationFrame(animation);observer.disconnect();scene=null}
   canvas.addEventListener('click',e=>{
     const b=canvas.getBoundingClientRect()
     const distance=h=>Math.hypot(e.clientX-b.left-h.u,e.clientY-b.top-h.v)

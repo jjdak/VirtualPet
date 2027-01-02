@@ -202,3 +202,25 @@ th:first-child,td:first-child{text-align:left}
 #roster img,.profile img{image-rendering:pixelated;object-fit:contain;pointer-events:none}
 .profile{display:flex;align-items:center;gap:14px;background:#eeefd7;padding:8px 18px;margin-bottom:10px;border-radius:14px}
 .profile img{width:64px;height:80px}
+
+/* Quiet, synchronised diary projections */
+.cinema{width:min(720px,96vw);background:#102f34;color:#fff6dc;padding:14px}
+.cinema.duo{width:min(1120px,96vw)}
+.cinema button,.cinema select{background:#24484b;border-color:#fbefc633;color:inherit;padding:5px 10px;min-width:0}
+.cinema select{font-size:14px}
+.cinema .screens{display:grid;grid-template-columns:1fr;margin:10px 0;gap:6px}
+.cinema.duo .screens{grid-template-columns:1fr 1fr}
+.screens section{position:relative;overflow:hidden;height:min(56dvh,470px);border-radius:12px;background:#1e4246}
+.screens canvas{position:absolute;z-index:0;cursor:default;inset:0}
+.screens .missing canvas{display:none}
+.screens span{position:absolute;bottom:10px;left:10px;background:#0e272dd9;border-radius:14px;font-size:14px;padding:5px 10px}
+.cinema .controls{justify-content:center;gap:5px;flex-wrap:wrap}
+.cinema .controls button{font-size:21px;line-height:1}
+.cinema select:first-of-type{max-width:46%}
+.trip{font-size:13px;padding:3px 8px;min-height:30px;float:right}
+@media(max-width:680px) and (orientation:portrait){
+  .cinema.duo .screens{grid-template-columns:1fr}
+  .cinema.duo section{height:30dvh}
+  .cinema select{padding:4px}
+  .cinema .controls button{padding:5px 8px}
+}

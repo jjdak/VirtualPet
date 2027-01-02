@@ -1,3 +1,5 @@
+import {watch,habit,label,where} from './memories.mjs'
+import {ambience} from './atmosphere.mjs'
 import {openIsland,turn,seasonEnd,clock,ready,review,finished,resume,intention,lives,
   undo,restartSeason,saveGame,loadGame,preview,contrast,starter,version} from '../../core/lanterns.mjs'
 import {names,places} from '../../core/residents.mjs'
@@ -7,6 +9,7 @@ import {makeMap} from './map.mjs'
 import {portrait} from './travellers.mjs'
 
 const $=id=>document.getElementById(id)
+const updateSound=ambience($('sound'))
 const storage=version+'.auto',slotKey=version+'.manual'
 const seasons=['春','夏','秋','冬']
 const speeds=[1,2,4,8]
@@ -175,6 +178,7 @@ function line(r){
 function paint(animation){
   const w=g.main.sim.w,p=w.residents[id],d=clock(g.review?g.t-1:g.t)
   const plan=intention(g,id)
+  updateSound(d)
   $('sun').innerHTML=icon(d.slot?'dusk':'dawn')
   $('day').textContent=stamp(g.review?g.t-1:g.t)
   $('weather').textContent=g.review?'灯下年记':d.flood?'涨水 · 浅滩已封闭':d.season===3?'雪季 · 每天最多长 4 份果':d.warning?'明天涨水，浅滩将封闭':'距初雪还有 '+(18-Math.floor(g.t%48/2))+' 天'
@@ -281,11 +285,12 @@ $('detail').onclick=()=>{
   }).join('')
   const recent=rows.slice(0,6).map(r=>{
     const e=r.main.residents[id]
-    return '<div class="entry">'+stamp(r.t)+' · '+places[e.site]+'，采到 '+e.got+' 份'+(e.paid?'，存入一份':'')+(e.drew?'，取用公粮':'')+(e.miss?'，挨饿':'，吃上饭')+'。</div>'
+    return '<div class="entry"><button class="trip" data-trip="'+r.t+'">回看</button>'+stamp(r.t)+' · '+where(e)+(e.site!=null?'，采到 '+e.got+' 份':'')+(e.paid?'，存入一份':'')+(e.drew?'，取用公粮':'')+(e.miss?'，挨饿':'，吃上饭')+'。</div>'
   }).join('')
   const buttons=[['知道了']]
   if(g.log.at(-1)?.main.residents[id])buttons.push(['慢看上一趟',slowReplay,'dark'])
-  modal(names[id]+'的行路记','<div class="profile">'+portrait(id)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
+  modal(names[id]+'的行路记','<div class="profile">'+portrait(id)+'<b>'+names[id]+' · '+$('thought').textContent+'</b></div><p class="summary">'+habit(rows.slice().reverse().map(r=>r.main.residents[id]))+'</p><table><tr><th>果林</th><th>去过</th><th>有收获</th><th>本时段估计</th></tr>'+records+'</table><p>最近六趟</p>'+ (recent||'<small>第一趟还未出发。</small>'),buttons)
+  for(const b of $('content').querySelectorAll('[data-trip]'))b.onclick=()=>watch(g,+b.dataset.trip,id,false)
 }
 $('book').onclick=()=>modal('营火手记 · 最近 96 餐',g.log.slice(-96).reverse().map(r=>'<div class="entry"><small>'+stamp(r.t)+'</small><br>'+line(r)+(r.light?'　✦':'')+'</div>').join(''),[['返回岛上']])
 function compare(){
@@ -293,7 +298,8 @@ function compare(){
   const r=g.log[d.cmd.t]
   const rows=d.people.map(p=>'<tr><td>'+names[p.id]+'</td><td>'+(p.here?'在世':'离世')+'</td><td>'+(p.there?'在世':'离世')+'</td><td>'+sign(p.meals)+'</td></tr>').join('')
   const notes=d.changes.filter(c=>['life','meal','route'].includes(c.type)).slice(0,8)
-  modal('另一条路','<p>'+stamp(d.cmd.t)+' · '+outcome(r)+'</p><div class="summary">'+pairText(d)+'<br>公仓 '+m.basket+' / 等待 '+o.basket+' 份，吃上饭合计 '+sign(d.fed)+' 人次。</div><table><tr><th>居民</th><th>用光</th><th>等待</th><th>进食差</th></tr>'+rows+'</table><p><small>仅撤掉最近一次微光，同一存档、同一天气。差值为用光减等待。</small></p>'+notes.map(c=>'<div class="entry">'+stamp(c.t)+' · '+change(c)+'</div>').join(''),[['返回'],['回到用光前',rewind,'dark']])
+  modal('另一条路','<button id="paired" class="dark">两边一起看</button><p>'+stamp(d.cmd.t)+' · '+outcome(r)+'</p><div class="summary">'+pairText(d)+'<br>公仓 '+m.basket+' / 等待 '+o.basket+' 份，吃上饭合计 '+sign(d.fed)+' 人次。</div><table><tr><th>居民</th><th>用光</th><th>等待</th><th>进食差</th></tr>'+rows+'</table><p><small>仅撤掉最近一次微光，同一存档、同一天气。差值为用光减等待。</small></p>'+notes.map(c=>'<div class="entry">'+stamp(c.t)+' · '+change(c)+'</div>').join(''),[['返回'],['回到用光前',rewind,'dark']])
+  $('paired').onclick=()=>watch(g,d.cmd.t,d.cmd.id??id,true)
 }
 $('compare').onclick=compare
 function ending(){
@@ -369,6 +375,7 @@ $('file').onchange=async e=>{
   }catch{notice('无法读取这个存档，当前进度没有改变。')}
 }
 document.addEventListener('keydown',e=>{
+  if(document.querySelector('.cinema[open]'))return
   if(e.code==='Escape'&&!$('dialog').open){
     if(!$('reveal').hidden)quiet(false)
     else if(!$('tools').hidden||!$('power').hidden){panels();paint()}
